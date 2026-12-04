@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>جدول مدرستي</title>
+<style>
+:root{
+  --bg:#eef3f8; --card:#ffffff; --line:#d7e1ec; --txt:#16324a; --mut:#5f7488;
+  --navy:#0d2b52; --blue:#14508f; --teal:#0e7490; --gold:#f5b921; --green:#178a56; --red:#d64541;
+  --radius:16px; --shadow:0 8px 20px rgba(13,43,82,.10), inset 0 1px 0 #fff;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{font-family:"Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--txt); min-height:100vh}
+button{font-family:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; color:var(--txt)}
+.hidden{display:none !important}
+.visuallyHidden{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden}
+.small{font-size:.82rem}.mut{color:var(--mut)}
+header{position:sticky; top:0; z-index:40; background:linear-gradient(135deg,#0a2242,#14508f 60%,#0e7490); color:#fff; padding:12px 16px; box-shadow:0 8px 20px rgba(13,43,82,.3)}
+.hRow{max-width:920px; margin:0 auto; display:flex; align-items:center; gap:11px}
+.logoMark{width:44px; height:44px; border-radius:13px; background:linear-gradient(180deg,#ffd34d,#e9a90c); display:flex; align-items:center; justify-content:center; font-size:1.4rem; box-shadow:0 5px 12px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6); flex:none}
+.hRow h1{font-size:1.28rem; margin:0}
+.hRow .sch{font-size:.8rem; opacity:.85; margin-top:1px}
+.hRow .sp{flex:1}
+.bellBtn{border:1.5px solid rgba(255,255,255,.4); background:rgba(255,255,255,.12); color:#fff; border-radius:12px; padding:9px 13px; font-weight:700; font-size:.85rem}
+.bellBtn.on{background:linear-gradient(180deg,#2ec985,#178a56); border-color:#2ec985}
+#tabs{position:sticky; top:69px; z-index:39; background:rgba(238,243,248,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+#tabs .in{max-width:920px; margin:0 auto; display:flex; gap:8px; overflow-x:auto; padding:9px 14px; scrollbar-width:none}
+#tabs .in::-webkit-scrollbar{display:none}
+.tabChip{flex:none; border:1.5px solid var(--line); background:#fff; color:var(--mut); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.87rem; box-shadow:0 2px 0 #c9d6e2}
+.tabChip.on{background:linear-gradient(135deg,#14508f,#0e7490); color:#fff; border-color:#14508f; box-shadow:0 3px 0 #0a2242}
+main{max-width:920px; margin:0 auto; padding:16px 14px 70px}
+.view{display:none}.view.on{display:block}
+.card{background:linear-gradient(180deg,#ffffff,#fbfdff); border:1px solid #e6edf4; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin-bottom:14px}
+.card h3{margin:0 0 13px; font-size:1.02rem; display:flex; align-items:center; gap:8px}
+.field{margin-bottom:12px}
+.field label{display:block; font-size:.86rem; color:var(--mut); margin-bottom:5px; font-weight:700}
+.inp{width:100%; padding:11px 12px; border:1.5px solid var(--line); border-radius:13px; background:#fbfdff; font-size:.97rem}
+.inp:focus{border-color:var(--teal); outline:none; box-shadow:0 0 0 3px rgba(14,116,144,.18)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 12px}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 12px}
+@media(max-width:620px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{border:1.5px solid var(--line); background:linear-gradient(180deg,#ffffff,#eef3f8); border-radius:12px; padding:9px 14px; font-weight:700; font-size:.9rem; box-shadow:0 3px 0 #c9d6e2; color:var(--txt)}
+.btn:active{transform:translateY(2px); box-shadow:none}
+.btn.primary{background:linear-gradient(135deg,#1a63c4,#0e7490); color:#fff; border:none; box-shadow:0 3px 0 #0a3a5c, 0 8px 14px rgba(20,80,143,.3)}
+.btn.green{background:linear-gradient(180deg,#2ec985,#178a56); color:#fff; border:none; box-shadow:0 3px 0 #0f6640}
+.btn.gold{background:linear-gradient(180deg,#ffd34d,#e9a90c); color:#3a2a00; border:none; box-shadow:0 3px 0 #9a7005}
+.btn.danger{color:var(--red)}
+.rowBtns{display:flex; gap:9px; flex-wrap:wrap; margin-top:10px}
+.chip{display:inline-flex; align-items:center; gap:5px; padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-size:.86rem; font-weight:700; box-shadow:0 2px 0 #c9d6e2}
+.chip.on{background:linear-gradient(135deg,#14508f,#0e7490); color:#fff; border-color:#14508f}
+.rowItem{display:flex; align-items:center; gap:9px; padding:11px 4px; border-bottom:1px dashed var(--line)}
+.rowItem:last-child{border-bottom:none}
+.rowItem .grow{flex:1; min-width:0}
+.colorDot{width:26px; height:26px; border-radius:9px; flex:none; border:2px solid rgba(0,0,0,.12)}
+.checks{display:flex; flex-wrap:wrap; gap:7px}
+.checks label{display:inline-flex; align-items:center; gap:5px; background:#f2f7fc; border:1.5px solid var(--line); border-radius:999px; padding:6px 11px; font-size:.85rem; font-weight:700; cursor:pointer}
+.checks input{width:16px; height:16px; accent-color:var(--teal)}
+table{border-collapse:collapse; width:100%}
+th{background:linear-gradient(180deg,#14508f,#0d2b52); color:#fff; padding:9px 6px; font-size:.82rem; border:1px solid #0d2b52}
+td{border:1px solid var(--line); padding:6px; text-align:center; vertical-align:middle; font-size:.86rem}
+.ttWrap{overflow-x:auto; border-radius:12px}
+.tt td.cell{cursor:pointer; min-width:86px; height:52px}
+.tt td.cell:hover{filter:brightness(.97)}
+.tt .sub{display:inline-block; padding:3px 8px; border-radius:8px; font-weight:800; font-size:.84rem; color:#10222e}
+.tt .tch{display:block; font-size:.72rem; color:#47617a; margin-top:2px}
+.tt td.nowCell{outline:3px solid var(--gold); outline-offset:-3px}
+.tt td.free{color:#b7c6d4; background:#f7fafc}
+.statGrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:10px}
+.stat{background:linear-gradient(180deg,#ffffff,#f2f7fc); border:1px solid #e6edf4; border-radius:14px; box-shadow:0 6px 14px rgba(13,43,82,.08); padding:12px 8px; text-align:center}
+.stat b{display:block; font-size:1.45rem; color:var(--blue)}
+.stat span{font-size:.78rem; color:var(--mut); font-weight:700}
+.steps{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.steps span{font-size:.8rem; font-weight:800; background:#eef4fb; border:1.5px solid var(--line); color:var(--mut); border-radius:999px; padding:6px 12px}
+.steps span.done{background:#e7f7ee; color:var(--green); border-color:#bfe6cf}
+.warnBox{background:#fff7e6; border:1.5px solid #f3d38a; border-radius:13px; padding:11px 13px; margin-top:11px; font-size:.88rem; line-height:1.9}
+.okBox{background:#e9f9f1; border:1.5px solid #bfe6cf; border-radius:13px; padding:11px 13px; margin-top:11px; font-size:.88rem}
+#sheet{position:fixed; inset:0; z-index:120; background:rgba(7,17,34,.55); display:none; align-items:flex-end; justify-content:center}
+#sheet.on{display:flex}
+.sheetCard{background:#fff; border-radius:22px 22px 0 0; width:100%; max-width:520px; padding:20px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -12px 34px rgba(0,0,0,.3); max-height:88vh; overflow:auto}
+.sheetCard h3{margin:0 0 6px}
+#toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:#0d2b52; color:#fff; padding:11px 20px; border-radius:999px; font-size:.92rem; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:.25s; z-index:200; max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.gold3d{font-weight:900; background:linear-gradient(180deg,#8a5f00,#b97e06 55%,#7a5200); -webkit-background-clip:text; background-clip:text; color:transparent}
+.paper{background:#fff; color:#000; margin:0 auto; padding:22px 20px; font-family:"Times New Roman", serif; box-shadow:0 10px 30px rgba(0,0,0,.25); line-height:1.7}
+.paper table td,.paper table th{border:1px solid #000; color:#000}
+.paper table th{background:#e8e8e8 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+.paper .sub{border-radius:6px; padding:2px 6px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+#printArea{display:none}
+#printPreview{overflow:auto; background:#5b6b7d; border-radius:14px; padding:12px}
+@media print{
+  body{background:#fff}
+  header,#tabs,main,#sheet,#toast{display:none !important}
+  #printArea{display:block}
+  #printArea .paper{box-shadow:none; width:100%; max-width:none; padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hRow">
+    <div class="logoMark">🗓️</div>
+    <div>
+      <h1>جدول مدرستي</h1>
+      <div class="sch" id="hdrSchool">مولّد جدول الحصص بدون تضارب</div>
+    </div>
+    <span class="sp"></span>
+    <button class="bellBtn" id="btnBell">🔕 الجرس متوقف</button>
+  </div>
+</header>
+
+<nav id="tabs"><div class="in">
+  <button class="tabChip on" data-tab="Now">⏰ الآن</button>
+  <button class="tabChip" data-tab="TT">🗓️ الجدول</button>
+  <button class="tabChip" data-tab="Plan">🧩 التوزيع</button>
+  <button class="tabChip" data-tab="Subjects">📚 المواد</button>
+  <button class="tabChip" data-tab="Teachers">👨‍🏫 المدرسون</button>
+  <button class="tabChip" data-tab="Classes">🏫 الشعب</button>
+  <button class="tabChip" data-tab="Vacancy">🩹 الشواغر</button>
+  <button class="tabChip" data-tab="Print">🖨️ الطباعة</button>
+  <button class="tabChip" data-tab="Settings">⚙️ الإعدادات</button>
+  <button class="tabChip" data-tab="Backup">💾 النسخ الاحتياطي</button>
+</div></nav>
+
+<main>
+  <!-- ===== الآن ===== -->
+  <div class="view on" id="viewNow">
+    <div class="card" style="text-align:center; background:linear-gradient(135deg,#0d2b52,#14508f 60%,#0e7490); color:#fff; border:none">
+      <div id="nowClock" style="font-size:2.3rem; font-weight:900; letter-spacing:1px">--:--</div>
+      <div id="nowDay" style="opacity:.9; font-weight:700"></div>
+      <div id="nowPeriod" style="margin-top:8px; font-size:1.05rem; font-weight:800; color:var(--gold)"></div>
+      <div class="rowBtns" style="justify-content:center">
+        <button class="btn gold" id="btnBellTest">🔔 تجربة الجرس</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📚 الدرس الحالي لجميع الشعب</h3>
+      <div id="nowLessons"></div>
+    </div>
+    <div class="card">
+      <h3>🟢 المدرسون الفارغون الآن — متاحون لسد الشواغر</h3>
+      <div id="nowFree"></div>
+    </div>
+    <div class="card">
+      <h3>🕐 التواقيت اليوم</h3>
+      <div id="nowTimings"></div>
+    </div>
+  </div>
+
+  <!-- ===== الجدول ===== -->
+  <div class="view" id="viewTT">
+    <div class="card">
+      <h3>🗓️ عرض الجدول</h3>
+      <div class="rowBtns" style="margin:0 0 11px">
+        <button class="chip ttMode on" data-mode="class">حسب الشعبة</button>
+        <button class="chip ttMode" data-mode="teacher">حسب المدرس</button>
+        <button class="chip ttMode" data-mode="school">المدرسة كاملة</button>
+        <span style="flex:1"></span>
+        <button class="btn primary" id="btnGenTop">⚡ توليد الجدول</button>
+      </div>
+      <div class="field" id="ttSelWrap"><label>اختر:</label><select class="inp" id="ttSel"></select></div>
+      <div id="ttBox"></div>
+      <p class="small mut" style="margin:10px 0 0">اضغط أي درس في جدول الشعبة لنقله إلى وقت آخر أو تبديله مع درس آخر أو حذفه.</p>
+    </div>
+    <div class="card hidden" id="unplacedCard">
+      <h3>⚠️ دروس لم تُوزّع</h3>
+      <div id="unplacedBox"></div>
+    </div>
+  </div>
+
+  <!-- ===== التوزيع ===== -->
+  <div class="view" id="viewPlan">
+    <div class="steps" id="planSteps">
+      <span data-step="subjects">١ المواد</span><span data-step="teachers">٢ المدرسون</span><span data-step="classes">٣ الشعب</span><span data-step="plan">٤ التوزيع هنا</span><span data-step="gen">٥ التوليد</span>
+    </div>
+    <div class="card">
+      <h3>🧩 توزيع المواد على الشعب</h3>
+      <div class="field"><label>الشعبة:</label><select class="inp" id="planClass"></select></div>
+      <div id="planRows"></div>
+      <div class="rowBtns">
+        <button class="btn" id="btnAddReq">➕ إضافة مادة للشعبة</button>
+        <button class="btn primary" id="btnGenerate">⚡ توليد الجدول</button>
+        <button class="btn danger" id="btnClearTT">مسح الجدول</button>
+      </div>
+      <p class="small mut" id="planSummary" style="margin:10px 0 0"></p>
+      <div id="genResult"></div>
+    </div>
+  </div>
+
+  <!-- ===== المواد ===== -->
+  <div class="view" id="viewSubjects">
+    <div class="card">
+      <h3>📚 المواد الدراسية</h3>
+      <div id="subjectList"></div>
+      <div class="rowBtns"><button class="btn primary" id="btnAddSubject">➕ إضافة مادة</button></div>
+    </div>
+    <div class="card hidden" id="subjectFormCard">
+      <h3 id="subjectFormTitle">مادة جديدة</h3>
+      <input type="hidden" id="sfId">
+      <div class="grid2">
+        <div class="field"><label>اسم المادة:</label><input class="inp" id="sfName" type="text"></div>
+        <div class="field"><label>اللون:</label><input class="inp" id="sfColor" type="color" value="#7dd3fc" style="height:47px; padding:4px"></div>
+      </div>
+      <div class="field"><label>ممنوعة من الظهور في هذه الحصص (مثال: الرياضة ممنوعة بالحصة الأولى):</label><div class="checks" id="sfBanned"></div></div>
+      <div class="field"><label>الحد الأعلى للمادة في اليوم الواحد للشعبة:</label><select class="inp" id="sfCap"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+      <div class="rowBtns"><button class="btn green" id="btnSaveSubject">💾 حفظ</button><button class="btn" id="btnCancelSubject">إلغاء</button></div>
+    </div>
+  </div>
+
+  <!-- ===== المدرسون ===== -->
+  <div class="view" id="viewTeachers">
+    <div class="card">
+      <h3>👨‍🏫 المدرسون</h3>
+      <div id="teacherList"></div>
+      <div class="rowBtns"><button class="btn primary" id="btnAddTeacher">➕ إضافة مدرس</button></div>
+    </div>
+    <div class="card hidden" id="teacherFormCard">
+      <h3 id="teacherFormTitle">مدرس جديد</h3>
+      <input type="hidden" id="tfId">
+      <div class="grid2">
+        <div class="field"><label>اسم المدرس:</label><input class="inp" id="tfName" type="text"></div>
+        <div class="field"><label>مادته الأساسية (اختياري):</label><select class="inp" id="tfSubject"></select></div>
+      </div>
+      <div class="field"><label>أيام التفريغ (لا يُسند إليه درس فيها):</label><div class="checks" id="tfOff"></div></div>
+      <div class="field"><label>حصص المنع (ممنوع من الظهور فيها):</label><div class="checks" id="tfBanned"></div></div>
+      <div class="field"><label>الحد الأعلى لحصصه في اليوم:</label><select class="inp" id="tfMax"><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option></select></div>
+      <div class="rowBtns"><button class="btn green" id="btnSaveTeacher">💾 حفظ</button><button class="btn" id="btnCancelTeacher">إلغاء</button></div>
+    </div>
+  </div>
+
+  <!-- ===== الشعب ===== -->
+  <div class="view" id="viewClasses">
+    <div class="card">
+      <h3>🏫 الشعب الدراسية</h3>
+      <p class="small mut" style="margin-top:0">أضف شعب المدرسة (الصفوف) — لكل شعبة جدولها الخاص.</p>
+      <div id="classList"></div>
+      <div class="rowBtns"><button class="btn primary" id="btnAddClass">➕ إضافة شعبة</button></div>
+    </div>
+    <div class="card hidden" id="classFormCard">
+      <h3 id="classFormTitle">شعبة جديدة</h3>
+      <input type="hidden" id="cfId">
+      <div class="field"><label>اسم الشعبة:</label><input class="inp" id="cfName" type="text" placeholder="مثال: الأول المتوسط — أ"></div>
+      <div class="rowBtns"><button class="btn green" id="btnSaveClass">💾 حفظ</button><button class="btn" id="btnCancelClass">إلغاء</button></div>
+    </div>
+  </div>
+
+  <!-- ===== الشواغر ===== -->
+  <div class="view" id="viewVacancy">
+    <div class="card">
+      <h3>🩹 سد الشواغر</h3>
+      <div class="field"><label>اليوم:</label><select class="inp" id="vacDay"></select></div>
+      <div class="field"><label>المدرسون الغائبون اليوم:</label><div class="checks" id="vacAbsent"></div></div>
+      <div class="rowBtns" style="margin-top:0">
+        <button class="btn primary" id="btnVacCalc">🔍 إيجاد البدلاء</button>
+        <button class="btn" id="btnVacPrint">🖨️ طباعة جدول سد الشاغر</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📋 البدلاء المتاحون</h3>
+      <div id="vacResult"><p class="mut" style="margin:0">اختر اليوم والغائبين ثم اضغط «إيجاد البدلاء».</p></div>
+    </div>
+  </div>
+
+  <!-- ===== الطباعة ===== -->
+  <div class="view" id="viewPrint">
+    <div class="card">
+      <h3>🖨️ مركز الطباعة</h3>
+      <div class="grid2">
+        <div class="field"><label>المحتوى:</label><select class="inp" id="prKind"><option value="class">جدول شعبة</option><option value="teacher">جدول مدرس</option><option value="school">جداول المدرسة كاملة</option><option value="vacancy">جدول سد الشواغر</option></select></div>
+        <div class="field" id="prTargetWrap"><label>الشعبة / المدرس:</label><select class="inp" id="prTarget"></select></div>
+        <div class="field"><label>حجم الورق:</label><select class="inp" id="prSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A5">A5</option></select></div>
+        <div class="field"><label>الاتجاه:</label><select class="inp" id="prOrient"><option value="landscape">أفقي (عرضي)</option><option value="portrait">عمودي (طولي)</option></select></div>
+      </div>
+      <div class="field"><label style="display:flex; align-items:center; gap:8px; color:var(--txt); font-size:.93rem"><input type="checkbox" id="prSplit" style="width:18px; height:18px; accent-color:var(--teal)"> طباعة جدول المدرسة على ورقتين (تقسيم الأيام على صفحتين)</label></div>
+      <div class="rowBtns" style="margin-top:0">
+        <button class="btn" id="btnPrPreview">👁️ معاينة</button>
+        <button class="btn primary" id="btnPrDo">🖨️ طباعة</button>
+      </div>
+    </div>
+    <div id="printPreview"><p class="mut" style="margin:6px; color:#dbe7f3">اختر المحتوى ثم اضغط «معاينة».</p></div>
+  </div>
+
+  <!-- ===== الإعدادات ===== -->
+  <div class="view" id="viewSettings">
+    <div class="card">
+      <h3>🏫 المدرسة</h3>
+      <div class="field"><label>اسم المدرسة:</label><input class="inp" id="stSchool" type="text" placeholder="مثال: ثانوية الراية المسائية للبنين"></div>
+      <div class="field"><label>شعار المدرسة (يظهر في المطبوعات):</label>
+        <div class="rowBtns" style="margin-top:0">
+          <button class="btn" id="btnLogo">🖼️ اختيار صورة الشعار</button>
+          <button class="btn danger" id="btnLogoDel">إزالة</button>
+          <span id="logoPrev"></span>
+        </div>
+        <input type="file" id="logoFile" accept="image/*" class="visuallyHidden">
+      </div>
+      <div class="field"><label>اسم مدير المدرسة (للتوقيع في المطبوعات):</label><input class="inp" id="stPrincipal" type="text"></div>
+    </div>
+    <div class="card">
+      <h3>🕐 أيام الدوام والحصص والتوقيت</h3>
+      <div class="field"><label>أيام الدوام:</label><div class="checks" id="stDays"></div></div>
+      <div class="grid3">
+        <div class="field"><label>عدد الحصص باليوم:</label><select class="inp" id="stPeriods"><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
+        <div class="field"><label>بداية الدوام:</label><input class="inp" id="stStart" type="time" value="07:30"></div>
+        <div class="field"><label>مدة الحصة (دقيقة):</label><select class="inp" id="stLessonMin"><option>40</option><option selected>45</option><option>50</option><option>55</option><option>60</option></select></div>
+      </div>
+      <div class="field"><label>الفراغات (استراحات):</label><div id="breaksBox"></div>
+        <div class="rowBtns" style="margin-top:6px"><button class="btn" id="btnAddBreak">➕ إضافة فراغ</button></div>
+        <p class="small mut" style="margin:6px 0 0">اترك القائمة فارغة إذا لا يوجد فراغ.</p>
+      </div>
+      <div class="rowBtns"><button class="btn green" id="btnSaveSettings">💾 حفظ الإعدادات</button></div>
+      <h3 style="margin-top:18px">📋 جدول التواقيت الناتج</h3>
+      <div id="timingsBox"></div>
+    </div>
+    <div class="card" style="text-align:center">
+      <p class="small mut" style="margin:0; line-height:2">جدول مدرستي — الإصدار 1.0 — يعمل دون إنترنت، وبياناتك على جهازك فقط.<br>برمجة وتصميم: <span class="gold3d" style="font-size:1.05rem">صدام كامل كودي</span> — 07830819695</p>
+    </div>
+  </div>
+
+  <!-- ===== النسخ الاحتياطي ===== -->
+  <div class="view" id="viewBackup">
+    <div class="card">
+      <h3>💾 النسخ الاحتياطي</h3>
+      <p class="small mut" style="margin-top:0; line-height:1.9"><b>تصدير:</b> يحفظ ملف JSON فيه كل بيانات المدرسة والجدول.<br><b>استيراد:</b> يستبدل البيانات الحالية بمحتوى الملف.</p>
+      <div class="rowBtns" style="margin-top:0">
+        <button class="btn primary" id="btnExport">⬇️ تصدير نسخة احتياطية</button>
+        <button class="btn" id="btnImport">⬆️ استيراد من ملف</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="visuallyHidden">
+      </div>
+    </div>
+    <div class="card">
+      <h3>🧪 بيانات تجريبية</h3>
+      <p class="small mut" style="margin-top:0">حمّل مثالًا جاهزًا (مواد ومدرسون وثلاث شعب مع توزيعها) لتجربة التوليد فورًا — يستبدل البيانات الحالية.</p>
+      <div class="rowBtns" style="margin-top:0"><button class="btn gold" id="btnSample">تحميل البيانات التجريبية</button></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red)">⚠️ منطقة الخطر</h3>
+      <p class="small mut" style="margin-top:0">حذف كل البيانات والبدء من جديد.</p>
+      <div class="rowBtns" style="margin-top:0"><button class="btn danger" id="btnReset">🗑 حذف كل البيانات</button></div>
+    </div>
+  </div>
+</main>
+
+<!-- lesson action sheet -->
+<div id="sheet">
+  <div class="sheetCard">
+    <h3 id="sheetTitle">درس</h3>
+    <p class="small mut" id="sheetInfo" style="margin:0 0 12px"></p>
+    <div class="grid2">
+      <div class="field"><label>نقل إلى يوم:</label><select class="inp" id="mvDay"></select></div>
+      <div class="field"><label>الحصة:</label><select class="inp" id="mvPeriod"></select></div>
+    </div>
+    <p class="small" id="mvHint" style="margin:0 0 8px"></p>
+    <div class="rowBtns" style="margin-top:0">
+      <button class="btn primary" id="btnMove">↔️ نقل الدرس</button>
+      <button class="btn danger" id="btnDelLesson">🗑 حذف الدرس</button>
+      <button class="btn" id="btnSheetClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<style id="pageStyle">@page{size:A4 landscape; margin:8mm}</style>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let toastTimer=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2500)}
+function dlBytes(name,mime,bytes){
+  const blob=new Blob([bytes],{type:mime});
+  if(window.Android&&window.Android.saveFileBase64){
+    blob.arrayBuffer().then(ab=>{
+      const u8=new Uint8Array(ab);let bin="";const CH=0x8000;
+      for(let i=0;i<u8.length;i+=CH)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));
+      window.Android.saveFileBase64(name,mime,btoa(bin));
+    });
+    return;
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function downscaleImage(file,cb,maxDim){
+  const img=new Image();
+  img.onload=()=>{const sc=Math.min(1,(maxDim||200)/Math.max(img.width,img.height));
+    const cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(img.src);cb(cv.toDataURL("image/png"))};
+  img.onerror=()=>toast("تعذّرت قراءة الصورة");
+  img.src=URL.createObjectURL(file);
+}
+
+/* ================= data ================= */
+const LS_KEY="iqJadwalMadrasatiV1";
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]; // index = JS getDay()
+const PALETTE=["#7dd3fc","#86efac","#fca5a5","#fcd34d","#c4b5fd","#f9a8d4","#5eead4","#fdba74","#a5b4fc","#bef264"];
+let db=null;
+function defaultDb(){
+  return {
+    settings:{school:"",logo:"",principal:"",days:[0,1,2,3,4],periods:6,start:"07:30",lessonMin:45,breaks:[{after:3,min:15}]},
+    subjects:[],teachers:[],classes:[],plan:{},grid:{},bell:false
+  };
+}
+function load(){
+  try{const raw=localStorage.getItem(LS_KEY);if(raw)db=JSON.parse(raw)}catch(e){}
+  if(!db||typeof db!=="object"||!db.settings)db=defaultDb();
+  ["subjects","teachers","classes"].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+  if(!db.plan)db.plan={};if(!db.grid)db.grid={};
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(db))}catch(e){toast("مساحة التخزين ممتلئة")}}
+const subById=id=>db.subjects.find(x=>x.id===id);
+const tchById=id=>db.teachers.find(x=>x.id===id);
+const clsById=id=>db.classes.find(x=>x.id===id);
+function subColor(id){const s=subById(id);return s?s.color:"#e2e8f0"}
+
+/* ================= timings ================= */
+function toMin(hhmm){const p=String(hhmm||"07:30").split(":");return (Number(p[0])||0)*60+(Number(p[1])||0)}
+function fmtMin(m){let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"م":"ص";h=h%12;if(h===0)h=12;return h+":"+String(mm).padStart(2,"0")+" "+ap}
+function timings(){
+  const st=db.settings;const rows=[];let cur=toMin(st.start);
+  for(let p=1;p<=st.periods;p++){
+    const from=cur,to=cur+st.lessonMin;
+    rows.push({type:"period",n:p,from,to});
+    cur=to;
+    const br=st.breaks.find(b=>Number(b.after)===p);
+    if(br&&p<st.periods){rows.push({type:"break",after:p,from:cur,to:cur+Number(br.min),min:Number(br.min)});cur+=Number(br.min)}
+  }
+  return rows;
+}
+function currentPeriod(){
+  const now=new Date();const mins=now.getHours()*60+now.getMinutes();
+  for(const r of timings()){if(r.type==="period"&&mins>=r.from&&mins<r.to)return r.n}
+  return 0;
+}
+function timingsTableHTML(){
+  const rows=timings().map(r=>r.type==="period"
+    ?"<tr><td>الحصة "+r.n+"</td><td>"+fmtMin(r.from)+"</td><td>"+fmtMin(r.to)+"</td><td></td></tr>"
+    :'<tr style="background:#fdf6e0"><td colspan="2">فراغ بعد الحصة '+r.after+'</td><td>'+fmtMin(r.from)+" - "+fmtMin(r.to)+"</td><td>"+r.min+" دقيقة</td></tr>").join("");
+  return '<table><tr><th>الحصة</th><th>من</th><th>إلى</th><th>ملاحظة</th></tr>'+rows+"</table>";
+}
+
+/* ================= tabs ================= */
+let curTab="Now";
+function go(tab){
+  curTab=tab;
+  document.querySelectorAll(".tabChip").forEach(c=>c.classList.toggle("on",c.dataset.tab===tab));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view"+tab));
+  if(tab==="Now")renderNow();
+  if(tab==="TT")renderTT();
+  if(tab==="Plan")renderPlan();
+  if(tab==="Subjects")renderSubjects();
+  if(tab==="Teachers")renderTeachers();
+  if(tab==="Classes")renderClasses();
+  if(tab==="Vacancy")renderVacancy();
+  if(tab==="Print")fillPrintTargets();
+  if(tab==="Settings")fillSettings();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabChip").forEach(c=>c.addEventListener("click",()=>go(c.dataset.tab)));
+
+/* ================= checkbox groups ================= */
+function checksHTML(items,checked,prefix){
+  return items.map(it=>'<label><input type="checkbox" data-'+prefix+'="'+it.v+'"'+(checked.includes(it.v)?" checked":"")+">"+esc(it.label)+"</label>").join("");
+}
+function checksRead(container,prefix){
+  return [...container.querySelectorAll("[data-"+prefix+"]")].filter(x=>x.checked).map(x=>isNaN(Number(x.dataset[prefix]))?x.dataset[prefix]:Number(x.dataset[prefix]));
+}
+function periodItems(){const arr=[];for(let p=1;p<=db.settings.periods;p++)arr.push({v:p,label:"الحصة "+p});return arr}
+function dayItems(onlySchool){
+  const list=onlySchool?db.settings.days:[0,1,2,3,4,5,6];
+  return list.map(d=>({v:d,label:DAYS[d]}));
+}
+
+/* ================= settings ================= */
+function fillSettings(){
+  const st=db.settings;
+  $("#stSchool").value=st.school;$("#stPrincipal").value=st.principal||"";
+  $("#stDays").innerHTML=checksHTML(dayItems(false),st.days,"day");
+  $("#stPeriods").value=String(st.periods);$("#stStart").value=st.start;$("#stLessonMin").value=String(st.lessonMin);
+  $("#logoPrev").innerHTML=st.logo?'<img src="'+st.logo+'" style="height:42px; background:#fff; border-radius:8px; padding:2px">':"";
+  renderBreaks();renderTimingsBox();
+  $("#hdrSchool").textContent=st.school||"مولّد جدول الحصص بدون تضارب";
+}
+function renderBreaks(){
+  const box=$("#breaksBox");
+  if(!db.settings.breaks.length){box.innerHTML='<p class="small mut" style="margin:0">لا فراغات.</p>';return}
+  box.innerHTML=db.settings.breaks.map((b,i)=>
+    '<div class="rowItem"><span class="grow">فراغ بعد الحصة <b>'+b.after+'</b> — <b>'+b.min+'</b> دقيقة</span><button class="btn danger" data-delbreak="'+i+'">حذف</button></div>').join("");
+  box.querySelectorAll("[data-delbreak]").forEach(x=>x.addEventListener("click",()=>{
+    db.settings.breaks.splice(Number(x.dataset.delbreak),1);save();renderBreaks();renderTimingsBox();
+  }));
+}
+$("#btnAddBreak").addEventListener("click",()=>{
+  const after=db.settings.breaks.length?Math.min(db.settings.periods-1,db.settings.breaks[db.settings.breaks.length-1].after+1):3;
+  db.settings.breaks.push({after:Math.max(1,after),min:15});
+  db.settings.breaks.sort((a,b)=>a.after-b.after);
+  save();renderBreaks();renderTimingsBox();
+  toast("أُضيف فراغ — عدّل الحصة والمدة من القائمة ثم احفظ الإعدادات");
+});
+function renderTimingsBox(){$("#timingsBox").innerHTML=timingsTableHTML()}
+$("#btnSaveSettings").addEventListener("click",()=>{
+  const days=checksRead($("#stDays"),"day");
+  if(!days.length)return toast("اختر يوم دوام واحدًا على الأقل");
+  db.settings.school=$("#stSchool").value.trim();
+  db.settings.principal=$("#stPrincipal").value.trim();
+  db.settings.days=days.sort((a,b)=>a-b);
+  db.settings.periods=Number($("#stPeriods").value);
+  db.settings.start=$("#stStart").value||"07:30";
+  db.settings.lessonMin=Number($("#stLessonMin").value);
+  save();fillSettings();toast("تم حفظ الإعدادات");
+});
+$("#btnLogo").addEventListener("click",()=>$("#logoFile").click());
+$("#logoFile").addEventListener("change",()=>{
+  const f=$("#logoFile").files[0];if(!f)return;
+  downscaleImage(f,url=>{db.settings.logo=url;save();fillSettings();toast("تم تعيين الشعار")},220);
+});
+$("#btnLogoDel").addEventListener("click",()=>{db.settings.logo="";save();fillSettings()});
+
+/* ================= subjects ================= */
+function renderSubjects(){
+  const box=$("#subjectList");
+  if(!db.subjects.length){box.innerHTML='<p class="mut" style="margin:0">لا توجد مواد بعد.</p>';return}
+  box.innerHTML=db.subjects.map(su=>
+    '<div class="rowItem"><span class="colorDot" style="background:'+su.color+'"></span><div class="grow"><b>'+esc(su.name)+'</b><div class="small mut">'+(su.banned&&su.banned.length?"ممنوعة في: "+su.banned.map(p=>"الحصة "+p).join("، "):"بلا حصص ممنوعة")+" — حد يومي: "+(su.dailyCap||2)+'</div></div>'+
+    '<button class="btn" data-editsub="'+su.id+'">تعديل</button><button class="btn danger" data-delsub="'+su.id+'">حذف</button></div>').join("");
+  box.querySelectorAll("[data-editsub]").forEach(b=>b.addEventListener("click",()=>openSubjectForm(b.dataset.editsub)));
+  box.querySelectorAll("[data-delsub]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.delsub;
+    db.subjects=db.subjects.filter(x=>x.id!==id);
+    Object.keys(db.plan).forEach(cid=>{db.plan[cid]=db.plan[cid].filter(r=>r.subjectId!==id)});
+    Object.keys(db.grid).forEach(cid=>{const g=db.grid[cid];Object.keys(g).forEach(k=>{if(g[k].s===id)delete g[k]})});
+    db.teachers.forEach(t=>{if(t.subjectId===id)t.subjectId=""});
+    save();renderSubjects();toast("تم حذف المادة وتنظيف التوزيع والجدول منها");
+  }));
+}
+function openSubjectForm(id){
+  const su=id?subById(id):null;
+  $("#sfId").value=su?su.id:"";
+  $("#sfName").value=su?su.name:"";
+  $("#sfColor").value=su?su.color:PALETTE[db.subjects.length%PALETTE.length];
+  $("#sfCap").value=String(su?su.dailyCap||2:2);
+  $("#sfBanned").innerHTML=checksHTML(periodItems(),su?(su.banned||[]):[],"per");
+  $("#subjectFormTitle").textContent=su?"تعديل المادة":"مادة جديدة";
+  $("#subjectFormCard").classList.remove("hidden");
+  $("#subjectFormCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#btnAddSubject").addEventListener("click",()=>openSubjectForm(null));
+$("#btnCancelSubject").addEventListener("click",()=>$("#subjectFormCard").classList.add("hidden"));
+$("#btnSaveSubject").addEventListener("click",()=>{
+  const name=$("#sfName").value.trim();if(!name)return toast("ادخل اسم المادة");
+  const id=$("#sfId").value;
+  const data={name,color:$("#sfColor").value,banned:checksRead($("#sfBanned"),"per"),dailyCap:Number($("#sfCap").value)};
+  if(id){Object.assign(subById(id),data)}
+  else db.subjects.push(Object.assign({id:uid()},data));
+  save();$("#subjectFormCard").classList.add("hidden");renderSubjects();toast("تم حفظ المادة");
+});
+
+/* ================= teachers ================= */
+function renderTeachers(){
+  const box=$("#teacherList");
+  if(!db.teachers.length){box.innerHTML='<p class="mut" style="margin:0">لا يوجد مدرسون بعد.</p>';return}
+  box.innerHTML=db.teachers.map(t=>{
+    const su=t.subjectId?subById(t.subjectId):null;
+    return '<div class="rowItem"><span style="font-size:1.3rem">👨‍🏫</span><div class="grow"><b>'+esc(t.name)+'</b><div class="small mut">'+(su?"المادة: "+esc(su.name):"بدون مادة محددة")+(t.offDays&&t.offDays.length?" — تفريغ: "+t.offDays.map(d=>DAYS[d]).join("، "):"")+" — حد يومي: "+(t.dailyMax||6)+'</div></div>'+
+    '<button class="btn" data-edittch="'+t.id+'">تعديل</button><button class="btn danger" data-deltch="'+t.id+'">حذف</button></div>'}).join("");
+  box.querySelectorAll("[data-edittch]").forEach(b=>b.addEventListener("click",()=>openTeacherForm(b.dataset.edittch)));
+  box.querySelectorAll("[data-deltch]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.deltch;
+    db.teachers=db.teachers.filter(x=>x.id!==id);
+    Object.keys(db.plan).forEach(cid=>{db.plan[cid]=db.plan[cid].filter(r=>r.teacherId!==id)});
+    Object.keys(db.grid).forEach(cid=>{const g=db.grid[cid];Object.keys(g).forEach(k=>{if(g[k].t===id)delete g[k]})});
+    save();renderTeachers();toast("تم حذف المدرس وتنظيف التوزيع والجدول منه");
+  }));
+}
+function openTeacherForm(id){
+  const t=id?tchById(id):null;
+  $("#tfId").value=t?t.id:"";
+  $("#tfName").value=t?t.name:"";
+  $("#tfSubject").innerHTML='<option value="">— بدون مادة —</option>'+db.subjects.map(su=>'<option value="'+su.id+'">'+esc(su.name)+"</option>").join("");
+  $("#tfSubject").value=t?t.subjectId||"":"";
+  $("#tfMax").value=String(t?t.dailyMax||6:6);
+  $("#tfOff").innerHTML=checksHTML(dayItems(true),t?(t.offDays||[]):[],"day");
+  $("#tfBanned").innerHTML=checksHTML(periodItems(),t?(t.banned||[]):[],"per");
+  $("#teacherFormTitle").textContent=t?"تعديل المدرس":"مدرس جديد";
+  $("#teacherFormCard").classList.remove("hidden");
+  $("#teacherFormCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#btnAddTeacher").addEventListener("click",()=>openTeacherForm(null));
+$("#btnCancelTeacher").addEventListener("click",()=>$("#teacherFormCard").classList.add("hidden"));
+$("#btnSaveTeacher").addEventListener("click",()=>{
+  const name=$("#tfName").value.trim();if(!name)return toast("ادخل اسم المدرس");
+  const id=$("#tfId").value;
+  const data={name,subjectId:$("#tfSubject").value,offDays:checksRead($("#tfOff"),"day"),banned:checksRead($("#tfBanned"),"per"),dailyMax:Number($("#tfMax").value)};
+  if(id){Object.assign(tchById(id),data)}
+  else db.teachers.push(Object.assign({id:uid()},data));
+  save();$("#teacherFormCard").classList.add("hidden");renderTeachers();toast("تم حفظ المدرس");
+});
+
+/* ================= classes ================= */
+function renderClasses(){
+  const box=$("#classList");
+  if(!db.classes.length){box.innerHTML='<p class="mut" style="margin:0">لا توجد شعب بعد.</p>';return}
+  box.innerHTML=db.classes.map(c=>{
+    const req=(db.plan[c.id]||[]).reduce((n,r)=>n+(Number(r.count)||0),0);
+    const placed=db.grid[c.id]?Object.keys(db.grid[c.id]).length:0;
+    return '<div class="rowItem"><span style="font-size:1.3rem">🏫</span><div class="grow"><b>'+esc(c.name)+'</b><div class="small mut">الحصص المطلوبة: '+req+" — الموزعة في الجدول: "+placed+'</div></div>'+
+    '<button class="btn" data-editcls="'+c.id+'">تعديل</button><button class="btn danger" data-delcls="'+c.id+'">حذف</button></div>'}).join("");
+  box.querySelectorAll("[data-editcls]").forEach(b=>b.addEventListener("click",()=>{
+    const c=clsById(b.dataset.editcls);if(!c)return;
+    $("#cfId").value=c.id;$("#cfName").value=c.name;
+    $("#classFormTitle").textContent="تعديل الشعبة";
+    $("#classFormCard").classList.remove("hidden");
+  }));
+  box.querySelectorAll("[data-delcls]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.delcls;
+    db.classes=db.classes.filter(x=>x.id!==id);
+    delete db.plan[id];delete db.grid[id];
+    save();renderClasses();toast("تم حذف الشعبة");
+  }));
+}
+$("#btnAddClass").addEventListener("click",()=>{
+  $("#cfId").value="";$("#cfName").value="";$("#classFormTitle").textContent="شعبة جديدة";
+  $("#classFormCard").classList.remove("hidden");
+  $("#classFormCard").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#btnCancelClass").addEventListener("click",()=>$("#classFormCard").classList.add("hidden"));
+$("#btnSaveClass").addEventListener("click",()=>{
+  const name=$("#cfName").value.trim();if(!name)return toast("ادخل اسم الشعبة");
+  const id=$("#cfId").value;
+  if(id){clsById(id).name=name}
+  else db.classes.push({id:uid(),name});
+  save();$("#classFormCard").classList.add("hidden");renderClasses();toast("تم حفظ الشعبة");
+});
+
+/* ================= distribution (plan) ================= */
+function planStepsUpdate(){
+  const has=(k)=>k==="subjects"?db.subjects.length>0:k==="teachers"?db.teachers.length>0:k==="classes"?db.classes.length>0:k==="plan"?Object.values(db.plan).some(a=>a.length>0):Object.values(db.grid).some(g=>Object.keys(g).length>0);
+  document.querySelectorAll("#planSteps span").forEach(sp=>sp.classList.toggle("done",has(sp.dataset.step)));
+}
+function teachersFor(subjectId){
+  const mine=db.teachers.filter(t=>t.subjectId===subjectId);
+  const rest=db.teachers.filter(t=>t.subjectId!==subjectId);
+  return [...mine,...rest];
+}
+function renderPlan(){
+  planStepsUpdate();
+  const sel=$("#planClass");
+  const cur=sel.value;
+  sel.innerHTML=db.classes.map(c=>'<option value="'+c.id+'">'+esc(c.name)+"</option>").join("");
+  if(db.classes.some(c=>c.id===cur))sel.value=cur;
+  const cid=sel.value;
+  const box=$("#planRows");
+  if(!cid){box.innerHTML='<p class="mut" style="margin:0">أضف شعبة أولًا من تبويب الشعب.</p>';$("#planSummary").textContent="";return}
+  const rows=db.plan[cid]||(db.plan[cid]=[]);
+  if(!rows.length)box.innerHTML='<p class="mut" style="margin:0 0 6px">لم توزع مواد بعد لهذه الشعبة.</p>';
+  else box.innerHTML=rows.map((r,i)=>
+    '<div class="rowItem" style="flex-wrap:wrap"><div style="flex:2; min-width:130px"><select class="inp" data-plansub="'+i+'">'+
+      db.subjects.map(su=>'<option value="'+su.id+'"'+(r.subjectId===su.id?" selected":"")+">"+esc(su.name)+"</option>").join("")+"</select></div>"+
+    '<div style="flex:2; min-width:130px"><select class="inp" data-planteach="'+i+'">'+
+      teachersFor(r.subjectId).map(t=>'<option value="'+t.id+'"'+(r.teacherId===t.id?" selected":"")+">"+esc(t.name)+(t.subjectId===r.subjectId?" ✓":"")+"</option>").join("")+"</select></div>"+
+    '<div style="width:96px"><input class="inp" type="number" min="0" max="30" data-plancount="'+i+'" value="'+(r.count||0)+'" title="حصص/أسبوع"></div>'+
+    '<button class="btn danger" data-plandel="'+i+'">حذف</button></div>').join("");
+  box.querySelectorAll("[data-plansub]").forEach(s2=>s2.addEventListener("change",()=>{
+    const r=rows[Number(s2.dataset.plansub)];r.subjectId=s2.value;
+    const t=teachersFor(r.subjectId)[0];if(t)r.teacherId=t.id;
+    save();renderPlan();
+  }));
+  box.querySelectorAll("[data-planteach]").forEach(s2=>s2.addEventListener("change",()=>{
+    rows[Number(s2.dataset.planteach)].teacherId=s2.value;save();renderPlanSummary(cid);
+  }));
+  box.querySelectorAll("[data-plancount]").forEach(inp=>inp.addEventListener("change",()=>{
+    rows[Number(inp.dataset.plancount)].count=Math.max(0,Number(inp.value)||0);save();renderPlanSummary(cid);
+  }));
+  box.querySelectorAll("[data-plandel]").forEach(b=>b.addEventListener("click",()=>{
+    rows.splice(Number(b.dataset.plandel),1);save();renderPlan();
+  }));
+  renderPlanSummary(cid);
+}
+function renderPlanSummary(cid){
+  const rows=db.plan[cid]||[];
+  const total=rows.reduce((n,r)=>n+(Number(r.count)||0),0);
+  const cap=db.settings.days.length*db.settings.periods;
+  let h="المطلوب لهذه الشعبة: <b>"+total+"</b> حصة أسبوعيًا — طاقة الجدول: <b>"+cap+"</b> حصة ("+db.settings.days.length+" أيام × "+db.settings.periods+" حصص)";
+  if(total>cap)h+=' <b style="color:var(--red)">— المطلوب أكبر من الطاقة!</b>';
+  const perT={};Object.values(db.plan).flat().forEach(r=>{perT[r.teacherId]=(perT[r.teacherId]||0)+(Number(r.count)||0)});
+  const loads=Object.entries(perT).map(([tid,n])=>{const t=tchById(tid);return t?esc(t.name)+": "+n:""}).filter(Boolean);
+  if(loads.length)h+="<br>أحمال المدرسين أسبوعيًا — "+loads.join("، ");
+  $("#planSummary").innerHTML=h;
+}
+$("#planClass").addEventListener("change",renderPlan);
+$("#btnAddReq").addEventListener("click",()=>{
+  const cid=$("#planClass").value;if(!cid)return toast("أضف شعبة أولًا");
+  if(!db.subjects.length)return toast("أضف مادة أولًا من تبويب المواد");
+  if(!db.teachers.length)return toast("أضف مدرسًا أولًا من تبويب المدرسون");
+  const su=db.subjects[0];
+  const t=teachersFor(su.id)[0];
+  (db.plan[cid]||(db.plan[cid]=[])).push({subjectId:su.id,teacherId:t?t.id:"",count:5});
+  save();renderPlan();
+});
+
+/* ================= generator engine ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const cellKey=(d,p)=>d+"-"+p;
+function slotFreeFor(grid,teacherBusy,cid,tid,su,d,p,ctx){
+  const g=grid[cid];if(g[cellKey(d,p)])return false;
+  if(teacherBusy[tid+"|"+d+"|"+p])return false;
+  const t=tchById(tid),s=subById(su);
+  if(t){
+    if((t.offDays||[]).includes(d))return false;
+    if((t.banned||[]).includes(p))return false;
+    if(ctx.tDay[tid+"|"+d]>=(t.dailyMax||6))return false;
+  }
+  if(s){
+    if((s.banned||[]).includes(p))return false;
+    if(ctx.sDay[cid+"|"+su+"|"+d]>=(s.dailyCap||2))return false;
+  }
+  return true;
+}
+function generateTimetable(seed){
+  const days=db.settings.days,periods=db.settings.periods;
+  const grid={},teacherBusy={},ctx={tDay:{},sDay:{}};
+  db.classes.forEach(c=>{grid[c.id]={}});
+  const units=[];
+  db.classes.forEach(c=>{
+    (db.plan[c.id]||[]).forEach(r=>{
+      if(!r.subjectId||!r.teacherId||!(Number(r.count)>0))return;
+      for(let i=0;i<Number(r.count);i++)units.push({cid:c.id,s:r.subjectId,t:r.teacherId});
+    });
+  });
+  const rng=mulberry32((seed||Date.now())%2147483647);
+  // constrained first: teachers with fewer available slots go first
+  const avail=t=>{let n=0;days.forEach(d=>{if(!(tchById(t).offDays||[]).includes(d))n+=periods-(tchById(t).banned||[]).length});return n};
+  units.sort((a,b)=>avail(a.t)-avail(b.t)||rng()-0.5);
+  const unplaced=[];
+  const classDayCount={};
+  function place(u){
+    const cand=[];
+    days.forEach(d=>{for(let p=1;p<=periods;p++){
+      if(slotFreeFor(grid,teacherBusy,u.cid,u.t,u.s,d,p,ctx)){
+        let score=0;
+        score+=(ctx.sDay[u.cid+"|"+u.s+"|"+d]||0)*10;              // spread subject across days
+        score+=(classDayCount[u.cid+"|"+d]||0)*2;                  // balance the class day
+        score+=p*0.1;                                              // slight early preference
+        score+=rng()*1.5;                                          // variety
+        cand.push({d,p,score});
+      }}});
+    if(!cand.length)return false;
+    cand.sort((a,b)=>a.score-b.score);
+    const c=cand[0];
+    grid[u.cid][cellKey(c.d,c.p)]={s:u.s,t:u.t};
+    teacherBusy[u.t+"|"+c.d+"|"+c.p]=u.cid;
+    ctx.tDay[u.t+"|"+c.d]=(ctx.tDay[u.t+"|"+c.d]||0)+1;
+    ctx.sDay[u.cid+"|"+u.s+"|"+c.d]=(ctx.sDay[u.cid+"|"+u.s+"|"+c.d]||0)+1;
+    classDayCount[u.cid+"|"+c.d]=(classDayCount[u.cid+"|"+c.d]||0)+1;
+    return true;
+  }
+  function trySwap(u){
+    // find a slot where our class is free but our teacher is busy; try to relocate that blocking lesson
+    for(const d of days)for(let p=1;p<=periods;p++){
+      if(grid[u.cid][cellKey(d,p)])continue;
+      const t=tchById(u.t),s=subById(u.s);
+      if(t&&(t.offDays||[]).includes(d))continue;
+      if(t&&(t.banned||[]).includes(p))continue;
+      if(s&&(s.banned||[]).includes(p))continue;
+      if((ctx.sDay[u.cid+"|"+u.s+"|"+d]||0)>=(s?s.dailyCap||2:2))continue;
+      if((ctx.tDay[u.t+"|"+d]||0)>=(t?t.dailyMax||6:6))continue;
+      const otherCid=teacherBusy[u.t+"|"+d+"|"+p];
+      if(!otherCid||otherCid===u.cid)continue;
+      const occ=grid[otherCid][cellKey(d,p)];
+      if(!occ)continue;
+      // try to move the occupying lesson elsewhere
+      for(const d2 of days)for(let p2=1;p2<=periods;p2++){
+        if(d2===d&&p2===p)continue;
+        if(slotFreeFor(grid,teacherBusy,otherCid,occ.t,occ.s,d2,p2,ctx)){
+          delete grid[otherCid][cellKey(d,p)];
+          grid[otherCid][cellKey(d2,p2)]=occ;
+          teacherBusy[occ.t+"|"+d+"|"+p]=null;delete teacherBusy[occ.t+"|"+d+"|"+p];
+          teacherBusy[occ.t+"|"+d2+"|"+p2]=otherCid;
+          ctx.tDay[occ.t+"|"+d]--;ctx.tDay[occ.t+"|"+d2]=(ctx.tDay[occ.t+"|"+d2]||0)+1;
+          ctx.sDay[otherCid+"|"+occ.s+"|"+d]--;ctx.sDay[otherCid+"|"+occ.s+"|"+d2]=(ctx.sDay[otherCid+"|"+occ.s+"|"+d2]||0)+1;
+          classDayCount[otherCid+"|"+d]--;classDayCount[otherCid+"|"+d2]=(classDayCount[otherCid+"|"+d2]||0)+1;
+          // now place ours
+          grid[u.cid][cellKey(d,p)]={s:u.s,t:u.t};
+          teacherBusy[u.t+"|"+d+"|"+p]=u.cid;
+          ctx.tDay[u.t+"|"+d]=(ctx.tDay[u.t+"|"+d]||0)+1;
+          ctx.sDay[u.cid+"|"+u.s+"|"+d]=(ctx.sDay[u.cid+"|"+u.s+"|"+d]||0)+1;
+          classDayCount[u.cid+"|"+d]=(classDayCount[u.cid+"|"+d]||0)+1;
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+  units.forEach(u=>{if(!place(u)&&!trySwap(u))unplaced.push(u)});
+  return {grid,unplaced,total:units.length};
+}
+function auditGrid(grid){
+  const problems=[];const seen={};
+  Object.entries(grid).forEach(([cid,g])=>{
+    Object.entries(g).forEach(([k,cell])=>{
+      const [d,p]=k.split("-").map(Number);
+      const tk=cell.t+"|"+d+"|"+p;
+      if(seen[tk])problems.push("تضارب مدرس: "+(tchById(cell.t)||{}).name+" في "+DAYS[d]+" الحصة "+p);
+      seen[tk]=cid;
+      const t=tchById(cell.t),s=subById(cell.s);
+      if(t&&(t.offDays||[]).includes(d))problems.push("درس في يوم تفريغ: "+t.name);
+      if(t&&(t.banned||[]).includes(p))problems.push("درس في حصة منع للمدرس: "+t.name);
+      if(s&&(s.banned||[]).includes(p))problems.push("درس في حصة ممنوعة للمادة: "+s.name);
+    });
+  });
+  return problems;
+}
+let lastUnplaced=[];
+function doGenerate(){
+  if(!db.classes.length)return toast("أضف شعبة أولًا");
+  if(!Object.values(db.plan).some(a=>a.some(r=>Number(r.count)>0)))return toast("وزّع المواد على الشعب أولًا من تبويب التوزيع");
+  let res=generateTimetable(Date.now());
+  for(let attempt=1;attempt<14&&res.unplaced.length>0;attempt++){
+    const r2=generateTimetable(Date.now()+attempt*7919);
+    if(r2.unplaced.length<res.unplaced.length)res=r2;
+  }
+  db.grid=res.grid;lastUnplaced=res.unplaced;
+  save();
+  const placed=res.total-res.unplaced.length;
+  const problems=auditGrid(db.grid);
+  let h="";
+  if(res.unplaced.length===0&&problems.length===0)h='<div class="okBox">✅ تم توليد الجدول بنجاح — وُزّعت <b>'+placed+"</b> حصة من "+res.total+" بدون أي تضارب.</div>";
+  else{
+    h='<div class="warnBox">⚠️ وُزّعت <b>'+placed+"</b> حصة من "+res.total+".";
+    if(res.unplaced.length){
+      const agg={};res.unplaced.forEach(u=>{const k=u.cid+"|"+u.s+"|"+u.t;agg[k]=(agg[k]||0)+1});
+      h+="<br>لم تُوزّع: "+Object.entries(agg).map(([k,n])=>{const[cid,s,t]=k.split("|");return esc((clsById(cid)||{}).name)+" — "+esc((subById(s)||{}).name)+" ("+esc((tchById(t)||{}).name)+") × "+n}).join("، ");
+      h+="<br>راجع: أيام تفريغ المدرس، الحصص الممنوعة، الحدود اليومية، أو أن المطلوب أكبر من طاقة الجدول.";
+    }
+    if(problems.length)h+="<br>"+problems.slice(0,4).map(esc).join("<br>");
+    h+="</div>";
+  }
+  $("#genResult").innerHTML=h;
+  renderUnplaced();
+  planStepsUpdate();
+  toast("تم توليد الجدول: "+placed+"/"+res.total);
+}
+$("#btnGenerate").addEventListener("click",doGenerate);
+$("#btnGenTop").addEventListener("click",()=>{doGenerate();go("TT")});
+let clearArm=false;
+$("#btnClearTT").addEventListener("click",()=>{
+  if(!clearArm){clearArm=true;$("#btnClearTT").textContent="⚠️ اضغط مرة أخرى لمسح الجدول كله";setTimeout(()=>{clearArm=false;$("#btnClearTT").textContent="مسح الجدول"},3000);return}
+  clearArm=false;$("#btnClearTT").textContent="مسح الجدول";
+  db.grid={};lastUnplaced=[];save();renderUnplaced();planStepsUpdate();toast("تم مسح الجدول");
+});
+function renderUnplaced(){
+  const card=$("#unplacedCard");
+  if(!lastUnplaced.length){card.classList.add("hidden");return}
+  card.classList.remove("hidden");
+  const agg={};lastUnplaced.forEach(u=>{const k=u.cid+"|"+u.s+"|"+u.t;agg[k]=(agg[k]||0)+1});
+  $("#unplacedBox").innerHTML=Object.entries(agg).map(([k,n])=>{const[cid,s,t]=k.split("|");
+    return '<div class="rowItem"><div class="grow"><b>'+esc((clsById(cid)||{}).name)+"</b> — "+esc((subById(s)||{}).name)+' <span class="mut">('+esc((tchById(t)||{}).name)+")</span></div><b>× "+n+"</b></div>"}).join("");
+}
+
+/* ================= timetable views ================= */
+let ttMode="class";
+document.querySelectorAll(".ttMode").forEach(c=>c.addEventListener("click",()=>{
+  ttMode=c.dataset.mode;
+  document.querySelectorAll(".ttMode").forEach(x=>x.classList.toggle("on",x===c));
+  renderTT();
+}));
+function ttCellInner(cell,kind){
+  if(!cell)return '<span style="color:#b7c6d4">فراغ</span>';
+  const su=subById(cell.s),t=tchById(cell.t);
+  let h='<span class="sub" style="background:'+subColor(cell.s)+'">'+esc(su?su.name:"؟")+"</span>";
+  h+='<span class="tch">'+esc(kind==="teacher"?(clsById(cell.cid)||{}).name||"":t?t.name:"")+"</span>";
+  return h;
+}
+function ttTableHTML(kind,id){
+  const days=db.settings.days,periods=db.settings.periods;
+  let head="<tr><th style='width:64px'>الحصة</th>"+days.map(d=>"<th>"+DAYS[d]+"</th>").join("")+"</tr>";
+  let rows="";
+  for(let p=1;p<=periods;p++){
+    rows+="<tr><td><b>"+p+"</b></td>";
+    days.forEach(d=>{
+      let cell=null;
+      if(kind==="class"){const g=db.grid[id]||{};const c=g[cellKey(d,p)];if(c)cell={s:c.s,t:c.t,cid:id}}
+      else if(kind==="teacher"){
+        for(const c of db.classes){const g=db.grid[c.id]||{};const cc=g[cellKey(d,p)];if(cc&&cc.t===id){cell={s:cc.s,t:cc.t,cid:c.id};break}}
+      }
+      const clickable=kind==="class"&&cell;
+      rows+='<td class="cell'+(cell?"":" free")+'"'+(clickable?' data-cell="'+id+"|"+d+"|"+p+'"':"")+">"+ttCellInner(cell,kind)+"</td>";
+    });
+    rows+="</tr>";
+  }
+  return '<div class="ttWrap"><table class="tt">'+head+rows+"</table></div>";
+}
+function renderTT(){
+  const sel=$("#ttSel"),wrap=$("#ttSelWrap");
+  if(ttMode==="school"){
+    wrap.classList.add("hidden");
+    if(!db.classes.length){$("#ttBox").innerHTML='<p class="mut">أضف شعبًا أولًا.</p>';return}
+    $("#ttBox").innerHTML=db.classes.map(c=>"<h3 style='margin:14px 0 8px'>🏫 "+esc(c.name)+"</h3>"+ttTableHTML("class",c.id)).join("");
+    wireTTCells();
+    return;
+  }
+  wrap.classList.remove("hidden");
+  const items=ttMode==="class"?db.classes:db.teachers;
+  const cur=sel.value;
+  sel.innerHTML=items.map(x=>'<option value="'+x.id+'">'+esc(x.name)+"</option>").join("");
+  if(items.some(x=>x.id===cur))sel.value=cur;
+  if(!items.length){$("#ttBox").innerHTML='<p class="mut">لا عناصر بعد — أكمل الإدخال من التبويبات.</p>';return}
+  $("#ttBox").innerHTML=ttTableHTML(ttMode,sel.value);
+  wireTTCells();
+}
+$("#ttSel").addEventListener("change",renderTT);
+function wireTTCells(){
+  document.querySelectorAll("[data-cell]").forEach(td=>td.addEventListener("click",()=>{
+    const[cid,d,p]=td.dataset.cell.split("|");
+    openLessonSheet(cid,Number(d),Number(p));
+  }));
+}
+
+/* ---- lesson move sheet ---- */
+let sheetCtx=null;
+function openLessonSheet(cid,d,p){
+  const cell=(db.grid[cid]||{})[cellKey(d,p)];if(!cell)return;
+  sheetCtx={cid,d,p};
+  const su=subById(cell.s),t=tchById(cell.t),c=clsById(cid);
+  $("#sheetTitle").textContent=(su?su.name:"درس")+" — "+(c?c.name:"");
+  $("#sheetInfo").textContent=DAYS[d]+" — الحصة "+p+" — المدرس: "+(t?t.name:"");
+  $("#mvDay").innerHTML=db.settings.days.map(x=>'<option value="'+x+'"'+(x===d?" selected":"")+">"+DAYS[x]+"</option>").join("");
+  $("#mvPeriod").innerHTML=periodItems().map(it=>'<option value="'+it.v+'"'+(it.v===p?" selected":"")+">"+it.label+"</option>").join("");
+  updateMoveHint();
+  $("#sheet").classList.add("on");
+}
+function moveFeasible(cid,d,p){
+  const cell=(db.grid[cid]||{})[cellKey(sheetCtx.d,sheetCtx.p)];if(!cell)return{ok:false,why:"لا درس"};
+  if(d===sheetCtx.d&&p===sheetCtx.p)return{ok:false,why:"هذا هو مكانه الحالي"};
+  const t=tchById(cell.t),su=subById(cell.s);
+  if(t&&(t.offDays||[]).includes(d))return{ok:false,why:"يوم تفريغ للمدرس"};
+  if(t&&(t.banned||[]).includes(p))return{ok:false,why:"حصة منع للمدرس"};
+  if(su&&(su.banned||[]).includes(p))return{ok:false,why:"حصة ممنوعة للمادة"};
+  for(const c of db.classes){if(c.id===cid)continue;const cc=(db.grid[c.id]||{})[cellKey(d,p)];if(cc&&cc.t===cell.t)return{ok:false,why:"المدرس مشغول مع "+c.name+" في هذا الوقت"}}
+  const srcKey=cellKey(sheetCtx.d,sheetCtx.p),tgtKey=cellKey(d,p);
+  const target=(db.grid[cid]||{})[tgtKey];
+  let tc=0,sc=0;
+  Object.entries(db.grid[cid]||{}).forEach(([k,cc])=>{if(k===srcKey||k===tgtKey)return;if(Number(k.split("-")[0])===d&&cc.s===cell.s)sc++});
+  for(const c of db.classes)Object.entries(db.grid[c.id]||{}).forEach(([k,cc])=>{if(c.id===cid&&(k===srcKey||k===tgtKey))return;if(Number(k.split("-")[0])===d&&cc.t===cell.t)tc++});
+  if(t&&tc>=(t.dailyMax||6))return{ok:false,why:"تجاوز الحد اليومي للمدرس"};
+  if(su&&sc>=(su.dailyCap||2))return{ok:false,why:"تجاوز الحد اليومي للمادة في هذه الشعبة"};
+  if(!target)return{ok:true,why:"متاح — يمكن النقل"};
+  const t2=tchById(target.t),s2=subById(target.s);
+  if(t2&&(t2.offDays||[]).includes(sheetCtx.d))return{ok:false,why:"التبديل مرفوض: يوم تفريغ لمدرس الدرس الآخر"};
+  if(t2&&(t2.banned||[]).includes(sheetCtx.p))return{ok:false,why:"التبديل مرفوض: حصة منع لمدرس الدرس الآخر"};
+  if(s2&&(s2.banned||[]).includes(sheetCtx.p))return{ok:false,why:"التبديل مرفوض: حصة ممنوعة لمادة الدرس الآخر"};
+  for(const c of db.classes){if(c.id===cid)continue;const cc=(db.grid[c.id]||{})[cellKey(sheetCtx.d,sheetCtx.p)];if(cc&&cc.t===target.t)return{ok:false,why:"التبديل مرفوض: مدرس الدرس الآخر مشغول في وقت المصدر"}}
+  let tc2=0,sc2=0;
+  Object.entries(db.grid[cid]||{}).forEach(([k,cc])=>{if(k===srcKey||k===tgtKey)return;if(Number(k.split("-")[0])===sheetCtx.d&&cc.s===target.s)sc2++});
+  for(const c of db.classes)Object.entries(db.grid[c.id]||{}).forEach(([k,cc])=>{if(c.id===cid&&(k===srcKey||k===tgtKey))return;if(Number(k.split("-")[0])===sheetCtx.d&&cc.t===target.t)tc2++});
+  if(t2&&tc2>=(t2.dailyMax||6))return{ok:false,why:"التبديل مرفوض: الحد اليومي لمدرس الدرس الآخر"};
+  if(s2&&sc2>=(s2.dailyCap||2))return{ok:false,why:"التبديل مرفوض: الحد اليومي لمادة الدرس الآخر"};
+  return{ok:true,swap:true,why:"متاح — سيتم التبديل مع درس "+((subById(target.s)||{}).name||"")};
+}
+function updateMoveHint(){
+  if(!sheetCtx)return;
+  const f=moveFeasible(sheetCtx.cid,Number($("#mvDay").value),Number($("#mvPeriod").value));
+  const hint=$("#mvHint");
+  hint.textContent=(f.ok?"✅ ":"⛔ ")+f.why;
+  hint.style.color=f.ok?"var(--green)":"var(--red)";
+  $("#btnMove").disabled=!f.ok;
+}
+$("#mvDay").addEventListener("change",updateMoveHint);
+$("#mvPeriod").addEventListener("change",updateMoveHint);
+$("#btnMove").addEventListener("click",()=>{
+  if(!sheetCtx)return;
+  const d=Number($("#mvDay").value),p=Number($("#mvPeriod").value);
+  const g=db.grid[sheetCtx.cid];
+  const src=cellKey(sheetCtx.d,sheetCtx.p),tgt=cellKey(d,p);
+  const mine=g[src],other=g[tgt];
+  g[tgt]=mine;
+  if(other)g[src]=other;else delete g[src];
+  save();$("#sheet").classList.remove("on");renderTT();toast(other?"تم تبديل الدرسين":"تم نقل الدرس");
+});
+$("#btnDelLesson").addEventListener("click",()=>{
+  if(!sheetCtx)return;
+  delete db.grid[sheetCtx.cid][cellKey(sheetCtx.d,sheetCtx.p)];
+  save();$("#sheet").classList.remove("on");renderTT();toast("تم حذف الدرس من الجدول");
+});
+$("#btnSheetClose").addEventListener("click",()=>$("#sheet").classList.remove("on"));
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("on")});
+
+/* ================= now board + bell ================= */
+let audioCtx=null;
+function beep(freq,at,dur){
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,audioCtx.currentTime+at);
+  g.gain.exponentialRampToValueAtTime(0.5,audioCtx.currentTime+at+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+at+dur);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start(audioCtx.currentTime+at);o.stop(audioCtx.currentTime+at+dur+0.05);
+}
+function ringBell(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    beep(880,0,0.5);beep(880,0.65,0.5);beep(1174,1.3,0.9);
+  }catch(e){toast("تعذّر تشغيل الجرس")}
+}
+$("#btnBellTest").addEventListener("click",ringBell);
+function syncBellBtn(){
+  const b=$("#btnBell");
+  b.textContent=db.bell?"🔔 الجرس يعمل":"🔕 الجرس متوقف";
+  b.classList.toggle("on",!!db.bell);
+}
+$("#btnBell").addEventListener("click",()=>{
+  db.bell=!db.bell;save();syncBellBtn();
+  if(db.bell){ringBell();toast("تم تفعيل الجرس — سيرن عند بداية ونهاية كل حصة")}
+});
+let lastBellKey="";
+setInterval(()=>{
+  if(curTab==="Now")renderNowClock();
+  if(!db||!db.bell)return;
+  const now=new Date();const mins=now.getHours()*60+now.getMinutes();
+  const today=now.getDay();
+  if(!db.settings.days.includes(today))return;
+  for(const r of timings()){
+    if(r.type!=="period")continue;
+    [r.from,r.to].forEach(b=>{
+      if(mins===b){
+        const key=today+"-"+b+"-"+now.getDate();
+        if(lastBellKey!==key){lastBellKey=key;ringBell()}
+      }
+    });
+  }
+},15000);
+function renderNowClock(){
+  const now=new Date();
+  $("#nowClock").textContent=fmtMin(now.getHours()*60+now.getMinutes())+" "+String(now.getSeconds()).padStart(2,"0");
+  $("#nowDay").textContent="اليوم: "+DAYS[now.getDay()];
+}
+function renderNow(){
+  renderNowClock();
+  const today=new Date().getDay();
+  const schoolDay=db.settings.days.includes(today);
+  const cp=schoolDay?currentPeriod():0;
+  $("#nowPeriod").textContent=!schoolDay?"لا يوجد دوام اليوم":cp?("الحصة الحالية: "+cp):"خارج أوقات الحصص الآن";
+  $("#nowTimings").innerHTML=timingsTableHTML();
+  if(!schoolDay||!cp){$("#nowLessons").innerHTML='<p class="mut" style="margin:0">لا درس حاليًا.</p>'}
+  else{
+    $("#nowLessons").innerHTML=db.classes.length?db.classes.map(c=>{
+      const cell=(db.grid[c.id]||{})[cellKey(today,cp)];
+      return '<div class="rowItem"><div class="grow"><b>'+esc(c.name)+'</b></div>'+(cell?'<span class="sub" style="background:'+subColor(cell.s)+'; padding:3px 9px; border-radius:8px; font-weight:800">'+esc((subById(cell.s)||{}).name||"")+'</span><span class="small mut">'+esc((tchById(cell.t)||{}).name||"")+"</span>":'<span class="mut">فراغ</span>')+"</div>";
+    }).join(""):'<p class="mut" style="margin:0">أضف الشعب والجدول أولًا.</p>';
+  }
+  if(!schoolDay||!cp){$("#nowFree").innerHTML='<p class="mut" style="margin:0">لا يوجد مدرس فارغ الآن.</p>'}
+  else{
+    const busy=new Set();
+    db.classes.forEach(c=>{const cell=(db.grid[c.id]||{})[cellKey(today,cp)];if(cell)busy.add(cell.t)});
+    const free=db.teachers.filter(t=>!busy.has(t.id)&&!(t.offDays||[]).includes(today));
+    $("#nowFree").innerHTML=free.length?free.map(t=>'<span class="chip" style="margin:0 0 7px 7px">🟢 '+esc(t.name)+"</span>").join(""):'<p class="mut" style="margin:0">لا يوجد مدرس فارغ الآن.</p>';
+  }
+}
+
+/* ================= vacancies ================= */
+function renderVacancy(){
+  const daySel=$("#vacDay");
+  const cur=daySel.value;
+  daySel.innerHTML=db.settings.days.map(d=>'<option value="'+d+'">'+DAYS[d]+"</option>").join("");
+  const today=new Date().getDay();
+  if(db.settings.days.some(d=>String(d)===cur))daySel.value=cur;
+  else if(db.settings.days.includes(today))daySel.value=String(today);
+  $("#vacAbsent").innerHTML=db.teachers.length?checksHTML(db.teachers.map(t=>({v:t.id,label:t.name})),[],"abs"):'<span class="mut">أضف المدرسين أولًا.</span>';
+}
+function calcVacancies(){
+  const d=Number($("#vacDay").value);
+  const absent=checksRead($("#vacAbsent"),"abs");
+  if(!absent.length)return null;
+  const rows=[];
+  for(let p=1;p<=db.settings.periods;p++){
+    absent.forEach(tid=>{
+      db.classes.forEach(c=>{
+        const cell=(db.grid[c.id]||{})[cellKey(d,p)];
+        if(cell&&cell.t===tid){
+          const busy=new Set();
+          db.classes.forEach(cc=>{const x=(db.grid[cc.id]||{})[cellKey(d,p)];if(x)busy.add(x.t)});
+          const subs=db.teachers.filter(t=>!busy.has(t.id)&&!absent.includes(t.id)&&!(t.offDays||[]).includes(d)&&!(t.banned||[]).includes(p))
+            .sort((a,b)=>((b.subjectId===cell.s)?1:0)-((a.subjectId===cell.s)?1:0));
+          rows.push({p,cls:c.name,sub:(subById(cell.s)||{}).name||"",absent:(tchById(tid)||{}).name||"",subs});
+        }
+      });
+    });
+  }
+  return rows;
+}
+function vacRowsHTML(rows){
+  if(!rows)return '<p class="mut" style="margin:0">اختر اليوم والغائبين ثم اضغط «إيجاد البدلاء».</p>';
+  if(!rows.length)return '<p class="mut" style="margin:0">لا دروس للغائبين في هذا اليوم.</p>';
+  return '<table><tr><th>الحصة</th><th>الشعبة</th><th>المادة</th><th>المدرس الغائب</th><th>البدلاء المتاحون</th></tr>'+
+    rows.map(r=>"<tr><td>"+r.p+"</td><td>"+esc(r.cls)+"</td><td>"+esc(r.sub)+"</td><td>"+esc(r.absent)+"</td><td>"+(r.subs.length?r.subs.map(t=>esc(t.name)).join("، "):'<span style="color:var(--red)">لا يوجد بديل فارغ</span>')+"</td></tr>").join("")+"</table>";
+}
+$("#btnVacCalc").addEventListener("click",()=>{
+  const rows=calcVacancies();
+  if(rows===null)return toast("اختر مدرسًا غائبًا واحدًا على الأقل");
+  $("#vacResult").innerHTML=vacRowsHTML(rows);
+});
+$("#vacDay").addEventListener("change",()=>{$("#vacResult").innerHTML='<p class="mut" style="margin:0">اضغط «إيجاد البدلاء».</p>'});
+
+/* ================= print center ================= */
+function paHeader(title){
+  const st=db.settings;
+  return '<div style="display:flex; align-items:center; gap:12px; border-bottom:2.5px solid #000; padding-bottom:8px; margin-bottom:10px">'+
+    (st.logo?'<img src="'+st.logo+'" style="height:52px">':"")+
+    '<div style="flex:1"><div style="font-size:1.25em; font-weight:bold">'+esc(st.school||"المدرسة")+'</div><div>'+esc(title)+'</div></div>'+
+    '<div style="text-align:left">السنة الدراسية<br>'+esc(new Date().getFullYear()-1)+" - "+esc(new Date().getFullYear())+"</div></div>";
+}
+function paFooter(){
+  const st=db.settings;
+  return '<div style="display:flex; justify-content:space-between; margin-top:18px"><span>المشرف التربوي: ........................</span><span>مدير المدرسة: '+esc(st.principal||"........................")+"</span></div>";
+}
+function paperTableHTML(kind,id){
+  const days=db.settings.days,periods=db.settings.periods;
+  let head="<tr><th style='width:56px'>الحصة</th>"+days.map(d=>"<th>"+DAYS[d]+"</th>").join("")+"</tr>";
+  let rows="";
+  for(let p=1;p<=periods;p++){
+    rows+="<tr><td><b>"+p+"</b></td>";
+    days.forEach(d=>{
+      let cell=null;
+      if(kind==="class"){const g=db.grid[id]||{};const c=g[cellKey(d,p)];if(c)cell={s:c.s,t:c.t,cid:id}}
+      else{for(const c of db.classes){const g=db.grid[c.id]||{};const cc=g[cellKey(d,p)];if(cc&&cc.t===id){cell={s:cc.s,t:cc.t,cid:c.id};break}}}
+      rows+="<td>"+(cell?'<span class="sub" style="background:'+subColor(cell.s)+'">'+esc((subById(cell.s)||{}).name||"")+"</span><br><small>"+esc(kind==="teacher"?((clsById(cell.cid)||{}).name||""):((tchById(cell.t)||{}).name||""))+"</small>":"")+"</td>";
+    });
+    rows+="</tr>";
+  }
+  return "<table>"+head+rows+"</table>";
+}
+function buildPrintHTML(){
+  const kind=$("#prKind").value;
+  const st=db.settings;
+  let body="";
+  if(kind==="vacancy"){
+    const rows=calcVacancies();
+    body=paHeader("جدول سد الشواغر — "+DAYS[Number($("#vacDay").value)]);
+    body+=rows&&rows.length?('<table><tr><th>الحصة</th><th>الشعبة</th><th>المادة</th><th>المدرس الغائب</th><th>البديل المقترح</th></tr>'+rows.map(r=>"<tr><td>"+r.p+"</td><td>"+esc(r.cls)+"</td><td>"+esc(r.sub)+"</td><td>"+esc(r.absent)+"</td><td>"+(r.subs.length?esc(r.subs[0].name):"—")+"</td></tr>").join("")+"</table>")
+      :'<p>لا بيانات شواغر — اختر الغائبين من تبويب الشواغر أولًا.</p>';
+    body+=paFooter();
+    return body;
+  }
+  if(kind==="school"){
+    const split=$("#prSplit").checked;
+    db.classes.forEach((c,ci)=>{
+      if(split){
+        const days=db.settings.days;const half=Math.ceil(days.length/2);
+        const savedDays=db.settings.days;
+        db.settings.days=savedDays.slice(0,half);
+        body+='<div'+(ci>0?' style="page-break-before:always"':"")+">"+paHeader("جدول الحصص — "+c.name+" (الجزء الأول)")+paperTableHTML("class",c.id)+"</div>";
+        db.settings.days=savedDays.slice(half);
+        body+='<div style="page-break-before:always">'+paHeader("جدول الحصص — "+c.name+" (الجزء الثاني)")+paperTableHTML("class",c.id)+paFooter()+"</div>";
+        db.settings.days=savedDays;
+      }else{
+        body+='<div'+(ci>0?' style="page-break-before:always"':"")+">"+paHeader("جدول الحصص — "+c.name)+paperTableHTML("class",c.id)+paFooter()+"</div>";
+      }
+    });
+    return body||'<p>أضف شعبًا أولًا.</p>';
+  }
+  const id=$("#prTarget").value;
+  const item=kind==="class"?clsById(id):tchById(id);
+  body=paHeader("جدول الحصص — "+(item?item.name:""));
+  body+=paperTableHTML(kind,id);
+  body+=paFooter();
+  return body;
+}
+function applyPageStyle(){
+  $("#pageStyle").textContent="@page{size:"+$("#prSize").value+" "+$("#prOrient").value+"; margin:8mm}";
+}
+function fillPrintTargets(){
+  const kind=$("#prKind").value;
+  $("#prTargetWrap").style.display=kind==="school"||kind==="vacancy"?"none":"";
+  const items=kind==="class"?db.classes:db.teachers;
+  const sel=$("#prTarget");const cur=sel.value;
+  sel.innerHTML=items.map(x=>'<option value="'+x.id+'">'+esc(x.name)+"</option>").join("");
+  if(items.some(x=>x.id===cur))sel.value=cur;
+}
+$("#prKind").addEventListener("change",fillPrintTargets);
+$("#btnPrPreview").addEventListener("click",()=>{
+  applyPageStyle();
+  $("#printPreview").innerHTML='<div class="paper">'+buildPrintHTML()+"</div>";
+});
+$("#btnPrDo").addEventListener("click",()=>{
+  applyPageStyle();
+  $("#printArea").innerHTML='<div class="paper">'+buildPrintHTML()+"</div>";
+  window.print();
+});
+$("#btnVacPrint").addEventListener("click",()=>{
+  go("Print");$("#prKind").value="vacancy";fillPrintTargets();
+  $("#btnPrDo").click();
+});
+
+/* ================= backup / sample / reset ================= */
+$("#btnExport").addEventListener("click",()=>{
+  dlBytes("jadwal-madrasati-backup.json","application/json",new TextEncoder().encode(JSON.stringify(db)));
+  toast("تم تصدير النسخة الاحتياطية");
+});
+$("#btnImport").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",()=>{
+  const f=$("#importFile").files[0];if(!f)return;
+  f.text().then(t=>{
+    try{const d=JSON.parse(t);if(!d||!d.settings)throw 0;
+      db=d;load();save();fillSettings();syncBellBtn();go("Now");toast("تم استيراد النسخة الاحتياطية");
+    }catch(e){toast("ملف غير صالح")}
+  });
+});
+function loadSample(){
+  const mk=(name,color,banned,cap)=>({id:uid(),name,color,banned:banned||[],dailyCap:cap||2});
+  const subs=[mk("الرياضيات","#7dd3fc",[],2),mk("اللغة العربية","#86efac",[],2),mk("اللغة الإنجليزية","#fca5a5",[],2),mk("التربية الإسلامية","#bef264",[],1),mk("العلوم","#5eead4",[],2),mk("الاجتماعيات","#fcd34d",[],2),mk("التربية الرياضية","#fdba74",[1],1),mk("الحاسوب","#c4b5fd",[],1)];
+  const S={};subs.forEach(s=>S[s.name]=s.id);
+  const tk=(name,sub)=>({id:uid(),name,subjectId:S[sub]||"",offDays:[],banned:[],dailyMax:6});
+  const tch=[tk("أ. محمد عبد الله","الرياضيات"),tk("أ. علي حسين","اللغة العربية"),tk("أ. حسن كريم","اللغة الإنجليزية"),tk("أ. عمر فاروق","التربية الإسلامية"),tk("أ. سارة أحمد","العلوم"),tk("أ. خالد وليد","الاجتماعيات"),tk("أ. يوسف ناصر","التربية الرياضية"),tk("أ. مريم سامي","الحاسوب")];
+  const T={};tch.forEach(t=>T[t.name]=t.id);
+  const classes=[{id:uid(),name:"الأول المتوسط — أ"},{id:uid(),name:"الأول المتوسط — ب"},{id:uid(),name:"الثاني المتوسط — أ"}];
+  const plan={};
+  const dist=[["الرياضيات","أ. محمد عبد الله",5],["اللغة العربية","أ. علي حسين",5],["اللغة الإنجليزية","أ. حسن كريم",4],["التربية الإسلامية","أ. عمر فاروق",2],["العلوم","أ. سارة أحمد",5],["الاجتماعيات","أ. خالد وليد",4],["التربية الرياضية","أ. يوسف ناصر",2],["الحاسوب","أ. مريم سامي",3]];
+  classes.forEach(c=>{plan[c.id]=dist.map(([s,t,n])=>({subjectId:S[s],teacherId:T[t],count:n}))});
+  db.settings.school="ثانوية الراية المسائية للبنين";
+  db.subjects=subs;db.teachers=tch;db.classes=classes;db.plan=plan;db.grid={};
+}
+let sampleArm=false;
+$("#btnSample").addEventListener("click",()=>{
+  if(!sampleArm){sampleArm=true;$("#btnSample").textContent="⚠️ اضغط مرة أخرى — سيستبدل بياناتك الحالية";setTimeout(()=>{sampleArm=false;$("#btnSample").textContent="تحميل البيانات التجريبية"},3500);return}
+  sampleArm=false;$("#btnSample").textContent="تحميل البيانات التجريبية";
+  loadSample();save();fillSettings();go("Plan");toast("تم تحميل البيانات التجريبية — اضغط «توليد الجدول»");
+});
+let resetArm=false;
+$("#btnReset").addEventListener("click",()=>{
+  if(!resetArm){resetArm=true;$("#btnReset").textContent="⚠️ اضغط مرة أخرى للتأكيد النهائي";setTimeout(()=>{resetArm=false;$("#btnReset").textContent="🗑 حذف كل البيانات"},3000);return}
+  localStorage.removeItem(LS_KEY);location.reload();
+});
+
+/* ================= init ================= */
+load();
+syncBellBtn();
+fillSettings();
+renderNow();
+renderUnplaced();
+setInterval(()=>{if(curTab==="Now")renderNow()},60000);
+
+</script>
+</body>
+</html>

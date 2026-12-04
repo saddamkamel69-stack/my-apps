@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرتّب المستمسكات</title>
+<style>
+:root{--main:#1f5fa8;--dark:#0e2f52;--acc:#12a594;--bg:#e9f1f9;--card:#fff;--line:#d3e0ee;--ink:#1b2a3b;--mut:#6f869c;--red:#d64545;--amber:#e8a13a;--violet:#7d3c98}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1200px 500px at 85% -5%,#cfe4fb 0%,transparent 60%),linear-gradient(180deg,#e9f1f9,#dce9f6);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(135deg,#0e2f52,#1f5fa8 55%,#12a594);color:#fff;padding:18px 16px 26px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(14,47,82,.35)}
+header:after{content:"";position:absolute;left:-40px;bottom:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+header:before{content:"";position:absolute;right:-30px;top:-80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.20),transparent 65%)}
+header h1{margin:0;font-size:24px;text-shadow:0 3px 6px rgba(0,0,0,.35);position:relative;z-index:1}
+header .sub{font-size:12.5px;opacity:.94;position:relative;z-index:1;margin-top:3px}
+.tabs{display:flex;gap:6px;padding:8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);position:sticky;top:0;z-index:29;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 10px;font-size:14px;font-weight:700;color:var(--dark);cursor:pointer;box-shadow:0 2px 5px rgba(14,47,82,.08)}
+.tabs button.on{background:linear-gradient(180deg,#3a83d6,#1f5fa8);color:#fff;box-shadow:0 4px 0 #0e2f52,0 8px 14px rgba(31,95,168,.35)}
+main{padding:12px;max-width:900px;margin:0 auto}
+section{display:none}section.on{display:block}
+.card{background:linear-gradient(180deg,#ffffff,#f4f9ff);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 10px 22px rgba(14,47,82,.10),inset 0 1px 0 #fff}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:11px;font-size:14.5px;font-family:inherit;background:#fff;box-shadow:inset 0 2px 4px rgba(14,47,82,.05)}
+input:focus,select:focus{outline:2px solid #9cc3ee;border-color:#1f5fa8}
+label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 0 4px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.btn{border:none;border-radius:12px;padding:10px 15px;font-size:14.5px;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#3a83d6,#1f5fa8);color:#fff;box-shadow:0 4px 0 #0e2f52,0 8px 14px rgba(31,95,168,.30)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0e2f52}
+.btn.teal{background:linear-gradient(180deg,#2ec4b6,#12a594);box-shadow:0 4px 0 #0a6e62,0 8px 14px rgba(18,165,148,.3)}
+.btn.red{background:linear-gradient(180deg,#ff8a7a,#d64545);box-shadow:0 4px 0 #93291f}
+.btn.ghost{background:linear-gradient(180deg,#fff,#e8f0f8);color:var(--dark);box-shadow:0 4px 0 #b9cbdd}
+.btn.sm{padding:6px 11px;font-size:13px}.btn.block{width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.stat{border-radius:16px;padding:12px 8px;text-align:center;color:#fff;box-shadow:0 8px 16px rgba(14,47,82,.25),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.stat b{display:block;font-size:23px;text-shadow:0 2px 3px rgba(0,0,0,.3)}
+.stat span{font-size:12px;font-weight:700}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.person{background:linear-gradient(180deg,#fff,#f2f8ff);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;box-shadow:0 8px 16px rgba(14,47,82,.10),inset 0 1px 0 #fff}
+.avatar{width:60px;height:60px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#3a83d6,#12a594);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(14,47,82,.35),inset 0 2px 0 rgba(255,255,255,.5);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person h3{margin:0 0 2px;font-size:16px}.person .rel{font-size:12.5px;color:var(--mut)}
+.cnt{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#eaf3fd,#d6e8fa);color:var(--dark);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:700;box-shadow:inset 0 1px 0 #fff}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{border-radius:16px;padding:13px 11px;color:#fff;cursor:pointer;box-shadow:0 8px 16px rgba(14,47,82,.22),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.15)}
+.cat .ic{font-size:27px;text-shadow:0 3px 5px rgba(0,0,0,.3)}
+.cat h4{margin:5px 0 2px;font-size:14.5px}.cat span{font-size:12px;opacity:.92}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:11px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 8px 16px rgba(14,47,82,.10)}
+.doc img{width:100%;height:132px;object-fit:cover;background:#dfe9f3;display:block}
+.doc .noimg{height:132px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#dfe9f3,#eef5fc)}
+.doc .bd{padding:9px 11px}.doc h4{margin:0 0 3px;font-size:15px}
+.doc .tp{font-size:12px;color:var(--main);font-weight:700}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.alert{background:linear-gradient(90deg,#fdf0e3,#fde3e3);border:1px solid #f0c9a0;border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13.5px;box-shadow:0 6px 12px rgba(232,161,58,.18)}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,30,55,.6);z-index:60;padding:14px}
+.modal .box{background:linear-gradient(180deg,#fff,#f6faff);border-radius:18px;max-width:570px;margin:3.5vh auto;padding:16px;max-height:91vh;overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph figure{flex:1;min-width:100px;margin:0;text-align:center}
+.ph img{width:100%;height:104px;object-fit:cover;border-radius:11px;border:1px solid var(--line);background:#eef4fa;cursor:pointer}
+.ph figcaption{font-size:11.5px;color:var(--mut);margin-top:3px}
+.bigimg{width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;box-shadow:0 6px 14px rgba(14,47,82,.15)}
+.fab{position:fixed;bottom:20px;inset-inline-start:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:none;font-size:27px;color:#fff;background:linear-gradient(180deg,#2ec4b6,#12a594);box-shadow:0 10px 22px rgba(18,165,148,.5),inset 0 2px 0 rgba(255,255,255,.5);cursor:pointer}
+.msg{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:#0e2f52;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:99;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;padding:14px}
+#lockGate{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0e2f52,#1f5fa8 60%,#12a594);z-index:200;color:#fff;text-align:center;padding:12vh 20px}
+#lockGate input{max-width:220px;margin:12px auto;text-align:center;font-size:22px;letter-spacing:6px}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important}}
+@page{size:A4;margin:10mm}
+</style>
+</head>
+<body>
+<header>
+  <h1>🗂️ مرتّب المستمسكات</h1>
+  <div class="sub">مستمسكاتك ومستمسكات عائلتك في مكان واحد — تصميم احترافي، طباعة بالمقاس الحقيقي، تنبيهات انتهاء، وحماية برقم سرّي</div>
+</header>
+<nav class="tabs">
+  <button data-tab="home" class="on">🏠 الرئيسية</button>
+  <button data-tab="people">👨‍👩‍👧 الأشخاص</button>
+  <button data-tab="cats">🗃️ التصنيفات</button>
+  <button data-tab="exp">⏰ الانتهاء</button>
+  <button data-tab="set">⚙️ الإعدادات</button>
+</nav>
+<main>
+  <section id="tab-home" class="on">
+    <div class="stats" id="statRow"></div>
+    <div id="alertBox"></div>
+    <div class="card">
+      <h3 style="margin-top:0">⚡ إجراءات سريعة</h3>
+      <div class="row"><button class="btn teal" id="qaPerson">➕ شخص جديد</button><button class="btn" id="qaDoc">➕ مستمسك جديد</button><button class="btn ghost" id="qaPrint">🗃️ التصنيفات</button></div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">🕘 أحدث المستمسكات</h3><div class="docs" id="recentDocs"></div></div>
+  </section>
+  <section id="tab-people">
+    <input id="qPeople" placeholder="🔎 ابحث باسم شخص…" style="margin-bottom:10px">
+    <div class="people" id="peopleGrid"></div>
+  </section>
+  <section id="tab-person">
+    <button class="btn ghost sm" id="btnBackPeople">⬅ رجوع إلى الأشخاص</button>
+    <div class="card" style="margin-top:10px;display:flex;gap:11px;align-items:center">
+      <div class="avatar" id="pvAvatar" style="margin:0"></div>
+      <div style="flex:1"><h3 id="pvName" style="margin:0"></h3><div id="pvRel" style="color:var(--mut);font-size:13px"></div><div id="pvNote" style="font-size:13px"></div></div>
+      <button class="btn ghost sm" id="btnEditPerson" style="flex:0 0 auto">✏️ تعديل</button>
+      <button class="btn red sm" id="btnDelPerson" style="flex:0 0 auto">حذف</button>
+    </div>
+    <div class="docs" id="personDocs"></div>
+    <button class="btn teal block" id="btnAddDoc" style="margin-top:12px">➕ إضافة مستمسك لهذا الشخص</button>
+  </section>
+  <section id="tab-cats">
+    <input id="qAll" placeholder="🔎 ابحث بعنوان المستمسك أو رقمه أو اسم الشخص…" style="margin-bottom:10px">
+    <div class="cats" id="catGrid"></div>
+    <h3 id="catListTitle" style="margin:14px 2px 8px"></h3>
+    <div class="docs" id="allDocs"></div>
+  </section>
+  <section id="tab-exp">
+    <h3 style="margin:4px 2px 8px">🔴 منتهية</h3><div class="docs" id="expDocs"></div>
+    <h3 style="margin:14px 2px 8px">🟠 تنتهي خلال 60 يومًا</h3><div class="docs" id="soonDocs"></div>
+  </section>
+  <section id="tab-set">
+    <div class="card"><h3 style="margin-top:0">📊 ملخص</h3><div id="statsBox"></div></div>
+    <div class="card">
+      <h3 style="margin-top:0">🔒 الحماية برقم سرّي</h3>
+      <p style="font-size:13px;color:var(--mut)">عند التفعيل سيطلب التطبيق الرقم السرّي عند كل فتح. احفظه جيدًا — لا يمكن استرجاعه.</p>
+      <div class="row"><input id="pinInp" type="password" inputmode="numeric" maxlength="8" placeholder="رقم سرّي (4 أرقام على الأقل)"><button class="btn" id="btnPinSet" style="flex:0 0 auto">تفعيل / تغيير</button></div>
+      <button class="btn red block" id="btnPinOff" style="margin-top:8px">إلغاء الحماية</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">💾 النسخ الاحتياطي</h3>
+      <p style="font-size:13px;color:var(--mut)">النسخة تشمل الأشخاص والمستمسكات وكل الصور.</p>
+      <div class="row"><button class="btn ghost" id="btnExport">⬇️ تصدير نسخة JSON</button><button class="btn ghost" id="btnImport">⬆️ استيراد نسخة</button></div>
+      <input type="file" id="impFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
+    </div>
+    <div class="card"><h3 style="margin-top:0">ℹ️ حول التطبيق</h3>
+      <div style="font-size:13.5px">مرتّب المستمسكات — الإصدار 2.1 (تصميم احترافي ثلاثي الأبعاد)<br>يعمل دون إنترنت، وكل بياناتك وصورك على هذا الجهاز فقط.<br>برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+    </div>
+  </section>
+  <div class="foot">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+</main>
+<button class="fab" id="fabAdd" title="إضافة">＋</button>
+<div id="lockGate">
+  <div style="font-size:52px">🔒</div>
+  <h2>مرتّب المستمسكات مقفل</h2>
+  <p>أدخل الرقم السرّي للمتابعة</p>
+  <input id="lockPin" type="password" inputmode="numeric" maxlength="8">
+  <br><button class="btn teal" id="btnUnlock" style="min-width:180px">فتح</button>
+  <div id="lockErr" style="margin-top:10px;color:#ffd9d9"></div>
+</div>
+<!-- مودال شخص -->
+<div class="modal" id="personModal"><div class="box">
+  <h3 style="margin-top:0" id="pmTitle">إضافة شخص</h3>
+  <div style="text-align:center"><div class="avatar" id="pmAvatarPrev"></div>
+  <button class="btn ghost sm" id="btnPmPhoto">🖼️ صورة الشخص (اختياري)</button>
+  <input type="file" id="pmPhotoFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden"></div>
+  <label>الاسم الكامل</label><input id="pmName">
+  <div class="row"><div><label>الصلة / الوصف</label><input id="pmRel" placeholder="الأب، الزوجة، الابن…"></div><div><label>رقم الهاتف</label><input id="pmPhone"></div></div>
+  <label>ملاحظات</label><input id="pmNote">
+  <div class="row" style="margin-top:12px"><button class="btn teal" id="btnPmSave">💾 حفظ</button><button class="btn ghost" id="btnPmCancel">إلغاء</button></div>
+</div></div>
+<!-- مودال مستمسك -->
+<div class="modal" id="docModal"><div class="box">
+  <h3 style="margin-top:0" id="dmTitle">إضافة مستمسك</h3>
+  <label>الشخص</label><select id="dmPerson"></select>
+  <label>نوع المستمسك</label><select id="dmType"></select>
+  <input id="dmTypeCustom" placeholder="اكتب النوع المخصص هنا" style="display:none;margin-top:6px">
+  <label>العنوان / الاسم على المستمسك</label><input id="dmTitleInp" placeholder="مثال: بطاقة وطنية — أحمد">
+  <div class="row"><div><label>رقم المستمسك</label><input id="dmNo"></div><div><label>جهة الإصدار</label><input id="dmIssuer"></div></div>
+  <div class="row"><div><label>تاريخ الإصدار</label><input id="dmIssue" type="date"></div><div><label>تاريخ الانتهاء</label><input id="dmExp" type="date"></div></div>
+  <label>ملاحظات</label><input id="dmNotes">
+  <label>صور المستمسك — اضغط أي خانة للاختيار من الكاميرا أو المعرض</label>
+  <div class="ph" id="dmPhotos"></div>
+  <input type="file" id="dmFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
+  <div class="row" style="margin-top:12px"><button class="btn teal" id="btnDmSave">💾 حفظ المستمسك</button><button class="btn ghost" id="btnDmCancel">إلغاء</button></div>
+</div></div>
+<!-- مودال عرض -->
+<div class="modal" id="viewModal"><div class="box">
+  <h3 style="margin-top:0" id="vwTitle"></h3>
+  <div id="vwMeta" style="font-size:13.5px;color:var(--mut);margin-bottom:8px"></div>
+  <div id="vwImgs"></div>
+  <div class="row"><div><label>مقاس الطباعة</label><select id="vwSize">
+    <option value="card">مقاس البطاقة الحقيقي (85.6 × 54 مم)</option>
+    <option value="a5">نصف صفحة A5</option>
+    <option value="a4f">صفحة A4 — الصورة الأولى كبيرة</option>
+    <option value="a4b">صفحة A4 — كل الصور كبيرة</option>
+  </select></div>
+  <div><label>عدد النسخ</label><select id="vwCopies"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="btnVwPrint">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" id="btnVwEdit">✏️ تعديل</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn red" id="btnVwDel">🗑️ حذف</button><button class="btn ghost" id="btnVwClose">إغلاق</button></div>
+</div></div>
+<!-- مودال تأكيد -->
+<div class="modal" id="cfModal"><div class="box">
+  <h3 style="margin-top:0">تأكيد</h3><p id="cfText"></p>
+  <div class="row"><button class="btn red" id="btnCfOk">نعم، متابعة</button><button class="btn ghost" id="btnCfNo">تراجع</button></div>
+</div></div>
+<div class="msg" id="msgBox"></div>
+<div id="printArea"></div>
+<script>
+"use strict";
+const KEY="iqDocsOrganizerV1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uidC=Date.now()%100000; const uid=()=>"x"+(++uidC)+Math.random().toString(36).slice(2,6);
+const TYPES=["البطاقة الوطنية الموحدة","هوية الأحوال المدنية","شهادة الجنسية العراقية","جواز سفر","إجازة سوق","سنوية سيارة","بطاقة سكن","البطاقة التموينية","هوية موظف / تقاعد","شهادة ميلاد","عقد زواج","سند عقار","دفتر عائلة","مستمسك آخر"];
+const TICON={"البطاقة الوطنية الموحدة":"🪪","هوية الأحوال المدنية":"🪪","شهادة الجنسية العراقية":"📜","جواز سفر":"🛂","إجازة سوق":"🚗","سنوية سيارة":"🚙","بطاقة سكن":"🏠","البطاقة التموينية":"🧾","هوية موظف / تقاعد":"💼","شهادة ميلاد":"👶","عقد زواج":"💍","سند عقار":"🏡","دفتر عائلة":"📘","مستمسك آخر":"📄"};
+const TCOL=["linear-gradient(135deg,#3a83d6,#1f5fa8)","linear-gradient(135deg,#2ec4b6,#12a594)","linear-gradient(135deg,#9b59b6,#7d3c98)","linear-gradient(135deg,#f39c6b,#e67e22)","linear-gradient(135deg,#5dade2,#2471a3)","linear-gradient(135deg,#ec7063,#c0392b)","linear-gradient(135deg,#58d68d,#1e8449)","linear-gradient(135deg,#af7ac5,#6c3483)","linear-gradient(135deg,#f5b041,#b7950b)","linear-gradient(135deg,#48c9b0,#148f77)","linear-gradient(135deg,#eb984e,#ca6f1e)","linear-gradient(135deg,#85929e,#5d6d7e)","linear-gradient(135deg,#a569bd,#7d3c98)","linear-gradient(135deg,#5499c7,#1a5276)"];
+let db;
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); }catch(e){ msg("مساحة التخزين ممتلئة — احذف صورًا قديمة",false); } }
+function load(){ try{ db=JSON.parse(localStorage.getItem(KEY)); }catch(e){ db=null; }
+  if(!db||!db.people){ db={people:[],docs:[],pin:""}; }
+  db.people.forEach(p=>{ if(p.photo===undefined)p.photo=""; });
+  db.docs.forEach(d=>{ if(!Array.isArray(d.more))d.more=[]; });
+  if(db.pin===undefined)db.pin=""; save(); }
+function msg(t,ok){ const m=$("msgBox"); m.textContent=t; m.style.background=ok? "#0a6e62":"#0e2f52"; m.style.display="block"; setTimeout(()=>m.style.display="none",2400); }
+let cfCb=null;
+function askConfirm(text,cb){ $("cfText").textContent=text; cfCb=cb; $("cfModal").style.display="block"; }
+$("btnCfOk").addEventListener("click",()=>{ $("cfModal").style.display="none"; if(cfCb)cfCb(); cfCb=null; });
+$("btnCfNo").addEventListener("click",()=>{ $("cfModal").style.display="none"; cfCb=null; });
+function showTab(name){ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab===name));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+name));
+  if(name==="home")renderHome(); if(name==="people")renderPeople(); if(name==="cats")renderCats(); if(name==="exp")renderExp(); if(name==="set")renderSet(); }
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function daysLeft(exp){ if(!exp)return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((new Date(exp+"T00:00:00")-t)/86400000); }
+function expBadge(d){ const dl=daysLeft(d.exp); if(dl===null)return "";
+  if(dl<0)return "<span class='badge' style='background:var(--red)'>منتهٍ منذ "+(-dl)+" يوم</span>";
+  if(dl<=60)return "<span class='badge' style='background:var(--amber)'>ينتهي بعد "+dl+" يوم</span>";
+  return "<span class='badge' style='background:var(--acc)'>ساري</span>"; }
+function personOf(d){ return db.people.find(p=>p.id===d.person)||{name:"—",photo:""}; }
+function docImgs(d){ const a=[]; if(d.front)a.push({src:d.front,label:"الوجه الأمامي"}); if(d.back)a.push({src:d.back,label:"الوجه الخلفي"});
+  (d.more||[]).forEach((m,i)=>{ if(m)a.push({src:m,label:"صورة إضافية "+(i+1)}); }); return a; }
+function avatarHTML(p,cls){ return p.photo? "<img src='"+p.photo+"' alt=''>":esc((p.name||"؟").trim().charAt(0)); }
+function docCard(d){ const p=personOf(d); const im=docImgs(d);
+  return "<div class='doc' data-doc='"+d.id+"'>"+(im.length? "<img src='"+im[0].src+"' alt=''>":"<div class='noimg'>"+(TICON[d.type]||"📄")+"</div>")+
+  "<div class='bd'><div class='tp'>"+(TICON[d.type]||"📄")+" "+esc(d.type)+"</div><h4>"+esc(d.title||d.type)+"</h4>"+
+  "<div style='font-size:12.5px;color:var(--mut)'>"+esc(p.name)+(d.no? " · رقم "+esc(d.no):"")+(im.length>1? " · "+im.length+" صور":"")+"</div>"+
+  "<div style='margin-top:5px'>"+expBadge(d)+"</div></div></div>"; }
+function bindDocCards(root){ root.querySelectorAll("[data-doc]").forEach(c=>c.addEventListener("click",()=>openView(c.dataset.doc))); }
+/* ---------- الرئيسية ---------- */
+function renderHome(){ const expd=db.docs.filter(d=>{ const x=daysLeft(d.exp); return x!==null&&x<0; }).length;
+  const soon=db.docs.filter(d=>{ const x=daysLeft(d.exp); return x!==null&&x>=0&&x<=60; }).length;
+  $("statRow").innerHTML=
+   "<div class='stat' style='background:linear-gradient(160deg,#3a83d6,#1f5fa8)'><b>"+db.people.length+"</b><span>👨‍👩‍👧 الأشخاص</span></div>"+
+   "<div class='stat' style='background:linear-gradient(160deg,#2ec4b6,#12a594)'><b>"+db.docs.length+"</b><span>🗂️ المستمسكات</span></div>"+
+   "<div class='stat' style='background:linear-gradient(160deg,#f5b041,#e8a13a)'><b>"+soon+"</b><span>🟠 قرب الانتهاء</span></div>"+
+   "<div class='stat' style='background:linear-gradient(160deg,#ec7063,#d64545)'><b>"+expd+"</b><span>🔴 منتهية</span></div>";
+  const soonList=db.docs.filter(d=>{ const x=daysLeft(d.exp); return x!==null&&x<=60; }).sort((a,b)=>daysLeft(a.exp)-daysLeft(b.exp));
+  $("alertBox").innerHTML=soonList.length? "<div class='alert'>⏰ <b>تنبيهات الانتهاء:</b> "+soonList.slice(0,5).map(d=>esc(d.title||d.type)+" ("+esc(personOf(d).name)+") — "+(daysLeft(d.exp)<0? "منتهٍ":"بقي "+daysLeft(d.exp)+" يوم")).join(" · ")+"</div>":"";
+  const recent=[...db.docs].slice(0,6);
+  $("recentDocs").innerHTML=recent.length? recent.map(docCard).join("") : "<div style='color:var(--mut)'>لا مستمسكات بعد — ابدأ بإضافة شخص ثم مستمسكاته.</div>";
+  bindDocCards($("recentDocs")); }
+$("qaPerson").addEventListener("click",()=>openPersonEditor(null));
+$("qaDoc").addEventListener("click",()=>{ if(!db.people.length){ msg("أضف شخصًا أولًا",false); openPersonEditor(null); return; } openDocEditor(null,db.people[0].id); });
+$("qaPrint").addEventListener("click",()=>showTab("cats"));
+$("fabAdd").addEventListener("click",()=>{ if(!db.people.length)openPersonEditor(null); else openDocEditor(null,curPerson||db.people[0].id); });
+/* ---------- الأشخاص ---------- */
+function renderPeople(){ const q=($("qPeople").value||"").trim();
+  const list=db.people.filter(p=>!q||p.name.includes(q));
+  $("peopleGrid").innerHTML=list.length? list.map(p=>{ const n=db.docs.filter(d=>d.person===p.id).length;
+    return "<div class='person' data-person='"+p.id+"'><div class='avatar'>"+avatarHTML(p)+"</div><h3>"+esc(p.name)+"</h3><div class='rel'>"+esc(p.rel||"")+"</div><span class='cnt'>"+n+" مستمسك</span></div>"; }).join("")
+    : "<div style='color:var(--mut)'>لا أشخاص — أضف أول شخص من الرئيسية أو الزر العائم.</div>";
+  $("peopleGrid").querySelectorAll("[data-person]").forEach(c=>c.addEventListener("click",()=>openPerson(c.dataset.person))); }
+$("qPeople").addEventListener("input",renderPeople);
+let curPerson=null;
+function openPerson(id){ curPerson=id; const p=db.people.find(x=>x.id===id); if(!p)return;
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="tab-person"));
+  $("pvAvatar").innerHTML=avatarHTML(p); $("pvName").textContent=p.name;
+  $("pvRel").textContent=(p.rel||"")+(p.phone? " · 📞 "+p.phone:""); $("pvNote").textContent=p.note||"";
+  const docs=db.docs.filter(d=>d.person===id);
+  $("personDocs").innerHTML=docs.length? docs.map(docCard).join("") : "<div style='color:var(--mut)'>لا مستمسكات لهذا الشخص بعد.</div>";
+  bindDocCards($("personDocs")); }
+$("btnBackPeople").addEventListener("click",()=>showTab("people"));
+$("btnDelPerson").addEventListener("click",()=>{ const p=db.people.find(x=>x.id===curPerson); if(!p)return;
+  askConfirm("حذف «"+p.name+"» وكل مستمسكاته ("+db.docs.filter(d=>d.person===p.id).length+") نهائيًا؟",()=>{ db.docs=db.docs.filter(d=>d.person!==p.id); db.people=db.people.filter(x=>x.id!==p.id); save(); showTab("people"); msg("حُذف الشخص",true); }); });
+/* ---------- التصنيفات ---------- */
+let catFilter="all";
+function renderCats(){ const q=($("qAll").value||"").trim();
+  const types=[...new Set([...TYPES,...db.docs.map(d=>d.type)])];
+  $("catGrid").innerHTML=types.map((t,i)=>{ const n=db.docs.filter(d=>d.type===t).length;
+    return "<div class='cat' data-cat='"+esc(t)+"' style='background:"+TCOL[i%TCOL.length]+(catFilter===t? ";outline:3px solid #0e2f52":"")+"'><div class='ic'>"+(TICON[t]||"📄")+"</div><h4>"+esc(t)+"</h4><span>"+n+" مستمسك</span></div>"; }).join("");
+  $("catGrid").querySelectorAll("[data-cat]").forEach(c=>c.addEventListener("click",()=>{ catFilter=catFilter===c.dataset.cat? "all":c.dataset.cat; renderCats(); const t=$("catListTitle"); if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"}); }));
+  const list=db.docs.filter(d=>(catFilter==="all"||d.type===catFilter)&&(!q||(d.title||"").includes(q)||(d.no||"").includes(q)||personOf(d).name.includes(q)));
+  $("catListTitle").textContent=catFilter==="all"? "🗃️ كل المستمسكات ("+list.length+")":"🗃️ "+catFilter+" ("+list.length+")";
+  $("allDocs").innerHTML=list.length? list.map(docCard).join("") : "<div style='color:var(--mut)'>لا نتائج مطابقة.</div>";
+  bindDocCards($("allDocs")); }
+$("qAll").addEventListener("input",renderCats);
+/* ---------- الانتهاء ---------- */
+function renderExp(){ const ex=db.docs.filter(d=>{ const x=daysLeft(d.exp); return x!==null&&x<0; }).sort((a,b)=>daysLeft(a.exp)-daysLeft(b.exp));
+  const sn=db.docs.filter(d=>{ const x=daysLeft(d.exp); return x!==null&&x>=0&&x<=60; }).sort((a,b)=>daysLeft(a.exp)-daysLeft(b.exp));
+  $("expDocs").innerHTML=ex.length? ex.map(docCard).join("") : "<div style='color:var(--mut)'>لا مستمسكات منتهية 🎉</div>";
+  $("soonDocs").innerHTML=sn.length? sn.map(docCard).join("") : "<div style='color:var(--mut)'>لا شيء ينتهي قريبًا.</div>";
+  bindDocCards($("expDocs")); bindDocCards($("soonDocs")); }
+/* ---------- الإعدادات ---------- */
+function renderSet(){ const soon=db.docs.filter(d=>{ const x=daysLeft(d.exp); return x!==null&&x<=60; }).length;
+  $("statsBox").innerHTML="<table style='width:100%;border-collapse:collapse'><tr><td>الأشخاص</td><td><b>"+db.people.length+"</b></td></tr><tr><td>المستمسكات</td><td><b>"+db.docs.length+"</b></td></tr><tr><td>الصور المحفوظة</td><td><b>"+db.docs.reduce((a,d)=>a+docImgs(d).length,0)+"</b></td></tr><tr><td>منتهية أو قريبة الانتهاء</td><td><b>"+soon+"</b></td></tr><tr><td>الحماية برقم سرّي</td><td><b>"+(db.pin? "مفعّلة 🔒":"غير مفعّلة")+"</b></td></tr></table>"; }
+const pinHash=p=>btoa("docs|"+p+"|iraq");
+$("btnPinSet").addEventListener("click",()=>{ const v=$("pinInp").value.trim(); if(v.length<4){ msg("الرقم السرّي 4 أرقام على الأقل",false); return; }
+  db.pin=pinHash(v); save(); $("pinInp").value=""; renderSet(); msg("فُعّلت الحماية 🔒",true); });
+$("btnPinOff").addEventListener("click",()=>askConfirm("إلغاء الحماية برقم سرّي؟",()=>{ db.pin=""; save(); renderSet(); msg("أُلغيت الحماية",true); }));
+function exportBackup(){ const json=JSON.stringify(db);
+  if(window.Android&&typeof Android.saveFileBase64==="function"){ Android.saveFileBase64("mustamsakat-backup.json","application/json",btoa(unescape(encodeURIComponent(json)))); msg("حُفظت النسخة في التنزيلات ✔",true); return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([json],{type:"application/json"})); a.download="mustamsakat-backup.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); }
+$("btnExport").addEventListener("click",exportBackup);
+$("btnImport").addEventListener("click",()=>$("impFile").click());
+$("impFile").addEventListener("change",()=>{ const f=$("impFile").files[0]; $("impFile").value=""; if(!f)return;
+  const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.people||!d.docs)throw 0; db=d; load2(); showTab("home"); msg("تم استيراد النسخة ✔",true); }catch(e){ msg("ملف غير صالح",false); } }; r.readAsText(f); });
+function load2(){ db.people.forEach(p=>{ if(p.photo===undefined)p.photo=""; }); db.docs.forEach(d=>{ if(!Array.isArray(d.more))d.more=[]; }); if(db.pin===undefined)db.pin=""; save(); }
+</script>
+<script>
+"use strict";
+/* ---------- صور: تصغير ---------- */
+function downscale(file,cb){ const img=new Image(); const url=URL.createObjectURL(file);
+  img.onload=()=>{ const sc=Math.min(1,1100/Math.max(img.width,img.height)); const cv=document.createElement("canvas");
+    cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url); cb(cv.toDataURL("image/jpeg",0.82)); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); msg("تعذّرت قراءة الصورة",false); };
+  img.src=url; }
+/* ---------- محرر الشخص ---------- */
+let editPersonId=null, tmpPhoto="";
+function openPersonEditor(id){ editPersonId=id||null; const p=id? db.people.find(x=>x.id===id):null;
+  $("pmTitle").textContent=p? "تعديل شخص":"إضافة شخص";
+  $("pmName").value=p? p.name:""; $("pmRel").value=p? (p.rel||""):""; $("pmPhone").value=p? (p.phone||""):""; $("pmNote").value=p? (p.note||""):"";
+  tmpPhoto=p? (p.photo||""):""; $("pmAvatarPrev").innerHTML=tmpPhoto? "<img src='"+tmpPhoto+"'>":(p? esc(p.name.charAt(0)):"؟");
+  $("personModal").style.display="block"; }
+$("btnAddDoc").addEventListener("click",()=>openDocEditor(null,curPerson));
+$("btnEditPerson").addEventListener("click",()=>openPersonEditor(curPerson));
+$("btnPmPhoto").addEventListener("click",()=>$("pmPhotoFile").click());
+$("pmPhotoFile").addEventListener("change",()=>{ const f=$("pmPhotoFile").files[0]; $("pmPhotoFile").value=""; if(f)downscale(f,u=>{ tmpPhoto=u; $("pmAvatarPrev").innerHTML="<img src='"+u+"'>"; }); });
+$("btnPmCancel").addEventListener("click",()=>{ $("personModal").style.display="none"; });
+$("btnPmSave").addEventListener("click",()=>{ const name=$("pmName").value.trim(); if(!name){ msg("اكتب اسم الشخص",false); return; }
+  if(editPersonId){ const p=db.people.find(x=>x.id===editPersonId); Object.assign(p,{name,rel:$("pmRel").value.trim(),phone:$("pmPhone").value.trim(),note:$("pmNote").value.trim(),photo:tmpPhoto}); }
+  else db.people.push({id:uid(),name,rel:$("pmRel").value.trim(),phone:$("pmPhone").value.trim(),note:$("pmNote").value.trim(),photo:tmpPhoto});
+  save(); $("personModal").style.display="none"; msg("حُفظ الشخص ✔",true);
+  if(editPersonId&&curPerson===editPersonId)openPerson(curPerson); else { renderHome(); renderPeople(); } });
+/* ---------- محرر المستمسك ---------- */
+let editDocId=null, tmpImgs=["","","","","",""], pendingSlot=0;
+const SLOT_LABELS=["الوجه الأمامي","الوجه الخلفي","صورة إضافية 1","صورة إضافية 2","صورة إضافية 3","صورة إضافية 4"];
+function renderSlots(){ $("dmPhotos").innerHTML=tmpImgs.map((u,i)=>"<figure data-slot='"+i+"' style='cursor:pointer'>"+(u? "<img src='"+u+"'>":"<div style='height:104px;border:2px dashed #9cc3ee;border-radius:11px;background:#eef4fa;display:flex;align-items:center;justify-content:center;font-size:34px'>📷</div>")+"<figcaption>"+SLOT_LABELS[i]+(u?" ✔":" — اضغط للاختيار")+"</figcaption></figure>").join("");
+  $("dmPhotos").querySelectorAll("[data-slot]").forEach(fg=>fg.addEventListener("click",()=>{ pendingSlot=+fg.dataset.slot; $("dmFile").click(); })); }
+$("dmFile").addEventListener("change",()=>{ const f=$("dmFile").files[0]; $("dmFile").value=""; if(f)downscale(f,u=>{ tmpImgs[pendingSlot]=u; renderSlots(); }); });
+function fillTypes(sel,cur){ sel.innerHTML=TYPES.map(t=>"<option"+(t===cur?" selected":"")+">"+t+"</option>").join("")+"<option value='__custom'"+(cur&&!TYPES.includes(cur)? " selected":"")+">✏️ نوع مخصص…</option>"; }
+function openDocEditor(docId,personId){ editDocId=docId||null; const d=docId? db.docs.find(x=>x.id===docId):null;
+  $("dmTitle").textContent=d? "تعديل مستمسك":"إضافة مستمسك";
+  $("dmPerson").innerHTML=db.people.map(p=>"<option value='"+p.id+"'"+((d? d.person:personId)===p.id?" selected":"")+">"+esc(p.name)+"</option>").join("");
+  fillTypes($("dmType"),d? d.type:TYPES[0]);
+  const custom=d&&!TYPES.includes(d.type); $("dmTypeCustom").style.display=custom? "block":"none"; $("dmTypeCustom").value=custom? d.type:"";
+  $("dmTitleInp").value=d? (d.title||""):""; $("dmNo").value=d? (d.no||""):""; $("dmIssuer").value=d? (d.issuer||""):"";
+  $("dmIssue").value=d? (d.issue||""):""; $("dmExp").value=d? (d.exp||""):""; $("dmNotes").value=d? (d.notes||""):"";
+  tmpImgs=[d? (d.front||""):"",d? (d.back||""):"",...[0,1,2,3].map(i=>d&&d.more? (d.more[i]||""):"")];
+  renderSlots(); $("docModal").style.display="block"; }
+$("dmType").addEventListener("change",()=>{ $("dmTypeCustom").style.display=$("dmType").value==="__custom"? "block":"none"; });
+$("btnDmCancel").addEventListener("click",()=>{ $("docModal").style.display="none"; });
+$("btnDmSave").addEventListener("click",()=>{ const person=$("dmPerson").value; if(!person){ msg("أضف شخصًا أولًا",false); return; }
+  let type=$("dmType").value; if(type==="__custom"){ type=$("dmTypeCustom").value.trim()||"مستمسك آخر"; }
+  const data={person,type,title:$("dmTitleInp").value.trim(),no:$("dmNo").value.trim(),issuer:$("dmIssuer").value.trim(),issue:$("dmIssue").value,exp:$("dmExp").value,notes:$("dmNotes").value.trim(),front:tmpImgs[0],back:tmpImgs[1],more:tmpImgs.slice(2)};
+  if(editDocId){ const d=db.docs.find(x=>x.id===editDocId); Object.assign(d,data); }
+  else db.docs.unshift(Object.assign({id:uid()},data));
+  save(); $("docModal").style.display="none"; msg("حُفظ المستمسك ✔",true);
+  if(curPerson)openPerson(curPerson); renderHome(); });
+/* ---------- عرض المستمسك ---------- */
+let viewId=null;
+function openView(id){ viewId=id; const d=db.docs.find(x=>x.id===id); if(!d)return; const p=personOf(d); const im=docImgs(d);
+  $("vwTitle").textContent=(TICON[d.type]||"📄")+" "+(d.title||d.type);
+  $("vwMeta").innerHTML=esc(d.type)+" · "+esc(p.name)+
+    (d.no? "<br>الرقم: "+esc(d.no):"")+(d.issuer? " · جهة الإصدار: "+esc(d.issuer):"")+
+    (d.issue? "<br>الإصدار: "+esc(d.issue):"")+(d.exp? " · الانتهاء: "+esc(d.exp):"")+" "+expBadge(d)+
+    (d.notes? "<br>📝 "+esc(d.notes):"");
+  $("vwImgs").innerHTML=im.length? im.map((x,i)=>"<div style='font-size:12.5px;color:var(--mut);margin:6px 0 3px'>"+x.label+" <button class='btn ghost sm' data-saveimg='"+i+"' style='float:left'>💾 حفظ الصورة</button></div><img class='bigimg' src='"+x.src+"'>").join("")
+    : "<div style='color:var(--mut)'>لا صور مرفقة — عدّل المستمسك لإضافة الصور.</div>";
+  $("vwImgs").querySelectorAll("[data-saveimg]").forEach(b=>b.addEventListener("click",()=>{ const x=im[+b.dataset.saveimg]; if(!x)return;
+    const m=x.src.match(/^data:(image\/[a-z]+);base64,(.*)$/); if(!m){ msg("صيغة صورة غير مدعومة",false); return; }
+    const ext=m[1]==="image/png"? "png":"jpg";
+    if(window.Android&&typeof Android.saveFileBase64==="function"){ Android.saveFileBase64("mustamsak-"+d.id+"-"+(+b.dataset.saveimg+1)+"."+ext,m[1],m[2]); msg("حُفظت الصورة في التنزيلات ✔",true); }
+    else { const a=document.createElement("a"); a.href=x.src; a.download="mustamsak."+ext; a.click(); } }));
+  $("viewModal").style.display="block"; }
+$("btnVwClose").addEventListener("click",()=>{ $("viewModal").style.display="none"; });
+$("btnVwEdit").addEventListener("click",()=>{ $("viewModal").style.display="none"; openDocEditor(viewId,null); });
+$("btnVwDel").addEventListener("click",()=>{ const d=db.docs.find(x=>x.id===viewId); if(!d)return;
+  askConfirm("حذف «"+(d.title||d.type)+"» نهائيًا؟",()=>{ db.docs=db.docs.filter(x=>x.id!==d.id); save(); $("viewModal").style.display="none"; if(curPerson)openPerson(curPerson); renderHome(); msg("حُذف المستمسك",true); }); });
+function doPrint(html){ $("printArea").innerHTML=html;
+  if(window.Android&&typeof Android.printPage==="function")Android.printPage(); else window.print(); }
+$("btnVwPrint").addEventListener("click",()=>{ const d=db.docs.find(x=>x.id===viewId); if(!d)return; const im=docImgs(d);
+  if(!im.length){ msg("لا صور للطباعة — أضف صورة أولًا",false); return; }
+  const mode=$("vwSize").value, copies=+$("vwCopies").value||1, p=personOf(d);
+  const head="<div style='font-family:Tahoma;direction:rtl;font-size:12px;color:#333;margin-bottom:4mm'>"+esc(d.title||d.type)+" — "+esc(p.name)+"</div>";
+  let body="";
+  if(mode==="card"){ body="<div style='display:flex;gap:6mm;flex-wrap:wrap'>"+im.map(x=>"<img src='"+x.src+"' style='width:85.6mm;height:53.98mm;object-fit:cover;border:0.3mm solid #999'>").join("")+"</div>"; }
+  else if(mode==="a5"){ body=im.map(x=>"<img src='"+x.src+"' style='width:148mm;max-height:100mm;object-fit:contain;display:block;margin-bottom:5mm'>").join(""); }
+  else if(mode==="a4f"){ body="<img src='"+im[0].src+"' style='width:190mm;max-height:250mm;object-fit:contain'>"; }
+  else { body=im.map(x=>"<img src='"+x.src+"' style='width:170mm;max-height:120mm;object-fit:contain;display:block;margin-bottom:6mm'>").join(""); }
+  const sheet=head+body; let all="";
+  for(let i=0;i<copies;i++)all+="<div style='"+(i? "page-break-before:always":"")+"'>"+sheet+"</div>";
+  doPrint(all); });
+/* ---------- القفل والبدء ---------- */
+$("btnUnlock").addEventListener("click",()=>{ if(pinHash($("lockPin").value)===db.pin){ $("lockGate").style.display="none"; $("lockPin").value=""; }
+  else $("lockErr").textContent="الرقم السرّي غير صحيح — حاول مجددًا"; });
+load(); renderHome(); renderPeople(); renderCats(); renderExp(); renderSet();
+if(db.pin)$("lockGate").style.display="block";
+</script>
+</body>
+</html>

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درجاتي — سجل درجات الطلاب</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Sakkal Majalla", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif; background: #eef1f6; color: #17233c; padding-bottom: 76px; }
+  .appbar { position: sticky; top: 0; z-index: 60; background: linear-gradient(180deg, #16294e, #0e1a33); color: #fff; padding: 10px 14px 8px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .appbar .t { display: flex; align-items: center; gap: 9px; }
+  .appbar .logo { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(145deg, #f4c430, #d99a06); display: flex; align-items: center; justify-content: center; font-size: 21px; color: #14213d; font-weight: 900; box-shadow: inset 0 1px 0 #ffe9a8, 0 2px 5px rgba(0,0,0,.4); }
+  .appbar h1 { font-size: 20px; color: #f4c430; }
+  .appbar .sub { font-size: 12.5px; color: #b9c6e2; margin-top: 1px; }
+  .gold3d { color: #f6c453; font-weight: 800; text-shadow: 0 1px 0 #a8741a, 0 2px 0 #7c5510, 0 3px 4px rgba(0,0,0,.5); }
+  .silver3d { color: #eef2f7; font-weight: 800; text-shadow: 0 1px 0 #9aa4b1, 0 2px 0 #6e7885, 0 3px 0 #4c545f, 0 4px 5px rgba(0,0,0,.45); }
+  .view { padding: 12px 10px 20px; max-width: 1060px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 13px 13px; margin-bottom: 11px; box-shadow: 0 1px 5px rgba(20,33,61,.10); border: 1px solid #dde4f0; }
+  .card h2 { font-size: 16.5px; color: #14213d; margin-bottom: 8px; }
+  .card h3 { font-size: 14.5px; color: #14213d; margin: 10px 0 6px; }
+  .muted { color: #66738c; font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row > * { flex: 0 1 auto; }
+  .grow { flex: 1 1 auto !important; }
+  .btn { border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; background: linear-gradient(180deg, #ffd97a, #f0b429); color: #23180a; box-shadow: 0 2px 0 #a8741a; }
+  .btn:active { transform: translateY(1px); }
+  .btn.navy { background: linear-gradient(180deg, #2c4a7c, #1a3055); color: #eaf0fb; box-shadow: 0 2px 0 #0a1526; }
+  .btn.ghost { background: #e8edf6; color: #22355a; box-shadow: 0 2px 0 #b9c4da; }
+  .btn.red { background: linear-gradient(180deg, #e88, #c0452f); color: #fff; box-shadow: 0 2px 0 #6e2318; }
+  .btn.sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+  .btn:disabled { opacity: .45; }
+  input[type=text], input[type=number], input[type=date], input[type=tel], select, textarea { font-family: inherit; font-size: 15px; padding: 8px 10px; border: 1.5px solid #c3cede; border-radius: 9px; background: #fff; color: #17233c; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #f0b429; border-color: #f0b429; }
+  label.fl { display: block; font-size: 13px; font-weight: 700; color: #3c4c6e; margin: 7px 0 3px; }
+  .chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #e8edf6; color: #22355a; }
+  .chip.gold { background: #fdeec3; color: #7c5510; }
+  .chip.green { background: #d9f2e2; color: #14663a; }
+  .chip.red { background: #fadbd5; color: #8c2b1a; }
+  .chip.blue { background: #d7e7fb; color: #17457c; }
+  /* tables */
+  .tscroll { overflow-x: auto; border: 1px solid #d5dcea; border-radius: 10px; }
+  table.grid { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.grid th, table.grid td { border: 1px solid #d5dcea; padding: 5px 6px; text-align: center; white-space: nowrap; }
+  table.grid th { background: #14213d; color: #f4c430; font-size: 13px; }
+  table.grid td.nm { text-align: right; font-weight: 700; background: #f7f9fc; position: sticky; right: 0; }
+  table.grid th.nm { position: sticky; right: 0; z-index: 2; }
+  table.grid input { width: 58px; padding: 5px 4px; text-align: center; font-size: 14.5px; border: 1.2px solid #c3cede; }
+  table.grid input:focus { outline: 2px solid #f0b429; }
+  .pass { color: #14663a; font-weight: 800; }
+  .fail { color: #b3271a; font-weight: 800; }
+  .ikmal { color: #a86e00; font-weight: 800; }
+  /* lists */
+  .item { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border: 1.5px solid #dde4f0; border-radius: 12px; margin-bottom: 8px; background: #fbfcfe; cursor: pointer; }
+  .item:active { background: #fdf3d3; }
+  .item .nm { font-weight: 800; font-size: 15.5px; }
+  .item .ds { font-size: 12.5px; color: #66738c; }
+  .item .end { margin-inline-start: auto; display: flex; gap: 6px; align-items: center; }
+  /* attendance */
+  .attrow { display: flex; align-items: center; gap: 7px; padding: 8px 9px; border: 1.5px solid #dde4f0; border-radius: 12px; margin-bottom: 7px; background: #fff; flex-wrap: wrap; }
+  .attrow .nm { font-weight: 800; flex: 1 1 130px; }
+  .stbtn { border: 1.5px solid #c3cede; background: #f2f5fa; border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #44506a; }
+  .stbtn.on0 { background: #1d9e57; border-color: #14663a; color: #fff; }
+  .stbtn.on1 { background: #d43a2a; border-color: #8c2b1a; color: #fff; }
+  .stbtn.on2 { background: #f0b429; border-color: #a8741a; color: #23180a; }
+  .stbtn.on3 { background: #2f6fd0; border-color: #17457c; color: #fff; }
+  /* timetable */
+  table.tt { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.tt th, table.tt td { border: 1px solid #d5dcea; padding: 4px; text-align: center; min-width: 86px; }
+  table.tt th { background: #14213d; color: #f4c430; }
+  table.tt td.cell { cursor: pointer; min-height: 44px; background: #fbfcfe; }
+  table.tt td.cell:active { background: #fdf3d3; }
+  table.tt .sb { font-weight: 800; display: block; }
+  table.tt .sc { color: #66738c; font-size: 11.5px; }
+  /* bottom tabs */
+  .tabbar { position: fixed; bottom: 0; right: 0; left: 0; z-index: 60; background: #0e1a33; display: flex; box-shadow: 0 -2px 10px rgba(0,0,0,.35); }
+  .tabbar button { flex: 1; background: none; border: 0; color: #93a5c9; font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 8px 2px 9px; cursor: pointer; }
+  .tabbar button .ic { display: block; font-size: 19px; margin-bottom: 1px; }
+  .tabbar button.on { color: #f4c430; }
+  /* modal */
+  .modalWrap { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,28,.55); display: none; align-items: flex-end; justify-content: center; }
+  .modalWrap.on { display: flex; }
+  .modal { background: #fff; border-radius: 18px 18px 0 0; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 16px 15px 20px; }
+  .modal h2 { font-size: 17px; color: #14213d; margin-bottom: 9px; }
+  @media (min-width: 640px) { .modalWrap { align-items: center; } .modal { border-radius: 18px; } }
+  .stat { text-align: center; flex: 1; background: #f7f9fc; border: 1px solid #dde4f0; border-radius: 12px; padding: 9px 4px; }
+  .stat b { display: block; font-size: 19px; color: #14213d; }
+  .stat span { font-size: 12px; color: #66738c; }
+  /* print */
+  #printArea { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .appbar, .tabbar, .view, .modalWrap { display: none !important; }
+    #printArea { display: block !important; font-family: "Traditional Arabic", "Sakkal Majalla", serif; color: #000; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  body.printing .appbar, body.printing .tabbar, body.printing .view { display: none !important; }
+  body.printing #printArea { display: block !important; }
+  #printArea table { border-collapse: collapse; width: 100%; font-size: 12.5pt; }
+  #printArea th, #printArea td { border: 1.2px solid #000; padding: 3px 5px; text-align: center; }
+  #printArea th { background: #e8e8e8; }
+  #printArea td.nm, #printArea th.nm { text-align: right; }
+  #printArea h1 { font-size: 16pt; text-align: center; margin: 2px 0; }
+  #printArea h2 { font-size: 13.5pt; text-align: center; margin: 2px 0 8px; font-weight: 700; }
+  #printArea .ph { display: flex; justify-content: space-between; font-weight: 700; font-size: 12.5pt; }
+  #printArea .sig { display: flex; justify-content: space-between; margin-top: 22px; font-weight: 700; font-size: 12.5pt; }
+</style>
+</head>
+<body>
+<div class="appbar">
+  <div class="t">
+    <div class="logo">✓</div>
+    <div>
+      <h1>درجاتي</h1>
+      <div class="sub" id="barSub">سجل درجات الطلاب — يعمل دون إنترنت</div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view"></div>
+
+<div class="tabbar" id="tabbar">
+  <button data-tab="home"><span class="ic">🏠</span>اليوم</button>
+  <button data-tab="classes"><span class="ic">🏫</span>الصفوف</button>
+  <button data-tab="grades"><span class="ic">📊</span>الدرجات</button>
+  <button data-tab="att"><span class="ic">✅</span>الحضور</button>
+  <button data-tab="tt"><span class="ic">🗓️</span>الجدول</button>
+  <button data-tab="reports"><span class="ic">🖨️</span>التقارير</button>
+  <button data-tab="settings"><span class="ic">⚙️</span>الإعدادات</button>
+</div>
+
+<div class="modalWrap" id="modalWrap"><div class="modal" id="modal"></div></div>
+<input type="file" id="fileImp" accept=".txt,.csv,.xlsx,.docx" style="position:absolute;opacity:0;width:1px;height:1px">
+<input type="file" id="fileBackup" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px">
+<div id="printArea"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const A = window.Android || null;
+const LS = "iqDarajatiV1";
+const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"];
+const ATTS = ["حاضر", "غائب", "متأخر", "مجاز"];
+let _uid = 1;
+function uid() { return "x" + Date.now().toString(36) + (_uid++) + Math.floor(Math.random() * 1e4); }
+function rhu(x) { return Math.floor(x + 0.5); } // جبر الكسر: النصف إلى الأعلى
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+let db = null;
+function blankDb() {
+  return {
+    settings: { school: "", teacher: "", title: "مدرس المادة", directorate: "", ikmalLimit: 2, periods: 6 },
+    years: [], curYear: null,
+    grades: {}, att: {}, lessons: [], notes: {}
+  };
+}
+function load() {
+  try { const r = localStorage.getItem(LS); if (r) { db = Object.assign(blankDb(), JSON.parse(r)); return; } } catch (e) {}
+  db = blankDb();
+}
+let saveT = null;
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(db)); } catch (e) {} }, 200); }
+
+/* ---------- structure helpers ---------- */
+function Y() { return db.years.find(y => y.id === db.curYear) || db.years[0] || null; }
+function findClass(y, cid) { return y ? y.classes.find(c => c.id === cid) || null : null; }
+function findSec(cl, sid) { return cl ? cl.sections.find(s => s.id === sid) || null : null; }
+function findSub(sec, bid) { return sec ? sec.subjects.find(s => s.id === bid) || null : null; }
+function stuName(sec, stuId) { const st = sec && sec.students.find(s => s.id === stuId); return st ? st.name : ""; }
+function sortedStudents(sec) { return [...sec.students].sort((a, b) => a.name.localeCompare(b.name, "ar")); }
+function ctxOf(secId) { // locate class+section by section id in current year
+  const y = Y(); if (!y) return {};
+  for (const cl of y.classes) { const sec = cl.sections.find(s => s.id === secId); if (sec) return { y, cl, sec }; }
+  return { y };
+}
+function allSections() {
+  const y = Y(); const out = [];
+  if (y) for (const cl of y.classes) for (const sec of cl.sections) out.push({ cl, sec });
+  return out;
+}
+
+/* ---------- grade mathematics ---------- */
+function grec(stuId, subId) { return (db.grades[stuId] || {})[subId] || null; }
+function monthMark(stuId, sub, key) {
+  const rec = grec(stuId, sub.id); if (!rec || !rec.m || !rec.m[key]) return null;
+  const e = rec.m[key];
+  if (sub.comp && sub.comp.length) {
+    if (!e.c) return null;
+    let sum = 0, any = false;
+    e.c.forEach(v => { if (v !== null && v !== undefined && v !== "") { sum += +v; any = true; } });
+    return any ? sum : null;
+  }
+  return (e.s === null || e.s === undefined || e.s === "") ? null : +e.s;
+}
+function termAvg(stuId, sub, t) {
+  const n = t === 1 ? sub.m1 : sub.m2;
+  const vals = [];
+  for (let i = 0; i < n; i++) { const v = monthMark(stuId, sub, "t" + t + "_" + i); if (v !== null) vals.push(v); }
+  if (!vals.length) return null;
+  return rhu(vals.reduce((a, b) => a + b, 0) / vals.length);
+}
+function midMark(stuId, sub) { const r = grec(stuId, sub.id); return r && r.mid !== null && r.mid !== undefined && r.mid !== "" ? +r.mid : null; }
+function finMark(stuId, sub) { const r = grec(stuId, sub.id); return r && r.fin !== null && r.fin !== undefined && r.fin !== "" ? +r.fin : null; }
+function saee(stuId, sub) {
+  const a = termAvg(stuId, sub, 1), m = midMark(stuId, sub), b = termAvg(stuId, sub, 2);
+  if (a === null || m === null || b === null) return null;
+  return rhu((a + m + b) / 3);
+}
+function finalMark(stuId, sub) {
+  const s = saee(stuId, sub), f = finMark(stuId, sub);
+  if (s === null || f === null) return null;
+  const base = rhu((s + f) / 2);
+  const qarar = base >= 45 && base <= 49;
+  return { v: qarar ? 50 : base, qarar, base };
+}
+function subjResult(stuId, sub) { const f = finalMark(stuId, sub); if (!f) return null; return f.v >= 50 ? "ناجح" : "راسب"; }
+function general(stuId, sec) {
+  if (!sec.subjects.length) return null;
+  const finals = [];
+  for (const sub of sec.subjects) { const f = finalMark(stuId, sub); if (!f) return null; finals.push(f.v); }
+  const avg = rhu(finals.reduce((a, b) => a + b, 0) / finals.length);
+  const failed = finals.filter(v => v < 50).length;
+  const result = failed === 0 ? "ناجح" : (failed <= (db.settings.ikmalLimit || 2) ? "مكمل" : "راسب");
+  return { avg, failed, result, finals };
+}
+function ranking(sec) {
+  const rows = [];
+  sec.students.forEach(st => { const g = general(st.id, sec); if (g) rows.push({ id: st.id, avg: g.avg }); });
+  rows.sort((a, b) => b.avg - a.avg);
+  const map = {};
+  rows.forEach(r => { map[r.id] = 1 + rows.filter(x => x.avg > r.avg).length; });
+  return map;
+}
+function attStats(stuId, secId) {
+  let p = 0, a = 0, l = 0, v = 0;
+  Object.values(db.att).forEach(day => Object.entries(day).forEach(([k, m]) => {
+    if (!k.startsWith(secId + "|")) return;
+    const st = m[stuId];
+    if (st === 1) a++; else if (st === 2) l++; else if (st === 3) v++; else p++;
+  }));
+  const total = p + a + l + v;
+  return { p, a, l, v, total, pct: total ? Math.round(p / total * 100) : null };
+}
+
+/* ---------- UI state / navigation ---------- */
+const ui = { tab: "home", classId: null, secId: null, subId: null, gview: "t1", attDate: null, attSec: null, attSub: null, repType: "subject", repSec: null, repSub: null, repStu: null, ttSec: null };
+function todayISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+if (!ui.attDate) ui.attDate = todayISO();
+function go(tab) { ui.tab = tab; render(); window.scrollTo(0, 0); }
+document.querySelectorAll("#tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+function render() {
+  document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === ui.tab));
+  $("#barSub").textContent = (db.settings.school || "سجل درجات الطلاب") + (Y() ? " · " + Y().name : "");
+  const v = $("#view");
+  ({ home: vHome, classes: vClasses, grades: vGrades, att: vAtt, tt: vTt, reports: vReports, settings: vSettings })[ui.tab](v);
+}
+function emptyMsg(t) { return '<div class="card"><p class="muted">' + esc(t) + '</p></div>'; }
+function secOptions(selId, val) {
+  return allSections().map(({ cl, sec }) => '<option value="' + sec.id + '"' + (sec.id === val ? " selected" : "") + '>' + esc(cl.name) + ' — ' + esc(sec.name) + '</option>').join("");
+}
+function subOptions(sec, val) { return sec ? sec.subjects.map(s => '<option value="' + s.id + '"' + (s.id === val ? " selected" : "") + '>' + esc(s.name) + '</option>').join("") : ""; }
+function openModal(html) { $("#modal").innerHTML = html; $("#modalWrap").classList.add("on"); }
+function closeModal() { $("#modalWrap").classList.remove("on"); }
+$("#modalWrap").addEventListener("click", e => { if (e.target === e.currentTarget) closeModal(); });
+let toastT = null;
+function toast(msg) {
+  let t = $("#toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.style.cssText = "position:fixed;bottom:86px;right:50%;transform:translateX(50%);background:#14213d;color:#f4c430;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:200;box-shadow:0 4px 14px rgba(0,0,0,.35)"; document.body.appendChild(t); }
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+/* ================= HOME (اليوم) ================= */
+function vHome(v) {
+  const now = new Date(); const gd = now.getDay(); // 0=Sun..6=Sat
+  const dayIdx = gd <= 4 ? gd : -1;
+  const y = Y();
+  let h = "";
+  h = '<div class="card"><h2>' + (dayIdx >= 0 ? DAYS[dayIdx] : "اليوم") + ' · ' + todayISO() + '</h2>';
+  if (db.settings.school || db.settings.teacher) h += '<p class="muted">' + esc(db.settings.school) + (db.settings.teacher ? ' · ' + esc(db.settings.title + " " + db.settings.teacher) : "") + '</p>';
+  h += '<div class="row" style="margin-top:9px">';
+  const nStu = allSections().reduce((n, x) => n + x.sec.students.length, 0);
+  h += '<div class="stat"><b>' + allSections().length + '</b><span>شعبة</span></div>';
+  h += '<div class="stat"><b>' + nStu + '</b><span>طالب</span></div>';
+  h += '<div class="stat"><b>' + (dayIdx >= 0 ? db.lessons.filter(l => l.day === dayIdx).length : 0) + '</b><span>حصة اليوم</span></div>';
+  h += '</div>';
+  h += '<div style="margin-top:9px"><span class="gold3d">✦ ' + esc(db.settings.teacher || "صدام كامل كودي") + (db.settings.teacher ? "" : " · 07830819695") + ' ✦</span><br><span class="silver3d">نسألكم الدعاء لي ولوالديّ</span></div>';
+  h += '</div>';
+  if (!y) { h += emptyMsg("ابدأ من تبويب «الصفوف»: أضف سنة دراسية، ثم صفوفًا وشعبًا وطلابًا."); v.innerHTML = h; return; }
+  h += '<div class="card"><h2>📚 حصص اليوم</h2>';
+  if (dayIdx < 0) h += '<p class="muted">اليوم عطلة نهاية الأسبوع — لا حصص.</p>';
+  else {
+    const ls = db.lessons.filter(l => l.day === dayIdx).sort((a, b) => a.period - b.period);
+    if (!ls.length) h += '<p class="muted">لا حصص مسجّلة لهذا اليوم في الجدول الأسبوعي. أضفها من تبويب «الجدول».</p>';
+    ls.forEach(l => {
+      const { cl, sec } = ctxOf(l.secId); const sub = sec ? findSub(sec, l.subId) : null;
+      if (!sec || !sub) return;
+      const taken = db.att[todayISO()] && db.att[todayISO()][l.secId + "|" + l.subId];
+      h += '<div class="item"><div><div class="nm">الحصة ' + l.period + ' · ' + esc(sub.name) + '</div><div class="ds">' + esc(cl.name) + ' — ' + esc(sec.name) + ' · ' + sec.students.length + ' طالبًا</div></div><div class="end">' + (taken ? '<span class="chip green">سُجّل الحضور ✓</span>' : "") + '<button class="btn sm" data-att="' + l.secId + '|' + l.subId + '">✅ الحضور</button></div></div>';
+    });
+  }
+  h += '</div>';
+  v.innerHTML = h;
+  v.querySelectorAll("[data-att]").forEach(b => b.addEventListener("click", () => {
+    const [s, u] = b.dataset.att.split("|"); ui.attSec = s; ui.attSub = u; ui.attDate = todayISO(); go("att");
+  }));
+}
+
+</script>
+<script>
+/* ================= CLASSES (الصفوف) ================= */
+function vClasses(v) {
+  let h = "";
+  h += '<div class="card"><h2>🗂️ السنوات الدراسية</h2><div class="row">';
+  h += '<select id="yrSel" class="grow">' + db.years.map(y => '<option value="' + y.id + '"' + (Y() && y.id === Y().id ? " selected" : "") + '>' + esc(y.name) + '</option>').join("") + '</select>';
+  h += '<button class="btn sm" id="btnYear">➕ سنة</button>';
+  if (Y()) h += '<button class="btn sm ghost" id="btnYearDel">حذف السنة</button>';
+  h += '</div></div>';
+  const y = Y();
+  if (!y) { h += emptyMsg("لا توجد سنة دراسية بعد — أضف أول سنة للبدء."); v.innerHTML = h; wireYears(v); return; }
+  if (!ui.classId || !findClass(y, ui.classId)) ui.classId = y.classes.length ? y.classes[0].id : null;
+  const cl = findClass(y, ui.classId);
+  if (!ui.secId || !(cl && findSec(cl, ui.secId))) ui.secId = cl && cl.sections.length ? cl.sections[0].id : null;
+  const sec = cl ? findSec(cl, ui.secId) : null;
+  h += '<div class="card"><h2>🏫 الصفوف والشعب</h2><div class="row">';
+  h += '<select id="clSel" class="grow">' + y.classes.map(c => '<option value="' + c.id + '"' + (cl && c.id === cl.id ? " selected" : "") + '>' + esc(c.name) + '</option>').join("") + '</select>';
+  h += '<button class="btn sm" id="btnClass">➕ صف</button>';
+  if (cl) h += '<button class="btn sm ghost" id="btnClassDel">حذف الصف</button>';
+  h += '</div><div class="row" style="margin-top:8px">';
+  h += '<select id="secSel" class="grow">' + (cl ? cl.sections.map(s2 => '<option value="' + s2.id + '"' + (sec && s2.id === sec.id ? " selected" : "") + '>' + esc(s2.name) + '</option>').join("") : "") + '</select>';
+  h += '<button class="btn sm" id="btnSec">➕ شعبة</button>';
+  if (sec) h += '<button class="btn sm ghost" id="btnSecDel">حذف الشعبة</button>';
+  h += '</div></div>';
+  if (sec) h += secDetailHtml(cl, sec);
+  v.innerHTML = h;
+  wireYears(v);
+  $("#clSel").addEventListener("change", e => { ui.classId = e.target.value; const c2 = findClass(y, ui.classId); ui.secId = c2 && c2.sections.length ? c2.sections[0].id : null; render(); });
+  if ($("#secSel")) $("#secSel").addEventListener("change", e => { ui.secId = e.target.value; render(); });
+  $("#btnClass").addEventListener("click", () => nameModal("صف جديد", "اسم الصف، مثلاً: الأول المتوسط", "", name => {
+    const c2 = { id: uid(), name, sections: [] }; y.classes.push(c2); ui.classId = c2.id; ui.secId = null; save(); render();
+  }));
+  if ($("#btnClassDel")) $("#btnClassDel").addEventListener("click", ev => twoTap(ev.target, () => { y.classes = y.classes.filter(c => c.id !== cl.id); ui.classId = null; ui.secId = null; save(); render(); }));
+  $("#btnSec").addEventListener("click", () => { if (!cl) { toast("أضف صفًا أولًا"); return; } nameModal("شعبة جديدة", "اسم الشعبة، مثلاً: أ", "", name => {
+    const s2 = { id: uid(), name, subjects: [], students: [] }; cl.sections.push(s2); ui.secId = s2.id; save(); render();
+  }); });
+  if ($("#btnSecDel")) $("#btnSecDel").addEventListener("click", ev => twoTap(ev.target, () => { cl.sections = cl.sections.filter(s2 => s2.id !== sec.id); ui.secId = null; save(); render(); }));
+  if (sec) wireSecDetail(v, cl, sec);
+}
+function wireYears(v) {
+  const sel = $("#yrSel");
+  if (sel) sel.addEventListener("change", e => { db.curYear = e.target.value; ui.classId = null; ui.secId = null; save(); render(); });
+  $("#btnYear").addEventListener("click", () => nameModal("سنة دراسية جديدة", "مثلاً: ٢٠٢٦/٢٠٢٧", "", name => {
+    const y = { id: uid(), name, classes: [] }; db.years.push(y); db.curYear = y.id; ui.classId = null; ui.secId = null; save(); render();
+  }));
+  const del = $("#btnYearDel");
+  if (del) del.addEventListener("click", ev => twoTap(ev.target, () => { db.years = db.years.filter(y => y.id !== Y().id); db.curYear = db.years.length ? db.years[0].id : null; ui.classId = null; ui.secId = null; save(); render(); }));
+}
+function twoTap(btn, fn) {
+  if (btn.dataset.arm) { fn(); return; }
+  btn.dataset.arm = "1"; const old = btn.textContent; btn.textContent = "⚠️ متأكد؟ اضغط مجددًا";
+  setTimeout(() => { btn.dataset.arm = ""; btn.textContent = old; }, 3000);
+}
+function nameModal(title, hint, val, cb) {
+  openModal('<h2>' + esc(title) + '</h2><label class="fl">' + esc(hint) + '</label><input type="text" id="nmIn" value="' + esc(val) + '"><div class="row" style="margin-top:12px"><button class="btn grow" id="nmOk">حفظ</button><button class="btn ghost" id="nmCancel">إلغاء</button></div>');
+  $("#nmIn").focus();
+  $("#nmCancel").addEventListener("click", closeModal);
+  $("#nmOk").addEventListener("click", () => { const n = $("#nmIn").value.trim(); if (!n) { toast("اكتب الاسم أولًا"); return; } closeModal(); cb(n); });
+}
+function secDetailHtml(cl, sec) {
+  let h = '<div class="card"><h2>📚 مواد ' + esc(cl.name) + ' — ' + esc(sec.name) + '</h2>';
+  if (!sec.subjects.length) h += '<p class="muted">لا مواد بعد. أضف مواد هذا الصف (تُشاركها كل شعب الصف؟ لا — المواد هنا خاصة بهذه الشعبة كما في التطبيق الأصلي).</p>';
+  sec.subjects.forEach(sub => {
+    h += '<div class="item" data-sub="' + sub.id + '"><div><div class="nm">' + esc(sub.name) + '</div><div class="ds">' +
+      (sub.comp.length ? 'مكوّنات الشهر: ' + sub.comp.map(c => esc(c.n) + ' ' + c.max).join(' + ') + ' = ' + sub.comp.reduce((a, c) => a + +c.max, 0) : 'درجة الشهر رقم واحد') +
+      ' · أشهر الفصل الأول: ' + sub.m1 + ' · الثاني: ' + sub.m2 + '</div></div>' +
+      '<div class="end"><button class="btn sm ghost" data-subedit="' + sub.id + '">⚙️ المكوّنات</button><button class="btn sm ghost" data-subdel="' + sub.id + '">حذف</button></div></div>';
+  });
+  h += '<div class="row"><input type="text" id="subName" class="grow" placeholder="اسم مادة جديدة، مثلاً: الرياضيات"><button class="btn" id="btnSub">➕ إضافة مادة</button></div></div>';
+  h += '<div class="card"><h2>👨‍🎓 طلاب الشعبة (' + sec.students.length + ')</h2>';
+  h += '<div class="row"><input type="text" id="stuName" class="grow" placeholder="اسم الطالب الكامل"><input type="tel" id="stuGuard" style="flex:0 1 150px" placeholder="هاتف ولي الأمر"><button class="btn" id="btnStu">➕ إضافة</button></div>';
+  h += '<div class="row" style="margin-top:8px"><button class="btn navy sm" id="btnImport">📥 استيراد الأسماء (لصق / Excel / Word)</button></div>';
+  sortedStudents(sec).forEach(st => {
+    const noteCount = (db.notes[st.id] || []).length;
+    h += '<div class="item"><div><div class="nm">' + esc(st.name) + '</div><div class="ds">' + (st.guardian ? '📱 ولي الأمر: ' + esc(st.guardian) : 'بدون هاتف ولي أمر') + (noteCount ? ' · 📝 ' + noteCount + ' ملاحظة' : '') + '</div></div>' +
+      '<div class="end"><button class="btn sm ghost" data-stuedit="' + st.id + '">تعديل</button><button class="btn sm ghost" data-stunote="' + st.id + '">📝</button><button class="btn sm ghost" data-studel="' + st.id + '">حذف</button></div></div>';
+  });
+  h += '</div>';
+  return h;
+}
+function wireSecDetail(v, cl, sec) {
+  $("#btnSub").addEventListener("click", () => {
+    const n = $("#subName").value.trim(); if (!n) { toast("اكتب اسم المادة"); return; }
+    sec.subjects.push({ id: uid(), name: n, comp: [], m1: 2, m2: 2 }); save(); render();
+  });
+  v.querySelectorAll("[data-subdel]").forEach(b => b.addEventListener("click", () => twoTap(b, () => { sec.subjects = sec.subjects.filter(s => s.id !== b.dataset.subdel); save(); render(); })));
+  v.querySelectorAll("[data-subedit]").forEach(b => b.addEventListener("click", () => compModal(sec, findSub(sec, b.dataset.subedit))));
+  $("#btnStu").addEventListener("click", () => {
+    const n = $("#stuName").value.trim(); if (!n) { toast("اكتب اسم الطالب"); return; }
+    sec.students.push({ id: uid(), name: n, guardian: $("#stuGuard").value.trim() }); save(); render();
+  });
+  v.querySelectorAll("[data-studel]").forEach(b => b.addEventListener("click", () => twoTap(b, () => { sec.students = sec.students.filter(s => s.id !== b.dataset.studel); save(); render(); })));
+  v.querySelectorAll("[data-stuedit]").forEach(b => b.addEventListener("click", () => {
+    const st = sec.students.find(s => s.id === b.dataset.stuedit);
+    openModal('<h2>تعديل الطالب</h2><label class="fl">الاسم الكامل</label><input type="text" id="esN" value="' + esc(st.name) + '"><label class="fl">هاتف ولي الأمر</label><input type="tel" id="esG" value="' + esc(st.guardian || "") + '"><div class="row" style="margin-top:12px"><button class="btn grow" id="esOk">حفظ</button><button class="btn ghost" id="esCancel">إلغاء</button></div>');
+    $("#esCancel").addEventListener("click", closeModal);
+    $("#esOk").addEventListener("click", () => { st.name = $("#esN").value.trim() || st.name; st.guardian = $("#esG").value.trim(); save(); closeModal(); render(); });
+  }));
+  v.querySelectorAll("[data-stunote]").forEach(b => b.addEventListener("click", () => notesModal(sec, sec.students.find(s => s.id === b.dataset.stunote))));
+  $("#btnImport").addEventListener("click", () => importModal(sec));
+}
+function compModal(sec, sub) {
+  function draw() {
+    const rows = sub.comp.map((c, i) => '<div class="row" style="margin-bottom:6px"><input type="text" class="grow" data-cn="' + i + '" value="' + esc(c.n) + '" placeholder="اسم المكوّن"><input type="number" style="flex:0 1 90px" data-cm="' + i + '" value="' + c.max + '" min="0" max="100"><button class="btn sm red" data-cd="' + i + '">✖</button></div>').join("");
+    openModal('<h2>⚙️ مكوّنات درجة الشهر — ' + esc(sub.name) + '</h2>' +
+      '<p class="muted">اكتب اسم كل مكوّن ودرجته الكاملة (يومي، شفوي، تحريري…). مجموع الدرجات لا يتجاوز ١٠٠. اتركها فارغة لتدخل درجة الشهر رقمًا واحدًا.</p>' +
+      '<div id="compRows">' + rows + '</div>' +
+      '<div class="row"><button class="btn sm ghost" id="cAdd">➕ إضافة مكوّن</button><span class="chip gold">المجموع: ' + sub.comp.reduce((a, c) => a + +c.max, 0) + '</span></div>' +
+      '<h3>عدد أشهر الدرجات</h3><div class="row"><label class="fl" style="margin:0">الفصل الأول</label><input type="number" id="cM1" style="flex:0 1 80px" min="1" max="6" value="' + sub.m1 + '"><label class="fl" style="margin:0">الفصل الثاني</label><input type="number" id="cM2" style="flex:0 1 80px" min="1" max="6" value="' + sub.m2 + '"></div>' +
+      '<div class="row" style="margin-top:13px"><button class="btn grow" id="cSave">حفظ</button><button class="btn ghost" id="cCancel">إلغاء</button></div>');
+    $("#cAdd").addEventListener("click", () => { syncComp(); sub.comp.push({ n: "", max: 25 }); draw(); });
+    $("#modal").querySelectorAll("[data-cd]").forEach(b => b.addEventListener("click", () => { syncComp(); sub.comp.splice(+b.dataset.cd, 1); draw(); }));
+    $("#cCancel").addEventListener("click", closeModal);
+    $("#cSave").addEventListener("click", () => {
+      syncComp();
+      sub.comp = sub.comp.filter(c => c.n.trim());
+      const tot = sub.comp.reduce((a, c) => a + +c.max, 0);
+      if (tot > 100) { toast("مجموع المكوّنات يتجاوز ١٠٠"); return; }
+      sub.m1 = Math.min(6, Math.max(1, +$("#cM1").value || 2));
+      sub.m2 = Math.min(6, Math.max(1, +$("#cM2").value || 2));
+      save(); closeModal(); render(); toast("تم حفظ مكوّنات درجة الشهر");
+    });
+    function syncComp() {
+      $("#modal").querySelectorAll("[data-cn]").forEach(inp => { sub.comp[+inp.dataset.cn].n = inp.value; });
+      $("#modal").querySelectorAll("[data-cm]").forEach(inp => { sub.comp[+inp.dataset.cm].max = Math.max(0, +inp.value || 0); });
+    }
+  }
+  draw();
+}
+function notesModal(sec, st) {
+  function draw() {
+    const notes = db.notes[st.id] || [];
+    openModal('<h2>📝 ملاحظات — ' + esc(st.name) + '</h2>' +
+      (notes.length ? notes.map((n, i) => '<div class="item"><div><div class="nm" style="font-size:14.5px">' + esc(n.t) + '</div><div class="ds">' + esc(n.d) + '</div></div><div class="end"><button class="btn sm ghost" data-nd="' + i + '">حذف</button></div></div>').join("") : '<p class="muted">لا توجد ملاحظات بعد.</p>') +
+      '<label class="fl">ملاحظة جديدة</label><textarea id="ntT" rows="2"></textarea><div class="row" style="margin-top:10px"><button class="btn grow" id="ntAdd">➕ إضافة الملاحظة</button><button class="btn ghost" id="ntClose">إغلاق</button></div>');
+    $("#ntClose").addEventListener("click", closeModal);
+    $("#ntAdd").addEventListener("click", () => {
+      const t = $("#ntT").value.trim(); if (!t) return;
+      (db.notes[st.id] = db.notes[st.id] || []).push({ d: todayISO(), t }); save(); draw(); render();
+    });
+    $("#modal").querySelectorAll("[data-nd]").forEach(b => b.addEventListener("click", () => { db.notes[st.id].splice(+b.dataset.nd, 1); save(); draw(); render(); }));
+  }
+  draw();
+}
+/* ---------- import names: paste / txt / csv / xlsx / docx ---------- */
+function importModal(sec) {
+  openModal('<h2>📥 استيراد أسماء الطلاب</h2>' +
+    '<p class="muted">الصق الأسماء (اسم في كل سطر، ويمكن بعده فاصلة ورقم هاتف ولي الأمر)، أو اختر ملف Excel ‏(.xlsx) أو Word ‏(.docx) أو نصيًا. تُرتّب الأسماء أبجديًا وتُحذف المكررات.</p>' +
+    '<textarea id="impT" rows="7" placeholder="احمد محمد كامل&#10;علي حسن جاسم, 0780..."></textarea>' +
+    '<div class="row" style="margin-top:10px"><button class="btn navy grow" id="impFile">📁 اختيار ملف</button><button class="btn grow" id="impGo">استيراد</button><button class="btn ghost" id="impCancel">إلغاء</button></div>');
+  $("#impCancel").addEventListener("click", closeModal);
+  $("#impFile").addEventListener("click", () => { $("#fileImp").dataset.sec = sec.id; $("#fileImp").click(); });
+  $("#impGo").addEventListener("click", () => { addNames(sec, parseNameLines($("#impT").value)); closeModal(); });
+}
+function parseNameLines(text) {
+  const out = [];
+  String(text || "").split(/\r?\n/).forEach(line => {
+    const parts = line.split(/[,\t;،]/).map(x => x.trim()).filter(Boolean);
+    if (!parts.length) return;
+    const name = parts.find(p => /[^\d]/.test(p) && p.length > 2) || parts[0];
+    const phone = parts.find(p => /^[\d\s+\-]{7,}$/.test(p)) || "";
+    if (name && name.length > 2 && !/^(اسم الطالب|الاسم|ت|تسلسل)$/.test(name)) out.push({ name, guardian: phone });
+  });
+  return out;
+}
+function addNames(sec, list) {
+  let added = 0;
+  list.forEach(x => {
+    if (!sec.students.some(s => s.name === x.name)) { sec.students.push({ id: uid(), name: x.name, guardian: x.guardian || "" }); added++; }
+  });
+  save(); render(); toast(added ? "تمت إضافة " + added + " طالبًا" : "لا أسماء جديدة");
+}
+async function unzipEntries(buf) {
+  const dv = new DataView(buf); const u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= 0; i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+  if (eocd < 0) throw new Error("zip?");
+  const count = dv.getUint16(eocd + 10, true); let off = dv.getUint32(eocd + 16, true);
+  const out = {};
+  for (let n = 0; n < count; n++) {
+    const nameLen = dv.getUint16(off + 28, true), extra = dv.getUint16(off + 30, true), com = dv.getUint16(off + 32, true);
+    const method = dv.getUint16(off + 10, true), size = dv.getUint32(off + 20, true);
+    const lho = dv.getUint32(off + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+    const ln = dv.getUint16(lho + 26, true), le = dv.getUint16(lho + 28, true);
+    const data = u8.subarray(lho + 30 + ln + le, lho + 30 + ln + le + size);
+    if (method === 0) out[name] = data.slice();
+    else {
+      const ds = new DecompressionStream("deflate-raw");
+      const dec = await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+      out[name] = new Uint8Array(dec);
+    }
+    off += 46 + nameLen + extra + com;
+  }
+  return out;
+}
+$("#fileImp").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  const { sec } = ctxOf($("#fileImp").dataset.sec || ui.secId);
+  if (!sec) return;
+  try {
+    let names = [];
+    if (/\.txt|\.csv$/i.test(f.name)) names = parseNameLines(await f.text());
+    else if (/\.docx$/i.test(f.name)) {
+      const z = await unzipEntries(await f.arrayBuffer());
+      const xml = new TextDecoder().decode(z["word/document.xml"]);
+      const paras = xml.split(/<w:p[ >]/).map(p => [...p.matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map(m => m[1]).join("")).filter(Boolean);
+      names = parseNameLines(paras.join("\n"));
+    } else if (/\.xlsx$/i.test(f.name)) {
+      const z = await unzipEntries(await f.arrayBuffer());
+      const dec = new TextDecoder();
+      let shared = [];
+      if (z["xl/sharedStrings.xml"]) shared = [...dec.decode(z["xl/sharedStrings.xml"]).matchAll(/<si>(.*?)<\/si>/gs)].map(m => [...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(x => x[1]).join(""));
+      const sheetName = Object.keys(z).find(k => /xl\/worksheets\/sheet1\.xml/.test(k)) || Object.keys(z).find(k => /xl\/worksheets\/.*\.xml/.test(k));
+      const sx = dec.decode(z[sheetName]);
+      sx.split(/<row[ >]/).forEach(r => {
+        const cells = [...r.matchAll(/<c[^>]*?(?:\st="(\w+)")?[^>]*>(?:<v>([^<]*)<\/v>|<is><t[^>]*>([^<]*)<\/t><\/is>)?<\/c>/g)];
+        const vals = cells.map(c => c[1] === "s" ? (shared[+c[2]] || "") : (c[2] !== undefined ? c[2] : (c[3] || ""))).filter(x => x !== "");
+        if (vals.length) { const nm = vals.find(x => /[^\d]/.test(x) && x.length > 2); const ph = vals.find(x => /^[\d\s+\-]{7,}$/.test(x)) || ""; if (nm) names.push({ name: nm.trim(), guardian: ph }); }
+      });
+    }
+    if (!names.length) { toast("لم أجد أسماء في هذا الملف"); return; }
+    closeModal(); addNames(sec, names);
+  } catch (err) { toast("تعذّرت قراءة الملف — جرّب لصق الأسماء نصًا"); }
+});
+</script>
+
+<script>
+/* ================= GRADES (الدرجات) ================= */
+function pickSecSub(v, prefix) {
+  const secs = allSections();
+  if (!secs.length) return null;
+  if (!ui.secId || !secs.some(x => x.sec.id === ui.secId)) ui.secId = secs[0].sec.id;
+  const { cl, sec } = ctxOf(ui.secId);
+  if (!sec.subjects.length) return { cl, sec, sub: null };
+  if (!ui.subId || !sec.subjects.some(s => s.id === ui.subId)) ui.subId = sec.subjects[0].id;
+  return { cl, sec, sub: findSub(sec, ui.subId) };
+}
+function secSubPickerHtml() {
+  return '<div class="card"><div class="row"><select id="pkSec" class="grow">' + secOptions(null, ui.secId) + '</select><select id="pkSub" class="grow">' + (() => { const { sec } = ctxOf(ui.secId); return subOptions(sec, ui.subId); })() + '</select></div></div>';
+}
+function wireSecSubPicker(v, rerender) {
+  const ps = $("#pkSec"); if (!ps) return;
+  ps.addEventListener("change", e => { ui.secId = e.target.value; const { sec } = ctxOf(ui.secId); ui.subId = sec && sec.subjects.length ? sec.subjects[0].id : null; rerender(); });
+  const pu = $("#pkSub"); if (pu) pu.addEventListener("change", e => { ui.subId = e.target.value; rerender(); });
+}
+function setGrade(stuId, subId, fn) {
+  db.grades[stuId] = db.grades[stuId] || {};
+  db.grades[stuId][subId] = db.grades[stuId][subId] || { m: {} };
+  fn(db.grades[stuId][subId]); save();
+}
+function numIn(val, ph) { return '<input type="number" min="0" max="100" step="any" value="' + (val === null || val === undefined ? "" : val) + '" placeholder="' + (ph || "—") + '">'; }
+function vGrades(v) {
+  const secs = allSections();
+  if (!secs.length) { v.innerHTML = emptyMsg("أضف صفوفًا وشعبًا ومواد من تبويب «الصفوف» أولًا."); return; }
+  const ctx = pickSecSub(v);
+  let h = secSubPickerHtml();
+  if (!ctx || !ctx.sub) { v.innerHTML = h + emptyMsg("لا مواد في هذه الشعبة بعد — أضف مادة من تبويب «الصفوف»."); wireSecSubPicker(v, render); return; }
+  const { sec, sub } = ctx;
+  const students = sortedStudents(sec);
+  h += '<div class="card"><div class="row"><button class="btn sm ' + (ui.gview === "t1" ? "" : "ghost") + '" data-gv="t1">الفصل الأول</button><button class="btn sm ' + (ui.gview === "t2" ? "" : "ghost") + '" data-gv="t2">الفصل الثاني</button><button class="btn sm ' + (ui.gview === "fin" ? "" : "ghost") + '" data-gv="fin">السعي والنهائية</button>' +
+    (sub.comp.length ? '<span class="chip gold">مكوّنات الشهر: ' + sub.comp.map(c => esc(c.n) + ' (' + c.max + ')').join(' · ') + '</span>' : '<span class="chip">درجة الشهر رقم واحد</span>') + '</div>';
+  h += '<div class="tscroll" style="margin-top:10px"><table class="grid"><tr><th class="nm">الطالب</th>';
+  const MN = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
+  if (ui.gview === "t1" || ui.gview === "t2") {
+    const t = ui.gview === "t1" ? 1 : 2, n = t === 1 ? sub.m1 : sub.m2;
+    for (let i = 0; i < n; i++) h += '<th>الشهر ' + MN[i] + '</th>';
+    h += '<th>معدل الفصل</th>' + (t === 1 ? '<th>نصف السنة</th>' : '');
+  } else {
+    h += '<th>معدل ف١</th><th>نصف السنة</th><th>معدل ف٢</th><th>السعي السنوي</th><th>نهاية السنة</th><th>الدرجة النهائية</th><th>النتيجة</th>';
+  }
+  h += '</tr>';
+  students.forEach(st => {
+    h += '<tr><td class="nm">' + esc(st.name) + '</td>';
+    if (ui.gview === "t1" || ui.gview === "t2") {
+      const t = ui.gview === "t1" ? 1 : 2, n = t === 1 ? sub.m1 : sub.m2;
+      for (let i = 0; i < n; i++) {
+        const key = "t" + t + "_" + i, mv = monthMark(st.id, sub, key);
+        if (sub.comp.length) h += '<td><button class="btn sm ' + (mv === null ? "ghost" : "navy") + '" data-comp="' + st.id + '|' + key + '">' + (mv === null ? "إدخال" : mv) + '</button></td>';
+        else h += '<td data-cell="' + st.id + '|' + key + '">' + numIn(mv) + '</td>';
+      }
+      const ta = termAvg(st.id, sub, t);
+      h += '<td><b>' + (ta === null ? "—" : ta) + '</b></td>';
+      if (t === 1) h += '<td data-mid="' + st.id + '">' + numIn(midMark(st.id, sub)) + '</td>';
+    } else {
+      const a = termAvg(st.id, sub, 1), m = midMark(st.id, sub), b = termAvg(st.id, sub, 2), s = saee(st.id, sub), f = finalMark(st.id, sub), r = subjResult(st.id, sub);
+      h += '<td>' + (a === null ? "—" : a) + '</td><td data-mid="' + st.id + '">' + numIn(m) + '</td><td>' + (b === null ? "—" : b) + '</td><td><b>' + (s === null ? "—" : s) + '</b></td><td data-fin="' + st.id + '">' + numIn(finMark(st.id, sub)) + '</td>';
+      h += '<td>' + (f ? '<b>' + f.v + '</b>' + (f.qarar ? ' <span class="chip gold">قرار +' + (50 - f.base) + '</span>' : '') : '—') + '</td>';
+      h += '<td>' + (r ? '<span class="' + (r === "ناجح" ? "pass" : "fail") + '">' + r + '</span>' : '—') + '</td>';
+    }
+    h += '</tr>';
+  });
+  h += '</table></div><p class="muted" style="margin-top:7px">تُحفظ كل درجة فور إدخالها. السعي = (معدل الفصل الأول + نصف السنة + معدل الفصل الثاني) ÷ ٣، والنهائية = (السعي + نهاية السنة) ÷ ٢ مع درجة القرار.</p></div>';
+  v.innerHTML = h;
+  wireSecSubPicker(v, render);
+  v.querySelectorAll("[data-gv]").forEach(b => b.addEventListener("click", () => { ui.gview = b.dataset.gv; render(); }));
+  v.querySelectorAll("[data-cell]").forEach(td => {
+    const inp = td.querySelector("input"); const [stuId, key] = td.dataset.cell.split("|");
+    inp.addEventListener("change", () => {
+      const val = inp.value === "" ? null : Math.max(0, Math.min(100, +inp.value));
+      setGrade(stuId, sub.id, rec => { rec.m[key] = { s: val }; });
+      render();
+    });
+  });
+  const wireMF = (attr, field) => v.querySelectorAll("[" + attr + "]").forEach(td => {
+    const inp = td.querySelector("input"); const stuId = td.getAttribute(attr);
+    inp.addEventListener("change", () => {
+      const val = inp.value === "" ? null : Math.max(0, Math.min(100, +inp.value));
+      setGrade(stuId, sub.id, rec => { rec[field] = val; });
+      render();
+    });
+  });
+  wireMF("data-mid", "mid"); wireMF("data-fin", "fin");
+  v.querySelectorAll("[data-comp]").forEach(b => b.addEventListener("click", () => {
+    const [stuId, key] = b.dataset.comp.split("|");
+    const rec = grec(stuId, sub.id); const e = rec && rec.m[key] ? rec.m[key] : {};
+    openModal('<h2>' + esc(sub.name) + ' — ' + esc(stuName(sec, stuId)) + '</h2>' +
+      sub.comp.map((c, i) => '<label class="fl">' + esc(c.n) + ' (من ' + c.max + ')</label><input type="number" min="0" max="' + c.max + '" id="cc' + i + '" value="' + (e.c && e.c[i] !== null && e.c[i] !== undefined ? e.c[i] : "") + '">').join("") +
+      '<div class="row" style="margin-top:13px"><button class="btn grow" id="ccOk">حفظ</button><button class="btn ghost" id="ccCancel">إلغاء</button></div>');
+    $("#ccCancel").addEventListener("click", closeModal);
+    $("#ccOk").addEventListener("click", () => {
+      const arr = sub.comp.map((c, i) => { const val = $("#cc" + i).value; return val === "" ? null : Math.max(0, Math.min(+c.max, +val)); });
+      setGrade(stuId, sub.id, r => { r.m[key] = { c: arr }; });
+      closeModal(); render();
+    });
+  }));
+}
+
+/* ================= ATTENDANCE (الحضور) ================= */
+function vAtt(v) {
+  const secs = allSections();
+  if (!secs.length) { v.innerHTML = emptyMsg("أضف صفوفًا وشعبًا ومواد من تبويب «الصفوف» أولًا."); return; }
+  if (!ui.attSec || !secs.some(x => x.sec.id === ui.attSec)) ui.attSec = secs[0].sec.id;
+  const { sec } = ctxOf(ui.attSec);
+  if (!ui.attSub || !sec.subjects.some(s => s.id === ui.attSub)) ui.attSub = sec.subjects.length ? sec.subjects[0].id : null;
+  const sub = ui.attSub ? findSub(sec, ui.attSub) : null;
+  let h = '<div class="card"><h2>✅ تسجيل الحضور</h2><div class="row">' +
+    '<input type="date" id="attDate" style="flex:0 1 170px" value="' + ui.attDate + '">' +
+    '<select id="attSec" class="grow">' + secOptions(null, ui.attSec) + '</select>' +
+    '<select id="attSub" class="grow">' + subOptions(sec, ui.attSub) + '</select></div>';
+  if (sub) {
+    const key = ui.attSec + "|" + ui.attSub;
+    const rec = (db.att[ui.attDate] || {})[key] || {};
+    const counts = [0, 0, 0, 0];
+    sec.students.forEach(st => { counts[rec[st.id] || 0]++; });
+    h += '<div class="row" style="margin-top:9px"><span class="chip green">حاضر ' + counts[0] + '</span><span class="chip red">غائب ' + counts[1] + '</span><span class="chip gold">متأخر ' + counts[2] + '</span><span class="chip blue">مجاز ' + counts[3] + '</span><button class="btn sm ghost" id="attAll">الكل حاضر</button></div></div>';
+    h += '<div class="card">';
+    sortedStudents(sec).forEach(st => {
+      const cur = rec[st.id] || 0;
+      h += '<div class="attrow"><span class="nm">' + esc(st.name) + '</span>' + ATTS.map((a, i) => '<button class="stbtn ' + (cur === i ? "on" + i : "") + '" data-att="' + st.id + '|' + i + '">' + a + '</button>').join("") + '</div>';
+    });
+    h += '</div>';
+    h += '<div class="card"><h2>📅 الحضور الشهري — الأكثر غيابًا</h2>';
+    const rows = sortedStudents(sec).map(st => ({ st, s: attStats(st.id, sec.id) })).filter(r => r.s.total > 0).sort((a, b) => b.s.a - a.s.a);
+    if (!rows.length) h += '<p class="muted">لم يُسجَّل حضور بعد لهذه الشعبة.</p>';
+    else h += '<div class="tscroll"><table class="grid"><tr><th class="nm">الطالب</th><th>حاضر</th><th>غائب</th><th>متأخر</th><th>مجاز</th><th>نسبة الحضور</th></tr>' +
+      rows.map(r => '<tr><td class="nm">' + esc(r.st.name) + '</td><td>' + r.s.p + '</td><td>' + r.s.a + '</td><td>' + r.s.l + '</td><td>' + r.s.v + '</td><td>' + (r.s.pct === null ? "—" : r.s.pct + "٪") + '</td></tr>').join("") + '</table></div>';
+    h += '</div>';
+  } else h += '</div>' + emptyMsg("لا مواد في هذه الشعبة بعد.");
+  v.innerHTML = h;
+  $("#attDate").addEventListener("change", e => { ui.attDate = e.target.value || todayISO(); render(); });
+  $("#attSec").addEventListener("change", e => { ui.attSec = e.target.value; const c2 = ctxOf(ui.attSec); ui.attSub = c2.sec.subjects.length ? c2.sec.subjects[0].id : null; render(); });
+  const as = $("#attSub"); if (as) as.addEventListener("change", e => { ui.attSub = e.target.value; render(); });
+  const all = $("#attAll");
+  if (all) all.addEventListener("click", () => {
+    const key = ui.attSec + "|" + ui.attSub;
+    db.att[ui.attDate] = db.att[ui.attDate] || {}; db.att[ui.attDate][key] = {}; save(); render(); toast("سُجّل الكل حاضرًا");
+  });
+  v.querySelectorAll("[data-att]").forEach(b => b.addEventListener("click", () => {
+    const [stuId, st] = b.dataset.att.split("|");
+    const key = ui.attSec + "|" + ui.attSub;
+    db.att[ui.attDate] = db.att[ui.attDate] || {};
+    db.att[ui.attDate][key] = db.att[ui.attDate][key] || {};
+    if (+st === 0) delete db.att[ui.attDate][key][stuId]; else db.att[ui.attDate][key][stuId] = +st;
+    save(); render();
+  }));
+}
+
+/* ================= TIMETABLE (الجدول) ================= */
+function vTt(v) {
+  const secs = allSections();
+  let h = '<div class="card"><h2>🗓️ الجدول الأسبوعي — حصصي</h2>';
+  if (!secs.length) h += '<p class="muted">أضف صفوفًا وشعبًا ومواد أولًا، ثم اضغط أي خلية لإسناد حصة.</p></div>';
+  else {
+    const P = Math.max(1, db.settings.periods || 6);
+    h += '<p class="muted">اضغط أي خلية لتعيين حصة (شعبة + مادة) أو إفراغها.</p><div class="tscroll"><table class="tt"><tr><th>الحصة</th>' + DAYS.map(d => '<th>' + d + '</th>').join("") + '</tr>';
+    for (let p = 1; p <= P; p++) {
+      h += '<tr><th>' + p + '</th>';
+      for (let d = 0; d < 5; d++) {
+        const l = db.lessons.find(x => x.day === d && x.period === p);
+        let inner = '<span class="sc">فارغة — اضغط</span>';
+        if (l) { const { cl, sec } = ctxOf(l.secId); const sub = sec ? findSub(sec, l.subId) : null; if (sec && sub) inner = '<span class="sb">' + esc(sub.name) + '</span><span class="sc">' + esc(cl.name) + ' — ' + esc(sec.name) + '</span>'; }
+        h += '<td class="cell" data-tt="' + d + '|' + p + '">' + inner + '</td>';
+      }
+      h += '</tr>';
+    }
+    h += '</table></div></div>';
+  }
+  v.innerHTML = h;
+  v.querySelectorAll("[data-tt]").forEach(td => td.addEventListener("click", () => {
+    const [d, p] = td.dataset.tt.split("|").map(Number);
+    const cur = db.lessons.find(x => x.day === d && x.period === p);
+    openModal('<h2>' + DAYS[d] + ' — الحصة ' + p + '</h2>' +
+      '<label class="fl">الشعبة</label><select id="ttSec">' + secOptions(null, cur ? cur.secId : ui.secId) + '</select>' +
+      '<label class="fl">المادة</label><select id="ttSub"></select>' +
+      '<div class="row" style="margin-top:13px"><button class="btn grow" id="ttOk">حفظ الحصة</button>' + (cur ? '<button class="btn red" id="ttClear">إفراغ</button>' : '') + '<button class="btn ghost" id="ttCancel">إلغاء</button></div>');
+    const fillSub = () => { const { sec } = ctxOf($("#ttSec").value); $("#ttSub").innerHTML = subOptions(sec, cur ? cur.subId : null); };
+    fillSub();
+    $("#ttSec").addEventListener("change", fillSub);
+    $("#ttCancel").addEventListener("click", closeModal);
+    $("#ttOk").addEventListener("click", () => {
+      const secId = $("#ttSec").value, subId = $("#ttSub").value;
+      if (!subId) { toast("اختر مادة"); return; }
+      db.lessons = db.lessons.filter(x => !(x.day === d && x.period === p));
+      db.lessons.push({ id: uid(), day: d, period: p, secId, subId });
+      save(); closeModal(); render();
+    });
+    const clr = $("#ttClear");
+    if (clr) clr.addEventListener("click", () => { db.lessons = db.lessons.filter(x => x.id !== cur.id); save(); closeModal(); render(); });
+  }));
+}
+</script>
+
+<script>
+/* ================= REPORTS (التقارير) ================= */
+const MN2 = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
+function repModel() {
+  const { cl, sec } = ctxOf(ui.repSec);
+  const y = Y();
+  const base = { school: db.settings.school, dir: db.settings.directorate, year: y ? y.name : "", clname: cl ? cl.name : "", secname: sec ? sec.name : "" };
+  if (ui.repType === "subject") {
+    const sub = findSub(sec, ui.repSub); if (!sub) return null;
+    const heads = ["الطالب"];
+    for (let i = 0; i < sub.m1; i++) heads.push("شهر " + MN2[i] + " ف١");
+    heads.push("معدل ف١");
+    for (let i = 0; i < sub.m2; i++) heads.push("شهر " + MN2[i] + " ف٢");
+    heads.push("معدل ف٢", "نصف السنة", "السعي", "نهاية السنة", "النهائية", "النتيجة");
+    const rows = sortedStudents(sec).map(st => {
+      const r = [st.name];
+      for (let i = 0; i < sub.m1; i++) { const x = monthMark(st.id, sub, "t1_" + i); r.push(x === null ? "—" : x); }
+      r.push(termAvg(st.id, sub, 1) ?? "—");
+      for (let i = 0; i < sub.m2; i++) { const x = monthMark(st.id, sub, "t2_" + i); r.push(x === null ? "—" : x); }
+      const f = finalMark(st.id, sub);
+      r.push(termAvg(st.id, sub, 2) ?? "—", midMark(st.id, sub) ?? "—", saee(st.id, sub) ?? "—", finMark(st.id, sub) ?? "—", f ? f.v + (f.qarar ? " (قرار)" : "") : "—", subjResult(st.id, sub) || "—");
+      return r;
+    });
+    return { ...base, title: "كشف درجات مادة " + sub.name, heads, rows };
+  }
+  if (ui.repType === "full") {
+    const heads = ["الطالب", ...sec.subjects.map(s => s.name), "المعدل العام", "النتيجة", "الترتيب"];
+    const rk = ranking(sec);
+    const rows = sortedStudents(sec).map(st => {
+      const g = general(st.id, sec);
+      const r = [st.name, ...sec.subjects.map(s => { const f = finalMark(st.id, s); return f ? f.v : "—"; })];
+      r.push(g ? g.avg : "—", g ? g.result : "غير مكتمل", g ? (rk[st.id] || "—") : "—");
+      return r;
+    });
+    return { ...base, title: "الكشف الشامل للدرجات النهائية", heads, rows };
+  }
+  if (ui.repType === "top") {
+    const rk = ranking(sec);
+    const top = sortedStudents(sec).filter(st => general(st.id, sec)).sort((a, b) => general(b.id, sec).avg - general(a.id, sec).avg).slice(0, 5);
+    const rows = top.map((st, i) => [i + 1, st.name, general(st.id, sec).avg, general(st.id, sec).result]);
+    sec.subjects.forEach(s => {
+      let done = 0, pass = 0;
+      sec.students.forEach(st => { const f = finalMark(st.id, s); if (f) { done++; if (f.v >= 50) pass++; } });
+      rows.push(["", "نسبة نجاح " + s.name, done ? Math.round(pass / done * 100) + "٪ (" + pass + "/" + done + ")" : "—", ""]);
+    });
+    return { ...base, title: "الأوائل ونسب النجاح", heads: ["#", "الطالب / المادة", "المعدل / النسبة", "النتيجة"], rows };
+  }
+  return null;
+}
+function vReports(v) {
+  const secs = allSections();
+  if (!secs.length) { v.innerHTML = emptyMsg("أضف صفوفًا وشعبًا أولًا."); return; }
+  if (!ui.repSec || !secs.some(x => x.sec.id === ui.repSec)) ui.repSec = secs[0].sec.id;
+  const { sec } = ctxOf(ui.repSec);
+  if (!ui.repSub || !sec.subjects.some(s => s.id === ui.repSub)) ui.repSub = sec.subjects.length ? sec.subjects[0].id : null;
+  if (!ui.repStu || !sec.students.some(s => s.id === ui.repStu)) ui.repStu = sec.students.length ? sec.students[0].id : null;
+  let h = '<div class="card"><h2>🖨️ التقارير والطباعة</h2><div class="row">' +
+    '<select id="rpSec" class="grow">' + secOptions(null, ui.repSec) + '</select>' +
+    '<select id="rpType" class="grow"><option value="subject"' + (ui.repType === "subject" ? " selected" : "") + '>كشف درجات مادة</option><option value="full"' + (ui.repType === "full" ? " selected" : "") + '>الكشف الشامل</option><option value="student"' + (ui.repType === "student" ? " selected" : "") + '>تقرير طالب (ولي الأمر)</option><option value="top"' + (ui.repType === "top" ? " selected" : "") + '>الأوائل ونسب النجاح</option></select></div>';
+  if (ui.repType === "subject") h += '<div class="row" style="margin-top:8px"><select id="rpSub" class="grow">' + subOptions(sec, ui.repSub) + '</select></div>';
+  if (ui.repType === "student") h += '<div class="row" style="margin-top:8px"><select id="rpStu" class="grow">' + sortedStudents(sec).map(s => '<option value="' + s.id + '"' + (s.id === ui.repStu ? " selected" : "") + '>' + esc(s.name) + '</option>').join("") + '</select></div>';
+  h += '<div class="row" style="margin-top:10px"><button class="btn" id="rpPrint">🖨️ طباعة / PDF</button><button class="btn navy" id="rpWord">📄 حفظ Word</button>';
+  if (ui.repType === "student") h += '<button class="btn" id="rpWa" style="background:linear-gradient(180deg,#4be07f,#1da851);box-shadow:0 2px 0 #0e6e33;color:#fff">📲 إرسال النتيجة واتساب</button>';
+  h += '</div></div>';
+  if (ui.repType === "student") {
+    const st = sec.students.find(s => s.id === ui.repStu);
+    if (st) {
+      const g = general(st.id, sec), at = attStats(st.id, sec.id);
+      h += '<div class="card"><h2>' + esc(st.name) + '</h2><div class="tscroll"><table class="grid"><tr><th class="nm">المادة</th><th>السعي</th><th>نهاية السنة</th><th>النهائية</th><th>النتيجة</th></tr>' +
+        sec.subjects.map(s => { const f = finalMark(st.id, s); return '<tr><td class="nm">' + esc(s.name) + '</td><td>' + (saee(st.id, s) ?? "—") + '</td><td>' + (finMark(st.id, s) ?? "—") + '</td><td>' + (f ? f.v : "—") + '</td><td>' + (subjResult(st.id, s) || "—") + '</td></tr>'; }).join("") +
+        '</table></div><p style="margin-top:8px">المعدل العام: <b>' + (g ? g.avg : "—") + '</b> · النتيجة: <b>' + (g ? g.result : "غير مكتمل") + '</b> · الحضور: ' + at.p + ' حاضر، ' + at.a + ' غائب، ' + at.l + ' متأخر، ' + at.v + ' مجاز' + (at.pct !== null ? ' (نسبة الحضور ' + at.pct + '٪)' : '') + '</p></div>';
+    }
+  } else {
+    const m = repModel();
+    if (m) h += '<div class="card"><h2>' + esc(m.title) + '</h2><div class="tscroll"><table class="grid"><tr>' + m.heads.map((x, i) => '<th class="' + (i === 0 ? "nm" : "") + '">' + esc(x) + '</th>').join("") + '</tr>' +
+      m.rows.map(r => '<tr>' + r.map((c, i) => '<td class="' + (i === 0 ? "nm" : "") + '">' + esc(c) + '</td>').join("") + '</tr>').join("") + '</table></div></div>';
+  }
+  v.innerHTML = h;
+  $("#rpSec").addEventListener("change", e => { ui.repSec = e.target.value; ui.repSub = null; ui.repStu = null; render(); });
+  $("#rpType").addEventListener("change", e => { ui.repType = e.target.value; render(); });
+  const rs = $("#rpSub"); if (rs) rs.addEventListener("change", e => { ui.repSub = e.target.value; render(); });
+  const rt = $("#rpStu"); if (rt) rt.addEventListener("change", e => { ui.repStu = e.target.value; render(); });
+  $("#rpPrint").addEventListener("click", () => { buildPrint(); doPrint(); });
+  $("#rpWord").addEventListener("click", () => exportWord());
+  const wa = $("#rpWa"); if (wa) wa.addEventListener("click", () => sendWhatsApp(sec));
+}
+function printHead(m) {
+  return '<div class="ph"><span>' + esc(m.dir || "") + (m.dir ? '<br>' : '') + esc(m.school || "") + '</span><span>العام الدراسي: ' + esc(m.year) + '</span></div>' +
+    '<h1>' + esc(m.title) + '</h1><h2>' + esc(m.clname) + ' — شعبة ' + esc(m.secname) + '</h2>';
+}
+function buildPrint() {
+  const { sec } = ctxOf(ui.repSec);
+  let html = "";
+  if (ui.repType === "student") {
+    const st = sec.students.find(s => s.id === ui.repStu);
+    const y = Y(); const { cl } = ctxOf(ui.repSec);
+    const m = { dir: db.settings.directorate, school: db.settings.school, year: y ? y.name : "", clname: cl.name, secname: sec.name, title: "نتيجة الطالب" };
+    const g = general(st.id, sec), at = attStats(st.id, sec.id);
+    html = printHead(m) + '<p style="font-size:13pt;margin-bottom:8px">اسم الطالب: <b>' + esc(st.name) + '</b></p>' +
+      '<table><tr><th class="nm">المادة</th><th>السعي السنوي</th><th>نهاية السنة</th><th>الدرجة النهائية</th><th>النتيجة</th></tr>' +
+      sec.subjects.map(s => { const f = finalMark(st.id, s); return '<tr><td class="nm">' + esc(s.name) + '</td><td>' + (saee(st.id, s) ?? "—") + '</td><td>' + (finMark(st.id, s) ?? "—") + '</td><td>' + (f ? f.v : "—") + '</td><td>' + (subjResult(st.id, s) || "—") + '</td></tr>'; }).join("") + '</table>' +
+      '<p style="margin-top:9px;font-size:12.5pt">المعدل العام: <b>' + (g ? g.avg : "—") + '</b> · النتيجة النهائية: <b>' + (g ? g.result : "غير مكتمل") + '</b> · الحضور: ' + at.p + ' حاضر، ' + at.a + ' غائب، ' + at.l + ' متأخر، ' + at.v + ' مجاز</p>';
+  } else {
+    const m = repModel(); if (!m) return;
+    html = printHead(m) + '<table><tr>' + m.heads.map((x, i) => '<th class="' + (i === 0 ? "nm" : "") + '">' + esc(x) + '</th>').join("") + '</tr>' +
+      m.rows.map(r => '<tr>' + r.map((c, i) => '<td class="' + (i === 0 ? "nm" : "") + '">' + esc(c) + '</td>').join("") + '</tr>').join("") + '</table>';
+  }
+  html += '<div class="sig"><span>' + esc(db.settings.title + " " + db.settings.teacher) + '</span><span>مدير المدرسة</span></div>';
+  $("#printArea").innerHTML = html;
+}
+function doPrint() {
+  document.body.classList.add("printing");
+  const done = () => setTimeout(() => document.body.classList.remove("printing"), 700);
+  if (A && A.printPage) { try { A.printPage(); } catch (e) {} setTimeout(done, 1600); }
+  else { window.addEventListener("afterprint", done, { once: true }); setTimeout(() => window.print(), 60); setTimeout(done, 4000); }
+}
+function sendWhatsApp(sec) {
+  const st = sec.students.find(s => s.id === ui.repStu);
+  if (!st) return;
+  if (!st.guardian) { toast("لا يوجد هاتف ولي أمر لهذا الطالب — أضفه من تبويب الصفوف"); return; }
+  const g = general(st.id, sec);
+  const lines = ["نتيجة الطالب: " + st.name, db.settings.school, "الصف: " + (ctxOf(sec.id).cl || {}).name + " — شعبة " + sec.name, "———"];
+  sec.subjects.forEach(s => { const f = finalMark(st.id, s); lines.push(s.name + ": " + (f ? f.v + " (" + (subjResult(st.id, s)) + ")" : "غير مكتملة")); });
+  lines.push("———", "المعدل العام: " + (g ? g.avg : "—"), "النتيجة: " + (g ? g.result : "غير مكتمل"), db.settings.title + " " + db.settings.teacher);
+  let num = st.guardian.replace(/[^\d]/g, "");
+  if (num.startsWith("0")) num = "964" + num.slice(1);
+  const url = "https://wa.me/" + num + "?text=" + encodeURIComponent(lines.join("\n"));
+  if (A && A.openExternal) A.openExternal(url); else window.open(url, "_blank");
+}
+
+/* ---------- file saving + Word export ---------- */
+function b64encode(bytes) { let bin = ""; const CH = 0x8000; for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH)); return btoa(bin); }
+async function saveBytes(name, mime, bytes) {
+  if (A && A.saveFileBase64) { A.saveFileBase64(name, mime, b64encode(bytes)); return; }
+  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const CRC_TABLE = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder(); const parts = [], central = []; let offset = 0;
+  for (const f of files) {
+    const nameB = enc.encode(f.name), data = typeof f.data === "string" ? enc.encode(f.data) : f.data, crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nameB.length, true);
+    parts.push(new Uint8Array(lh.buffer), nameB, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nameB.length, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), nameB);
+    offset += 30 + nameB.length + data.length;
+  }
+  let cenSize = 0; central.forEach(p => { cenSize += p.length; });
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cenSize, true); end.setUint32(16, offset, true);
+  const all = [...parts, ...central, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0)); let o = 0;
+  all.forEach(p => { out.set(p, o); o += p.length; });
+  return out;
+}
+function xesc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function exportWord() {
+  let m;
+  if (ui.repType === "student") {
+    const { sec } = ctxOf(ui.repSec); const st = sec.students.find(s => s.id === ui.repStu);
+    const y = Y(); const { cl } = ctxOf(ui.repSec);
+    m = { title: "نتيجة الطالب: " + st.name, year: y ? y.name : "", clname: cl.name, secname: sec.name, school: db.settings.school, dir: db.settings.directorate,
+      heads: ["المادة", "السعي", "نهاية السنة", "النهائية", "النتيجة"],
+      rows: sec.subjects.map(s => { const f = finalMark(st.id, s); return [s.name, saee(st.id, s) ?? "—", finMark(st.id, s) ?? "—", f ? f.v : "—", subjResult(st.id, s) || "—"]; }) };
+  } else { m = repModel(); if (!m) { toast("لا يوجد ما يُصدَّر"); return; } }
+  const FONT = "Sakkal Majalla";
+  const run = (t, b, sz) => '<w:r><w:rPr><w:rFonts w:ascii="' + FONT + '" w:hAnsi="' + FONT + '" w:cs="' + FONT + '"/><w:sz w:val="' + (sz || 24) + '"/><w:szCs w:val="' + (sz || 24) + '"/>' + (b ? "<w:b/>" : "") + '<w:rtl w:val="1"/></w:rPr><w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>';
+  const par = (inner, c) => '<w:p><w:pPr><w:bidi w:val="1"/>' + (c ? '<w:jc w:val="center"/>' : "") + '<w:spacing w:after="0"/></w:pPr>' + inner + '</w:p>';
+  const cell = (t, b) => '<w:tc><w:tcPr><w:vAlign w:val="center"/></w:tcPr>' + par(run(String(t), b), true) + '</w:tc>';
+  const tr = (cells, b) => '<w:tr>' + cells.map(c => cell(c, b)).join("") + '</w:tr>';
+  const tbl = '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:bidiVisual/><w:tblBorders>' + ["top", "left", "bottom", "right", "insideH", "insideV"].map(e => '<w:' + e + ' w:val="single" w:sz="8" w:space="0" w:color="000000"/>').join("") + '</w:tblBorders></w:tblPr><w:tblGrid>' + m.heads.map(() => '<w:gridCol w:w="1400"/>').join("") + '</w:tblGrid>' +
+    tr(m.heads, true) + m.rows.map(r => tr(r, false)).join("") + '</w:tbl>';
+  const body = par(run((m.dir || "") + (m.dir ? "  ·  " : "") + (m.school || ""), true), false) +
+    par(run(m.title, true, 32), true) + par(run(m.clname + " — شعبة " + m.secname + " · العام الدراسي " + m.year, true, 26), true) + tbl +
+    par(run(db.settings.title + " " + db.settings.teacher + "          مدير المدرسة", true), false);
+  const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="400" w:right="400" w:bottom="400" w:left="400"/></w:sectPr></w:body></w:document>';
+  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + FONT + '" w:hAnsi="' + FONT + '" w:cs="' + FONT + '"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:rtl w:val="1"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  const bytes = zipStore([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rels }, { name: "word/document.xml", data: doc }, { name: "word/styles.xml", data: styles }]);
+  saveBytes("درجاتي-" + m.title.replace(/[\\/:*?"<>|]/g, "") + ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", bytes);
+  toast("تم تجهيز ملف Word");
+}
+
+/* ================= SETTINGS (الإعدادات) ================= */
+function vSettings(v) {
+  const s = db.settings;
+  let h = '<div class="card"><h2>⚙️ الإعدادات</h2>' +
+    '<label class="fl">اسم المدرسة</label><input type="text" id="sSchool" value="' + esc(s.school) + '" placeholder="مثلاً: ثانوية الراية المسائية للبنين">' +
+    '<label class="fl">المديرية</label><input type="text" id="sDir" value="' + esc(s.directorate) + '" placeholder="مثلاً: المديرية العامة لتربية الأنبار">' +
+    '<label class="fl">اسم المدرس</label><input type="text" id="sTeacher" value="' + esc(s.teacher) + '">' +
+    '<label class="fl">الصفة (تُكتب قبل الاسم في التقارير)</label><input type="text" id="sTitle" value="' + esc(s.title) + '" placeholder="مدرس المادة / معلم المادة">' +
+    '<div class="row"><div class="grow"><label class="fl">يكون الطالب «مكمل» إذا رسب في مواد لا تزيد على</label><input type="number" id="sIkmal" min="0" max="5" value="' + s.ikmalLimit + '"></div>' +
+    '<div class="grow"><label class="fl">عدد الحصص في اليوم (للجدول)</label><input type="number" id="sPeriods" min="1" max="10" value="' + s.periods + '"></div></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn grow" id="sSave">💾 حفظ الإعدادات</button></div></div>';
+  h += '<div class="card"><h2>💾 النسخ الاحتياطي</h2><p class="muted">بياناتك محفوظة على هذا الجهاز فقط. صدّر نسخة JSON واحتفظ بها، ويمكنك استيرادها في أي وقت.</p>' +
+    '<div class="row" style="margin-top:9px"><button class="btn navy" id="bkExp">⬇️ تصدير نسخة احتياطية</button><button class="btn ghost" id="bkImp">⬆️ استيراد نسخة</button>' +
+    '<button class="btn ghost" id="bkSample">📋 تحميل بيانات تجريبية</button><button class="btn red" id="bkReset">🗑️ مسح كل البيانات</button></div></div>';
+  h += '<div class="card" style="text-align:center"><div class="gold3d" style="font-size:16px">✦ درجاتي — برمجة وتصميم: صدام كامل كودي · 07830819695 ✦</div>' +
+    '<div class="silver3d" style="margin-top:5px">نسألكم الدعاء لي ولوالديّ</div>' +
+    '<p class="muted" style="margin-top:6px">الإصدار 1.0 — نسختك المجانية الكاملة دون حساب أو اشتراك، تعمل دون إنترنت وبياناتها على جهازك.</p></div>';
+  v.innerHTML = h;
+  $("#sSave").addEventListener("click", () => {
+    s.school = $("#sSchool").value.trim(); s.directorate = $("#sDir").value.trim();
+    s.teacher = $("#sTeacher").value.trim(); s.title = $("#sTitle").value.trim() || "مدرس المادة";
+    s.ikmalLimit = Math.max(0, Math.min(5, +$("#sIkmal").value || 0));
+    s.periods = Math.max(1, Math.min(10, +$("#sPeriods").value || 6));
+    save(); render(); toast("تم حفظ الإعدادات");
+  });
+  $("#bkExp").addEventListener("click", () => saveBytes("darajati-backup-" + todayISO() + ".json", "application/json", new TextEncoder().encode(JSON.stringify(db))));
+  $("#bkImp").addEventListener("click", () => $("#fileBackup").click());
+  $("#bkSample").addEventListener("click", ev => twoTap(ev.target, loadSample));
+  $("#bkReset").addEventListener("click", ev => twoTap(ev.target, () => { const keep = db.settings; db = blankDb(); db.settings = keep; save(); ui.classId = null; ui.secId = null; render(); toast("تم مسح البيانات"); }));
+}
+function loadSample() {
+  const y = { id: uid(), name: "٢٠٢٦/٢٠٢٧", classes: [] };
+  const cl = { id: uid(), name: "الأول المتوسط", sections: [] };
+  const sec = { id: uid(), name: "أ", subjects: [], students: [] };
+  const math = { id: uid(), name: "الرياضيات", comp: [{ n: "يومي", max: 20 }, { n: "شفوي", max: 30 }, { n: "تحريري", max: 50 }], m1: 2, m2: 2 };
+  const arab = { id: uid(), name: "اللغة العربية", comp: [], m1: 2, m2: 2 };
+  sec.subjects.push(math, arab);
+  [["احمد محمد كامل", "07801112223"], ["علي حسن جاسم", "07802223334"], ["عمر خالد سعيد", "07803334445"], ["يوسف سامي ناصر", "07804445556"], ["زيد طارق حميد", "07805556667"], ["كرار حسين مهدي", "07806667778"]].forEach(([n, g]) => sec.students.push({ id: uid(), name: n, guardian: g }));
+  cl.sections.push(sec); y.classes.push(cl); db.years.push(y); db.curYear = y.id;
+  const st0 = sec.students[0];
+  db.grades[st0.id] = { [math.id]: { m: { t1_0: { c: [18, 27, 45] }, t1_1: { c: [20, 28, 47] }, t2_0: { c: [17, 26, 44] }, t2_1: { c: [19, 29, 46] } }, mid: 88, fin: 92 },
+                        [arab.id]: { m: { t1_0: { s: 75 }, t1_1: { s: 80 }, t2_0: { s: 70 }, t2_1: { s: 85 } }, mid: 78, fin: 82 } };
+  db.lessons.push({ id: uid(), day: 0, period: 1, secId: sec.id, subId: math.id }, { id: uid(), day: 0, period: 2, secId: sec.id, subId: arab.id }, { id: uid(), day: 2, period: 1, secId: sec.id, subId: math.id });
+  db.settings.school = db.settings.school || "ثانوية الراية المسائية للبنين";
+  db.settings.directorate = db.settings.directorate || "المديرية العامة لتربية الأنبار";
+  save(); ui.classId = cl.id; ui.secId = sec.id; go("home"); toast("تم تحميل البيانات التجريبية");
+}
+$("#fileBackup").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (!obj || !Array.isArray(obj.years)) throw new Error("bad");
+    db = Object.assign(blankDb(), obj);
+    db.curYear = db.curYear || (db.years[0] && db.years[0].id) || null;
+    save(); ui.classId = null; ui.secId = null; go("home"); toast("تم استيراد النسخة الاحتياطية");
+  } catch (err) { toast("ملف غير صالح"); }
+});
+
+/* ---------- test hooks + init ---------- */
+window.__DJ = { monthMark, termAvg, saee, finalMark, general, ranking, attStats, get db() { return db; }, set db(x) { db = x; }, rhu };
+load();
+render();
+</script>
+</body>
+</html>

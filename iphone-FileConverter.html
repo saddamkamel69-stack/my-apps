@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل الملفات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#eef3f7;color:#1c2b36}
+header{background:linear-gradient(135deg,#0b5563,#174a7c);color:#fff;padding:20px 16px 16px;text-align:center;border-bottom:4px solid #d4a017;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+header h1{margin:0;font-size:26px;letter-spacing:.3px}
+header h1 .gold{color:#ffd94d}
+header p{margin:6px 0 10px;opacity:.92;font-size:13.5px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;font-size:12.5px}
+.wrap{max-width:920px;margin:0 auto;padding:14px 12px 30px}
+.card{background:#fff;border-radius:16px;box-shadow:0 3px 12px rgba(20,50,80,.10);padding:16px;margin-bottom:16px;border:1px solid #dde6ee}
+.card h2{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:9px}
+.card h2 .ic{width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.card .sub{color:#5a6d7d;font-size:12.5px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 14px}
+label{display:block;font-size:12.5px;font-weight:700;color:#33566e;margin-bottom:4px}
+select,input[type=number]{width:100%;padding:9px;border:1.5px solid #c3d3e0;border-radius:10px;font-size:14px;background:#fbfdff}
+input[type=color]{width:100%;height:40px;border:1.5px solid #c3d3e0;border-radius:10px;background:#fbfdff;padding:3px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#33566e;padding-top:20px}
+.chk input{width:18px;height:18px;accent-color:#0e7a5f}
+.drop{display:block;border:2px dashed #9db8cc;border-radius:14px;padding:18px 12px;text-align:center;background:#f5fafc;cursor:pointer;transition:.15s}
+.drop:hover{border-color:#0e7a5f;background:#eefaf5}
+.drop .big{font-size:24px}
+.drop .t{font-weight:800;color:#174a7c;margin-top:4px}
+.drop .s{font-size:12px;color:#67808f}
+.drop input{display:none}
+.status{font-size:13px;color:#0e7a5f;font-weight:700;min-height:19px;margin:8px 2px}
+textarea{width:100%;border:1.5px solid #c3d3e0;border-radius:12px;padding:10px;font-size:14px;line-height:1.9;background:#fffef8;resize:vertical}
+.btn{display:inline-block;border:none;cursor:pointer;color:#fff;font-size:15px;font-weight:800;padding:12px 22px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.22),0 6px 14px rgba(0,0,0,.18);transition:.12s;width:100%;margin-top:10px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.teal{background:linear-gradient(180deg,#12a37c,#0a6e50)}
+.btn.blue{background:linear-gradient(180deg,#2f7fd0,#174a7c)}
+.btn.green{background:linear-gradient(180deg,#43a047,#2e7d32)}
+.btn.gold{background:linear-gradient(180deg,#e0aa1e,#a87c0d)}
+.pv{overflow:auto;border:1.5px solid #d5e1ec;border-radius:12px;margin-top:10px;max-height:300px}
+.pv table{border-collapse:collapse;width:100%;font-size:12.5px}
+.pv td,.pv th{text-align:center}
+.selbox{border:1.5px dashed #43a047;border-radius:10px;padding:10px;margin:10px 0;background:#f4faf4}
+.selbox .t{font-weight:700;color:#2e7d32;margin-bottom:6px}
+.selchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.selchip{border:1.5px solid #2e7d32;background:#2e7d32;color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.selchip.off{background:#fff;color:#999;border-color:#bbb;text-decoration:line-through}
+.selrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.selrow input{width:84px;padding:5px;border:1.5px solid #bbb;border-radius:8px;font-family:inherit}
+.selrow button{border:1.5px solid #2e7d32;background:#fff;color:#2e7d32;border-radius:8px;padding:5px 14px;cursor:pointer;font-family:inherit}
+.pv th,.pv td{border:1px solid #cfdde9;padding:5px 8px;text-align:right;white-space:nowrap}
+.pv th{color:#fff}
+.credit{text-align:center;margin-top:6px}
+.credit .gold3d{display:inline-block;font-weight:900;font-size:15px;color:#8a6508;background:linear-gradient(180deg,#fff3c4,#ffd94d 55%,#e6b93d);border:1.5px solid #b98a12;border-radius:12px;padding:8px 18px;box-shadow:0 3px 0 #8a6508,0 6px 14px rgba(0,0,0,.18);text-shadow:0 1px 0 #fff8d0}
+.credit .dua{font-size:12px;color:#67808f;margin-top:7px}
+.msg{position:fixed;bottom:18px;right:50%;transform:translateX(50%) translateY(80px);background:#174a7c;color:#fff;padding:11px 20px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.msg.show{opacity:1;transform:translateX(50%) translateY(0)}
+.msg.err{background:#b3261e}
+#printArea{display:none}
+@media print{
+  .screen{display:none!important}
+  #printArea{display:block!important}
+  @page{size:A4 landscape;margin:9mm}
+}
+#printArea table{border-collapse:collapse;width:100%}
+#printArea th,#printArea td{border:1px solid #9db3c4;padding:5px 8px;text-align:right}
+</style>
+</head>
+<body>
+<div class="screen">
+<header>
+  <h1>🔄 محوّل <span class="gold">الملفات</span></h1>
+  <p>تحويل احترافي بين الصيغ — يدعم اللغة العربية بالكامل، بدون تجزئة الحروف</p>
+  <div class="chips"><span class="chip">📄 PDF إلى Word</span><span class="chip">📊 PDF إلى Excel</span><span class="chip">🖨️ Excel إلى PDF</span></div>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <h2><span class="ic" style="background:linear-gradient(180deg,#43a047,#2e7d32)">📊</span> تحويل PDF إلى Excel</h2>
+    <p class="sub">يكتشف أعمدة الجدول من مواضع النص في الصفحة ويبني جدول Excel منسّقًا برأس ملوّن.</p>
+    <label class="drop" for="pdfXlFile"><div class="big">📥</div><div class="t">اختر ملف PDF</div><div class="s">الأفضل للجداول والقوائم المنظّمة في أعمدة</div><input type="file" id="pdfXlFile" accept=".pdf,application/pdf"></label>
+    <div class="status" id="xlStatus"></div>
+    <div class="selbox" id="xlSel" style="display:none">
+      <div class="t">🎯 تحديد الصفوف والأعمدة — ما تختاره هنا فقط يُحفَظ في ملف Excel</div>
+      <div>الأعمدة (انقر للتبديل):</div>
+      <div class="selchips" id="xlColChips"></div>
+      <div class="selrow"><span>الصفوف من</span><input type="number" id="xlRowFrom" min="1" step="1"><span>إلى</span><input type="number" id="xlRowTo" min="1" step="1"><button type="button" id="xlRowsAll">كل الصفوف</button></div>
+      <div class="selrow"><button type="button" id="xlSelAll">☑️ تحديد كامل الجدول مع التنسيق</button></div>
+      <div class="status" id="xlSelInfo"></div>
+    </div>
+    <div class="pv" id="xlPreview" style="display:none"></div>
+    <button class="btn green" id="btnMakeExcel" style="display:none">💾 حفظ بصيغة Excel ‏(.xlsx)</button>
+  </div>
+
+
+  <div class="card">
+    <h2><span class="ic" style="background:linear-gradient(180deg,#607d8b,#37474f)">⚙️</span> إعدادات التنسيق</h2>
+    <p class="sub">تُطبَّق هذه الإعدادات على كل التحويلات: نوع الخط وحجمه والألوان.</p>
+    <div class="grid">
+      <div><label>نوع الخط</label><select id="setFont">
+        <option>Traditional Arabic</option><option>Arial</option><option>Times New Roman</option><option>Tahoma</option><option>Calibri</option><option>Amiri</option><option>Sakkal Majalla</option>
+      </select></div>
+      <div><label>حجم الخط</label><input type="number" id="setSize" min="9" max="28" step="1"></div>
+      <div><label>لون النص</label><input type="color" id="setTextColor"></div>
+      <div><label>لون العناوين / رأس الجدول</label><input type="color" id="setHeadColor"></div>
+      <div class="chk"><input type="checkbox" id="optTatweel"><span>إزالة التطويل (ـ) من النص</span></div>
+      <div class="chk"><input type="checkbox" id="optMerge"><span>دمج الأسطر المتقاربة في فقرات (Word)</span></div>
+      <div class="chk"><input type="checkbox" id="optFirstHead"><span>السطر الأول عنوان مميّز (Word)</span></div>
+      <div class="chk"><input type="checkbox" id="optZebra"><span>صفوف ملوّنة بالتناوب (Excel ← PDF)</span></div>
+      <div><label>اتجاه النص داخل PDF</label><select id="setOrder">
+        <option value="auto">تلقائي — يكتشفه التطبيق (موصى به)</option>
+        <option value="logical">منطقي — كما هو مكتوب في الملف</option>
+        <option value="visual">بصري معكوس — ملفات تُخزّن الحروف معكوسة</option>
+      </select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic" style="background:linear-gradient(180deg,#2f7fd0,#174a7c)">📄</span> تحويل PDF إلى Word</h2>
+    <p class="sub">يستخرج النص العربي من ملف PDF ويحوّله إلى مستند Word قابل للتحرير — راجع النص وعدّله قبل الحفظ إن أردت.</p>
+    <label class="drop" for="pdfWordFile"><div class="big">📥</div><div class="t">اختر ملف PDF</div><div class="s">يُقرأ النص المضمّن في الملف (وليس الصور الممسوحة)</div><input type="file" id="pdfWordFile" accept=".pdf,application/pdf"></label>
+    <div class="status" id="wordStatus"></div>
+    <textarea id="wordText" rows="9" placeholder="سيظهر هنا النص المستخرج من ملف PDF…" style="display:none"></textarea>
+    <button class="btn blue" id="btnMakeWord" style="display:none">💾 حفظ بصيغة Word ‏(.docx)</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic" style="background:linear-gradient(180deg,#e0aa1e,#a87c0d)">🖨️</span> تحويل Excel إلى PDF</h2>
+    <p class="sub">يقرأ ملف Excel أو CSV ويطبعه بتنسيق أنيق بالعرض — اختر «حفظ كـ PDF» من نافذة الطباعة.</p>
+    <label class="drop" for="xlFile"><div class="big">📥</div><div class="t">اختر ملف Excel أو CSV</div><div class="s">الصيغ المدعومة: ‎.xlsx و .csv</div><input type="file" id="xlFile" accept=".xlsx,.csv"></label>
+    <div class="status" id="pdfStatus"></div>
+    <div class="pv" id="pdfPreview" style="display:none"></div>
+    <button class="btn gold" id="btnPrintPdf" style="display:none">🖨️ طباعة / حفظ PDF</button>
+  </div>
+
+  <div class="credit">
+    <span class="gold3d">برمجة وتصميم: صدام كامل كودي — 07830819695</span>
+    <div class="dua">التطبيق مجاني — لا تنسونا من صالح دعائكم</div>
+  </div>
+</div>
+</div>
+<div id="printArea"></div>
+<div class="msg" id="msg"></div>
+
+<script>
+async function inflateStream(data, format){ const ds=new DecompressionStream(format); const buf=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer(); return new Uint8Array(buf); }
+function latin1(bytes){ let s=""; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH) s+=String.fromCharCode.apply(null, bytes.subarray(i,i+CH)); return s; }
+function parsePdfObjects(bytes){
+  const text=latin1(bytes); const objs=new Map();
+  const re=/(\d+)\s+(\d+)\s+obj\b/g; let m;
+  while((m=re.exec(text))){
+    const id=+m[1]; const start=m.index+m[0].length;
+    const end=text.indexOf("endobj", start); if(end<0) break;
+    let body=text.slice(start,end); let stream=null;
+    const si=body.indexOf("stream");
+    if(si>=0){ let sStart=si+6; if(body[sStart]==="\r")sStart++; if(body[sStart]==="\n")sStart++; const sEnd=body.lastIndexOf("endstream"); stream=bytes.subarray(start+sStart, start+sEnd); body=body.slice(0,si); }
+    objs.set(id,{dict:body,stream});
+  }
+  return objs;
+}
+async function pdfStreamData(obj){
+  if(!obj||!obj.stream) return null;
+  if(/FlateDecode/.test(obj.dict)){
+    let raw=obj.stream; let end=raw.length;
+    while(end>0&&(raw[end-1]===10||raw[end-1]===13||raw[end-1]===32)) end--;
+    raw=raw.subarray(0,end);
+    try{ return await inflateStream(raw,"deflate"); }catch(e){ try{ return await inflateStream(raw.subarray(0,raw.length-1),"deflate"); }catch(e2){ return null; } }
+  }
+  return obj.stream;
+}
+function parseToUnicode(text){
+  const map=new Map();
+  const hex=h=>{ let s=""; for(let i=0;i<h.length;i+=4){ const cp=parseInt(h.substr(i,4),16); if(isNaN(cp)) continue; try{ s+=String.fromCodePoint(cp); }catch(e){} } return s; };
+  let m;
+  const bfchar=/beginbfchar([\s\S]*?)endbfchar/g;
+  while((m=bfchar.exec(text))){ const pair=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f ]*)>/g; let p; while((p=pair.exec(m[1]))) map.set(parseInt(p[1],16), hex(p[2].replace(/\s+/g,''))); }
+  const bfrange=/beginbfrange([\s\S]*?)endbfrange/g;
+  while((m=bfrange.exec(text))){
+    const arrForm=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]*)\]/g; let q;
+    while((q=arrForm.exec(m[1]))){ const a=parseInt(q[1],16), b=parseInt(q[2],16); const parts=(q[3].match(/<([0-9A-Fa-f ]*)>/g)||[]).map(s2=>s2.slice(1,-1).replace(/\s+/g,'')); for(let i=a;i<=b&&i-a<parts.length;i++) map.set(i, hex(parts[i-a]||'')); }
+    const rest=m[1].replace(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[[^\]]*\]/g, " ");
+    const rng=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g; let p;
+    while((p=rng.exec(rest))){ const a=parseInt(p[1],16), b=parseInt(p[2],16), c=parseInt(p[3],16); if(b-a>4096||c>0x10FFFF) continue; for(let i=a;i<=b;i++){ const cp=c+(i-a); if(cp>0x10FFFF) break; map.set(i, String.fromCodePoint(cp)); } }
+  }
+  return map;
+}
+function fixAr(text){ let t=text.normalize("NFKC"); if(/[\u0600-\u06FF]/.test(t)) t=t.split("").reverse().join(""); return t.trim(); }
+function tokenizeContent(str){
+  const toks=[]; let i=0; const n=str.length;
+  while(i<n){
+    const ch=str[i];
+    if(ch==="%"){ while(i<n&&str[i]!=="\n") i++; continue; }
+    if(/\s/.test(ch)){ i++; continue; }
+    if(ch==="("){ let depth=1, j=i+1, out=""; while(j<n&&depth>0){ const c=str[j]; if(c==="\\"){ out+=str[j+1]||""; j+=2; continue; } if(c==="(")depth++; if(c===")"){ depth--; if(depth===0){ j++; break; } } out+=c; j++; } toks.push({t:"str",v:out}); i=j; continue; }
+    if(ch==="<"&&str[i+1]!=="<"){ const j=str.indexOf(">",i); if(j<0)break; toks.push({t:"hex",v:str.slice(i+1,j).replace(/\s+/g,"")}); i=j+1; continue; }
+    if(ch==="<"&&str[i+1]==="<"){ toks.push({t:"op",v:"<<"}); i+=2; continue; }
+    if(ch===">"&&str[i+1]===">"){ toks.push({t:"op",v:">>"}); i+=2; continue; }
+    if(ch==="["){ toks.push({t:"["}); i++; continue; }
+    if(ch==="]"){ toks.push({t:"]"}); i++; continue; }
+    if(ch==="/"){ let j=i+1; while(j<n&&!/[\s\[\]<>()\/%]/.test(str[j])) j++; toks.push({t:"name",v:str.slice(i+1,j)}); i=j; continue; }
+    let j=i; while(j<n&&!/[\s\[\]<>()\/%]/.test(str[j])) j++;
+    if(j===i){ i++; continue; }
+    const word=str.slice(i,j);
+    if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(word)) toks.push({t:"num",v:parseFloat(word)});
+    else toks.push({t:"op",v:word});
+    i=j;
+  }
+  return toks;
+}
+function decodeHexC(hexStr,cmap){ if(!cmap) return { text: "", codes: [] }; const dec=step=>{ let out="", hits=0; const codes=[]; for(let i=0;i+step<=hexStr.length;i+=step){ const code=parseInt(hexStr.substr(i,step),16); codes.push(code); if(cmap.has(code)){ out+=cmap.get(code); hits++; } } return { out: out, hits: hits, codes: codes }; }; const a=dec(4); if(a.hits>0) return { text: a.out, codes: a.codes }; const b=dec(2); return { text: b.out, codes: b.codes }; }
+function decodeHex(hexStr,cmap){ if(!cmap) return ""; const dec=step=>{ let out="",hits=0; for(let i=0;i+step<=hexStr.length;i+=step){ const code=parseInt(hexStr.substr(i,step),16); if(cmap.has(code)){ out+=cmap.get(code); hits++; } } return {out: out, hits: hits}; }; const a=dec(4); if(a.hits>0) return a.out; return dec(2).out; }
+async function expandObjStms(objs){
+  for(const [id,obj] of [...objs]){
+    if(!/\/Type\s*\/ObjStm/.test(obj.dict)||!obj.stream) continue;
+    const data=await pdfStreamData(obj); if(!data) continue;
+    const nM=obj.dict.match(/\/N\s+(\d+)/), fM=obj.dict.match(/\/First\s+(\d+)/);
+    if(!nM||!fM) continue;
+    const n=+nM[1], first=+fM[1];
+    const header=latin1(data.subarray(0,first)).trim().split(/\s+/);
+    for(let i=0;i<n;i++){
+      const num=+header[2*i], off=+header[2*i+1];
+      if(!num||isNaN(off)) continue;
+      const nextOff=(i+1<n)?+header[2*i+3]:data.length-first;
+      if(objs.has(num)) continue;
+      objs.set(num,{dict:latin1(data.subarray(first+off, first+nextOff)), stream:null});
+    }
+  }
+}
+async function extractPdfWords(pdfBytes){
+  const objs=parsePdfObjects(pdfBytes);
+  await expandObjStms(objs);
+  const fontCmaps=new Map(); const nameToFont=new Map();
+  const fontWidths=new Map();
+  function parseWidths(dict){ const map=new Map(); let dw=1000; const dwm=dict.match(/\/DW\s+(\d+)/); if(dwm) dw=+dwm[1]; const m=dict.match(/\/W\s*\[([\s\S]*?)\]\s*(?:\/|$)/); if(m){ const toks=m[1].match(/-?\d+(?:\.\d+)?|\[|\]/g)||[]; let i=0; while(i<toks.length){ const c=+toks[i++]; if(toks[i]==="["){ i++; const arr=[]; while(i<toks.length&&toks[i]!=="]") arr.push(+toks[i++]); i++; arr.forEach((w,j)=>map.set(c+j,w)); } else if(i+1<toks.length){ const c2=+toks[i++]; const w=+toks[i++]; for(let k=c;k<=c2;k++) map.set(k,w); } } } return { map: map, dw: dw }; }
+  const isFontObj=o=>/\/ToUnicode|\/BaseFont|\/Subtype\s*\/(Type0|TrueType|Type1|CIDFontType)/.test(o.dict);
+  for(const [id,obj] of objs){
+    const tu=obj.dict.match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
+    if(tu&&objs.has(+tu[1])){ const data=await pdfStreamData(objs.get(+tu[1])); if(data) fontCmaps.set(id, parseToUnicode(latin1(data))); }
+    const df=obj.dict.match(/\/DescendantFonts\s*\[\s*(\d+)\s+\d+\s+R/);
+    if(df&&objs.has(+df[1])) fontWidths.set(id, parseWidths(objs.get(+df[1]).dict));
+    const fre=/\/([A-Za-z][A-Za-z0-9_]*)\s+(\d+)\s+\d+\s+R/g; let fm; while((fm=fre.exec(obj.dict))){ const tgt=objs.get(+fm[2]); if(tgt&&isFontObj(tgt)) nameToFont.set(fm[1], +fm[2]); }
+  }
+  const pageIds=[];
+  for(const [id,obj] of objs){ if(/\/Type\s*\/Page[^s]/.test(obj.dict)) pageIds.push(id); }
+  pageIds.sort((a,b)=>a-b);
+  const words=[]; let pageW=595.28;
+  for(const pid of pageIds){
+    const page=objs.get(pid);
+    const sizeM=page.dict.match(/\/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\]/);
+    const pageH=sizeM?parseFloat(sizeM[4]):841.89; pageW=sizeM?parseFloat(sizeM[3]):595.28;
+    const contRef=page.dict.match(/\/Contents\s+(\d+)\s+\d+\s+R/);
+    const contArr=page.dict.match(/\/Contents\s*\[([^\]]+)\]/);
+    let streams=[];
+    if(contRef) streams=[+contRef[1]];
+    else if(contArr){ const rr=/(\d+)\s+\d+\s+R/g; let x; while((x=rr.exec(contArr[1]))) streams.push(+x[1]); }
+    const localNames=new Map(nameToFont);
+    const fontRefs=page.dict.match(/\/([A-Za-z][A-Za-z0-9_]*)\s+(\d+)\s+\d+\s+R/g);
+    if(fontRefs) for(const fr of fontRefs){ const mm=fr.match(/\/([A-Za-z][A-Za-z0-9_]*)\s+(\d+)/); const tgt=objs.get(+mm[2]); if(tgt&&isFontObj(tgt)) localNames.set(mm[1], +mm[2]); }
+    for(const sid of streams){
+      const sobj=objs.get(sid); if(!sobj) continue;
+      const data=await pdfStreamData(sobj); if(!data) continue;
+      const toks=tokenizeContent(latin1(data));
+      const decodeLiteral=(str)=>{ if(!str) return ""; if(str.charCodeAt(0)===0xFEFF){ let o=""; for(let i=1;i+1<str.length;i+=2) o+=String.fromCharCode((str.charCodeAt(i)<<8)+str.charCodeAt(i+1)); return o; } const cmap=fontCmaps.get(localNames.get(fontName)); if(!cmap) return str; const fobj=objs.get(localNames.get(fontName)); const t0=fobj&&/\/Subtype\s*\/Type0/.test(fobj.dict); let o=""; if(t0){ for(let i=0;i+1<str.length;i+=2){ const code=(str.charCodeAt(i)<<8)+str.charCodeAt(i+1); o+=cmap.has(code)?cmap.get(code):""; } } else { for(let i=0;i<str.length;i++){ const code=str.charCodeAt(i); o+=cmap.has(code)?cmap.get(code):""; } } return o; };
+      let stack=[]; let ctm={x:0,y:0}; const gstack=[];
+      let tx=0, ty=0, fontName=null, fontSize=12;
+      let curAdj=null, curInTJ=false;
+      const flushStr=(hexStr)=>{ const cmap=fontCmaps.get(localNames.get(fontName)); const dec=decodeHexC(hexStr,cmap); if(!dec.text) return; const fw=fontWidths.get(localNames.get(fontName)); let wpt=null; if(fw){ let u=0; for(const c of dec.codes) u+= fw.map.has(c)? fw.map.get(c) : fw.dw; wpt=u*fontSize/1000; } words.push({text:dec.text, x:ctm.x+tx, yTop:pageH-(ctm.y+ty), page:pid, size:fontSize, tjAdj:curAdj, wpt:wpt, inTJ:curInTJ}); };
+      for(let k=0;k<toks.length;k++){
+        const tk=toks[k];
+        if(tk.t==="num"||tk.t==="str"||tk.t==="hex"||tk.t==="name"){ stack.push(tk); continue; }
+        if(tk.t==="["){ stack.push(tk); continue; }
+        if(tk.t==="]"){ const arr=[]; let e; while((e=stack.pop())&&e.t!=="[") arr.unshift(e); stack.push({t:"arr",v:arr}); continue; }
+        if(tk.t!=="op") continue;
+        const op=tk.v;
+        if(op==="q") gstack.push({...ctm});
+        else if(op==="Q"){ const s=gstack.pop(); if(s) ctm=s; }
+        else if(op==="cm"){ const nums=stack.splice(-6).map(e=>e.v); if(nums.length===6){ ctm={x:ctm.x+nums[4], y:ctm.y+nums[5]}; } }
+        else if(op==="BT"){ tx=0; ty=0; }
+        else if(op==="Tf"){ const nm=stack.splice(-2); if(nm.length===2){ fontName=nm[0].v; fontSize=nm[1].v; } }
+        else if(op==="Td"||op==="TD"){ const nums=stack.splice(-2).map(e=>e.v); if(nums.length===2){ tx+=nums[0]; ty+=nums[1]; } }
+        else if(op==="Tm"){ const nums=stack.splice(-6).map(e=>e.v); if(nums.length===6){ tx=nums[4]; ty=nums[5]; } }
+        else if(op==="Tj"){ const s=stack.pop(); if(s&&s.t==="hex"){ curAdj=null; flushStr(s.v); } else if(s&&s.t==="str") words.push({text:decodeLiteral(s.v), x:ctm.x+tx, yTop:pageH-(ctm.y+ty), page:pid, size:fontSize, tjAdj:null, wpt:null, inTJ:false}); }
+        else if(op==="TJ"){ const a=stack.pop(); if(a&&a.t==="arr"){ let adj=null; curInTJ=true; for(const e of a.v){ if(e.t==="num") adj=e.v; else if(e.t==="hex"){ curAdj=adj; flushStr(e.v); adj=null; } else if(e.t==="str"&&e.v){ words.push({text:decodeLiteral(e.v), x:ctm.x+tx, yTop:pageH-(ctm.y+ty), page:pid, size:fontSize, tjAdj:adj, wpt:null, inTJ:true}); adj=null; } } curInTJ=false; } }
+        else if(op==="T*"){ }
+      }
+    }
+  }
+  words._pageW=pageW;
+  return words;
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function xmlDec(s){ return String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,"&"); }
+function xesc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+async function unzipXlsx(buf){
+  const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  let eocd=-1; for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error("bad zip");
+  const count=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true);
+  const dec=new TextDecoder("utf-8"); const out={};
+  for(let n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50) break;
+    const method=dv.getUint16(off+10,true); const csize=dv.getUint32(off+20,true);
+    const nlen=dv.getUint16(off+28,true); const elen=dv.getUint16(off+30,true); const clen=dv.getUint16(off+32,true);
+    const name=dec.decode(buf.subarray(off+46,off+46+nlen));
+    const lho=dv.getUint32(off+42,true);
+    const lnlen=dv.getUint16(lho+26,true); const lelen=dv.getUint16(lho+28,true);
+    const start=lho+30+lnlen+lelen;
+    const comp=buf.subarray(start,start+csize);
+    out[name]= method===0? comp.slice() : await inflateStream(comp,"deflate-raw");
+    off+=46+nlen+elen+clen;
+  }
+  return out;
+}
+function colIdx(ref){ let n=0; for(let i=0;i<ref.length;i++) n=n*26+(ref.charCodeAt(i)-64); return n-1; }
+function parseSharedStrings(xml){ const arr=[]; const re=/<si>([\s\S]*?)<\/si>/g; let m; while((m=re.exec(xml))){ const ts=[...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>xmlDec(x[1])); arr.push(ts.join("")); } return arr; }
+function parseSheetRows(xml,shared){
+  const rows=[]; const rowRe=/<row[^>]*>([\s\S]*?)<\/row>/g; let rm;
+  while((rm=rowRe.exec(xml))){
+    const cells={}; const cRe=/<c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g; let cm;
+    while((cm=cRe.exec(rm[1]))){
+      const attrs=cm[1]; const inner=cm[2]||"";
+      const rM=attrs.match(/r="([A-Z]+)\d+"/); if(!rM) continue;
+      const idx=colIdx(rM[1]);
+      const tM=attrs.match(/t="(\w+)"/); const type=tM?tM[1]:"n";
+      let v="";
+      if(type==="s"){ const vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=shared[+vm[1]]||""; }
+      else if(type==="inlineStr"){ const tm=inner.match(/<t[^>]*>([\s\S]*?)<\/t>/); if(tm) v=xmlDec(tm[1]); }
+      else { const vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=xmlDec(vm[1]); }
+      cells[idx]=String(v).trim();
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+async function readTableFile(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith(".csv")){
+    const text=await file.text();
+    return text.split(/\r?\n/).filter(x=>x.trim()).map(line=>{ const cells={}; line.split(/[;\t,]/).forEach((v,i)=>{ cells[i]=v.trim().replace(/^"|"$/g,""); }); return cells; });
+  }
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const files=await unzipXlsx(buf);
+  const dec=new TextDecoder("utf-8");
+  let sheetPath="xl/worksheets/sheet1.xml";
+  if(files["xl/workbook.xml"]&&files["xl/_rels/workbook.xml.rels"]){
+    const wb=dec.decode(files["xl/workbook.xml"]); const rels=dec.decode(files["xl/_rels/workbook.xml.rels"]);
+    const sm=wb.match(/<sheet[^>]*r:id="([^"]+)"/);
+    if(sm){ const rm2=rels.match(new RegExp('Id="'+sm[1]+'"[^>]*Target="([^"]+)"')); if(rm2){ const t=rm2[1].replace(/^\//,""); sheetPath=t.startsWith("xl/")?t:"xl/"+t; } }
+  }
+  if(!files[sheetPath]){ const alt=Object.keys(files).find(k=>/xl\/worksheets\/sheet\d+\.xml$/.test(k)); if(alt)sheetPath=alt; else throw new Error("no sheet"); }
+  const shared=files["xl/sharedStrings.xml"]? parseSharedStrings(dec.decode(files["xl/sharedStrings.xml"])) : [];
+  return parseSheetRows(dec.decode(files[sheetPath]), shared);
+}
+function crc32(buf){ let t=crc32.t; if(!t){ t=crc32.t=[]; for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } } let crc=0xFFFFFFFF; for(let i=0;i<buf.length;i++)crc=t[(crc^buf[i])&0xFF]^(crc>>>8); return (crc^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(); const chunks=[]; const central=[]; let offset=0;
+  files.forEach(f=>{
+    const nameB=enc.encode(f.name); const crc=crc32(f.data); const size=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,size,true); lh.setUint32(22,size,true); lh.setUint16(26,nameB.length,true);
+    chunks.push(new Uint8Array(lh.buffer),nameB,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,size,true); ch.setUint32(24,size,true); ch.setUint16(28,nameB.length,true); ch.setUint32(42,offset,true);
+    central.push({h:new Uint8Array(ch.buffer),nameB}); offset+=30+nameB.length+size;
+  });
+  const cdStart=offset; let cdSize=0;
+  central.forEach(c=>{ chunks.push(c.h,c.nameB); cdSize+=46+c.nameB.length; });
+  const eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(8,files.length,true); eo.setUint16(10,files.length,true); eo.setUint32(12,cdSize,true); eo.setUint32(16,cdStart,true);
+  chunks.push(new Uint8Array(eo.buffer));
+  let total=0; chunks.forEach(c=>total+=c.length);
+  const out=new Uint8Array(total); let p=0; chunks.forEach(c=>{ out.set(c,p); p+=c.length; });
+  return out;
+}
+function b64(bytes){ let s=""; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH)); return btoa(s); }
+function saveFile(name,mime,bytes){
+  if(window.Android&&typeof Android.saveFileBase64==="function"){ Android.saveFileBase64(name,mime,b64(bytes)); msg("تم حفظ الملف: "+name,true); return; }
+  const blob=new Blob([bytes],{type:mime}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  msg("تم تنزيل الملف: "+name,true);
+}
+function wxesc(x){ return (x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function cellRefX(c,r){ let t=""; c++; while(c>0){ const m=(c-1)%26; t=String.fromCharCode(65+m)+t; c=(c-1-m)/26; } return t+(r+1); }
+function xlsxStyles(){ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="13"/><name val="Traditional Arabic"/></font><font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Traditional Arabic"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF174A7C"/><bgColor rgb="FF174A7C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDF3CD"/><bgColor rgb="FFFDF3CD"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="1" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'; }
+function xlsxSheet(rows,widths,landscape){ let cols=""; if(widths)cols="<cols>"+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+"</cols>";
+  const spr = landscape ? '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' : "";
+  const pset = landscape ? '<pageMargins left="0.2" right="0.2" top="0.3" bottom="0.3" header="0" footer="0"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>' : "";
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+spr+'<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>'+cols+'<sheetData>'+rows.map((row,r)=>{ if(!row||!row.length)return '<row r="'+(r+1)+'"/>'; const cells=Array.isArray(row)? row : row.cells; const rs=Array.isArray(row)? 0 : (row.s||0); return '<row r="'+(r+1)+'">'+cells.map((v,c)=>{ let val=v,st=rs; if(Array.isArray(v)){ val=v[0]; st=v[1]; } if(val===""||val==null)return '<c r="'+cellRefX(c,r)+'" s="'+st+'"/>'; if(typeof val==="number")return '<c r="'+cellRefX(c,r)+'" s="'+st+'"><v>'+val+'</v></c>'; return '<c r="'+cellRefX(c,r)+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+esc(val)+'</t></is></c>'; }).join("")+'</row>'; }).join("")+'</sheetData>'+pset+'</worksheet>'; }
+function xlsxBuild(sheets){ const enc=new TextEncoder();
+  const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((sh,i)=>'<sheet name="'+esc(sh.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets></workbook>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((sh,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((sh,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  const root='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const files=[{name:"[Content_Types].xml",data:enc.encode(ct)},{name:"_rels/.rels",data:enc.encode(root)},{name:"xl/workbook.xml",data:enc.encode(wb)},{name:"xl/_rels/workbook.xml.rels",data:enc.encode(rels)},{name:"xl/styles.xml",data:enc.encode(xlsxStylesDyn())}];
+  sheets.forEach((sh,i)=>files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:enc.encode(xlsxSheet(sh.rows,sh.widths,sh.landscape))}));
+  return zipStore(files); }
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const SKEY="iqConverterV1";
+const XLSX_MIME="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const DOCX_MIME="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+let state={font:"Traditional Arabic",fontSize:14,textColor:"#1a1a1a",headColor:"#174a7c",stripTatweel:true,mergeLines:true,firstHead:true,zebra:true,orderMode:"auto"};
+try{ const s=JSON.parse(localStorage.getItem(SKEY)); if(s) state=Object.assign(state,s); }catch(e){}
+function persist(){ try{ localStorage.setItem(SKEY,JSON.stringify(state)); }catch(e){} }
+let msgTimer=null;
+function msg(t,ok){ const m=$("msg"); m.textContent=t; m.className="msg show"+(ok===false?" err":""); clearTimeout(msgTimer); msgTimer=setTimeout(()=>{ m.className="msg"; },2800); }
+function xlsxStylesDyn(){ return xlsxStyles().split('val="13"').join('val="'+state.fontSize+'"').split("FF174A7C").join("FF"+state.headColor.replace("#","").toUpperCase()); }
+
+/* ——— Arabic visual-order repair (anti-fragmentation) ——— */
+function fixTokenRuns(tok){
+  const runs=[]; let cur="", curAr=null;
+  for(const ch of tok){ const ar=/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(ch); if(curAr===null||ar===curAr){ cur+=ch; curAr=ar; } else { runs.push({s:cur,ar:curAr}); cur=ch; curAr=ar; } }
+  if(cur) runs.push({s:cur,ar:curAr});
+  return runs.reverse().map(r=>r.ar? r.s.split("").reverse().join("") : r.s).join("");
+}
+function fixAr2(text){
+  let s=(text||"").normalize("NFKC");
+  if(!/[\u0600-\u06FF]/.test(s)) return s.replace(/\s+/g," ").trim();
+  return s.split(/\s+/).filter(Boolean).map(fixTokenRuns).reverse().join(" ").trim();
+}
+const NAME_FIX={"عيل":"علي","يارس":"ياسر","ياسني":"ياسين","الكبييس":"الكبيسي","نارص":"ناصر","سمري":"سمير","حنس":"حسن","موىس":"موسى","عيىس":"عيسى"};
+let lastPdfMode="visual";
+function cleanWordText(t,mode){ mode=mode||lastPdfMode; let s= mode==="visual"? fixAr2(t||"") : (t||"").normalize("NFKC").replace(/\s+/g," ").trim(); s=s.replace(/[\u0000-\u001F]/g,""); s=s.replace(/عبد\s*هللا/g,"عبدالله"); s=s.split(" ").map(t=>NAME_FIX[t]||t).join(" "); if(state.stripTatweel) s=s.replace(/ـ+/g,""); return s; }
+const COMMON_AR=["في","من","الى","إلى","على","ان","أن","ما","لا","هو","هي","تم","بعد","قبل","عند","غير","كل","بين","عن","التي","الذي","هذا","هذه","ذلك","مع","المدرسة","الصف","الطالب","الطلاب","العام","الدراسي","وزارة","التربية","مديرية","الثانوية","الإعدادية","المتوسطة","الابتدائية","العراق","العراقية","بغداد","الاسم","الرقم","العدد","مجموع","درجة","المدير","التوقيع","يوم","شهر","سنة","الأول","الثاني","الثالث","الرابع","الخامس","السادس","العلمي","الأدبي","رياضيات","اللغة","العربية","الانكليزية","الإسلامية","الاجتماعيات","الفيزياء","الكيمياء","الأحياء","الحاسوب","الرياضة","الفنية"];
+function arScore(text){ let sc=0; for(const w of (text||"").split(/\s+/)){ const cw=w.replace(/[^\u0600-\u06FF]/g,""); if(!cw) continue; if(COMMON_AR.indexOf(cw)>=0) sc+=3; if(/^ال/.test(cw)) sc+=1; } return sc; }
+function lineText(words,mode){ return words.map(w=>cleanWordText(w.text,mode)).filter(Boolean).join(" "); }
+const TOKEN_AR=["محمد","عبد","احمد","أحمد","علي","حسن","حسين","ابراهيم","إبراهيم","سليمان","كاظم","جاسم","عباس","الله","موسى","يوسف","خليل","سعد","رشيد","ناصر","طالب","فاضل","كريم","عزيز","حميد","مجيد","هادي","مهدي","رضا","خلف","محمود","مصطفى","مرتضى","عبدالله","الدين","العام","المدرسة","الوكيل","البطاقة","الافراد","الأفراد","الغذائية","الطحين","ايلول","تشرين","كانون","شباط","نيسان","حزيران","تموز","جدول","توزيع","قائمة","اسم","العائلة","المستحقة","المحجوبين","الكلية"];
+function tokenScore(text){ const flat=(text||"").replace(/\s+/g,""); let n=0; for(const wd of TOKEN_AR){ let i=0; while((i=flat.indexOf(wd,i))>=0){ n+=wd.length; i+=wd.length; } } return n; }
+function detectPdfMode(lines){ let sr=0, sf=0; for(const l of lines){ const a=lineText(l.words,"logical"), b=lineText(l.words,"visual"); sr+=arScore(a)+2*tokenScore(a); sf+=arScore(b)+2*tokenScore(b); } return sf>sr? "visual" : "logical"; }
+function applyPdfMode(lines,mode){ lastPdfMode=mode; for(const L of lines) L.text=lineText(L.words,mode); return lines; }
+
+function estWidth(t,size){ return Math.max(6, ([...(t||"")].length||1)*(size||12)*0.52); }
+function assembleLineWords(ws){
+  // ws are x-descending (rightmost first), from a fragmented document.
+  // A pen pass first estimates each fragment's true span: fragments inside
+  // one TJ array share the array origin x, so the pen advances by estimated
+  // widths and the array's own adjustments.
+  let pen=null;
+  for(const w of ws){
+    const sz=w.size||12;
+    if(w.tjAdj!=null && pen!=null) pen-= w.tjAdj*sz/1000; else pen=w.x;
+    w._sx=pen; w._ex=pen+(w.wpt!=null? w.wpt : estWidth(w.text, sz)); pen=w._ex;
+  }
+  // Tier 1: fragments inside one TJ array — a small adjustment means "same
+  // drawn run", a space-sized jump (below -220) means a word break; they
+  // arrive in drawing order and are appended.
+  // Tier 2: both neighbours have true glyph widths (/W) — join abutting boxes.
+  // Tier 3: short previous fragment + small start advance (comparison rule).
+  const out=[]; let cur=null;
+  for(const w of ws){
+    if(cur){
+      const sz=w.size||cur.size||12; let join=false, append=false;
+      if(w.inTJ && cur.lastInTJ && w.tjAdj!=null){ join= w.tjAdj > -220; append=true; }
+      else if(cur.wpt!=null && w.wpt!=null){ join= (cur.x-(w._sx+w.wpt)) < sz*0.1; }
+      else if([...cur.lastText].length<=2){ join= (cur.lastX-w._sx) < sz*0.85; }
+      if(join){
+        if(append){ cur.text+=w.text; cur.re=w._ex; }
+        else { cur.text=w.text+cur.text; cur.x=w._sx; if(w.wpt!=null) cur.wpt=(cur.wpt||0)+w.wpt; }
+        cur.lastX=w._sx; cur.lastText=w.text; cur.lastInTJ=!!w.inTJ;
+        continue;
+      }
+      out.push(cur);
+    }
+    cur={ text:w.text, x:w._sx, size:w.size, page:w.page, wpt:(w.wpt!=null? w.wpt : null), lastInTJ:!!w.inTJ, lastX:w._sx, lastText:w.text, re:w._ex };
+  }
+  if(cur) out.push(cur);
+  return out;
+}
+function wordsToLines(words){
+  const pages=new Map();
+  for(const w of words){ if(!w.text||!String(w.text).trim()) continue; if(!pages.has(w.page)) pages.set(w.page,[]); pages.get(w.page).push(w); }
+  const lines=[];
+  for(const pid of [...pages.keys()].sort((a,b)=>a-b)){
+    const ws=pages.get(pid).slice().sort((a,b)=>a.yTop-b.yTop||b.x-a.x);
+    let line=null;
+    for(const w of ws){
+      const tol=Math.max(3,(w.size||12)*0.55);
+      if(line&&Math.abs(w.yTop-line.y)<=tol) line.words.push(w);
+      else { line={page:pid,y:w.yTop,size:w.size||12,words:[w]}; lines.push(line); }
+    }
+  }
+  let total=0, small=0, hasAdj=false;
+  for(const L of lines) for(const w of L.words){ total++; if([...w.text].length<=2) small++; if(w.tjAdj!=null) hasAdj=true; }
+  const fragmented= hasAdj || (total>0 && (small/total) > 0.45);
+  for(const L of lines){ L.words.sort((a,b)=>b.x-a.x); if(fragmented){ L.words=assembleLineWords(L.words); L.words.sort((a,b)=>b.re-a.re); } }
+  return lines;
+}
+function linesToParas(lines){
+  if(!state.mergeLines) return lines.map(l=>({text:l.text}));
+  const paras=[]; let cur=null;
+  for(const l of lines){
+    if(cur&&l.page===cur.page&&(l.y-cur.lastY)<=Math.max(10,(cur.size||12)*1.9)){ cur.text+=" "+l.text; cur.lastY=l.y; }
+    else { cur={text:l.text,page:l.page,lastY:l.y,size:l.size}; paras.push(cur); }
+  }
+  return paras.map(p=>({text:p.text}));
+}
+function tableFromLines(lines){
+  // Column detection from the density of word CENTRES: columns are x-ranges where
+  // many word centres land; boundaries are wide ranges with almost none.
+  const estW=w=> w.wd? w.wd : Math.max(6,(cleanWordText(w.text).length||1)*(w.size||12)*0.52);
+  const cxs=[];
+  for(const l of lines) for(const w of l.words){ if(!cleanWordText(w.text)) continue; cxs.push(w.x+estW(w)/2); }
+  if(!cxs.length) return [];
+  const minX=Math.min.apply(null,cxs)-10, maxX=Math.max.apply(null,cxs)+10;
+  const BIN=2, nb=Math.ceil((maxX-minX)/BIN)+1, dens=new Array(nb).fill(0);
+  for(const cx of cxs){ const c=Math.floor((cx-minX)/BIN); for(let i=Math.max(0,c-2);i<=Math.min(nb-1,c+2);i++) dens[i]++; }
+  const thresh=Math.max(2, lines.length*0.01);
+  const spans=[]; let start=null;
+  for(let i=0;i<=nb;i++){
+    const g=i===nb? true : dens[i]<=thresh;
+    if(!g&&start===null) start=i;
+    if(g&&start!==null){ if((i-start)*BIN>=16) spans.push({a:minX+start*BIN, b:minX+i*BIN}); start=null; }
+  }
+  // split an over-wide span at its deepest interior density dip (merged neighbours)
+  for(let si=0; si<spans.length; si++){
+    const s=spans[si];
+    if(s.b-s.a<=120) continue;
+    const i0=Math.floor((s.a-minX)/BIN), i1=Math.floor((s.b-minX)/BIN);
+    let avg=0, n=0; for(let i=i0;i<=i1;i++){ avg+=dens[i]; n++; } avg=n? avg/n : 0;
+    let dip=-1, dipV=Infinity;
+    for(let i=i0+Math.floor(n*0.25); i<=i1-Math.floor(n*0.25); i++){ if(dens[i]<dipV){ dipV=dens[i]; dip=i; } }
+    if(dip>0&&dipV<avg*0.45){ const mid=minX+dip*BIN; spans.splice(si,1,{a:s.a,b:mid},{a:mid,b:s.b}); si--; }
+  }
+  if(!spans.length) return lines.map(l=>[l.text]);
+  spans.sort((p,q)=>q.a-p.a); // RTL: rightmost column first
+  const rows=lines.map(l=>{
+    const cells=new Array(spans.length).fill("");
+    for(const w of l.words){
+      const t=cleanWordText(w.text); if(!t) continue;
+      const cx=w.x+estW(w)/2;
+      let idx=spans.findIndex(s=>cx>=s.a-4&&cx<=s.b+4);
+      if(idx<0){ let bd=1e18; spans.forEach((s,i)=>{ const c=(s.a+s.b)/2, d=Math.abs(cx-c); if(d<bd){ bd=d; idx=i; } }); }
+      if(idx>=0) cells[idx]=cells[idx]? cells[idx]+" "+t : t;
+    }
+    return cells;
+  });
+  const keep=spans.map((_,i)=>i).filter(i=>rows.some(r=>r[i]));
+  return rows.map(r=>keep.map(i=>r[i])).filter(r=>r.some(c=>c));
+}
+
+/* ——— Word builder ——— */
+function wxRun(text,o){ o=o||{}; const F=state.font; const sz=(o.sz||state.fontSize)*2; const col=(o.color||state.textColor).replace("#","").toUpperCase();
+  return "<w:r><w:rPr><w:rFonts w:ascii=\""+F+"\" w:hAnsi=\""+F+"\" w:cs=\""+F+"\"/>"+(o.b?"<w:b/><w:bCs/>":"")+"<w:color w:val=\""+col+"\"/><w:sz w:val=\""+sz+"\"/><w:szCs w:val=\""+sz+"\"/></w:rPr><w:t xml:space=\"preserve\">"+wxesc(text)+"</w:t></w:r>"; }
+function wxPara(text,o){ o=o||{}; return "<w:p><w:pPr><w:bidi/><w:jc w:val=\""+(o.jc||"right")+"\"/><w:spacing w:before=\""+(o.before||0)+"\" w:after=\""+(o.after==null?120:o.after)+"\" w:line=\"360\" w:lineRule=\"auto\"/></w:pPr>"+wxRun(text,o)+"</w:p>"; }
+function buildDocx(paras){
+  let body="";
+  paras.forEach((p,i)=>{ const head=state.firstHead&&i===0; body+=wxPara(p.text,{b:head,sz:head?state.fontSize+4:state.fontSize,color:head?state.headColor:state.textColor,after:head?220:120,jc:head?"center":"right"}); });
+  const docXml="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><w:body>"+body+"<w:sectPr><w:bidi/><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"0\" w:footer=\"0\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>";
+  const ct="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>";
+  const rels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>";
+  const docRels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"></Relationships>";
+  const enc=new TextEncoder();
+  return zipStore([{name:"[Content_Types].xml",data:enc.encode(ct)},{name:"_rels/.rels",data:enc.encode(rels)},{name:"word/document.xml",data:enc.encode(docXml)},{name:"word/_rels/document.xml.rels",data:enc.encode(docRels)}]);
+}
+
+/* ——— shared PDF reading ——— */
+async function readPdfLines(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const head=new TextDecoder("latin1").decode(buf.subarray(0,5));
+  if(!head.startsWith("%PDF")) throw new Error("notpdf");
+  const words=await extractPdfWords(buf);
+  let lines=wordsToLines(words);
+  const mode= state.orderMode==="visual"||state.orderMode==="logical"? state.orderMode : detectPdfMode(lines);
+  lines=applyPdfMode(lines,mode).filter(l=>l.text);
+  return { lines, pages:new Set(words.map(w=>w.page)).size, words:words.length, mode, rawWords:words };
+}
+function baseName(f){ return (f.name||"محوّل").replace(/\.[^.]+$/,""); }
+function normRows(rows){ return rows.map(r=>{ if(Array.isArray(r)) return r.map(v=>String(v==null?"":v)); const ks=Object.keys(r).map(Number).filter(n=>!isNaN(n)); const mx=ks.length?Math.max.apply(null,ks):-1; const a=[]; for(let i=0;i<=mx;i++) a.push(String(r[i]==null?"":r[i])); return a; }); }
+function previewTable(rows,headBg){
+  if(!rows.length) return "";
+  let h="<table><tr>"+rows[0].map(c=>"<th style=\"background:"+headBg+"\">"+esc(c)+"</th>").join("")+"</tr>";
+  rows.slice(1,9).forEach(r=>{ h+="<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>"; });
+  return h+"</table>";
+}
+
+/* ——— PDF → Word ——— */
+let wordFileName="مستند";
+$("pdfWordFile").addEventListener("change",async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  wordFileName=baseName(f);
+  $("wordStatus").textContent="جارٍ قراءة الملف واستخراج النص…";
+  try{
+    const r=await readPdfLines(f);
+    if(!r.lines.length){ $("wordStatus").textContent=""; msg("لم أجد نصًا قابلًا للاستخراج — قد يكون الملف صورًا ممسوحة ضوئيًا",false); return; }
+    const paras=linesToParas(r.lines);
+    $("wordText").value=paras.map(p=>p.text).join("\n");
+    $("wordText").style.display="block"; $("btnMakeWord").style.display="block";
+    $("wordStatus").textContent="تم الاستخراج: "+r.pages+" صفحة • "+r.lines.length+" سطرًا • "+paras.length+" فقرة • اتجاه النص: "+(r.mode==="visual"?"بصري معكوس":"منطقي");
+  }catch(err){ $("wordStatus").textContent=""; msg("تعذّرت قراءة هذا الملف",false); }
+});
+$("btnMakeWord").addEventListener("click",()=>{
+  const paras=$("wordText").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(t=>({text:t}));
+  if(!paras.length){ msg("لا نص للتحويل",false); return; }
+  saveFile(wordFileName+".docx", DOCX_MIME, buildDocx(paras));
+});
+
+function parseGridWords(words){
+  const isNum=t=>/^[0-9]+$/.test(String(t||"").trim());
+  const band=x=> x>490? "seq" : x>405? "new" : x>320? "old" : x>185? "name" : x>130? "total" : x>70? "ent" : "blk";
+  const pages={}; words.forEach(wd=>{ (pages[wd.page]=pages[wd.page]||[]).push(wd); });
+  const out=[];
+  Object.keys(pages).sort((a,b)=>a-b).forEach(pk=>{
+    const lines=[];
+    for(const wd of pages[pk]){ const L=lines.find(l=>Math.abs(l[0].yTop-wd.yTop)<=6); if(L)L.push(wd); else lines.push([wd]); }
+    lines.sort((a,b)=>Math.min(...a.map(x=>x.yTop))-Math.min(...b.map(x=>x.yTop)));
+    let cur=null;
+    for(const L of lines){
+      const by={seq:[],new:[],old:[],name:[],total:[],ent:[],blk:[]};
+      L.forEach(wd=>by[band(wd.x)].push(wd));
+      const digs=k=>by[k].filter(wd=>isNum(wd.text)).map(wd=>wd.text).join("");
+      const seqTxt=digs("seq");
+      const nameTxt=fixAr(by.name.sort((a,b)=>a.x-b.x).map(wd=>wd.text).join("")).split(" ").filter(t=>!/^[0-9]+$/.test(t)).join(" ").trim();
+      if(seqTxt&&digs("total")!==""&&digs("ent")!==""){
+        cur={seq:seqTxt,oldCard:digs("old"),newCard:digs("new"),name:nameTxt,
+          totalMembers:+digs("total"),members:+digs("ent"),blocked:digs("blk")===""?0:+digs("blk")};
+        out.push(cur);
+      } else if(cur&&nameTxt&&!digs("new")&&!digs("old")&&!seqTxt&&digs("total")===""&&digs("ent")===""&&!/الكلي|المستحق|المحجوب|للوكيل|المجموع|جمالي/.test(nameTxt)){
+        cur.name=(cur.name+" "+nameTxt).trim();
+      }
+    }
+  });
+  out.sort((a,b)=>(+a.seq||0)-(+b.seq||0));
+  return out; }
+function gridTableFromWords(words){
+  let recs; try{ recs=parseGridWords(words); }catch(e){ return null; }
+  if(!recs||recs.length<20) return null;
+  const valid=recs.filter(r=>r.members+r.blocked===r.totalMembers).length;
+  if(valid<0.9*recs.length) return null;
+  const head=["ت","رقم البطاقة القديمة","رقم البطاقة الجديدة","اسم رب الأسرة","الأفراد الكلية","الأفراد المستحقة","عدد المحجوبين"];
+  return [head].concat(recs.map(r=>[r.seq,r.oldCard,r.newCard,cleanWordText(r.name,"logical"),String(r.totalMembers),String(r.members),String(r.blocked)]));
+}
+/* ——— PDF → Excel ——— */
+let xlFileName="جدول", pdfTable=null;
+let xlSelCols=[];
+function initXlSel(){
+  if(!pdfTable||!pdfTable.length){ $("xlSel").style.display="none"; return; }
+  xlSelCols=pdfTable[0].map(()=>true);
+  $("xlColChips").innerHTML=pdfTable[0].map((h,ci)=>'<button type="button" class="selchip" data-ci="'+ci+'">'+esc(h||("عمود "+(ci+1)))+'</button>').join("");
+  $("xlColChips").querySelectorAll(".selchip").forEach(b=>b.addEventListener("click",()=>{ const ci=+b.dataset.ci; xlSelCols[ci]=!xlSelCols[ci]; b.classList.toggle("off",!xlSelCols[ci]); xlSelInfo(); }));
+  $("xlRowFrom").value=1; $("xlRowTo").value=Math.max(1,pdfTable.length-1);
+  $("xlSel").style.display="block"; xlSelInfo();
+}
+function xlSelInfo(){
+  const nC=xlSelCols.filter(Boolean).length;
+  const f=Math.max(1,+$("xlRowFrom").value||1), t=Math.min(pdfTable.length-1,+$("xlRowTo").value||(pdfTable.length-1));
+  $("xlSelInfo").textContent="سيُحفَظ: "+nC+" عمودًا • الصفوف "+f+" – "+t+" (من أصل "+(pdfTable.length-1)+" صفًا)";
+}
+$("xlRowsAll").addEventListener("click",()=>{ if(!pdfTable) return; $("xlRowFrom").value=1; $("xlRowTo").value=Math.max(1,pdfTable.length-1); xlSelInfo(); });
+$("xlSelAll").addEventListener("click",()=>{ if(!pdfTable) return; xlSelCols=pdfTable[0].map(()=>true); $("xlColChips").querySelectorAll(".selchip").forEach(b=>b.classList.remove("off")); $("xlRowFrom").value=1; $("xlRowTo").value=Math.max(1,pdfTable.length-1); xlSelInfo(); msg("تم تحديد كامل الجدول — كل الصفوف والأعمدة مع التنسيق"); });
+$("xlRowFrom").addEventListener("change",xlSelInfo);
+$("xlRowTo").addEventListener("change",xlSelInfo);
+$("pdfXlFile").addEventListener("change",async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  xlFileName=baseName(f);
+  $("xlStatus").textContent="جارٍ قراءة الملف واكتشاف الأعمدة…";
+  try{
+    const r=await readPdfLines(f);
+    if(!r.lines.length){ $("xlStatus").textContent=""; msg("لم أجد نصًا قابلًا للاستخراج — قد يكون الملف صورًا ممسوحة ضوئيًا",false); return; }
+    pdfTable=gridTableFromWords(r.rawWords||[])||tableFromLines(r.lines);
+    initXlSel();
+    if(!pdfTable.length){ $("xlStatus").textContent=""; msg("لم أتمكن من بناء جدول من هذا الملف",false); return; }
+    $("xlPreview").innerHTML=previewTable(pdfTable,state.headColor); $("xlPreview").style.display="block"; $("btnMakeExcel").style.display="block";
+    $("xlStatus").textContent="تم بناء الجدول: "+pdfTable.length+" صفًا • "+pdfTable[0].length+" أعمدة • اتجاه النص: "+(r.mode==="visual"?"بصري معكوس":"منطقي");
+  }catch(err){ $("xlStatus").textContent=""; msg("تعذّرت قراءة هذا الملف",false); }
+});
+$("btnMakeExcel").addEventListener("click",()=>{
+  if(!pdfTable||!pdfTable.length){ msg("لا جدول للتحويل",false); return; }
+  const cols=[]; xlSelCols.forEach((on,ci)=>{ if(on) cols.push(ci); });
+  if(!cols.length){ msg("اختر عمودًا واحدًا على الأقل",false); return; }
+  let f=Math.max(1,+$("xlRowFrom").value||1), t=Math.min(pdfTable.length-1,+$("xlRowTo").value||(pdfTable.length-1));
+  if(t<f){ const tmp=f; f=t; t=tmp; }
+  const pick=r=>cols.map(ci=>r[ci]);
+  const rows=[{cells:["محوّل من PDF — "+xlFileName],s:3}];
+  rows.push(pick(pdfTable[0]).map(c=>[c,2]));
+  for(let i=f;i<=t;i++) rows.push(pick(pdfTable[i]).map(c=>[c,1]));
+  const widths=cols.map(ci=>{ let mx=10; for(const r of pdfTable) mx=Math.max(mx,(r[ci]||"").length*1.6); return Math.min(48,Math.max(12,Math.round(mx))); });
+  const prevSize=state.fontSize; state.fontSize=16;
+  const built=xlsxBuild([{name:"الجدول",rows:rows,widths:widths,landscape:true}]);
+  state.fontSize=prevSize;
+  saveFile(xlFileName+".xlsx", XLSX_MIME, built);
+});
+
+/* ——— Excel → PDF ——— */
+let printRowsData=null, printTitle="جدول";
+$("xlFile").addEventListener("change",async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  printTitle=baseName(f);
+  $("pdfStatus").textContent="جارٍ قراءة الملف…";
+  try{
+    const rows=normRows(await readTableFile(f));
+    if(!rows.length){ $("pdfStatus").textContent=""; msg("الملف فارغ",false); return; }
+    printRowsData=rows;
+    $("pdfPreview").innerHTML=previewTable(rows,state.headColor); $("pdfPreview").style.display="block"; $("btnPrintPdf").style.display="block";
+    $("pdfStatus").textContent="تمت القراءة: "+rows.length+" صفًا • "+rows[0].length+" أعمدة";
+  }catch(err){ $("pdfStatus").textContent=""; msg("تعذّرت قراءة هذا الملف",false); }
+});
+$("btnPrintPdf").addEventListener("click",()=>{
+  if(!printRowsData) return;
+  const F=state.font, S=state.fontSize;
+  let h="<div style=\"font-family:"+F+";font-size:"+S+"px;color:"+state.textColor+"\">";
+  h+="<h2 style=\"text-align:center;color:"+state.headColor+";margin:0 0 10px;font-size:"+(S+5)+"px\">"+esc(printTitle)+"</h2><table>";
+  h+="<tr>"+printRowsData[0].map(c=>"<th style=\"background:"+state.headColor+";color:#fff;font-size:"+S+"px\">"+esc(c)+"</th>").join("")+"</tr>";
+  for(let i=1;i<printRowsData.length;i++){ const bg=state.zebra&&i%2? "background:#f2f7fb" : ""; h+="<tr>"+printRowsData[i].map(c=>"<td style=\""+bg+"\">"+esc(c)+"</td>").join("")+"</tr>"; }
+  h+="</table></div>";
+  $("printArea").innerHTML=h;
+  setTimeout(()=>{ if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print(); },80);
+});
+
+/* ——— settings bindings ——— */
+function bindSettings(){
+  $("setFont").value=state.font; $("setSize").value=state.fontSize; $("setTextColor").value=state.textColor; $("setHeadColor").value=state.headColor;
+  $("optTatweel").checked=state.stripTatweel; $("optMerge").checked=state.mergeLines; $("optFirstHead").checked=state.firstHead; $("optZebra").checked=state.zebra;
+  $("setFont").addEventListener("change",e=>{ state.font=e.target.value; persist(); });
+  $("setSize").addEventListener("change",e=>{ let v=parseInt(e.target.value,10); if(isNaN(v))v=14; state.fontSize=Math.min(28,Math.max(9,v)); e.target.value=state.fontSize; persist(); });
+  $("setTextColor").addEventListener("input",e=>{ state.textColor=e.target.value; persist(); });
+  $("setHeadColor").addEventListener("input",e=>{ state.headColor=e.target.value; persist(); if(pdfTable)$("xlPreview").innerHTML=previewTable(pdfTable,state.headColor); if(printRowsData)$("pdfPreview").innerHTML=previewTable(printRowsData,state.headColor); });
+  $("optTatweel").addEventListener("change",e=>{ state.stripTatweel=e.target.checked; persist(); });
+  $("optMerge").addEventListener("change",e=>{ state.mergeLines=e.target.checked; persist(); });
+  $("optFirstHead").addEventListener("change",e=>{ state.firstHead=e.target.checked; persist(); });
+  $("optZebra").addEventListener("change",e=>{ state.zebra=e.target.checked; persist(); });
+  $("setOrder").value=state.orderMode||"auto";
+  $("setOrder").addEventListener("change",e=>{ state.orderMode=e.target.value; persist(); msg("أعد اختيار ملف PDF ليُقرأ بالاتجاه الجديد",true); });
+}
+bindSettings();
+</script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تصميم الأسئلة</title>
+<style>
+:root{--main:#0f766e;--dark:#134e4a;--acc:#d97706;--bg:#ecf5f3;--line:#c8ddd8;--ink:#17302b;--mut:#64857d;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1000px 460px at 85% -5%,#cdeae2 0%,transparent 60%),linear-gradient(180deg,#ecf5f3,#dcebe7);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(135deg,#134e4a,#0f766e 55%,#0e7490);color:#fff;padding:16px;box-shadow:0 10px 24px rgba(19,78,74,.35);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:-40px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+header h1{margin:0;font-size:23px;text-shadow:0 3px 6px rgba(0,0,0,.35);position:relative;z-index:1}
+header .sub{font-size:12.5px;opacity:.95;position:relative;z-index:1;margin-top:3px}
+.steps{display:flex;gap:6px;padding:9px 10px;background:rgba(255,255,255,.9);position:sticky;top:0;z-index:29;border-bottom:1px solid var(--line);overflow-x:auto}
+.steps button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 8px;font-size:13.5px;font-weight:700;color:var(--dark);cursor:pointer}
+.steps button.on{background:linear-gradient(180deg,#14b8a6,#0f766e);color:#fff;box-shadow:0 4px 0 #134e4a,0 8px 14px rgba(15,118,110,.32)}
+main{padding:12px;max-width:920px;margin:0 auto}
+section{display:none}section.on{display:block}
+.card{background:linear-gradient(180deg,#fff,#f4faf8);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 10px 22px rgba(19,78,74,.09),inset 0 1px 0 #fff}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--dark)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:11px;font-size:14.5px;font-family:inherit;background:#fff}
+label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 0 4px}
+.row{display:flex;gap:8px;align-items:flex-end}.row>*{flex:1}
+.btn{border:none;border-radius:12px;padding:10px 15px;font-size:14.5px;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#14b8a6,#0f766e);color:#fff;box-shadow:0 4px 0 #134e4a,0 8px 14px rgba(15,118,110,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #134e4a}
+.btn.amber{background:linear-gradient(180deg,#fbbf24,#d97706);color:#3a2400;box-shadow:0 4px 0 #92580a}
+.btn.ghost{background:linear-gradient(180deg,#fff,#e6f2ef);color:var(--dark);box-shadow:0 4px 0 #b7d3cd}
+.btn.red{background:linear-gradient(180deg,#ff8a7a,#d64545);color:#fff;box-shadow:0 4px 0 #93291f}
+.btn.sm{padding:6px 11px;font-size:13px}.btn.block{width:100%}
+.meta{font-size:12.5px;color:var(--mut)}
+.tb{display:flex;gap:5px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:7px;position:sticky;top:64px;z-index:20;box-shadow:0 6px 14px rgba(19,78,74,.10)}
+.tb button{border:1px solid var(--line);background:linear-gradient(180deg,#fff,#eef6f4);border-radius:9px;padding:6px 10px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--dark)}
+.tb button.on{background:#0f766e;color:#fff}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;margin-top:8px}
+.panel.on{display:block}
+.chip{display:inline-block;border:1.5px solid #99cfc6;background:#f0faf7;border-radius:999px;padding:5px 12px;margin:3px;font-size:13.5px;cursor:pointer;font-weight:700;color:var(--dark)}
+.chip:hover{background:#d7f0e9}
+.fbtn{display:inline-block;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px;margin:3px;cursor:pointer}
+.fbtn svg{width:74px;height:56px;display:block}
+.qcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 8px 16px rgba(19,78,74,.08)}
+.qcard .qhead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qnum{background:linear-gradient(180deg,#14b8a6,#0f766e);color:#fff;border-radius:10px;padding:4px 12px;font-weight:800;box-shadow:0 3px 0 #134e4a}
+.rich{border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;min-height:44px;font-size:15.5px;background:#fff;line-height:1.8}
+.rich:focus{outline:2px solid #7cc9bd}
+.rich:empty:before{content:attr(data-ph);color:#9db8b1}
+.eq{display:inline-block;background:#eef6ff;border:1px solid #b9d4f2;border-radius:7px;padding:0 7px;font-family:'Times New Roman',serif;color:#174a7c}
+.br{display:flex;gap:7px;align-items:flex-start;margin-top:7px}
+.br .rich{flex:1;min-height:38px}
+.markinp{width:74px;flex:0 0 auto}
+.opt{display:flex;gap:7px;align-items:center;margin-top:6px}
+.opt input[type=text]{flex:1}
+.paper{background:#fff;width:100%;max-width:820px;margin:0 auto 14px;padding:16mm 13mm;box-shadow:0 12px 30px rgba(19,78,74,.18);font-family:'Traditional Arabic','Times New Roman',serif;color:#111}
+.paper .pq{margin-bottom:5mm}
+.paper .qh{font-weight:bold}
+.paper .qm{float:left;font-weight:bold}
+.paper .pbr{margin:1.5mm 8mm 0 0}
+.paper .popts{margin:1mm 8mm 0 0}
+.msg{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:#134e4a;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:99;box-shadow:0 8px 18px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,35,32,.6);z-index:60;padding:14px}
+.modal .box{background:#fff;border-radius:18px;max-width:560px;margin:5vh auto;padding:16px;max-height:88vh;overflow:auto}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;padding:12px}
+.editpaper{box-shadow:0 14px 34px rgba(19,78,74,.22)}
+.eq-block{border:1.5px dashed transparent;border-radius:10px;padding:6px 8px;margin-bottom:4px;position:relative}
+.eq-block:hover{border-color:#bcd8d2}
+.eq-block.showfr{border-color:#9db8b1}
+.eq-tools{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px}
+.eq-tools button{border:1px solid var(--line);background:linear-gradient(180deg,#fff,#eef6f4);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;cursor:pointer;color:var(--dark)}
+.eq-tools select{width:auto;padding:3px 6px;font-size:12px;border-radius:8px}
+.eq-tools .tin{width:52px;padding:3px 5px;font-size:12px;border-radius:8px}
+.eq-tools .lbl{font-size:11.5px;color:var(--mut);font-weight:700}
+.rich.papered{min-height:30px;border:none;border-bottom:1px dashed #cfe0db;border-radius:0;padding:2px 4px;background:transparent}
+.rich.papered:focus{outline:none;border-bottom:2px solid #0f766e;background:#f4fbf9}
+.pnt{margin:1mm 14mm 0 0;display:flex;gap:6px;align-items:flex-start}
+.pnt .rich{flex:1}
+.brwrap{margin:1.5mm 8mm 0 0}
+.brwrap.horiz{display:inline-block;vertical-align:top;margin-inline-end:14px}
+.aline{height:7.5mm;border-bottom:1.6px dotted #9aa5a1}
+.addq{display:block;width:100%;border:2px dashed #7cc9bd;background:#f0faf7;color:var(--dark);border-radius:12px;padding:9px;font-size:13.5px;font-weight:800;cursor:pointer;margin:8px 0}
+.addq:hover{background:#dcf2ec}
+.paper.bw{filter:grayscale(1)}
+.closingline{text-align:center;font-weight:bold;margin-top:10mm;font-size:15px}
+#printArea{display:none}
+@media print{ body>*{display:none!important} #printArea{display:block!important} #printArea .paper{box-shadow:none;max-width:none;margin:0;page-break-after:always} }
+@page{size:A4;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 تصميم الأسئلة الامتحانية</h1>
+  <div class="sub">منصة احترافية لتصميم أوراق الأسئلة — معادلات ورسوم، حلّ ذكي تلقائي، تنقيح، ومعاينة A4 فورية بثلاث لغات</div>
+</header>
+<nav class="steps">
+  <button data-tab="paper" class="on">١ 📋 الورقة</button>
+  <button data-tab="qs">٢ ✍️ الأسئلة</button>
+  <button data-tab="prev">٣ 👁️ المعاينة</button>
+  <button data-tab="arch">٤ 🗂️ الأرشيف</button>
+</nav>
+<main>
+  <section id="tab-paper" class="on">
+    <div class="card"><h3>🏫 الكليشة — معلومات الورقة</h3>
+      <div class="row"><div><label>المدرسة</label><input id="iSchool"></div><div><label>المديرية / التربية</label><input id="iDir"></div></div>
+      <div class="row"><div><label>المادة</label><input id="iSubject"></div><div><label>الصف</label><input id="iGrade"></div></div>
+      <div class="row"><div><label>العام الدراسي</label><input id="iYear"></div><div><label>الدور</label><input id="iRound"></div></div>
+      <div class="row"><div><label>التاريخ</label><input id="iDate" type="date"></div><div><label>الزمن</label><input id="iTime"></div><div><label>الدرجة الكلية</label><input id="iTotal"></div></div>
+      <label>مدرس المادة</label><input id="iTeacher">
+      <label>عنوان الامتحان</label><input id="iExamTitle" placeholder="مثال: امتحان نهاية الفصل الدراسي الأول">
+      <div class="row"><div><label>العبارة الختامية</label><select id="iClosing"><option value="default">العبارة الافتراضية</option><option value="none">بدون عبارة ختامية</option><option value="custom">عبارة مخصصة</option></select></div>
+      <div><label>العبارة المخصصة</label><input id="iClosingText" placeholder="مع أطيب التمنيات بالتوفيق والنجاح"></div></div>
+    </div>
+    <div class="card"><h3>📐 تنسيق الصفحة</h3>
+      <div class="row"><div><label>الهوامش</label><select id="fMargins"><option value="narrow">ضيقة</option><option value="normal">عادية</option><option value="wide">واسعة</option></select></div>
+      <div><label>كثافة المحتوى</label><select id="fDensity"><option value="compact">مضغوط</option><option value="normal">عادي</option><option value="wide">واسع</option></select></div></div>
+      <div class="row"><div><label>إطار الصفحة</label><select id="fFrame"><option value="none">بدون</option><option value="simple">بسيط</option><option value="thick">سميك</option><option value="double">مزدوج</option><option value="dashed">متقطع</option><option value="dotted">منقط</option><option value="shadow">بظل</option><option value="decor">زخرفي</option></select></div>
+      <div><label>لون الإطار</label><input id="fFrameColor" type="color" style="padding:4px;height:42px"></div></div>
+      <div class="row"><div><label>ترقيم الفروع</label><select id="fBnum"><option value="abj">أ ب ج</option><option value="num">1 2 3</option><option value="abc">a b c</option><option value="ABC">A B C</option><option value="roman">i ii iii</option><option value="Roman">I II III</option><option value="pabj">(أ) (ب)</option><option value="pabc">(a) (b)</option><option value="pnum">(1) (2)</option></select></div>
+      <div><label>ترقيم النقاط</label><select id="fPnum"><option value="num">1 2 3</option><option value="pnum">(1) (2)</option><option value="roman">i ii iii</option><option value="Roman">I II III</option><option value="dot">●</option><option value="dash">–</option><option value="star">★</option><option value="abj">أ ب ج</option><option value="abc">a b c</option></select></div></div>
+      <div class="row"><div><label>الخط</label><select id="fFont"><option>Traditional Arabic</option><option>Simplified Arabic</option><option>Arial</option><option>Tahoma</option><option>Amiri</option><option>Cairo</option><option>Noto Naskh Arabic</option><option>Almarai</option><option>Tajawal</option></select></div>
+      <div><label>حجم الخط: <span id="fFsizeVal"></span></label><input id="fFsize" type="range" min="11" max="22" step="1"></div></div>
+      <label>تباعد الأسطر: <span id="fLineHVal"></span></label><input id="fLineH" type="range" min="1.3" max="2.6" step="0.1">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="fShowFr" style="width:auto"> إظهار إطارات العناصر أثناء التحرير</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fBw" style="width:auto"> طباعة أبيض وأسود</label>
+    </div>
+    <div class="card"><h3>🎨 التصميم واللغة</h3>
+      <div class="row"><div><label>تصميم الكليشة</label><select id="dChead">
+        <option value="modern">حديث ملوّن</option><option value="classic">رسمي كلاسيكي</option><option value="minimal">بسيط أنيق</option>
+      </select></div>
+      <div><label>لغة الورقة</label><select id="dPlang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div></div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dInstr" style="width:auto"> صندوق ملاحظة قبل الأسئلة</label>
+      <input id="dInstrText" style="margin-top:6px">
+    </div>
+    <div class="card"><h3>💾 نسخة احتياطية</h3>
+      <div class="row"><button class="btn ghost" id="btnBackup">⬇️ تصدير JSON</button><button class="btn ghost" id="btnRestore">⬆️ استيراد JSON</button></div>
+      <input type="file" id="impFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
+      <div class="meta" style="margin-top:6px">كل بياناتك على هذا الجهاز فقط، وتعمل دون إنترنت.</div>
+    </div>
+  </section>
+  <section id="tab-qs">
+   <div style="position:relative">
+    <div class="tb" id="toolbar">
+      <button id="tbUndo">↩ تراجع</button>
+      <button id="tbRedo">↪ إعادة</button>
+      <button data-cmd="bold"><b>عريض</b></button>
+      <button data-cmd="italic"><i>مائل</i></button>
+      <button data-cmd="underline"><u>تحته خط</u></button>
+      <button data-cmd="subscript">X<sub>2</sub></button>
+      <button data-cmd="superscript">X<sup>2</sup></button>
+      <button id="tbEq">∑ معادلات ▴</button>
+      <button id="tbFig">📐 رسوم</button>
+      <button id="tbProof">🧹 تنقيح الكل</button>
+      <button id="tbSolveAll">🤖 حلّ الكل تلقائيًا</button>
+    </div>
+    <div class="panel" id="eqPanel" style="position:absolute;bottom:calc(100% + 6px);right:0;left:0;z-index:60;max-height:48vh;overflow:auto;box-shadow:0 -12px 32px rgba(19,78,74,.28);margin-top:0">
+      <div class="meta">قائمة الرموز والمعادلات — اضغط أي عنصر لإدراجه في السؤال أو الفرع الذي تكتب فيه الآن:</div>
+      <div id="eqGroups"></div>
+    </div>
+   </div>
+    <div class="panel" id="figPanel">
+      <div class="meta">رسوم جاهزة — اضغط الرسم لإدراجه:</div>
+      <div id="figGroups"></div>
+      <div class="row" style="margin-top:8px"><div><label>زاوية بقياس مخصص (درجة)</label><input id="angDeg" type="number" value="45" min="5" max="175"></div>
+      <button class="btn sm" id="btnAngle" style="flex:0 0 auto">إدراج الزاوية</button></div>
+    </div>
+    <div style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;background:#fbfdfc"><div style="font-weight:800;margin-bottom:8px">✨ اقتراحات سريعة (أضف سؤالاً جاهزًا)</div><div style="display:flex;flex-wrap:wrap;gap:7px"><button class='btn sm ghost' data-quick='mcq' style='border-radius:999px;padding:7px 14px'>اختيار من متعدد</button><button class='btn sm ghost' data-quick='tf' style='border-radius:999px;padding:7px 14px'>صح أو خطأ</button><button class='btn sm ghost' data-quick='fill' style='border-radius:999px;padding:7px 14px'>أكمل الفراغات</button><button class='btn sm ghost' data-quick='why' style='border-radius:999px;padding:7px 14px'>علل</button><button class='btn sm ghost' data-quick='def' style='border-radius:999px;padding:7px 14px'>عرّف</button><button class='btn sm ghost' data-quick='match' style='border-radius:999px;padding:7px 14px'>توصيل</button><button class='btn sm ghost' data-quick='chem' style='border-radius:999px;padding:7px 14px'>معادلات</button><button class='btn sm ghost' data-quick='phys' style='border-radius:999px;padding:7px 14px'>مسألة فيزياء</button><button class='btn sm ghost' data-quick='longdiv' style='border-radius:999px;padding:7px 14px'>➗ قسمة طويلة</button><button class='btn sm ghost' data-quick='enmcq' style='border-radius:999px;padding:7px 14px'>English MCQ</button><button class='btn sm ghost' data-quick='enq' style='border-radius:999px;padding:7px 14px'>English Q</button></div><div class="meta" style="margin-top:7px">نقرة واحدة تضيف سؤالاً مصاغًا جاهزًا بنوعه المناسب — عدّل النص والدرجة بعدها كما تشاء.</div></div>
+    <div id="qList" style="margin-top:12px"></div>
+    <button class="btn block" id="btnAddQ">➕ إضافة سؤال</button>
+    <div class="meta" id="qCount" style="margin-top:8px;text-align:center"></div>
+  </section>
+  <section id="tab-prev">
+    <div class="row" style="margin-bottom:10px"><button class="btn amber" id="btnPrint">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" id="btnPng">🖼️ تصدير PNG</button><button class="btn ghost" id="btnRefreshPrev">🔄 تحديث المعاينة</button></div>
+    <div id="preview"></div>
+  </section>
+  <section id="tab-arch">
+    <div class="card"><h3>🗂️ الامتحانات المحفوظة</h3>
+      <div class="row"><input id="archName" placeholder="اسم الامتحان (يُولّد تلقائيًا إن تُرك فارغًا)"><button class="btn" id="btnArchSave" style="flex:0 0 auto">حفظ الحالي</button></div>
+      <div id="archList" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><h3>ℹ️ حول التطبيق</h3><div style="font-size:13.5px">تصميم الأسئلة — الإصدار 2.4<br>الحلّ التلقائي «الذكي» يعمل دون إنترنت بمحرك حلّ مدمج للعمليات والمعادلات والنسب — راجعه دائمًا قبل الطباعة.<br>برمجة وتصميم: صدام كامل كودي — 07830819695</div></div>
+  </section>
+  <div class="foot">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+</main>
+<div class="modal" id="cfModal"><div class="box"><h3 style="margin-top:0">تأكيد</h3><p id="cfText"></p>
+<div class="row"><button class="btn red" id="btnCfOk">نعم، متابعة</button><button class="btn ghost" id="btnCfNo">تراجع</button></div></div></div>
+<div class="msg" id="msgBox"></div>
+<div id="printArea"></div>
+<script>
+"use strict";
+const KEY="iqExamDesignerV1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uidC=Date.now()%100000; const uid=()=>"x"+(++uidC)+Math.random().toString(36).slice(2,6);
+function msg(t,ok){ const m=$("msgBox"); m.textContent=t; m.style.background=ok? "#0a6e62":"#134e4a"; m.style.display="block"; setTimeout(()=>m.style.display="none",2600); }
+let cfCb=null;
+function askConfirm(text,cb){ $("cfText").textContent=text; cfCb=cb; $("cfModal").style.display="block"; }
+$("btnCfOk").addEventListener("click",()=>{ $("cfModal").style.display="none"; if(cfCb)cfCb(); cfCb=null; });
+$("btnCfNo").addEventListener("click",()=>{ $("cfModal").style.display="none"; cfCb=null; });
+function showTab(name){ document.querySelectorAll(".steps button").forEach(x=>x.classList.toggle("on",x.dataset.tab===name));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+name));
+  if(name==="prev")renderPreview(); if(name==="arch")renderArch(); }
+document.querySelectorAll(".steps button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+const ORDINALS=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"];
+const BRANCH_LABELS=["أ","ب","ج","د","هـ","و","ز","ح"];
+const LANGS={
+ ar:{rep:"جمهورية العراق<br>وزارة التربية",exam:"أسئلة الامتحان",year:"العام الدراسي:",subject:"المادة:",grade:"الصف:",total:"الدرجة الكلية:",date:"التاريخ:",time:"الزمن:",degree:"درجة",teacher:"مدرس المادة:",sign:"التوقيع:",answers:"نموذج الإجابة",question:"السؤال",round:"الدور:",dir:"المديرية:",correct:"الإجابة الصحيحة:",tf:"( صح / خطأ )",school:"المدرسة:",closing:"مع أطيب التمنيات بالتوفيق والنجاح"},
+ en:{rep:"Republic of Iraq<br>Ministry of Education",exam:"Exam Questions",year:"School Year:",subject:"Subject:",grade:"Grade:",total:"Total Marks:",date:"Date:",time:"Time:",degree:"marks",teacher:"Subject Teacher:",sign:"Signature:",answers:"Answer Key",question:"Question",round:"Round:",dir:"Directorate:",correct:"Correct answer:",tf:"( True / False )",school:"School:",closing:"Best wishes for success"},
+ fr:{rep:"République d'Irak<br>Ministère de l'Éducation",exam:"Questions d'examen",year:"Année scolaire :",subject:"Matière :",grade:"Classe :",total:"Note totale :",date:"Date :",time:"Durée :",degree:"points",teacher:"Enseignant :",sign:"Signature :",answers:"Corrigé",question:"Question",round:"Session :",dir:"Direction :",correct:"Bonne réponse :",tf:"( Vrai / Faux )",school:"École :",closing:"Avec nos meilleurs vœux de réussite"}};
+function L(){ return LANGS[db.design.plang||"ar"]||LANGS.ar; }
+function qTitle(qi){ const p=db.design.plang||"ar"; if(p==="ar")return "السؤال "+(ORDINALS[qi]||(qi+1))+":"; return L().question+" "+(qi+1)+":"; }
+const ROMAN_L=["i","ii","iii","iv","v","vi","vii","viii","ix","x"], ROMAN_U=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+function numBase(style,i){ switch(style){ case "num": case "pnum": return String(i+1); case "abc": case "pabc": return "abcdefghijklmnopqrstuvwxyz"[i%26]; case "ABC": return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i%26]; case "roman": return ROMAN_L[i]||String(i+1); case "Roman": return ROMAN_U[i]||String(i+1); case "dot": return "●"; case "dash": return "–"; case "star": return "★"; default: return BRANCH_LABELS[i]||String(i+1); } }
+function bLabel(bi){ const st=db.design.bnum||"abj"; const b=numBase(st,bi); return st.startsWith("p")? "("+b+")" : b+")"; }
+function pLabel(pi){ const st=db.design.pnum||"num"; const b=numBase(st,pi); if(st.startsWith("p"))return "("+b+")"; if(st==="dot"||st==="dash"||st==="star")return b; return b+"-"; }
+let db;
+function defDb(){ return { info:{school:"",dir:"",subject:"",grade:"",year:"",date:"",time:"",total:"",teacher:"",round:"",examTitle:"",closing:"default",closingText:""},
+  design:{chead:"modern",plang:"ar",instr:true,instrText:"أجب عن خمسة أسئلة فقط",frame:"simple",frameColor:"#222222",margins:"normal",density:"normal",bnum:"abj",pnum:"num",font:"Traditional Arabic",fsize:15,lineH:1.9,bw:false,showFrames:false},
+  questions:[newQ()], archive:[] }; }
+function newQ(){ return {id:uid(),type:"essay",text:"",mark:10,fs:0,lines:0,blayout:"auto",branches:[],points:[],options:["","","",""],correct:0,ans:""}; }
+function newB(){ return {id:uid(),text:"",mark:5,points:[]}; }
+function newP(){ return {id:uid(),text:""}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); }catch(e){ msg("مساحة التخزين ممتلئة",false); } }
+function load(){ try{ db=JSON.parse(localStorage.getItem(KEY)); }catch(e){ db=null; }
+  if(!db||!db.info)db=defDb(); if(!Array.isArray(db.archive))db.archive=[];
+  const dd=defDb(); Object.keys(dd.info).forEach(k=>{ if(db.info[k]===undefined)db.info[k]=dd.info[k]; });
+  if(!db.design)db.design=dd.design; Object.keys(dd.design).forEach(k=>{ if(db.design[k]===undefined)db.design[k]=dd.design[k]; });
+  if(!Array.isArray(db.questions)||!db.questions.length)db.questions=[newQ()];
+  db.questions.forEach(q=>{ if(q.fs===undefined)q.fs=0; if(q.lines===undefined)q.lines=0; if(!q.blayout)q.blayout="auto"; if(!Array.isArray(q.points))q.points=[]; (q.branches||[]).forEach(b=>{ if(!Array.isArray(b.points))b.points=[]; }); }); }
+/* ---------- ربط معلومات الورقة ---------- */
+const INFO_BINDS=[["iSchool","school"],["iDir","dir"],["iSubject","subject"],["iGrade","grade"],["iYear","year"],["iRound","round"],["iDate","date"],["iTime","time"],["iTotal","total"],["iTeacher","teacher"],["iExamTitle","examTitle"],["iClosingText","closingText"]];
+function syncInfoUI(){ INFO_BINDS.forEach(([id,k])=>{ $(id).value=db.info[k]||""; });
+  $("iClosing").value=db.info.closing||"default";
+  $("dChead").value=db.design.chead; $("dPlang").value=db.design.plang; $("dInstr").checked=!!db.design.instr; $("dInstrText").value=db.design.instrText||""; syncFormatUI(); }
+function syncFormatUI(){ const d=db.design; $("fMargins").value=d.margins; $("fDensity").value=d.density; $("fFrame").value=d.frame; $("fFrameColor").value=d.frameColor||"#222222";
+  $("fBnum").value=d.bnum; $("fPnum").value=d.pnum; $("fFont").value=d.font; $("fFsize").value=d.fsize; $("fFsizeVal").textContent=d.fsize+"px";
+  $("fLineH").value=d.lineH; $("fLineHVal").textContent=d.lineH; $("fShowFr").checked=!!d.showFrames; $("fBw").checked=!!d.bw; }
+INFO_BINDS.forEach(([id,k])=>{ $(id).addEventListener("input",()=>{ db.info[k]=$(id).value; save(); }); });
+$("dChead").addEventListener("change",()=>{ db.design.chead=$("dChead").value; save(); });
+$("dPlang").addEventListener("change",()=>{ db.design.plang=$("dPlang").value; save(); renderQuestions(); });
+$("dInstr").addEventListener("change",()=>{ db.design.instr=$("dInstr").checked; save(); });
+$("dInstrText").addEventListener("input",()=>{ db.design.instrText=$("dInstrText").value; save(); });
+$("iClosing").addEventListener("change",()=>{ db.info.closing=$("iClosing").value; save(); });
+[["fMargins","margins"],["fDensity","density"],["fFrame","frame"],["fFrameColor","frameColor"],["fBnum","bnum"],["fPnum","pnum"],["fFont","font"]].forEach(([id,k])=>{ $(id).addEventListener("change",()=>{ db.design[k]=$(id).value; save(); renderQuestions(); }); });
+$("fFsize").addEventListener("input",()=>{ db.design.fsize=+$("fFsize").value; $("fFsizeVal").textContent=db.design.fsize+"px"; save(); renderQuestions(); });
+$("fLineH").addEventListener("input",()=>{ db.design.lineH=+$("fLineH").value; $("fLineHVal").textContent=db.design.lineH; save(); renderQuestions(); });
+$("fShowFr").addEventListener("change",()=>{ db.design.showFrames=$("fShowFr").checked; save(); renderQuestions(); });
+$("fBw").addEventListener("change",()=>{ db.design.bw=$("fBw").checked; save(); });
+/* ---------- محرر الأسئلة ---------- */
+let activeEd=null;
+document.addEventListener("focusin",e=>{ if(e.target.classList&&e.target.classList.contains("rich"))activeEd=e.target; });
+document.addEventListener("selectionchange",()=>{ const a=document.activeElement; if(a&&a.classList&&a.classList.contains("rich"))activeEd=a; });
+function insertHTML(html){ const ed=activeEd&&document.contains(activeEd)? activeEd : document.querySelector(".rich[data-kind='qtext']");
+  if(!ed){ msg("أضف سؤالًا أولًا",false); return; } ed.focus();
+  const sel=window.getSelection();
+  if(!sel.rangeCount||!ed.contains(sel.anchorNode)){ const r=document.createRange(); r.selectNodeContents(ed); r.collapse(false); sel.removeAllRanges(); sel.addRange(r); }
+  let ok=false; try{ ok=document.execCommand("insertHTML",false,html+" "); }catch(e){ ok=false; }
+  if(!ok){ const r=sel.getRangeAt(0); r.deleteContents(); const dv=document.createElement("div"); dv.innerHTML=html+" "; const frag=document.createDocumentFragment(); let n; while((n=dv.firstChild))frag.appendChild(n); r.insertNode(frag); }
+  syncFromEditors(); }
+function syncFromEditors(){ document.querySelectorAll(".rich").forEach(ed=>{ const q=db.questions.find(x=>x.id===ed.dataset.qid); if(!q)return;
+  if(ed.dataset.kind==="qtext")q.text=ed.innerHTML; else if(ed.dataset.kind==="ans")q.ans=ed.innerHTML;
+  else if(ed.dataset.kind==="btext"){ const b=q.branches.find(x=>x.id===ed.dataset.bid); if(b)b.text=ed.innerHTML; }
+  else if(ed.dataset.kind==="ptext"){ let arr=q.points; if(ed.dataset.bid){ const b=q.branches.find(x=>x.id===ed.dataset.bid); arr=b? b.points : null; } const pt=arr&&arr.find(x=>x.id===ed.dataset.pid); if(pt)pt.text=ed.innerHTML; } });
+  document.querySelectorAll("[data-opt]").forEach(inp=>{ const q=db.questions.find(x=>x.id===inp.dataset.qid); if(q)q.options[+inp.dataset.opt]=inp.value; });
+  save(); updateCount(); }
+function updateCount(){ let sum=0; db.questions.forEach(q=>{ sum+= q.branches.length? q.branches.reduce((a,b)=>a+(+b.mark||0),0) : (+q.mark||0); });
+  $("qCount").textContent="— "+db.questions.length+" سؤال، مجموع الدرجات: "+sum+(db.info.total? " من "+db.info.total:""); }
+/* ---------- محرر الورقة المباشر (WYSIWYG) ---------- */
+const QTYPES={essay:"مقالي",mcq:"اختيار من متعدد",tf:"صح / خطأ",blank:"املأ الفراغ"};
+function frameStyleStr(){ const d=db.design,c=d.frameColor||"#222222"; switch(d.frame){
+  case "simple": return "border:2px solid "+c+";"; case "thick": return "border:5px solid "+c+";";
+  case "double": return "border:6px double "+c+";"; case "dashed": return "border:3px dashed "+c+";"; case "dotted": return "border:3px dotted "+c+";";
+  case "shadow": return "border:2px solid "+c+";box-shadow:inset 0 0 0 4px #fff,inset 0 0 22px rgba(0,0,0,.22),0 12px 30px rgba(19,78,74,.18);";
+  case "decor": return "border:5px double "+c+";outline:2px solid "+c+";outline-offset:5px;"; default: return ""; } }
+function marginPad(){ return {narrow:"10mm 8mm",normal:"16mm 13mm",wide:"22mm 18mm"}[db.design.margins]||"16mm 13mm"; }
+function paperStyle(){ const d=db.design; const sc={compact:.92,normal:1,wide:1.08}[d.density]||1;
+  return "font-family:'"+d.font+"','Traditional Arabic',serif;font-size:"+Math.round(d.fsize*sc)+"px;line-height:"+d.lineH+";padding:"+marginPad()+";"+frameStyleStr(); }
+function closingHTML(){ const c=db.info.closing||"default"; if(c==="none")return ""; const txt=c==="custom"? (db.info.closingText||L().closing) : L().closing;
+  return "<div class='closingline'>"+esc(txt)+"</div>"; }
+function instrBoxHTML(){ return "<div style='border:1.6px solid #b45309;background:#fffbeb;border-radius:6px;padding:6px 12px;margin:10px 0;font-weight:bold;print-color-adjust:exact;-webkit-print-color-adjust:exact'>📋 "+esc(db.design.instrText||"")+"</div>"; }
+function pointsEdHTML(q,arr,bid){ return arr.map((pt,pi)=>"<div class='pnt'><b style='padding-top:7px'>"+pLabel(pi)+"</b><div class='rich papered' contenteditable='true' data-qid='"+q.id+"' data-kind='ptext' data-pid='"+pt.id+"'"+(bid? " data-bid='"+bid+"'":"")+" data-ph='نص النقطة…' style='flex:1'>"+(pt.text||"")+"</div><button class='btn red sm' data-act='pdel' data-pid='"+pt.id+"'"+(bid? " data-bid='"+bid+"'":"")+">✕</button></div>").join(""); }
+function edBlock(q,qi){ let h="<div class='eq-block"+(db.design.showFrames?" showfr":"")+"' data-qblock='"+q.id+"'"+(q.fs? " style='font-size:"+q.fs+"px'":"")+">"+
+  "<div class='eq-tools'>"+
+  "<select data-act='type'>"+Object.keys(QTYPES).map(t=>"<option value='"+t+"'"+(q.type===t?" selected":"")+">"+QTYPES[t]+"</option>").join("")+"</select>"+
+  "<button data-act='fsd'>A-</button><span class='lbl'>"+(q.fs||db.design.fsize)+"</span><button data-act='fsu'>A+</button>"+
+  "<span class='lbl'>أسطر:</span><button data-act='lind'>−</button><span class='lbl'>"+q.lines+"</span><button data-act='linu'>+</button>"+
+  "<select data-act='blayout'><option value='auto'"+(q.blayout==="auto"?" selected":"")+">فروع: تلقائي</option><option value='v'"+(q.blayout==="v"?" selected":"")+">فروع: عمودي</option><option value='h'"+(q.blayout==="h"?" selected":"")+">فروع: أفقي</option></select>"+
+  "<button data-act='voice'>🎤 إملاء</button><button data-act='badd'>+ فرع</button><button data-act='padd'>+ نقطة</button>"+
+  "<button data-act='solve'>🤖 حل</button><button data-act='proof'>🧹 تنقيح</button>"+
+  "<button data-act='up'>⬆</button><button data-act='down'>⬇</button><button data-act='del'>🗑 حذف</button></div>"+
+  "<div><span class='qh'>"+qTitle(qi)+"</span> <b>(<input type='number' data-act='mark' value='"+q.mark+"' style='width:56px;border:1px solid var(--line);border-radius:7px;padding:2px 5px;font:inherit'> "+L().degree+")</b>"+
+  "<div class='rich papered' contenteditable='true' data-qid='"+q.id+"' data-kind='qtext' data-ph='اكتب نص السؤال هنا…'>"+(q.text||"")+"</div></div>";
+  if(q.type==="tf")h+="<div class='meta'>سيظهر للطالب: "+esc(L().tf)+"</div>";
+  if(q.type==="mcq")h+="<div>"+q.options.map((o,oi)=>"<div class='opt'><input type='radio' name='corr-"+q.id+"' data-act='correct' data-oi='"+oi+"'"+(q.correct===oi?" checked":"")+" style='width:auto'><span><b>"+"ABCD"[oi]+")</b></span><input type='text' data-opt='"+oi+"' data-qid='"+q.id+"' value='"+esc(o)+"' placeholder='الاختيار "+"ABCD"[oi]+"'></div>").join("")+"</div>";
+  h+=pointsEdHTML(q,q.points,null);
+  if(q.type==="essay"&&q.branches.length)h+="<div>"+q.branches.map((b,bi)=>"<div class='"+(q.blayout==="h"? "brwrap horiz":"brwrap")+"'><div style='display:flex;gap:6px;align-items:flex-start'><b style='padding-top:7px'>"+bLabel(bi)+"</b><div class='rich papered' contenteditable='true' data-qid='"+q.id+"' data-kind='btext' data-bid='"+b.id+"' data-ph='نص الفرع…' style='flex:1'>"+(b.text||"")+"</div><input type='number' data-bmark='"+b.id+"' value='"+b.mark+"' style='width:56px;border:1px solid var(--line);border-radius:7px;padding:2px 5px;font:inherit'><button class='btn ghost sm' data-act='bpadd' data-bid='"+b.id+"'>+ نقطة</button><button class='btn red sm' data-act='bdel' data-bid='"+b.id+"'>✕</button></div>"+pointsEdHTML(q,b.points,b.id)+"</div>").join("")+"</div>";
+  if(q.lines>0)h+="<div>"+Array.from({length:q.lines},()=>"<div class='aline'></div>").join("")+"</div>";
+  h+="<details style='margin-top:6px'><summary style='font-size:12.5px;font-weight:700;color:var(--dark);cursor:pointer'>📝 الحل / الإجابة النموذجية</summary><div class='rich' contenteditable='true' data-qid='"+q.id+"' data-kind='ans' data-ph='اكتب الحل هنا، أو جرّب «🤖 حل»…' style='margin-top:5px'>"+(q.ans||"")+"</div></details>";
+  h+="<div style='display:flex;gap:7px;margin-top:9px'><button class='btn sm' data-act='badd' style='flex:1'>+ إضافة فرع</button><button class='btn red sm' data-act='del' style='flex:1'>🗑 حذف السؤال</button></div>";
+  return h+"</div>"; }
+function renderQuestions(){ const pl=db.design.plang||"ar"; const dirA=pl==="ar"?"rtl":"ltr";
+  let h="<div class='paper editpaper' dir='"+dirA+"' style='"+paperStyle()+"'>"+clicheHTML();
+  if(db.info.examTitle)h+="<div style='text-align:center;font-weight:bold;font-size:1.12em;margin-top:6px'>"+esc(db.info.examTitle)+"</div>";
+  if(db.design.instr)h+=instrBoxHTML();
+  h+="<button class='addq' data-addq='-1'>＋ إضافة سؤال جديد — انقر هنا لإدراج السؤال في هذا المكان</button>";
+  db.questions.forEach((q,qi)=>{ h+=edBlock(q,qi); h+="<button class='addq' data-addq='"+qi+"'>＋ إضافة سؤال جديد — انقر هنا لإدراج السؤال في هذا المكان</button>"; });
+  h+="<div style='display:flex;justify-content:space-between;margin-top:12mm;font-size:.93em'><span>"+L().teacher+" "+esc(db.info.teacher)+"</span><span>"+L().sign+" ....................</span></div>"+closingHTML()+"</div>";
+  $("qList").innerHTML=h; updateCount(); }
+let voiceTarget=null;
+function startVoiceFor(ed){ voiceTarget=ed; const lang={ar:"ar-IQ",en:"en-US",fr:"fr-FR"}[db.design.plang||"ar"]||"ar-SA";
+  if(window.Android&&Android.startVoice){ Android.startVoice(lang); msg("🎤 تحدث الآن…",true); return; }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){ const r=new SR(); r.lang=lang; r.onresult=e=>{ const t=e.results[0][0].transcript; if(voiceTarget){ activeEd=voiceTarget; insertHTML(esc(t)); } }; r.onerror=()=>msg("تعذر الإملاء الصوتي",false); r.start(); msg("🎤 تحدث الآن…",true); }
+  else msg("الإملاء الصوتي غير متاح على هذا الجهاز",false); }
+window.__onVoice=function(t){ if(voiceTarget&&document.contains(voiceTarget)){ activeEd=voiceTarget; insertHTML(esc(String(t||""))); } voiceTarget=null; };
+window.__onVoiceError=function(c){ if(c==="perm-ask"){ msg("تم منح إذن الميكروفون — اضغط 🎤 مجددًا وتحدث",true); } else { msg("تعذر الإملاء الصوتي — تأكد من إذن الميكروفون وخدمة التعرف على الكلام",false); } voiceTarget=null; };
+/* تفويض أحداث المحرر (يُربط مرة واحدة) */
+$("qList").addEventListener("click",e=>{ const add=e.target.closest("[data-addq]");
+  if(add){ syncFromEditors(); pushHist(); db.questions.splice(+add.dataset.addq+1,0,newQ()); save(); renderQuestions(); return; }
+  const el=e.target.closest("[data-act]"); if(!el)return; const blk=e.target.closest("[data-qblock]"); if(!blk)return;
+  const q=db.questions.find(x=>x.id===blk.dataset.qblock); if(!q)return; const act=el.dataset.act;
+  if(act==="del")askConfirm("حذف هذا السؤال نهائيًا؟",()=>{ syncFromEditors(); pushHist(); db.questions=db.questions.filter(x=>x.id!==q.id); if(!db.questions.length)db.questions=[newQ()]; save(); renderQuestions(); });
+  else if(act==="up"||act==="down"){ syncFromEditors(); const i=db.questions.indexOf(q); const j=act==="up"? i-1 : i+1; if(j<0||j>=db.questions.length)return; pushHist(); db.questions.splice(i,1); db.questions.splice(j,0,q); save(); renderQuestions(); }
+  else if(act==="badd"){ syncFromEditors(); pushHist(); if(q.type!=="essay")q.type="essay"; q.branches.push(newB()); save(); renderQuestions(); }
+  else if(act==="bdel"){ syncFromEditors(); pushHist(); q.branches=q.branches.filter(x=>x.id!==el.dataset.bid); save(); renderQuestions(); }
+  else if(act==="padd"){ syncFromEditors(); pushHist(); q.points.push(newP()); save(); renderQuestions(); }
+  else if(act==="bpadd"){ syncFromEditors(); pushHist(); const b=q.branches.find(x=>x.id===el.dataset.bid); if(b)b.points.push(newP()); save(); renderQuestions(); }
+  else if(act==="pdel"){ syncFromEditors(); pushHist(); if(el.dataset.bid){ const b=q.branches.find(x=>x.id===el.dataset.bid); if(b)b.points=b.points.filter(x=>x.id!==el.dataset.pid); } else q.points=q.points.filter(x=>x.id!==el.dataset.pid); save(); renderQuestions(); }
+  else if(act==="fsu"){ q.fs=Math.min(30,(q.fs||db.design.fsize)+1); save(); renderQuestions(); }
+  else if(act==="fsd"){ q.fs=Math.max(9,(q.fs||db.design.fsize)-1); save(); renderQuestions(); }
+  else if(act==="linu"){ q.lines=Math.min(8,q.lines+1); save(); renderQuestions(); }
+  else if(act==="lind"){ q.lines=Math.max(0,q.lines-1); save(); renderQuestions(); }
+  else if(act==="voice"){ const ed=blk.querySelector(".rich[data-kind='qtext']"); startVoiceFor(ed); }
+  else if(act==="solve"){ syncFromEditors(); pushHist(); if(autoSolveQuestion(q)){ save(); renderQuestions(); msg("تم إنشاء الحل تلقائيًا 🤖 — راجعه وعدّله",true); } else { histPop(); msg("هذا السؤال ليس حسابيًا قابلًا للحل التلقائي",false); } }
+  else if(act==="proof"){ syncFromEditors(); pushHist(); const n=proofQuestion(q); if(n){ save(); renderQuestions(); msg("تم تنقيح "+n+" موضع 🧹",true); } else { histPop(); msg("لا أخطاء شائعة ظاهرة في هذا السؤال",true); } }
+});
+$("qList").addEventListener("input",e=>{ const blk=e.target.closest&&e.target.closest("[data-qblock]"); 
+  if(e.target.dataset&&e.target.dataset.bmark&&blk){ const q=db.questions.find(x=>x.id===blk.dataset.qblock); const b=q&&q.branches.find(x=>x.id===e.target.dataset.bmark); if(b){ b.mark=+e.target.value||0; save(); updateCount(); } return; }
+  if(e.target.dataset&&e.target.dataset.act==="mark"&&blk){ const q=db.questions.find(x=>x.id===blk.dataset.qblock); if(q){ q.mark=+e.target.value||0; save(); updateCount(); } return; }
+  syncFromEditors(); });
+$("qList").addEventListener("change",e=>{ const el=e.target.closest&&e.target.closest("[data-act]"); if(!el)return; const blk=e.target.closest("[data-qblock]"); if(!blk)return;
+  const q=db.questions.find(x=>x.id===blk.dataset.qblock); if(!q)return;
+  if(el.dataset.act==="type"){ syncFromEditors(); pushHist(); q.type=el.value; if(q.type==="tf"&&!q.points.length){ for(let k=0;k<6;k++)q.points.push(newP()); } save(); renderQuestions(); }
+  else if(el.dataset.act==="blayout"){ q.blayout=el.value; save(); renderQuestions(); }
+  else if(el.dataset.act==="correct"){ q.correct=+el.dataset.oi; save(); } });
+const QUICK_DEFS={
+  mcq(){ const q=newQ(); q.type="mcq"; q.text="اختر الإجابة الصحيحة:"; return q; },
+  tf(){ const q=newQ(); q.type="tf"; for(let k=0;k<6;k++)q.points.push(newP()); return q; },
+  fill(){ const q=newQ(); q.text="أكمل الفراغات الآتية بما يناسبها:"; return q; },
+  why(){ const q=newQ(); q.text="علّل ما يأتي:"; q.branches=[newB(),newB()]; return q; },
+  def(){ const q=newQ(); q.text="عرّف ما يأتي:"; q.branches=[newB(),newB()]; return q; },
+  match(){ const q=newQ(); q.text="صِل بين العمود (أ) وما يناسبه من العمود (ب):"; return q; },
+  chem(){ const q=newQ(); q.text="وازِن المعادلة الكيميائية الآتية:"; return q; },
+  phys(){ const q=newQ(); q.text="مسألة فيزيائية: احسب "; return q; },
+  longdiv(){ const q=newQ(); q.text="نفّذ القسمة الطويلة الآتية مع بيان الخطوات: ٨٤٦ ÷ ٦"; return q; },
+  enmcq(){ const q=newQ(); q.type="mcq"; q.text="Choose the correct answer:"; return q; },
+  enq(){ const q=newQ(); q.text="Answer the following question:"; return q; } };
+document.querySelectorAll("[data-quick]").forEach(b=>b.addEventListener("click",()=>{ syncFromEditors(); db.questions.push(QUICK_DEFS[b.dataset.quick]()); save(); renderQuestions(); msg("أُضيف سؤال جاهز: "+b.textContent.trim(),true); }));
+$("btnAddQ").addEventListener("click",()=>{ syncFromEditors(); db.questions.push(newQ()); save(); renderQuestions();
+  const cards=document.querySelectorAll(".eq-block"); const last=cards[cards.length-1]; if(last)last.scrollIntoView({behavior:"smooth",block:"center"}); });
+document.querySelectorAll("#toolbar [data-cmd]").forEach(b=>b.addEventListener("mousedown",e=>{ e.preventDefault(); try{ document.execCommand(b.dataset.cmd,false,null); }catch(err){} syncFromEditors(); }));
+$("tbEq").addEventListener("click",()=>{ $("eqPanel").classList.toggle("on"); $("figPanel").classList.remove("on"); $("tbEq").classList.toggle("on"); });
+$("tbFig").addEventListener("click",()=>{ $("figPanel").classList.toggle("on"); $("eqPanel").classList.remove("on"); $("tbFig").classList.toggle("on"); });
+$("tbSolveAll").addEventListener("click",()=>{ syncFromEditors(); let n=0; db.questions.forEach(q=>{ if(autoSolveQuestion(q))n++; }); save(); renderQuestions(); msg(n? "تم حل "+n+" سؤال تلقائيًا 🤖 — راجع الحلول قبل الطباعة" : "لا أسئلة حسابية قابلة للحل التلقائي", !!n); });
+$("tbProof").addEventListener("click",()=>{ syncFromEditors(); let n=0; db.questions.forEach(q=>{ n+=proofQuestion(q); }); save(); renderQuestions(); msg(n? "تم تنقيح "+n+" موضع في كل الأسئلة 🧹" : "لا أخطاء شائعة ظاهرة", !!n); });
+/* ---------- لوحات المعادلات ---------- */
+const EQ_GROUPS={
+ "➗ رياضيات":[
+  ["س²","س<sup>2</sup>"],["س³","س<sup>3</sup>"],["√ س","√(س)"],["كسر أ/ب","<span class='eq'>أ / ب</span>"],
+  ["القانون العام","<span class='eq'>س = [ −ب ± √(ب<sup>2</sup> − 4 أ ج) ] / 2أ</span>"],
+  ["فيثاغورس","<span class='eq'>أ<sup>2</sup> + ب<sup>2</sup> = ج<sup>2</sup></span>"],
+  ["مساحة الدائرة","<span class='eq'>م = π نق<sup>2</sup></span>"],["محيط الدائرة","<span class='eq'>ح = 2 π نق</span>"],
+  ["(أ+ب)²","<span class='eq'>(أ + ب)<sup>2</sup> = أ<sup>2</sup> + 2 أ ب + ب<sup>2</sup></span>"],
+  ["الفرق بين مربعين","<span class='eq'>أ<sup>2</sup> − ب<sup>2</sup> = (أ − ب)(أ + ب)</span>"],
+  ["مجموع زوايا المثلث","<span class='eq'>مجموع زوايا المثلث = 180°</span>"],
+  ["حجم متوازي المستطيلات","<span class='eq'>ح = الطول × العرض × الارتفاع</span>"]],
+ "⚗️ كيمياء":[
+  ["احتراق الميثان","<span class='eq'>CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</span>"],
+  ["تحليل الماء كهربائيًا","<span class='eq'>2H<sub>2</sub>O → 2H<sub>2</sub> + O<sub>2</sub></span>"],
+  ["التمثيل الضوئي","<span class='eq'>6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></span>"],
+  ["صدأ الحديد","<span class='eq'>4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub></span>"],
+  ["تعادل حمض وقاعدة","<span class='eq'>HCl + NaOH → NaCl + H<sub>2</sub>O</span>"],
+  ["خارصين مع الحمض","<span class='eq'>Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>↑</span>"],
+  ["تفكك كربونات الكالسيوم","<span class='eq'>CaCO<sub>3</sub> → CaO + CO<sub>2</sub>↑</span>"],
+  ["تكوين الأمونيا","<span class='eq'>N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub></span>"],
+  ["احتراق المغنيسيوم","<span class='eq'>2Mg + O<sub>2</sub> → 2MgO</span>"],
+  ["تحضير الأكسجين","<span class='eq'>2KClO<sub>3</sub> → 2KCl + 3O<sub>2</sub>↑</span>"],
+  ["كشف CO₂ بماء الجير","<span class='eq'>CO<sub>2</sub> + Ca(OH)<sub>2</sub> → CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span>"],
+  ["احتراق الكبريت","<span class='eq'>S + O<sub>2</sub> → SO<sub>2</sub></span>"]],
+ "🔭 فيزياء":[
+  ["قانون أوم","<span class='eq'>V = I × R</span>"],["القدرة الكهربائية","<span class='eq'>P = V × I</span>"],
+  ["نيوتن الثاني","<span class='eq'>F = m × a</span>"],["الوزن","<span class='eq'>W = m × g</span>"],
+  ["السرعة","<span class='eq'>v = d / t</span>"],["التسارع","<span class='eq'>a = (v − u) / t</span>"],
+  ["الطاقة الحركية","<span class='eq'>KE = ½ m v<sup>2</sup></span>"],["طاقة الوضع","<span class='eq'>PE = m g h</span>"],
+  ["الضغط","<span class='eq'>P = F / A</span>"],["الكثافة","<span class='eq'>ρ = m / V</span>"],
+  ["قانون هوك","<span class='eq'>F = k × x</span>"],["قانون سنل","<span class='eq'>n<sub>1</sub> sin θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub></span>"]]};
+$("eqGroups").innerHTML=Object.entries(EQ_GROUPS).map(([g,items])=>"<div style='margin-bottom:6px'><div class='meta' style='margin-bottom:3px'>"+g+"</div>"+items.map(([n,h],ix)=>"<span class='chip' data-eqg='"+esc(g)+"' data-eqix='"+ix+"'>"+n+"</span>").join("")+"</div>").join("");
+$("eqGroups").querySelectorAll("[data-eqg]").forEach(ch=>ch.addEventListener("mousedown",e=>{ e.preventDefault(); insertHTML(EQ_GROUPS[ch.dataset.eqg][+ch.dataset.eqix][1]); }));
+/* ---------- الرسوم ---------- */
+const FS="#1f4e5f";
+const svgW=(inner,vb)=>"<svg xmlns='http://www.w3.org/2000/svg' viewBox='"+(vb||"0 0 200 150")+"' fill='none' stroke='"+FS+"' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'>"+inner+"</svg>";
+const FIGURES={
+ "📐 هندسة":[
+  ["مثلث قائم",svgW("<path d='M25 125 L175 125 L25 25 Z'/><path d='M25 108 h17 v17'/>")],
+  ["زاوية قائمة",svgW("<path d='M30 130 H180 M30 130 V15'/><path d='M30 105 h25 v25'/>")],
+  ["دائرة: قطر ونصف قطر",svgW("<circle cx='100' cy='75' r='55'/><path d='M45 75 H155'/><path d='M100 75 L140 40'/><circle cx='100' cy='75' r='3.5' fill='"+FS+"'/>")],
+  ["مماس للدائرة",svgW("<circle cx='100' cy='88' r='42'/><path d='M15 46 H185'/><path d='M100 88 V46'/><circle cx='100' cy='88' r='3.5' fill='"+FS+"'/>")],
+  ["متوازي أضلاع",svgW("<path d='M45 120 L165 120 L185 35 L65 35 Z'/><path d='M45 120 L185 35' stroke-dasharray='5 4'/>")],
+  ["معيّن",svgW("<path d='M100 12 L180 75 L100 138 L20 75 Z'/><path d='M20 75 H180 M100 12 V138' stroke-dasharray='5 4'/>")],
+  ["شبه منحرف",svgW("<path d='M30 120 L170 120 L135 35 L65 35 Z'/><path d='M65 35 L65 120' stroke-dasharray='5 4'/>")],
+  ["محاور إحداثية",svgW("<path d='M100 8 V142 M8 75 H192'/><path d='M100 75 L150 35' /><circle cx='150' cy='35' r='4' fill='"+FS+"'/><path d='M30 120 H170 M30 30 H170' stroke-dasharray='2 5' stroke-width='1.2'/>")],
+  ["مكعب",svgW("<path d='M55 55 h85 v85 h-85 Z'/><path d='M55 55 L85 25 h85 v85 L140 140'/><path d='M85 25 V110 M85 110 h55'/>")],
+  ["قطاع دائري",svgW("<path d='M100 75 L160 40 A68 68 0 0 0 45 45 Z'/><path d='M100 75 L45 45'/>")],
+  ["منصّف زاوية",svgW("<path d='M25 130 H185 M25 130 L165 35'/><path d='M25 130 L172 74' stroke-dasharray='6 4'/><path d='M70 130 A45 45 0 0 0 62 96' />")],
+  ["مثلث وارتفاعه",svgW("<path d='M20 125 L180 125 L85 25 Z'/><path d='M85 25 V125' stroke-dasharray='5 4'/><path d='M85 112 h13 v13'/>")]],
+ "⚗️ كيمياء":[
+  ["قارورة مخروطية",svgW("<path d='M85 15 h30 M92 15 v35 L55 130 a8 8 0 0 0 8 12 h74 a8 8 0 0 0 8-12 L108 50 V15'/><path d='M68 100 h64' stroke-dasharray='4 4'/>")],
+  ["أنبوب اختبار",svgW("<path d='M75 12 v95 a25 25 0 0 0 50 0 V12'/><path d='M75 75 h50' stroke-dasharray='4 4'/>")],
+  ["كأس زجاجي",svgW("<path d='M55 25 h90 l-8 105 a8 8 0 0 1 -8 7 h-58 a8 8 0 0 1 -8-7 Z'/><path d='M60 70 h80' stroke-dasharray='4 4'/><path d='M118 40 h14 M118 60 h14 M118 80 h14' stroke-width='1.6'/>")]],
+ "🧬 أحياء":[
+  ["خلية حيوانية",svgW("<circle cx='100' cy='75' r='58'/><circle cx='92' cy='70' r='20'/><circle cx='92' cy='70' r='7' fill='"+FS+"'/><circle cx='130' cy='50' r='5'/><circle cx='60' cy='100' r='5'/><circle cx='135' cy='100' r='4'/><path d='M55 45 q10 8 4 16' stroke-width='1.8'/>")],
+  ["ورقة نبات",svgW("<path d='M100 140 C40 110 30 45 100 12 C170 45 160 110 100 140 Z'/><path d='M100 140 V20'/><path d='M100 55 L135 40 M100 55 L65 40 M100 90 L140 72 M100 90 L60 72' stroke-width='1.6'/>")],
+  ["قلب الإنسان",svgW("<path d='M100 132 C55 100 35 70 48 45 C58 26 85 26 100 48 C115 26 142 26 152 45 C165 70 145 100 100 132 Z'/><path d='M100 48 V95 M100 70 L78 58 M100 70 L124 60' stroke-width='1.8'/>")],
+  ["عين الإنسان",svgW("<path d='M15 75 C50 30 150 30 185 75 C150 120 50 120 15 75 Z'/><circle cx='100' cy='75' r='26'/><circle cx='100' cy='75' r='11' fill='"+FS+"'/>")]],
+ "🔭 فيزياء":[
+  ["دائرة كهربائية",svgW("<path d='M30 30 H170 V120 H30 Z'/><path d='M92 30 v-8 M108 30 v-8 M96 18 h8 M100 30' stroke-width='0'/><circle cx='170' cy='75' r='13'/><path d='M160 65 L180 85 M180 65 L160 85'/><path d='M88 120 h24 M94 112 h12' />")],
+  ["مغناطيس",svgW("<path d='M55 20 v55 a45 45 0 0 0 90 0 V20'/><path d='M40 20 h30 M130 20 h30 M55 45 h-15 M145 45 h15' stroke-width='0'/><path d='M40 20 h30 v22 H40 Z M130 20 h30 v22 h-30 Z' fill='"+FS+"' fill-opacity='.18'/>")],
+  ["عدسة محدبة",svgW("<path d='M100 15 C125 55 125 95 100 135 C75 95 75 55 100 15 Z'/><path d='M10 75 H190'/><path d='M10 45 H95 L150 75 L10 105' stroke-width='1.6'/><path d='M100 128 v10 M55 70 v10 M145 70 v10' stroke-width='1.6'/>")]]};
+$("figGroups").innerHTML=Object.entries(FIGURES).map(([g,items])=>"<div style='margin-bottom:6px'><div class='meta' style='margin-bottom:3px'>"+g+"</div>"+items.map(([n],ix)=>"<span class='fbtn' data-figg='"+esc(g)+"' data-figix='"+ix+"' title='"+esc(n)+"'>"+FIGURES[g][ix][1].replace("<svg ","<svg width='74' height='56' ")+"</span>").join("")+"</div>").join("");
+$("figGroups").querySelectorAll("[data-figg]").forEach(b=>b.addEventListener("mousedown",e=>{ e.preventDefault(); insertHTML(FIGURES[b.dataset.figg][+b.dataset.figix][1].replace("<svg ","<svg width='180' style='max-width:65%' ")); }));
+function angleSVG(deg){ const r=deg*Math.PI/180,cx=28,cy=122,len=150; const x2=(cx+len*Math.cos(r)).toFixed(1),y2=(cy-len*Math.sin(r)).toFixed(1); const R=46; const ax=(cx+R*Math.cos(r)).toFixed(1),ay=(cy-R*Math.sin(r)).toFixed(1); const tx=Math.round(cx+64*Math.cos(r/2)),ty=Math.round(cy-64*Math.sin(r/2))+5;
+  return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150' width='180' style='max-width:65%' fill='none' stroke='"+FS+"' stroke-width='2.4' stroke-linecap='round'><path d='M"+cx+" "+cy+"H192M"+cx+" "+cy+"L"+x2+" "+y2+"'/><path d='M"+(cx+R)+" "+cy+" A"+R+" "+R+" 0 0 0 "+ax+" "+ay+"'/><text x='"+tx+"' y='"+ty+"' font-size='14' fill='"+FS+"' stroke='none' font-family='Tahoma'>"+deg+"°</text></svg>"; }
+$("btnAngle").addEventListener("click",()=>{ const d=Math.min(175,Math.max(5,+($("angDeg").value||45))); insertHTML(angleSVG(d)); });
+/* ---------- الحل التلقائي (محرك مدمج دون إنترنت) ---------- */
+function enDigits(s){ return String(s||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)); }
+function plainText(html){ const dv=document.createElement("div"); dv.innerHTML=html||""; return (dv.textContent||"").replace(/\s+/g," ").trim(); }
+function mathNorm(t){ return enDigits(String(t||"")).replace(/٫/g,".").replace(/٬/g,"").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-"); }
+function evalExpr(src,xv){ const s=String(src).replace(/\s+/g,""); let i=0;
+  function peek(){ return s[i]; }
+  function parseE(){ let v=parseT(); while(peek()==="+"||peek()==="-"){ const op=s[i++]; const r=parseT(); v= op==="+"? v+r : v-r; } return v; }
+  function parseT(){ let v=parseF(); for(;;){ const c=peek(); if(c==="*"||c==="/"){ i++; const r=parseF(); v= c==="*"? v*r : v/r; } else if(c!==undefined&&/[0-9(√πxس]/.test(c)){ const r=parseF(); v=v*r; } else break; } return v; }
+  function parseF(){ let v=parseU(); if(peek()==="^"){ i++; const e=parseF(); v=Math.pow(v,e); } return v; }
+  function parseU(){ if(peek()==="-"){ i++; return -parseU(); } if(peek()==="+"){ i++; return parseU(); } if(peek()==="√"){ i++; return Math.sqrt(parseU()); } return parseP(); }
+  function parseP(){ const c=peek(); if(c==="("){ i++; const v=parseE(); if(peek()===")")i++; return v; }
+    if(c==="x"||c==="س"){ i++; return xv==null? NaN : xv; }
+    if(s.startsWith("sqrt",i)){ i+=4; return Math.sqrt(parseU()); }
+    if(c==="π"){ i++; return Math.PI; }
+    const m=/^[0-9]*\.?[0-9]+/.exec(s.slice(i)); if(m){ i+=m[0].length; return parseFloat(m[0]); } i++; return NaN; }
+  const v=parseE(); return i>=s.length? v : NaN; }
+function fmtN(v){ if(!Number.isFinite(v))return null; return String(Math.round(v*10000)/10000); }
+function longDivSteps(a,b){
+  const digs=String(a).split("").map(Number);
+  const lines=["القسمة الطويلة: "+a+" ÷ "+b]; let cur=0, started=false; const qd=[];
+  for(let i=0;i<digs.length;i++){
+    cur=cur*10+digs[i];
+    if(!started&&cur<b){ lines.push("نأخذ "+String(a).slice(0,i+1)+" — أصغر من "+b+"، فننزّل الرقم التالي"); continue; }
+    if(started)lines.push("ننزّل "+digs[i]+" فيصبح العدد "+cur+":");
+    else lines.push("نبدأ بـ"+cur+":");
+    const q=Math.floor(cur/b), prod=q*b, rem=cur-prod;
+    lines.push(cur+" ÷ "+b+" = "+q+" ← نكتب "+q+" في الناتج");
+    if(q>0)lines.push(q+" × "+b+" = "+prod+"، ثم نطرح: "+cur+" − "+prod+" = "+rem);
+    qd.push(q); cur=rem; started=true;
+  }
+  const q=+qd.join("");
+  lines.push(cur>0? "الناتج = "+q+" والباقي = "+cur : "الناتج = "+q);
+  return lines.join("\n");
+}
+function solveText(raw){ const t=mathNorm(plainText(raw)); if(!t)return null; const resW=(db.design.plang==="en")? "Result = " : (db.design.plang==="fr")? "Résultat = " : "الناتج = ";
+  let m=/([0-9.]+)\s*%\s*(?:من|of|de)\s*([0-9.]+)/.exec(t); if(m){ const f=fmtN((+m[1])/100*(+m[2])); if(f)return resW+f; }
+  const dm=/([0-9]+)\s*\/\s*([0-9]+)/.exec(t)||/([0-9]+)\s+على\s+([0-9]+)/.exec(t);
+  if(dm){ const a=+dm[1], b=+dm[2]; const kw=/قسمة|اقسم|قسّم|طويلة|نفّذ|نفذ/.test(t);
+    const rest=t.replace(dm[0],"").replace(/احسب|جد|ناتج|=|التالي|التالية|الآتية|:/g,"").trim();
+    if(b>=2&&a>=b&&a>=10&&(kw||rest===""))return longDivSteps(a,b); }
+  if(t.includes("=")&&(t.includes("x")||t.includes("س"))){ const em=/[0-9سx(√][0-9سx\s+\-*/^().√π]*=[0-9سx\s+\-*/^().√π]+/.exec(t); const parts=em? em[0].split("=") : []; if(parts.length===2){
+      const f=(side,xv)=>evalExpr(side,xv);
+      const l0=f(parts[0],0),l1=f(parts[0],1),lm=f(parts[0],-1), r0=f(parts[1],0),r1=f(parts[1],1),rm=f(parts[1],-1);
+      if([l0,l1,lm,r0,r1,rm].every(Number.isFinite)){ const a=(l1+lm-2*l0)/2-(r1+rm-2*r0)/2, b=(l1-lm)/2-(r1-rm)/2, c=l0-r0;
+        if(Math.abs(a)<1e-9){ if(Math.abs(b)>1e-9)return "س = "+fmtN(-c/b); }
+        else { const disc=b*b-4*a*c; if(disc<-1e-9)return "لا توجد حلول حقيقية"; const sq=Math.sqrt(Math.max(0,disc)); const s1=(-b+sq)/(2*a), s2=(-b-sq)/(2*a); return Math.abs(s1-s2)<1e-9? "س = "+fmtN(s1) : "س = "+fmtN(s1)+" أو س = "+fmtN(s2); } } }
+    return null; }
+  const cands=t.match(/[0-9(√][0-9\s+\-*/^().√π]*[0-9)]/g)||[];
+  let best=null; for(const cd of cands){ if(!/[+\-*/^]/.test(cd))continue; const v=evalExpr(cd); if(Number.isFinite(v)&&(!best||cd.length>best.c.length))best={c:cd,v}; }
+  if(best)return resW+fmtN(best.v);
+  return null; }
+function autoSolveQuestion(q){ const parts=[];
+  if(q.branches&&q.branches.length){ q.branches.forEach((b,bi)=>{ const sv=solveText(b.text); if(sv)parts.push(bLabel(bi)+" "+sv); }); }
+  if(!parts.length){ const sv=solveText(q.text); if(sv)parts.push(sv); }
+  if(!parts.length)return false;
+  q.ans=(q.ans? q.ans+"<br>":"")+parts.map(sv=>esc(sv).replace(/\n/g,"<br>")).join("<br>"); return true; }
+/* ---------- التنقيح ---------- */
+const PROOF_FIXES=[["ان شاء الله","إن شاء الله"],["هاذا","هذا"],["ذالك","ذلك"],["لاكن","لكن"],["اللذين","الذين"],["هاؤلاء","هؤلاء"],["مسؤل","مسؤول"],["مسؤلية","مسؤولية"],["اولا","أولًا"],["ثانيا","ثانيًا"],["اخيرا","أخيرًا"],["ايضا","أيضًا"],["جدا","جدًا"],["الى","إلى"],["اذا","إذا"],["شئ","شيء"],["رؤس","رؤوس"],["إنشاءالله","إن شاء الله"],["لابد","لا بد"],["فيما يلي","فيما يلي"]];
+function proofHTML(html){ const dv=document.createElement("div"); dv.innerHTML=html||""; let count=0;
+  const walker=document.createTreeWalker(dv,NodeFilter.SHOW_TEXT); const nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(nd=>{ let t=nd.nodeValue;
+    PROOF_FIXES.forEach(([bad,good])=>{ if(bad===good)return; const re=new RegExp("(^|[^\\u0600-\\u06FF])"+bad.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\u0600-\\u06FF])","g"); t=t.replace(re,(m,p1)=>{ count++; return p1+good; }); });
+    t=t.replace(/[ \t]{2,}/g,()=>{ count++; return " "; });
+    t=t.replace(/ +([،.؟!؛:])/g,(m,p)=>{ count++; return p; });
+    nd.nodeValue=t; });
+  return {html:dv.innerHTML,count}; }
+function proofQuestion(q){ let n=0; const a=proofHTML(q.text); q.text=a.html; n+=a.count;
+  (q.branches||[]).forEach(b=>{ const r=proofHTML(b.text); b.text=r.html; n+=r.count; });
+  const c=proofHTML(q.ans); q.ans=c.html; n+=c.count; return n; }
+/* ---------- بناء الورقة ---------- */
+function clicheHTML(){ const i=db.info, t=L(), d=db.design.chead, ar=(db.design.plang||"ar")==="ar";
+  const infoLine="<b>"+t.subject+"</b> "+esc(i.subject)+" &nbsp;•&nbsp; <b>"+t.grade+"</b> "+esc(i.grade)+" &nbsp;•&nbsp; <b>"+t.date+"</b> "+esc(i.date)+" &nbsp;•&nbsp; <b>"+t.time+"</b> "+esc(i.time)+" &nbsp;•&nbsp; <b>"+t.total+"</b> "+esc(i.total);
+  if(d==="classic")return "<div style='border:3.5px double #222;padding:10px 12px'><table style='width:100%;border-collapse:collapse'><tr>"+
+   "<td style='width:30%;text-align:center;font-size:13.5px;line-height:1.9'>"+t.rep+"<br>"+t.dir+" "+esc(i.dir)+"</td>"+
+   "<td style='width:40%;text-align:center'><div style='font-size:21px;font-weight:bold'>"+esc(i.school)+"</div><div style='font-size:17px;font-weight:bold;margin-top:2px'>"+t.exam+(i.round? " — "+esc(i.round):"")+"</div><div style='font-size:13.5px'>"+t.year+" "+esc(i.year)+"</div></td>"+
+   "<td style='width:30%;font-size:13.5px;line-height:1.9'>"+t.subject+" "+esc(i.subject)+"<br>"+t.grade+" "+esc(i.grade)+"<br>"+t.date+" "+esc(i.date)+"<br>"+t.time+" "+esc(i.time)+"<br>"+t.total+" "+esc(i.total)+"</td></tr></table></div>";
+  if(d==="minimal")return "<div style='text-align:center;border-bottom:2px solid #222;padding-bottom:8px'><div style='font-size:20px;font-weight:bold'>"+esc(i.school)+"</div>"+
+   "<div style='font-size:15.5px;font-weight:bold'>"+t.exam+(i.round? " — "+esc(i.round):"")+" &nbsp;•&nbsp; "+t.year+" "+esc(i.year)+"</div><div style='font-size:13px;margin-top:3px'>"+infoLine+"</div></div>";
+  return "<div style='background:linear-gradient(90deg,#134e4a,#0f766e);color:#fff;padding:12px 16px;border-radius:6px;print-color-adjust:exact;-webkit-print-color-adjust:exact'>"+
+   "<div style='display:flex;justify-content:space-between;align-items:center'><div style='font-size:13px;line-height:1.8'>"+t.rep+"<br>"+t.dir+" "+esc(i.dir)+"</div>"+
+   "<div style='text-align:center'><div style='font-size:21px;font-weight:bold'>"+esc(i.school)+"</div><div style='font-size:15.5px'>"+t.exam+(i.round? " — "+esc(i.round):"")+" • "+t.year+" "+esc(i.year)+"</div></div>"+
+   "<div style='font-size:13px'>"+t.total+" "+esc(i.total)+"</div></div></div>"+
+   "<div style='font-size:13.5px;margin-top:7px;border-bottom:1.5px solid #0f766e;padding-bottom:5px'>"+infoLine+"</div>"; }
+function pointsRO(arr,sfx){ return arr&&arr.length? arr.map((pt,pi)=>"<div style='margin:1mm 14mm 0 0'><b>"+pLabel(pi)+"</b> "+(pt.text||"")+(sfx||"")+"</div>").join("") : ""; }
+function questionsHTML(){ const t=L();
+  return db.questions.map((q,qi)=>{ let h="<div class='pq'"+(q.fs? " style='font-size:"+q.fs+"px'":"")+"><span class='qh'>"+qTitle(qi)+"</span> <span style='font-weight:bold'>("+(q.branches.length? q.branches.reduce((a,b)=>a+(+b.mark||0),0) : (+q.mark||0))+" "+t.degree+")</span> "+(q.text||"");
+    if(q.type==="tf")h+=" <b>"+t.tf+"</b>";
+    if(q.type==="mcq")h+="<div class='popts'>"+q.options.map((o,oi)=>"<span style='margin-inline-end:18px'><b>"+"ABCD"[oi]+")</b> "+esc(o)+"</span>").join("")+"</div>";
+    h+=pointsRO(q.points, q.type==="tf"? " <b>( &nbsp;&nbsp;)</b>" : "");
+    if(q.branches.length)h+=q.branches.map((b,bi)=>"<div class='"+(q.blayout==="h"? "brwrap horiz":"brwrap")+"' style='margin-top:1.5mm'><b>"+bLabel(bi)+"</b> "+(b.text||"")+" <b>("+(+b.mark||0)+" "+t.degree+")</b>"+pointsRO(b.points)+"</div>").join("");
+    if(q.lines>0)h+=Array.from({length:q.lines},()=>"<div class='aline'></div>").join("");
+    return h+"</div>"; }).join(""); }
+function paperHTML(){ const pl=db.design.plang||"ar"; const dirA=pl==="ar"?"rtl":"ltr";
+  let h="<div class='paper"+(db.design.bw?" bw":"")+"' dir='"+dirA+"' style='"+paperStyle()+"'>"+clicheHTML();
+  if(db.info.examTitle)h+="<div style='text-align:center;font-weight:bold;font-size:1.12em;margin-top:6px'>"+esc(db.info.examTitle)+"</div>";
+  if(db.design.instr)h+=instrBoxHTML();
+  h+=questionsHTML();
+  h+="<div style='display:flex;justify-content:space-between;margin-top:14mm;font-size:.93em'><span>"+L().teacher+" "+esc(db.info.teacher)+"</span><span>"+L().sign+" ....................</span></div>"+closingHTML()+"</div>";
+  return h; }
+function answersHTML(){ const pl=db.design.plang||"ar"; const dirA=pl==="ar"?"rtl":"ltr"; const t=L();
+  let h="<div class='paper"+(db.design.bw?" bw":"")+"' dir='"+dirA+"' style='"+paperStyle()+"'><div style='text-align:center;border-bottom:2px solid #222;padding-bottom:7px'><div style='font-size:1.2em;font-weight:bold'>"+esc(db.info.school)+"</div><div style='font-size:1.03em;font-weight:bold'>"+t.answers+" — "+t.subject+" "+esc(db.info.subject)+" • "+t.grade+" "+esc(db.info.grade)+"</div></div>";
+  h+=db.questions.map((q,qi)=>{ let a="";
+    if(q.type==="mcq")a="<b>"+t.correct+"</b> "+"ABCD"[q.correct||0]+(q.options[q.correct]? " — "+esc(q.options[q.correct]):"");
+    if(q.ans)a+=(a? "<br>":"")+(q.ans||"");
+    return "<div class='pq'><span class='qh'>"+qTitle(qi)+"</span> "+(a||"<span style='color:#888'>—</span>")+"</div>"; }).join("");
+  return h+"</div>"; }
+function renderPreview(){ const h=paperHTML()+answersHTML(); $("preview").innerHTML=h; $("printArea").innerHTML=h; }
+$("btnRefreshPrev").addEventListener("click",()=>{ syncFromEditors(); renderPreview(); msg("تم تحديث المعاينة 👁️",true); });
+$("btnPrint").addEventListener("click",()=>{ syncFromEditors(); renderPreview();
+  if(window.Android&&Android.printPage){ Android.printPage(); } else { window.print(); } });
+/* ---------- الأرشيف والنسخ الاحتياطي ---------- */
+function renderArch(){ const w=$("archList");
+  w.innerHTML= db.archive.length? db.archive.map(a=>"<div class='row' style='border:1px solid var(--line);border-radius:11px;padding:8px;margin-bottom:7px;align-items:center'><div style='flex:2'><b>"+esc(a.name)+"</b><div class='meta'>"+esc(a.when)+" — "+a.data.questions.length+" سؤال</div></div><button class='btn sm' data-arch-open='"+a.id+"'>فتح</button><button class='btn red sm' data-arch-del='"+a.id+"'>حذف</button></div>").join("") : "<div class='meta'>لا امتحانات محفوظة بعد.</div>";
+  w.querySelectorAll("[data-arch-open]").forEach(b=>b.addEventListener("click",()=>{ const a=db.archive.find(x=>x.id===b.dataset.archOpen); if(!a)return;
+    askConfirm("فتح «"+a.name+"»؟ ستُستبدل الأسئلة الحالية (احفظها أولًا إن أردت).",()=>{ db.info=JSON.parse(JSON.stringify(a.data.info)); db.design=JSON.parse(JSON.stringify(a.data.design)); db.questions=JSON.parse(JSON.stringify(a.data.questions)); save(); syncInfoUI(); renderQuestions(); msg("تم فتح الامتحان 🗂️",true); }); }));
+  w.querySelectorAll("[data-arch-del]").forEach(b=>b.addEventListener("click",()=>askConfirm("حذف هذا الامتحان من الأرشيف؟",()=>{ db.archive=db.archive.filter(x=>x.id!==b.dataset.archDel); save(); renderArch(); }))); }
+$("btnArchSave").addEventListener("click",()=>{ syncFromEditors(); const name=$("archName").value.trim()||((db.info.subject||"امتحان")+" — "+(db.info.grade||"")+" — "+new Date().toLocaleDateString("ar-IQ"));
+  db.archive.unshift({id:uid(),name,when:new Date().toLocaleString("ar-IQ"),data:{info:JSON.parse(JSON.stringify(db.info)),design:JSON.parse(JSON.stringify(db.design)),questions:JSON.parse(JSON.stringify(db.questions))}});
+  save(); $("archName").value=""; renderArch(); msg("تم الحفظ في الأرشيف 🗂️",true); });
+function dlBytes(name,mime,bytes){ if(window.Android&&Android.saveFileBase64){ let bin=""; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH)); Android.saveFileBase64(name,mime,btoa(bin)); }
+  else { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([bytes],{type:mime})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); } }
+$("btnBackup").addEventListener("click",()=>{ syncFromEditors(); dlBytes("تصميم-الأسئلة-نسخة-احتياطية.json","application/json",new TextEncoder().encode(JSON.stringify(db,null,1))); msg("تم تصدير النسخة الاحتياطية ⬇️",true); });
+$("btnRestore").addEventListener("click",()=>$("impFile").click());
+$("impFile").addEventListener("change",async()=>{ const f=$("impFile").files[0]; if(!f)return;
+  try{ const obj=JSON.parse(await f.text()); if(!obj.info||!Array.isArray(obj.questions))throw 0;
+    askConfirm("استيراد النسخة؟ ستُستبدل البيانات الحالية.",()=>{ db=obj; if(!Array.isArray(db.archive))db.archive=[]; save(); syncInfoUI(); renderQuestions(); renderArch(); msg("تم الاستيراد ⬆️",true); });
+  }catch(e){ msg("الملف غير صالح",false); } $("impFile").value=""; });
+/* ---------- تراجع / إعادة ---------- */
+let undoStack=[], redoStack=[];
+function snapState(){ return JSON.stringify({info:db.info,design:db.design,questions:db.questions}); }
+function pushHist(){ undoStack.push(snapState()); if(undoStack.length>40)undoStack.shift(); redoStack=[]; }
+function histPop(){ undoStack.pop(); }
+function applySnap(sn){ const o=JSON.parse(sn); db.info=o.info; db.design=o.design; db.questions=o.questions; save(); syncInfoUI(); renderQuestions(); }
+$("tbUndo").addEventListener("click",()=>{ syncFromEditors(); if(!undoStack.length){ msg("لا خطوة سابقة للتراجع",true); return; } redoStack.push(snapState()); applySnap(undoStack.pop()); msg("تم التراجع ↩",true); });
+$("tbRedo").addEventListener("click",()=>{ if(!redoStack.length){ msg("لا خطوة تالية للإعادة",true); return; } undoStack.push(snapState()); applySnap(redoStack.pop()); msg("تمت الإعادة ↪",true); });
+/* ---------- تصدير PNG ---------- */
+$("btnPng").addEventListener("click",async()=>{ syncFromEditors(); renderPreview();
+  try{ const paper=$("preview").querySelector(".paper"); if(!paper)throw 0;
+    const clone=paper.cloneNode(true);
+    const css=".paper{background:#fff;color:#111}.pq{margin-bottom:5mm}.qh{font-weight:bold}.popts{margin:1mm 8mm 0 0}.aline{height:7.5mm;border-bottom:1.6px dotted #9aa5a1}.closingline{text-align:center;font-weight:bold;margin-top:10mm;font-size:15px}.brwrap{margin:1.5mm 8mm 0 0}.brwrap.horiz{display:inline-block;vertical-align:top;margin-inline-end:14px}.eq{display:inline-block;background:#eef6ff;border:1px solid #b9d4f2;border-radius:7px;padding:0 7px;font-family:'Times New Roman',serif;color:#174a7c}";
+    const wdt=860, hgt=Math.max(1130,(paper.offsetHeight||1130)+10);
+    const svg="<svg xmlns='http://www.w3.org/2000/svg' width='"+wdt+"' height='"+hgt+"'><style>"+css+"</style><foreignObject width='100%' height='100%'><div xmlns='http://www.w3.org/1999/xhtml'>"+new XMLSerializer().serializeToString(clone)+"</div></foreignObject></svg>";
+    const img=new Image();
+    await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); });
+    const cv=document.createElement("canvas"); cv.width=wdt*2; cv.height=hgt*2; const cx=cv.getContext("2d"); cx.fillStyle="#ffffff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
+    const b64=cv.toDataURL("image/png").split(",")[1]; const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    dlBytes("ورقة-الأسئلة.png","image/png",bytes); msg("تم تصدير PNG 🖼️",true);
+  }catch(e){ msg("تعذر تصدير PNG على هذا الجهاز — استخدم الطباعة واختر «حفظ كـ PDF»",false); } });
+/* ---------- بدء ---------- */
+load(); syncInfoUI(); renderQuestions(); renderPreview();
+</script>
+</body>
+</html>

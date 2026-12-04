@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القاعات الامتحانية الوزارية</title>
+<style>
+  :root{ --green:#0b6e4f; --green2:#09573f; --gold:#c9a227; --bg:#f3f6f4; --card:#fff; --ink:#1c2420; --muted:#68756e; --line:#dfe7e2; --red:#b3261e; --soft:#e8f3ee; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .appbar{background:var(--green);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .appbar .t{font-size:19px;font-weight:800;flex:1}
+  .appbar .sub{font-size:12px;opacity:.85}
+  .tabs{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .tab.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+  main{max-width:900px;margin:0 auto;padding:14px 12px 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .card h3{margin:0 0 10px;font-size:16px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+  .btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;font-family:inherit;font-weight:700}
+  .btn:active{background:var(--green2)}
+  .btn.gold{background:var(--gold);color:#231a00}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+  .btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+  th{background:var(--soft)}
+  td.name,th.name{text-align:right}
+  .meta{color:var(--muted);font-size:13px}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .stat{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13px}
+  .stat b{font-size:16px}
+  .seatmap{display:grid;gap:6px;margin:8px 0}
+  .seat{border:1px solid var(--line);border-radius:8px;padding:6px 4px;font-size:12px;text-align:center;background:#fff;min-height:50px}
+  .seat b{display:block;font-size:13px}
+  .seat .no{color:var(--green2);font-weight:800;font-size:11px;display:block}
+  .seat.empty{background:#f4f6f5;color:var(--muted)}
+  .seat.door{background:#fdf3d8;border-color:var(--gold);color:#7a5b00;font-weight:700}
+  .board{text-align:center;background:var(--soft);border-radius:8px;padding:4px;font-size:12px;color:var(--muted);margin-top:8px}
+  .hallbox{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
+  .hallbox h4{margin:0 0 8px;font-size:15px;color:var(--green2)}
+  .over{color:var(--red);font-weight:700}
+  .msg{border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px;display:none}
+  .msg.ok{background:#e6f4ea;color:#14532d;display:block}
+  .msg.err{background:#fdecea;color:#7a1a14;display:block}
+  .foot{text-align:center;color:var(--muted);font-size:12px;padding:4px 0 18px}
+  .acts{display:flex;gap:6px;justify-content:center}
+  #printArea{display:none}
+  .chead{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:8px}
+  .chead .cr{flex:1.2}.chead .cc{flex:1;text-align:center;font-weight:700;font-size:15px}
+  .chead .cl{flex:1;text-align:left}
+  .chead .cr div,.chead .cl div{margin:1px 0;font-size:13px}
+  .dfoot{text-align:left;margin-top:16px;font-weight:700;font-size:13px}
+  .psheet{padding:4px}
+  .psheet h3{text-align:center;margin:8px 0}
+  .psheet table{width:100%;border-collapse:collapse}
+  @media print{ .appbar,nav.tabs,main{display:none!important} #printArea{display:block!important} .psheet{page-break-after:always} .psheet:last-child{page-break-after:auto} }
+  select.inline{width:auto;padding:4px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div>
+    <div class="t">القاعات الامتحانية الوزارية</div>
+    <div class="sub">إدارة الطلاب والقاعات وتوزيع الامتحانات</div>
+    <div class="sub" id="centerLine" style="font-weight:700;opacity:1"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="students">الطلاب</button>
+  <button class="tab" data-tab="halls">القاعات</button>
+  <button class="tab" data-tab="exams">الامتحانات</button>
+  <button class="tab" data-tab="dist">التوزيع</button>
+  <button class="tab" data-tab="tools">البحث والتصدير</button>
+</nav>
+
+<main>
+  <div id="msg" class="msg"></div>
+
+  <!-- الطلاب -->
+  <section id="tab-students">
+    <div class="card">
+      <h3 id="stuFormTitle">إضافة طالب</h3>
+      <label>اسم الطالب</label>
+      <input id="stName" placeholder="الاسم الثلاثي">
+      <div class="row2">
+        <div><label>الرقم الامتحاني</label><input id="stNum" inputmode="numeric" placeholder="مثال: 232501234"></div>
+        <div><label>الصف</label><select id="stGrade"></select></div>
+      </div>
+      <label>اسم المدرسة</label>
+      <input id="stSchool" placeholder="مثال: ثانوية النصر للبنين">
+      <div class="row2">
+        <div><label>المحافظة</label><input id="stGov" placeholder="مثال: بغداد"></div>
+        <div><label>الحضور</label><select id="stAtt"><option value="">— غير محدد —</option><option>حاضر</option><option>غائب</option></select></div>
+      </div>
+      <label>الملاحظات</label>
+      <input id="stNote" placeholder="ملاحظات (اختياري)">
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" id="btnStuSave">حفظ الطالب</button>
+        <button class="btn ghost" id="btnStuCancel" style="display:none">إلغاء التعديل</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>إضافة جماعية (طالب في كل سطر)</h3>
+      <div class="meta">الصيغة: الاسم، الرقم الامتحاني — ويمكن إضافة اسم المدرسة ثالثًا. أو الاسم ثم Tab ثم الرقم. يُستخدم الصف والمدرسة أدناه لكل السطور ما لم تُذكر المدرسة في السطر.</div>
+      <div class="row2">
+        <div><label>الصف للمجموعة</label><select id="bulkGrade"></select></div>
+        <div><label>المدرسة للمجموعة</label><input id="bulkSchool" placeholder="اسم المدرسة (اختياري)"></div>
+        <div><label>المحافظة للمجموعة</label><input id="bulkGov" placeholder="مثال: بغداد (اختياري)"></div>
+      </div>
+      <label>الأسماء</label>
+      <textarea id="bulkText" rows="6" placeholder="أحمد محمد علي، 232501234&#10;سارة خالد حسن، 232501235"></textarea>
+      <div style="margin-top:10px"><button class="btn gold" id="btnBulk">إضافة المجموعة</button></div>
+    </div>
+    <div class="card">
+      <h3>استيراد الطلاب من ملف Excel</h3>
+      <div class="meta">اختر ملف Excel (xlsx) أو CSV فيه الأعمدة: الرقم الامتحاني، اسم الطالب الرباعي، اسم المدرسة — بهذا الترتيب أو بعناوين في أول صف. يُستورد الطلاب بالصف المختار أدناه، وتُتخطى الأرقام الامتحانية المكررة.</div>
+      <div class="row2">
+        <div><label>صف الطلاب المستوردين</label><select id="impGrade"></select></div>
+        <div><label>مدرسة افتراضية (إذا خلت خانة المدرسة)</label><input id="impSchool" placeholder="اختياري"></div>
+      </div>
+      <div style="margin-top:10px"><button class="btn gold" id="btnImportFile">📥 اختيار ملف واستيراده</button>
+      <input type="file" id="importFile" accept=".xlsx,.csv" style="display:none"></div>
+      <div class="meta" id="impResult" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h3>قائمة الطلاب (<span id="stuCount">0</span>)</h3>
+      <input id="stuSearch" placeholder="بحث بالاسم أو الرقم الامتحاني أو المدرسة أو الصف...">
+      <div style="overflow-x:auto;margin-top:10px">
+        <table><thead><tr><th>التسلسل</th><th>الرقم الامتحاني</th><th class="name">اسم الطالب</th><th class="name">المدرسة</th><th>المحافظة</th><th>الحضور</th><th class="name">الملاحظات</th><th>الصف</th><th>إجراء</th></tr></thead><tbody id="stuBody"></tbody></table>
+      </div>
+      <div style="margin-top:10px"><button class="btn danger" id="btnWipeStudents">حذف جميع الطلاب</button></div>
+      <div class="meta" id="stuEmpty" style="margin-top:8px">لا يوجد طلاب بعد.</div>
+    </div>
+  </section>
+
+  <!-- القاعات -->
+  <section id="tab-halls" style="display:none">
+    <div class="card">
+      <h3 id="hallFormTitle">إضافة قاعة</h3>
+      <div class="row2">
+        <div><label>اسم / رقم القاعة</label><input id="hName" placeholder="مثال: قاعة 1"></div>
+        <div><label>سعة القاعة (عدد الطلاب)</label><input id="hCap" type="number" min="1" placeholder="مثال: 30"></div>
+      </div>
+      <div class="row3">
+        <div><label>عدد الأعمدة</label>
+          <select id="hCols"><option value="2">عمودان (2)</option><option value="3" selected>3 أعمدة</option><option value="4">4 أعمدة</option></select></div>
+        <div><label>عدد الصفوف (3–12)</label>
+          <select id="hRows"></select></div>
+        <div><label>الرحلة قرب الباب</label>
+          <select id="hDoor"><option value="none">بدون استثناء</option><option value="right">استثناء — الباب يمين</option><option value="left">استثناء — الباب يسار</option></select></div>
+      </div>
+      <div class="meta">تغيير الأعمدة أو الصفوف أو استثناء الباب يحدّث السعة تلقائيًا: السعة = الأعمدة × الصفوف − 1 عند الاستثناء. ويمكنك تعديل السعة يدويًا بعدها.</div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" id="btnHallSave">حفظ القاعة</button>
+        <button class="btn ghost" id="btnHallCancel" style="display:none">إلغاء التعديل</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>القاعات</h3>
+      <div class="stats"><div class="stat">عدد القاعات: <b id="hallCount">0</b></div><div class="stat">السعة الكلية: <b id="hallTotalCap">0</b> طالب</div></div>
+      <div style="overflow-x:auto">
+        <table><thead><tr><th>ت</th><th class="name">القاعة</th><th>السعة</th><th>إجراء</th></tr></thead><tbody id="hallBody"></tbody></table>
+      </div>
+      <div class="meta" id="hallEmpty" style="margin-top:8px">لا توجد قاعات بعد.</div>
+    </div>
+  </section>
+
+  <!-- الامتحانات -->
+  <section id="tab-exams" style="display:none">
+    <div class="card">
+      <h3 id="examFormTitle">إضافة امتحان</h3>
+      <div class="row2">
+        <div><label>المادة</label><input id="exSubject" list="subjectsList" placeholder="مثال: الرياضيات"><datalist id="subjectsList"></datalist></div>
+        <div><label>الصف</label><select id="exGrade"></select></div>
+      </div>
+      <div class="row2">
+        <div><label>التاريخ</label><input id="exDate" type="date"></div>
+        <div><label>الوقت</label><input id="exTime" type="time"></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" id="btnExamSave">حفظ الامتحان</button>
+        <button class="btn ghost" id="btnExamCancel" style="display:none">إلغاء التعديل</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>الامتحانات المسجلة</h3>
+      <div style="overflow-x:auto">
+        <table><thead><tr><th>ت</th><th class="name">المادة</th><th>الصف</th><th>التاريخ</th><th>الوقت</th><th>إجراء</th></tr></thead><tbody id="examBody"></tbody></table>
+      </div>
+      <div class="meta" id="examEmpty" style="margin-top:8px">لا توجد امتحانات بعد.</div>
+    </div>
+  </section>
+
+  <!-- التوزيع -->
+  <section id="tab-dist" style="display:none">
+    <div class="card">
+      <h3>التوزيع التلقائي</h3>
+      <label>اختر الامتحان</label>
+      <select id="distExam"></select>
+      <div class="stats" id="distStats"></div>
+      <label>ترتيب توزيع الطلاب</label>
+      <select id="distOrder">
+        <option value="num">حسب الرقم الامتحاني</option>
+        <option value="name">حسب الاسم أبجديًا</option>
+      </select>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="btnAutoDist">⚙️ التوزيع التلقائي</button>
+        <button class="btn danger" id="btnClearDist">مسح توزيع هذا الامتحان</button>
+        <button class="btn gold" id="btnExportDist">تصدير Excel لهذا الامتحان</button>
+        <button class="btn" id="btnWordDist">💾 حفظ Word لهذا الامتحان</button>
+        <button class="btn ghost" id="btnPrintDist">🖨️ طباعة / حفظ PDF</button>
+      </div>
+      <div class="meta" style="margin-top:8px">يملأ التوزيع التلقائي القاعات بالترتيب مع مراعاة سعة كل قاعة. يمكنك بعدها نقل أي طالب يدويًا من القائمة أدناه.</div>
+    </div>
+    <div id="distResult"></div>
+  </section>
+
+  <!-- البحث والتصدير -->
+  <section id="tab-tools" style="display:none">
+    <div class="card">
+      <h3>معلومات المركز الامتحاني</h3>
+      <div class="meta">تظهر أعلى الصفحة وملفات التصدير، واسم مدير المركز أسفل الورقة.</div>
+      <div class="row2">
+        <div><label>اسم المركز الامتحاني</label><input id="pCenterName" placeholder="مثال: مركز ثانوية النصر الامتحاني"></div>
+        <div><label>رقم المركز الامتحاني</label><input id="pCenterNum" placeholder="مثال: 1023"></div>
+      </div>
+      <label>عنوان المركز</label>
+      <input id="pCenterAddr" placeholder="مثال: بغداد — الرصافة، حي النصر">
+      <div class="row3">
+        <div><label>العام الدراسي</label><input id="pYear" placeholder="مثال: 2025-2026"></div>
+        <div><label>الدور</label>
+          <select id="pRound"><option value="">—</option><option>الدور الأول</option><option>الدور الثاني</option><option>الدور الثالث</option><option>الدور التمهيدي</option></select></div>
+        <div><label>الفرع</label>
+          <select id="pBranch"><option value="">—</option><option>العلمي</option><option>الأدبي</option><option>العلمي والأدبي</option><option>المهني</option><option>الكل</option></select></div>
+      </div>
+      <label>اسم مدير المركز الامتحاني</label>
+      <input id="pDirector" placeholder="يظهر أسفل الورقة في ملفات التصدير">
+      <label>رقم موبايل مدير المركز</label>
+      <input id="pDirectorPhone" inputmode="tel" placeholder="مثال: 07700000000 — يظهر أسفل ورقة القاعة">
+      <div class="row2">
+        <div><label>نوع الخط</label>
+          <select id="fFont"><option>Segoe UI</option><option>Tahoma</option><option>Arial</option><option>Traditional Arabic</option><option>Times New Roman</option><option>Amiri</option><option>Cairo</option></select></div>
+        <div><label>حجم الخط</label>
+          <select id="fSize"><option value="11">11</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option></select></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn" id="btnProfileSave">حفظ معلومات المركز والخط</button></div>
+    </div>
+    <div class="card">
+      <h3>البحث في التوزيع</h3>
+      <input id="gSearch" placeholder="ابحث باسم الطالب أو رقمه الامتحاني أو اسم القاعة...">
+      <div style="overflow-x:auto;margin-top:10px">
+        <table><thead><tr><th class="name">الطالب</th><th>الرقم</th><th class="name">المدرسة</th><th>الصف</th><th>الامتحان</th><th>القاعة</th></tr></thead><tbody id="gSearchBody"></tbody></table>
+      </div>
+      <div class="meta" id="gSearchHint" style="margin-top:8px">اكتب كلمة للبحث في كل توزيعات الامتحانات.</div>
+    </div>
+    <div class="card">
+      <h3>التصدير إلى Excel</h3>
+      <label>اختر الامتحان</label>
+      <select id="expExam"></select>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="btnExport2">تصدير قوائم التوزيع (Excel)</button><button class="btn" id="btnWord2">💾 حفظ Word</button><button class="btn ghost" id="btnPrint2">🖨️ طباعة / حفظ PDF</button></div>
+      <div class="meta" style="margin-top:6px">يُنشأ ملف Excel فيه ورقة للتوزيع الكلي وورقة لكل قاعة، ويُحفظ في مجلد التنزيلات.</div>
+    </div>
+    <div class="card">
+      <h3>النسخ الاحتياطي</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="btnBackup">تنزيل نسخة احتياطية</button>
+        <button class="btn ghost" id="btnRestore">استعادة نسخة احتياطية</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="meta" style="margin-top:6px">النسخة الاحتياطية ملف يحوي كل الطلاب والقاعات والامتحانات والتوزيعات. بياناتك محفوظة تلقائيًا على الجهاز بعد إغلاق التطبيق.</div>
+      <div style="margin-top:14px"><button class="btn danger" id="btnWipe">حذف كل البيانات</button></div>
+    </div>
+  </section>
+
+  <div class="foot">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+</main>
+<div id="printArea"></div>
+<script>
+"use strict";
+const KEY="iqExamHallsV1";
+const GRADES=["السادس الابتدائي","الأول المتوسط","الثاني المتوسط","الثالث المتوسط","الرابع العلمي","الرابع الأدبي","الخامس العلمي","الخامس الأدبي","السادس العلمي","السادس الأدبي"];
+const SUBJECTS=["التربية الإسلامية","اللغة العربية","اللغة الإنجليزية","الرياضيات","الفيزياء","الكيمياء","الأحياء","علم الأرض","العلوم","الاجتماعيات","التاريخ","الجغرافية","الاقتصاد","الحاسوب","اللغة الفرنسية"];
+
+let db=load();
+let editStu=null, editHall=null, editExam=null;
+
+function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&Array.isArray(d.students)) { if(!Array.isArray(d.halls))d.halls=[]; if(!Array.isArray(d.exams))d.exams=[]; if(!d.dist)d.dist={}; if(!d.profile)d.profile={}; ["centerName","centerNum","centerAddr","year","round","branch","director","directorPhone"].forEach(k=>{ if(d.profile[k]==null)d.profile[k]=""; }); if(!d.settings)d.settings={font:"Segoe UI",size:14}; d.students.forEach((s,i)=>{ if(s.school==null)s.school=""; if(s.gov==null)s.gov=""; if(s.att==null)s.att=""; if(s.note==null)s.note=""; if(!s.seq)s.seq=i+1; }); return d; } }catch(e){} return {students:[],halls:[],exams:[],dist:{},profile:{centerName:"",centerNum:"",centerAddr:"",year:"",round:"",branch:"",director:"",directorPhone:""},settings:{font:"Segoe UI",size:14}}; }
+function nextSeq(){ return db.students.reduce((a,s)=>Math.max(a,+s.seq||0),0)+1; }
+function save(){ localStorage.setItem(KEY,JSON.stringify(db)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function $(id){ return document.getElementById(id); }
+function msg(t,ok){ const m=$("msg"); m.textContent=t; m.className="msg "+(ok?"ok":"err"); m.scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(()=>{ m.className="msg"; m.style.display="none"; },4500); m.style.display="block"; }
+function timeFmt(t){ if(!t)return ""; const p=t.split(":"); let h=+p[0]; const suf=h>=12?"م":"ص"; h=h%12; if(h===0)h=12; return h+":"+p[1]+" "+suf; }
+function dateFmt(d){ if(!d)return ""; const p=d.split("-"); return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):d; }
+function cmpNum(a,b){ return String(a.num).localeCompare(String(b.num),"ar",{numeric:true}); }
+function cmpName(a,b){ return String(a.name).localeCompare(String(b.name),"ar"); }
+function studentById(id){ return db.students.find(s=>s.id===id); }
+function hallById(id){ return db.halls.find(h=>h.id===id); }
+function examById(id){ return db.exams.find(e=>e.id===id); }
+function fillGrades(sel,val){ sel.innerHTML=GRADES.map(g=>'<option value="'+esc(g)+'"'+(g===val?" selected":"")+">"+esc(g)+"</option>").join(""); }
+
+/* التبويبات */
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  ["students","halls","exams","dist","tools"].forEach(t=>{ $("tab-"+t).style.display = t===b.dataset.tab?"":"none"; });
+}));
+
+/* ---------- الطلاب ---------- */
+function renderStudents(){
+  const q=($("stuSearch").value||"").trim();
+  const list=db.students.filter(s=>!q||s.name.includes(q)||String(s.num).includes(q)||s.grade.includes(q)||(s.school||"").includes(q)).slice().sort((a,b)=>(a.seq||0)-(b.seq||0)||cmpNum(a,b));
+  $("stuCount").textContent=db.students.length;
+  $("stuBody").innerHTML=list.map(s=>"<tr><td>"+esc(s.seq||"")+"</td><td>"+esc(s.num)+"</td><td class='name'>"+esc(s.name)+"</td><td class='name'>"+esc(s.school||"")+"</td><td>"+esc(s.gov||"")+"</td><td>"+esc(s.att||"")+"</td><td class='name'>"+esc(s.note||"")+"</td><td>"+esc(s.grade)+"</td><td><div class='acts'><button class='btn ghost sm' data-es='"+s.id+"'>تعديل</button><button class='btn danger sm' data-ds='"+s.id+"'>حذف</button></div></td></tr>").join("");
+  $("stuEmpty").style.display=db.students.length?"none":"";
+  $("stuBody").querySelectorAll("[data-es]").forEach(b=>b.addEventListener("click",()=>startEditStudent(b.dataset.es)));
+  $("stuBody").querySelectorAll("[data-ds]").forEach(b=>b.addEventListener("click",()=>deleteStudent(b.dataset.ds)));
+}
+function startEditStudent(id){ const s=studentById(id); if(!s)return; editStu=id; $("stuFormTitle").textContent="تعديل طالب"; $("stName").value=s.name; $("stNum").value=s.num; $("stGrade").value=s.grade; $("stSchool").value=s.school||""; $("stGov").value=s.gov||""; $("stAtt").value=s.att||""; $("stNote").value=s.note||""; $("btnStuCancel").style.display=""; window.scrollTo({top:0,behavior:"smooth"}); }
+function cancelEditStudent(){ editStu=null; $("stuFormTitle").textContent="إضافة طالب"; $("stName").value=""; $("stNum").value=""; $("stSchool").value=""; $("stGov").value=""; $("stAtt").value=""; $("stNote").value=""; $("btnStuCancel").style.display="none"; }
+$("btnStuCancel").addEventListener("click",cancelEditStudent);
+$("btnStuSave").addEventListener("click",()=>{
+  const name=$("stName").value.trim(), num=$("stNum").value.trim(), grade=$("stGrade").value, school=$("stSchool").value.trim(), gov=$("stGov").value.trim(), att=$("stAtt").value, note=$("stNote").value.trim();
+  if(!name) return msg("أدخل اسم الطالب");
+  if(!num) return msg("أدخل الرقم الامتحاني");
+  const dup=db.students.find(s=>String(s.num)===num&&s.id!==editStu);
+  if(dup) return msg("الرقم الامتحاني مكرر عند الطالب: "+dup.name);
+  if(editStu){ const s=studentById(editStu); s.name=name; s.num=num; s.grade=grade; s.school=school; s.gov=gov; s.att=att; s.note=note; msg("تم تعديل الطالب",true); cancelEditStudent(); }
+  else { db.students.push({id:uid(),seq:nextSeq(),name,num,grade,school,gov,att,note}); msg("تمت إضافة الطالب",true); $("stName").value=""; $("stNum").value=""; $("stSchool").value=""; $("stGov").value=""; $("stAtt").value=""; $("stNote").value=""; }
+  save(); renderStudents(); renderDistAll();
+});
+$("btnWipeStudents").addEventListener("click",()=>{
+  if(!db.students.length) return msg("لا يوجد طلاب لحذفهم");
+  if(!confirm("حذف جميع الطلاب ("+db.students.length+")؟ ستُلغى توزيعاتهم على القاعات."))return;
+  if(!confirm("تأكيد أخير: حذف كل الطلاب؟"))return;
+  db.students=[]; db.dist={}; if(editStu)cancelEditStudent();
+  save(); renderStudents(); renderDistAll(); msg("تم حذف جميع الطلاب",true);
+});
+function deleteStudent(id){ const s=studentById(id); if(!s)return; if(!confirm("حذف الطالب «"+s.name+"»؟"))return; db.students=db.students.filter(x=>x.id!==id); Object.keys(db.dist).forEach(e=>{ delete db.dist[e][id]; }); if(editStu===id)cancelEditStudent(); save(); renderStudents(); renderDistAll(); }
+$("stuSearch").addEventListener("input",renderStudents);
+$("btnBulk").addEventListener("click",()=>{
+  const grade=$("bulkGrade").value; const defSchool=$("bulkSchool").value.trim(); const defGov=($("bulkGov").value||"").trim(); const lines=$("bulkText").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length) return msg("الصق الأسماء أولًا");
+  let added=0, skipped=0, seq=nextSeq();
+  lines.forEach(line=>{
+    const parts=line.split(/[,\t]|\s{2,}/).map(x=>x.trim()).filter(Boolean);
+    let name="", num="", school=defSchool;
+    if(parts.length>=2){ name=parts[0]; num=parts[1]; if(parts[2])school=parts[2]; }
+    else { const m=line.match(/^(.*?)[\s:،-]+(\d+)\s*$/); if(m){ name=m[1].trim(); num=m[2]; } else { name=line; } }
+    if(!name||!num){ skipped++; return; }
+    if(db.students.some(s=>String(s.num)===num)){ skipped++; return; }
+    db.students.push({id:uid(),seq:seq++,name,num,grade,school,gov:defGov,att:"",note:""}); added++;
+  });
+  save(); renderStudents(); renderDistAll();
+  msg("أُضيف "+added+" طالب"+(skipped?" — تُرك "+skipped+" سطر (رقم مكرر أو ناقص)":""), added>0);
+  if(added)$("bulkText").value="";
+});
+
+/* ---------- مخطط الجلوس ---------- */
+function hallLayout(h){ if(h.layout&&h.layout.cols) return h.layout; const cap=+h.cap||24; const rows=Math.min(12,Math.max(3,Math.ceil(cap/3))); return {cols:3,rows:rows,door:"none"}; }
+function layoutCap(l){ return l.cols*l.rows-(l.door!=="none"?1:0); }
+function doorSeat(l){ if(l.door==="right")return {c:1,r:1}; if(l.door==="left")return {c:l.cols,r:1}; return null; }
+function seatsFor(h){ const l=hallLayout(h); const ds=doorSeat(l); const seats=[]; for(let c=1;c<=l.cols;c++)for(let r=1;r<=l.rows;r++){ if(ds&&ds.c===c&&ds.r===r)continue; seats.push({c:c,r:r}); } return seats; }
+function seatAssign(examId,hall){ const exam=examById(examId); if(!exam)return {placed:[],extras:[]}; const d=distOf(examId); const studs=eligible(exam).filter(s=>d[s.id]===hall.id).sort(cmpNum); const seats=seatsFor(hall); const placed=studs.slice(0,seats.length).map((s,i)=>({student:s,seatNo:i+1,c:seats[i].c,r:seats[i].r})); return {placed:placed,extras:studs.slice(seats.length)}; }
+function shortName(n){ return String(n||"").split(/\s+/).slice(0,2).join(" "); }
+function seatMapHTML(examId,hall){
+  const l=hallLayout(hall); const ds=doorSeat(l); const sa=seatAssign(examId,hall);
+  const byPos={}; sa.placed.forEach(p=>{ byPos[p.c+"-"+p.r]=p; });
+  let h="<div class='board'>السبورة — مقدمة القاعة</div><div class='seatmap' style='grid-template-columns:repeat("+l.cols+",1fr)'>";
+  for(let r=1;r<=l.rows;r++) for(let c=1;c<=l.cols;c++){
+    if(ds&&ds.c===c&&ds.r===r){ h+="<div class='seat door'>🚪 الباب<br>بدون رحلة</div>"; continue; }
+    const p=byPos[c+"-"+r];
+    if(p) h+="<div class='seat'><span class='no'>مقعد "+p.seatNo+"</span><b>"+esc(shortName(p.student.name))+"</b>"+esc(p.student.num)+"</div>";
+    else h+="<div class='seat empty'>فارغ</div>";
+  }
+  h+="</div>";
+  if(sa.extras.length) h+="<div class='meta'>طلاب بلا مقعد في المخطط ("+sa.extras.length+"): "+sa.extras.map(s=>esc(s.name)).join("، ")+"</div>";
+  return h;
+}
+
+/* ---------- القاعات ---------- */
+function renderHalls(){
+  $("hallCount").textContent=db.halls.length;
+  $("hallTotalCap").textContent=db.halls.reduce((a,h)=>a+(+h.cap||0),0);
+  $("hallBody").innerHTML=db.halls.map((h,i)=>{ const l=hallLayout(h); return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(h.name)+"<div class='meta'>"+l.cols+" أعمدة × "+l.rows+" صفوف"+(l.door!=="none"?" — استثناء رحلة الباب "+(l.door==="right"?"يمين":"يسار"):"")+"</div></td><td>"+esc(h.cap)+"</td><td><div class='acts'><button class='btn ghost sm' data-eh='"+h.id+"'>تعديل</button><button class='btn danger sm' data-dh='"+h.id+"'>حذف</button></div></td></tr>"; }).join("");
+  $("hallEmpty").style.display=db.halls.length?"none":"";
+  $("hallBody").querySelectorAll("[data-eh]").forEach(b=>b.addEventListener("click",()=>{ const h=hallById(b.dataset.eh); if(!h)return; editHall=h.id; $("hallFormTitle").textContent="تعديل قاعة"; $("hName").value=h.name; $("hCap").value=h.cap; const l=hallLayout(h); $("hCols").value=String(l.cols); $("hRows").value=String(l.rows); $("hDoor").value=l.door; $("btnHallCancel").style.display=""; window.scrollTo({top:0,behavior:"smooth"}); }));
+  $("hallBody").querySelectorAll("[data-dh]").forEach(b=>b.addEventListener("click",()=>{ const h=hallById(b.dataset.dh); if(!h)return; if(!confirm("حذف القاعة «"+h.name+"»؟ ستُلغى توزيعات الطلاب عليها."))return; db.halls=db.halls.filter(x=>x.id!==h.id); Object.keys(db.dist).forEach(e=>{ Object.keys(db.dist[e]).forEach(sid=>{ if(db.dist[e][sid]===h.id)delete db.dist[e][sid]; }); }); save(); renderHalls(); renderDistAll(); }));
+}
+$("btnHallCancel").addEventListener("click",()=>{ editHall=null; $("hallFormTitle").textContent="إضافة قاعة"; $("hName").value=""; $("hCap").value=""; $("btnHallCancel").style.display="none"; });
+["hCols","hRows","hDoor"].forEach(id=>{ const el=$(id); if(el)el.addEventListener("change",()=>{ $("hCap").value=layoutCap({cols:+($("hCols").value||3),rows:+($("hRows").value||8),door:$("hDoor").value}); }); });
+$("btnHallSave").addEventListener("click",()=>{
+  const name=$("hName").value.trim(), cap=parseInt($("hCap").value,10);
+  const layout={cols:+($("hCols").value||3),rows:+($("hRows").value||8),door:$("hDoor").value||"none"};
+  if(!name) return msg("أدخل اسم القاعة");
+  if(!cap||cap<1) return msg("أدخل سعة صحيحة للقاعة");
+  if(db.halls.some(h=>h.name===name&&h.id!==editHall)) return msg("توجد قاعة بهذا الاسم");
+  if(editHall){ const h=hallById(editHall); h.name=name; h.cap=cap; h.layout=layout; msg("تم تعديل القاعة",true); $("btnHallCancel").click(); }
+  else { db.halls.push({id:uid(),name,cap,layout}); msg("تمت إضافة القاعة",true); $("hName").value=""; $("hCap").value=""; }
+  save(); renderHalls(); renderDistAll();
+});
+
+/* ---------- الامتحانات ---------- */
+function renderExams(){
+  const list=db.exams.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.time||"").localeCompare(b.time||""));
+  $("examBody").innerHTML=list.map((e,i)=>"<tr><td>"+(i+1)+"</td><td class='name'>"+esc(e.subject)+"</td><td>"+esc(e.grade)+"</td><td>"+esc(dateFmt(e.date))+"</td><td>"+esc(timeFmt(e.time))+"</td><td><div class='acts'><button class='btn ghost sm' data-ee='"+e.id+"'>تعديل</button><button class='btn danger sm' data-de='"+e.id+"'>حذف</button></div></td></tr>").join("");
+  $("examEmpty").style.display=db.exams.length?"none":"";
+  $("examBody").querySelectorAll("[data-ee]").forEach(b=>b.addEventListener("click",()=>{ const e=examById(b.dataset.ee); if(!e)return; editExam=e.id; $("examFormTitle").textContent="تعديل امتحان"; $("exSubject").value=e.subject; $("exGrade").value=e.grade; $("exDate").value=e.date; $("exTime").value=e.time; $("btnExamCancel").style.display=""; window.scrollTo({top:0,behavior:"smooth"}); }));
+  $("examBody").querySelectorAll("[data-de]").forEach(b=>b.addEventListener("click",()=>{ const e=examById(b.dataset.de); if(!e)return; if(!confirm("حذف امتحان «"+e.subject+"»؟ سيُحذف توزيعه أيضًا."))return; db.exams=db.exams.filter(x=>x.id!==e.id); delete db.dist[e.id]; save(); renderExams(); renderDistAll(); }));
+  renderExamSelects();
+}
+$("btnExamCancel").addEventListener("click",()=>{ editExam=null; $("examFormTitle").textContent="إضافة امتحان"; $("exSubject").value=""; $("exTime").value=""; $("btnExamCancel").style.display="none"; });
+$("btnExamSave").addEventListener("click",()=>{
+  const subject=$("exSubject").value.trim(), grade=$("exGrade").value, date=$("exDate").value, time=$("exTime").value;
+  if(!subject) return msg("أدخل المادة");
+  if(!date) return msg("اختر تاريخ الامتحان");
+  if(editExam){ const e=examById(editExam); e.subject=subject; e.grade=grade; e.date=date; e.time=time; msg("تم تعديل الامتحان",true); $("btnExamCancel").click(); }
+  else { db.exams.push({id:uid(),subject,grade,date,time}); msg("تمت إضافة الامتحان",true); $("exSubject").value=""; }
+  save(); renderExams(); renderDistAll();
+});
+function renderExamSelects(){
+  const cur1=$("distExam").value, cur2=$("expExam").value;
+  const opts=db.exams.length? db.exams.map(e=>'<option value="'+e.id+'">'+esc(e.subject)+" — "+esc(e.grade)+" — "+esc(dateFmt(e.date))+"</option>").join("") : '<option value="">لا توجد امتحانات</option>';
+  $("distExam").innerHTML=opts; $("expExam").innerHTML=opts;
+  if(cur1&&examById(cur1))$("distExam").value=cur1;
+  if(cur2&&examById(cur2))$("expExam").value=cur2;
+}
+
+/* ---------- التوزيع ---------- */
+function eligible(exam){ return db.students.filter(s=>s.grade===exam.grade); }
+function distOf(examId){ if(!db.dist[examId])db.dist[examId]={}; return db.dist[examId]; }
+function hallCount(examId,hallId){ const d=db.dist[examId]||{}; let n=0; Object.keys(d).forEach(sid=>{ if(d[sid]===hallId&&studentById(sid))n++; }); return n; }
+function renderDistAll(){ renderDistStats(); renderDistResult(); }
+function renderDistStats(){
+  const e=examById($("distExam").value); const box=$("distStats");
+  if(!e){ box.innerHTML=""; return; }
+  const el=eligible(e); const d=distOf(e.id); const assigned=el.filter(s=>d[s.id]&&hallById(d[s.id])).length;
+  const cap=db.halls.reduce((a,h)=>a+(+h.cap||0),0);
+  box.innerHTML="<div class='stat'>طلاب "+esc(e.grade)+": <b>"+el.length+"</b></div><div class='stat'>السعة الكلية: <b>"+cap+"</b></div><div class='stat'>الموزعون: <b>"+assigned+"</b></div><div class='stat'>المتبقون: <b>"+(el.length-assigned)+"</b></div>";
+}
+function moveSelectHTML(examId,studentId,current){
+  let o='<select class="inline" data-move="'+studentId+'"><option value="">بدون قاعة</option>';
+  db.halls.forEach(h=>{ o+='<option value="'+h.id+'"'+(h.id===current?" selected":"")+">"+esc(h.name)+" ("+hallCount(examId,h.id)+"/"+h.cap+")</option>"; });
+  return o+"</select>";
+}
+function studentRowsHTML(examId,students){
+  if(!students.length)return "<div class='meta'>لا يوجد طلاب</div>";
+  const d=distOf(examId);
+  let h="<table><thead><tr><th>التسلسل</th><th>الرقم الامتحاني</th><th class='name'>اسم الطالب</th><th class='name'>المدرسة</th><th>المحافظة</th><th>الحضور</th><th class='name'>الملاحظات</th><th>القاعة</th></tr></thead><tbody>";
+  students.forEach((s)=>{ h+="<tr><td>"+esc(s.seq||"")+"</td><td>"+esc(s.num)+"</td><td class='name'>"+esc(s.name)+"</td><td class='name'>"+esc(s.school||"")+"</td><td>"+esc(s.gov||"")+"</td><td><select data-att='"+s.id+"' style='padding:4px;font-size:13px'><option value=''>—</option><option"+(s.att==="حاضر"?" selected":"")+">حاضر</option><option"+(s.att==="غائب"?" selected":"")+">غائب</option></select></td><td class='name'>"+esc(s.note||"")+"</td><td>"+moveSelectHTML(examId,s.id,d[s.id]||"")+"</td></tr>"; });
+  return h+"</tbody></table>";
+}
+function renderDistResult(){
+  const e=examById($("distExam").value); const box=$("distResult");
+  if(!e){ box.innerHTML=""; return; }
+  const el=eligible(e).slice().sort(cmpNum); const d=distOf(e.id);
+  let h="";
+  db.halls.forEach(hall=>{
+    const studs=el.filter(s=>d[s.id]===hall.id);
+    const over=studs.length>(+hall.cap||0);
+    h+="<div class='hallbox'><h4>"+esc(hall.name)+" — <span class='"+(over?"over":"")+"'>"+studs.length+" / "+hall.cap+" طالب</span>"+(over?" ⚠ فوق السعة":"")+"</h4>"+seatMapHTML(e.id,hall)+"<div style='overflow-x:auto'>"+studentRowsHTML(e.id,studs)+"</div></div>";
+  });
+  const un=el.filter(s=>!d[s.id]||!hallById(d[s.id]));
+  h+="<div class='hallbox'><h4>بدون قاعة — "+un.length+" طالب</h4><div style='overflow-x:auto'>"+studentRowsHTML(e.id,un)+"</div></div>";
+  box.innerHTML=h;
+  box.querySelectorAll("[data-att]").forEach(sel=>sel.addEventListener("change",()=>{ const st=studentById(sel.dataset.att); if(st){ st.att=sel.value; save(); } }));
+  box.querySelectorAll("[data-move]").forEach(sel=>sel.addEventListener("change",()=>{
+    const sid=sel.dataset.move;
+    if(sel.value) d[sid]=sel.value; else delete d[sid];
+    save(); renderDistStats(); renderDistResult();
+  }));
+}
+$("distExam").addEventListener("change",renderDistAll);
+$("btnAutoDist").addEventListener("click",()=>{
+  const e=examById($("distExam").value); if(!e) return msg("أضف امتحانًا أولًا");
+  if(!db.halls.length) return msg("أضف القاعات أولًا");
+  const el=eligible(e); if(!el.length) return msg("لا يوجد طلاب في صف "+e.grade);
+  const existing=Object.keys(distOf(e.id)).length;
+  if(existing&&!confirm("يوجد توزيع حالي لهذا الامتحان. إعادة التوزيع من جديد؟"))return;
+  const sorted=el.slice().sort($("distOrder").value==="name"?cmpName:cmpNum);
+  const d={}; let idx=0, unassigned=0;
+  db.halls.forEach(hall=>{
+    let n=0;
+    while(idx<sorted.length&&n<(+hall.cap||0)){ d[sorted[idx].id]=hall.id; idx++; n++; }
+  });
+  unassigned=sorted.length-idx;
+  db.dist[e.id]=d; save(); renderDistAll();
+  if(unassigned>0) msg("وُزّع "+idx+" طالب وبقي "+unassigned+" بدون قاعة لأن السعة لا تكفي", false);
+  else msg("تم توزيع "+idx+" طالب على القاعات بنجاح", true);
+});
+$("btnClearDist").addEventListener("click",()=>{
+  const e=examById($("distExam").value); if(!e)return;
+  if(!confirm("مسح توزيع امتحان «"+e.subject+"»؟"))return;
+  db.dist[e.id]={}; save(); renderDistAll(); msg("تم مسح التوزيع",true);
+});
+
+/* ---------- البحث الشامل ---------- */
+$("gSearch").addEventListener("input",()=>{
+  const q=$("gSearch").value.trim(); const body=$("gSearchBody");
+  if(!q){ body.innerHTML=""; $("gSearchHint").textContent="اكتب كلمة للبحث في كل توزيعات الامتحانات."; return; }
+  const rows=[];
+  db.exams.forEach(e=>{
+    const d=db.dist[e.id]||{};
+    Object.keys(d).forEach(sid=>{
+      const s=studentById(sid), h=hallById(d[sid]); if(!s||!h)return;
+      if(s.name.includes(q)||String(s.num).includes(q)||h.name.includes(q)||(s.school||"").includes(q))
+        rows.push("<tr><td class='name'>"+esc(s.name)+"</td><td>"+esc(s.num)+"</td><td class='name'>"+esc(s.school||"")+"</td><td>"+esc(s.grade)+"</td><td>"+esc(e.subject)+" — "+esc(dateFmt(e.date))+"</td><td>"+esc(h.name)+"</td></tr>");
+    });
+  });
+  const assignedIds=new Set(); Object.values(db.dist).forEach(d=>Object.keys(d).forEach(sid=>assignedIds.add(sid)));
+  db.students.filter(s=>(s.name.includes(q)||String(s.num).includes(q)||(s.school||"").includes(q))&&!assignedIds.has(s.id)).forEach(s=>{
+    rows.push("<tr><td class='name'>"+esc(s.name)+"</td><td>"+esc(s.num)+"</td><td class='name'>"+esc(s.school||"")+"</td><td>"+esc(s.grade)+"</td><td>—</td><td>غير موزع بعد</td></tr>");
+  });
+  body.innerHTML=rows.join("");
+  $("gSearchHint").textContent=rows.length?("النتائج: "+rows.length):"لا توجد نتائج مطابقة.";
+});
+
+/* ---------- تصدير Excel (xlsx) ---------- */
+function xesc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+function crc32(buf){ let t=crc32.t; if(!t){ t=crc32.t=[]; for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } } let crc=0xFFFFFFFF; for(let i=0;i<buf.length;i++)crc=t[(crc^buf[i])&0xFF]^(crc>>>8); return (crc^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(); const chunks=[]; const central=[]; let offset=0;
+  files.forEach(f=>{
+    const nameB=enc.encode(f.name); const crc=crc32(f.data); const size=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,size,true); lh.setUint32(22,size,true); lh.setUint16(26,nameB.length,true);
+    chunks.push(new Uint8Array(lh.buffer),nameB,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,size,true); ch.setUint32(24,size,true); ch.setUint16(28,nameB.length,true); ch.setUint32(42,offset,true);
+    central.push({h:new Uint8Array(ch.buffer),nameB}); offset+=30+nameB.length+size;
+  });
+  const cdStart=offset; let cdSize=0;
+  central.forEach(c=>{ chunks.push(c.h,c.nameB); cdSize+=46+c.nameB.length; });
+  const eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(8,files.length,true); eo.setUint16(10,files.length,true); eo.setUint32(12,cdSize,true); eo.setUint32(16,cdStart,true);
+  chunks.push(new Uint8Array(eo.buffer));
+  let total=0; chunks.forEach(c=>total+=c.length);
+  const out=new Uint8Array(total); let p=0; chunks.forEach(c=>{ out.set(c,p); p+=c.length; });
+  return out;
+}
+function cellRef(c,r){ let s=""; c++; while(c>0){ const m=(c-1)%26; s=String.fromCharCode(65+m)+s; c=(c-1-m)/26; } return s+r; }
+function sheetXml(rows,widths){
+  let out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>';
+  if(widths&&widths.length) out+='<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols>';
+  out+='<sheetData>';
+  rows.forEach((row,ri)=>{ out+='<row r="'+(ri+1)+'">'; row.forEach((v,ci)=>{ if(v===""||v==null)return; out+='<c r="'+cellRef(ci,ri+1)+'" s="1" t="inlineStr"><is><t>'+xesc(String(v))+'</t></is></c>'; }); out+="</row>"; });
+  return out+"</sheetData></worksheet>";
+}
+function sheetName(n,i){ let s=String(n).replace(/[\\/?*\[\]:]/g," ").trim().slice(0,28)||("ورقة "+i); return s; }
+function stylesXml(){
+  const st=db.settings||{font:"Segoe UI",size:14};
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font></fonts><fills count="1"><fill><patternFill patternType="none"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+}
+function buildXlsx(exam){
+  const enc=new TextEncoder();
+  const el=eligible(exam).slice().sort(cmpNum); const d=distOf(exam.id);
+  const HEAD7=["التسلسل","الرقم الامتحاني","اسم الطالب","المدرسة","المحافظة","الحضور","الملاحظات"];
+  const W7=[10,16,30,24,13,11,24];
+  const sheets=[];
+  const allRows=clicheRows(exam,null,8).concat([["قوائم توزيع الطلاب على القاعات الامتحانية — "+exam.subject+" — "+exam.grade],[],HEAD7.concat(["القاعة"])]);
+  el.forEach(x=>allRows.push([x.seq||"",x.num,x.name,x.school||"",x.gov||"",x.att||"",x.note||"",(hallById(d[x.id])||{}).name||"بدون قاعة"]));
+  directorRowLeft(8).forEach(r=>allRows.push(r));
+  sheets.push({name:"التوزيع الكلي",rows:allRows,widths:W7.concat([16])});
+  db.halls.forEach(hall=>{
+    const studs=el.filter(x=>d[x.id]===hall.id);
+    const rows=clicheRows(exam,null,7).concat([["قائمة القاعة: "+hall.name],[],HEAD7]);
+    studs.forEach(x=>rows.push([x.seq||"",x.num,x.name,x.school||"",x.gov||"",x.att||"",x.note||""]));
+    directorRowLeft(7).forEach(r=>rows.push(r));
+    sheets.push({name:sheetName("قائمة "+hall.name,0),rows,widths:W7});
+    const l=hallLayout(hall); const ds=doorSeat(l); const sa=seatAssign(exam.id,hall);
+    const byPos={}; sa.placed.forEach(pp=>{ byPos[pp.c+"-"+pp.r]=pp; });
+    const gw=Math.max(l.cols,3);
+    const grows=clicheRows(exam,hall,gw).concat([["استمارة جلوس القاعة: "+hall.name],[],["السبورة — مقدمة القاعة"]]);
+    for(let r=1;r<=l.rows;r++){ const row=[]; for(let c=1;c<=l.cols;c++){ if(ds&&ds.c===c&&ds.r===r){ row.push("🚪 الباب — بدون رحلة"); continue; } const pp=byPos[c+"-"+r]; row.push(pp?("مقعد "+pp.seatNo+": "+pp.student.name+" — "+pp.student.num):"فارغ"); } grows.push(row); }
+    if(sa.extras.length)grows.push([],["طلاب بلا مقعد: "+sa.extras.map(x=>x.name).join("، ")]);
+    directorRowLeft(gw).forEach(r=>grows.push(r));
+    sheets.push({name:sheetName("استمارة "+hall.name,0),rows:grows,widths:Array(l.cols).fill(30)});
+  });
+  const un=el.filter(x=>!d[x.id]||!hallById(d[x.id]));
+  if(un.length){ const rows=clicheRows(exam,null,7).concat([["بدون قاعة"],[],HEAD7]); un.forEach(x=>rows.push([x.seq||"",x.num,x.name,x.school||"",x.gov||"",x.att||"",x.note||""])); directorRowLeft(7).forEach(r=>rows.push(r)); sheets.push({name:"بدون قاعة",rows,widths:W7}); }
+  const files=[];
+  let ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+  sheets.forEach((s,i)=>{ ct+='<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
+  ct+='<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+  ct+="</Types>";
+  files.push({name:"[Content_Types].xml",data:enc.encode(ct)});
+  files.push({name:"_rels/.rels",data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')});
+  let wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
+  sheets.forEach((s,i)=>{ wb+='<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'; });
+  wb+="</sheets></workbook>";
+  files.push({name:"xl/workbook.xml",data:enc.encode(wb)});
+  let rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+  sheets.forEach((s,i)=>{ rels+='<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; });
+  rels+='<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>';
+  rels+="</Relationships>";
+  files.push({name:"xl/_rels/workbook.xml.rels",data:enc.encode(rels)});
+  files.push({name:"xl/styles.xml",data:enc.encode(stylesXml())});
+  sheets.forEach((s,i)=>files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:enc.encode(sheetXml(s.rows,s.widths))}));
+  return zipStore(files);
+}
+function b64(bytes){ let s=""; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH)); return btoa(s); }
+function saveFile(name,mime,bytes){
+  if(window.Android&&typeof Android.saveFileBase64==="function"){ Android.saveFileBase64(name,mime,b64(bytes)); msg("تم حفظ الملف: "+name,true); return; }
+  const blob=new Blob([bytes],{type:mime}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  msg("تم تنزيل الملف: "+name,true);
+}
+function exportExam(examId){
+  const e=examById(examId); if(!e) return msg("اختر امتحانًا أولًا");
+  if(!eligible(e).length) return msg("لا يوجد طلاب في صف "+e.grade);
+  const bytes=buildXlsx(e);
+  saveFile("توزيع-"+e.subject+"-"+e.date+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",bytes);
+}
+$("btnExportDist").addEventListener("click",()=>exportExam($("distExam").value));
+$("btnExport2").addEventListener("click",()=>exportExam($("expExam").value));
+$("btnWordDist").addEventListener("click",()=>exportWord($("distExam").value));
+$("btnPrintDist").addEventListener("click",()=>printExam($("distExam").value));
+$("btnWord2").addEventListener("click",()=>exportWord($("expExam").value));
+$("btnPrint2").addEventListener("click",()=>printExam($("expExam").value));
+$("expExam").addEventListener("change",()=>{});
+
+/* ---------- حفظ Word ---------- */
+function wRun(t,o){ o=o||{}; const st=db.settings||{font:"Segoe UI",size:14}; const sz=o.sz||Math.round(st.size*2); return "<w:r><w:rPr><w:rFonts w:ascii=\""+xesc(st.font)+"\" w:hAnsi=\""+xesc(st.font)+"\" w:cs=\""+xesc(st.font)+"\"/>"+(o.b?"<w:b/><w:bCs/>":"")+"<w:sz w:val=\""+sz+"\"/><w:szCs w:val=\""+sz+"\"/></w:rPr><w:t xml:space=\"preserve\">"+xesc(String(t==null?"":t))+"</w:t></w:r>"; }
+function wPara(content,o){ o=o||{}; return "<w:p><w:pPr>"+(o.jc?"<w:jc w:val=\""+o.jc+"\"/>":"")+"<w:bidi/></w:pPr>"+content+"</w:p>"; }
+function wCell(content,w){ return "<w:tc><w:tcPr><w:tcW w:w=\""+(w||1200)+"\" w:type=\"dxa\"/></w:tcPr>"+content+"</w:tc>"; }
+function wTbl(rows,widths,borders){ const bw=borders? "<w:tblBorders><w:top w:val=\"single\" w:sz=\"6\"/><w:left w:val=\"single\" w:sz=\"6\"/><w:bottom w:val=\"single\" w:sz=\"6\"/><w:right w:val=\"single\" w:sz=\"6\"/><w:insideH w:val=\"single\" w:sz=\"6\"/><w:insideV w:val=\"single\" w:sz=\"6\"/></w:tblBorders>" : "<w:tblBorders><w:top w:val=\"nil\"/><w:left w:val=\"nil\"/><w:bottom w:val=\"nil\"/><w:right w:val=\"nil\"/><w:insideH w:val=\"nil\"/><w:insideV w:val=\"nil\"/></w:tblBorders>"; const ncols=(rows[0]?rows[0].length:1); const grid="<w:tblGrid>"+Array.from({length:ncols},(_,i)=>"<w:gridCol w:w=\""+(widths?widths[i]:1200)+"\"/>").join("")+"</w:tblGrid>"; return "<w:tbl><w:tblPr><w:bidiVisual/>"+bw+"</w:tblPr>"+grid+rows.map(r=>"<w:tr>"+r.map((c,i)=>wCell(c,widths?widths[i]:1200)).join("")+"</w:tr>").join("")+"</w:tbl>"; }
+function wCliche(exam,hall){ const cl=clicheLines(exam,hall); const n=Math.max(cl.R.length,cl.L.length,1); const rows=[]; for(let i=0;i<n;i++)rows.push([wPara(wRun(cl.R[i]||"",{b:1}),{}),wPara(wRun(i===0?cl.C:"",{b:1}),{jc:"center"}),wPara(wRun(cl.L[i]||"",{b:1}),{jc:"left"})]); return wTbl(rows,[4300,2400,4300],false); }
+function wDirector(){ const p=db.profile||{}; if(!p.director&&!p.directorPhone)return ""; const parts=[]; if(p.director)parts.push("اسم مدير المركز الامتحاني: "+p.director); if(p.directorPhone)parts.push("رقم الموبايل: "+p.directorPhone); return wPara(wRun(parts.join("  |  "),{b:1}),{jc:"left"}); }
+function buildWord(exam){
+  const el=eligible(exam).slice().sort(cmpNum); const d=distOf(exam.id);
+  const HEAD7=["التسلسل","الرقم الامتحاني","اسم الطالب","المدرسة","المحافظة","الحضور","الملاحظات"];
+  const W7=[800,1300,2600,2100,1100,900,1900];
+  const roster=(studs,heads,widths)=>{ const rows=[heads.map(h=>wPara(wRun(h,{b:1}),{jc:"center"}))]; studs.forEach(x=>rows.push(heads.map((h,ci)=>{ const vals=[x.seq||"",x.num,x.name,x.school||"",x.gov||"",x.att||"",x.note||"",(hallById(d[x.id])||{}).name||"بدون قاعة"]; return wPara(wRun(vals[ci]),{jc:"center"}); }))); return wTbl(rows,widths,true); };
+  const PB="<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>";
+  let body="";
+  body+=wCliche(exam,null)+wPara(wRun("قوائم توزيع الطلاب على القاعات الامتحانية — "+exam.subject+" — "+exam.grade,{b:1}),{jc:"center"})+roster(el,HEAD7.concat(["القاعة"]),W7.concat([1300]))+wDirector()+PB;
+  db.halls.forEach(hall=>{
+    const studs=el.filter(x=>d[x.id]===hall.id);
+    body+=wCliche(exam,null)+wPara(wRun("قائمة القاعة: "+hall.name,{b:1}),{jc:"center"})+roster(studs,HEAD7,W7)+wDirector()+PB;
+    const l=hallLayout(hall); const ds=doorSeat(l); const sa=seatAssign(exam.id,hall); const byPos={}; sa.placed.forEach(pp=>{ byPos[pp.c+"-"+pp.r]=pp; });
+    const grows=[[wPara(wRun("السبورة — مقدمة القاعة",{b:1}),{jc:"center"})]];
+    // board row spans visually as a single-cell row is not possible in fixed table; instead first grid row follows
+    grows.pop();
+    for(let r=1;r<=l.rows;r++){ const row=[]; for(let c=1;c<=l.cols;c++){ if(ds&&ds.c===c&&ds.r===r){ row.push(wPara(wRun("🚪 الباب — بدون رحلة",{b:1}),{jc:"center"})); continue; } const pp=byPos[c+"-"+r]; row.push(wPara(wRun(pp?("مقعد "+pp.seatNo+": "+pp.student.name+" — "+pp.student.num):"فارغ"),{jc:"center"})); } grows.push(row); }
+    body+=wCliche(exam,hall)+wPara(wRun("استمارة جلوس القاعة: "+hall.name+" — السبورة في مقدمة القاعة",{b:1}),{jc:"center"})+wTbl(grows,Array(l.cols).fill(Math.floor(10700/l.cols)),true);
+    if(sa.extras.length)body+=wPara(wRun("طلاب بلا مقعد: "+sa.extras.map(x=>x.name).join("، ")),{});
+    body+=wDirector()+PB;
+  });
+  const un=el.filter(x=>!d[x.id]||!hallById(d[x.id]));
+  if(un.length)body+=wCliche(exam,null)+wPara(wRun("بدون قاعة",{b:1}),{jc:"center"})+roster(un,HEAD7,W7)+wDirector();
+  const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567"/></w:sectPr></w:body></w:document>';
+  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const enc=new TextEncoder();
+  return zipStore([{name:"[Content_Types].xml",data:enc.encode(ct)},{name:"_rels/.rels",data:enc.encode(rels)},{name:"word/document.xml",data:enc.encode(doc)}]);
+}
+function exportWord(examId){
+  const e=examById(examId); if(!e) return msg("اختر امتحانًا أولًا");
+  if(!eligible(e).length) return msg("لا يوجد طلاب في صف "+e.grade);
+  saveFile("توزيع-"+e.subject+"-"+e.date+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",buildWord(e));
+}
+
+/* ---------- طباعة / PDF ---------- */
+function clicheHTML(exam,hall){
+  const cl=clicheLines(exam,hall);
+  const lines=a=>a.map(x=>"<div>"+esc(x)+"</div>").join("");
+  return "<div class='chead'><div class='cr'>"+lines(cl.R)+"</div><div class='cc'>"+esc(cl.C)+"</div><div class='cl'>"+lines(cl.L)+"</div></div>";
+}
+function directorHTML(){ const p=db.profile||{}; if(!p.director&&!p.directorPhone)return ""; const parts=[]; if(p.director)parts.push("اسم مدير المركز الامتحاني: "+esc(p.director)); if(p.directorPhone)parts.push("رقم الموبايل: "+esc(p.directorPhone)); return "<div class='dfoot'>"+parts.join("  |  ")+"</div>"; }
+function rosterTableHTML(studs,withHall,exam){
+  const d=distOf(exam.id);
+  let h="<table><thead><tr><th>التسلسل</th><th>الرقم الامتحاني</th><th>اسم الطالب</th><th>المدرسة</th><th>المحافظة</th><th>الحضور</th><th>الملاحظات</th>"+(withHall?"<th>القاعة</th>":"")+"</tr></thead><tbody>";
+  studs.forEach(x=>{ h+="<tr><td>"+esc(x.seq||"")+"</td><td>"+esc(x.num)+"</td><td class='name'>"+esc(x.name)+"</td><td class='name'>"+esc(x.school||"")+"</td><td>"+esc(x.gov||"")+"</td><td>"+esc(x.att||"")+"</td><td class='name'>"+esc(x.note||"")+"</td>"+(withHall?"<td>"+esc((hallById(d[x.id])||{}).name||"بدون قاعة")+"</td>":"")+"</tr>"; });
+  return h+"</tbody></table>";
+}
+function printExam(examId){
+  const e=examById(examId); if(!e) return msg("اختر امتحانًا أولًا");
+  const el=eligible(e).slice().sort(cmpNum); if(!el.length) return msg("لا يوجد طلاب في صف "+e.grade);
+  const d=distOf(e.id);
+  let h="<div class='psheet'>"+clicheHTML(e,null)+"<h3>قوائم توزيع الطلاب على القاعات الامتحانية — "+esc(e.subject)+" — "+esc(e.grade)+"</h3>"+rosterTableHTML(el,true,e)+directorHTML()+"</div>";
+  db.halls.forEach(hall=>{
+    const studs=el.filter(x=>d[x.id]===hall.id);
+    h+="<div class='psheet'>"+clicheHTML(e,null)+"<h3>قائمة القاعة: "+esc(hall.name)+"</h3>"+rosterTableHTML(studs,false,e)+directorHTML()+"</div>";
+    h+="<div class='psheet'>"+clicheHTML(e,hall)+"<h3>استمارة جلوس القاعة: "+esc(hall.name)+"</h3>"+seatMapHTML(e.id,hall)+directorHTML()+"</div>";
+  });
+  const un=el.filter(x=>!d[x.id]||!hallById(d[x.id]));
+  if(un.length)h+="<div class='psheet'>"+clicheHTML(e,null)+"<h3>بدون قاعة</h3>"+rosterTableHTML(un,false,e)+directorHTML()+"</div>";
+  $("printArea").innerHTML=h;
+  if(window.Android&&typeof Android.printPage==="function")Android.printPage(); else window.print();
+}
+
+/* ---------- استيراد الطلاب من Excel ---------- */
+function xmlDec(s){ return String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,"&"); }
+async function inflateRaw(data){ const ds=new DecompressionStream("deflate-raw"); const buf=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer(); return new Uint8Array(buf); }
+async function unzipXlsx(buf){
+  const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  let eocd=-1; for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error("bad zip");
+  const count=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true);
+  const dec=new TextDecoder("utf-8"); const out={};
+  for(let n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50) break;
+    const method=dv.getUint16(off+10,true); const csize=dv.getUint32(off+20,true);
+    const nlen=dv.getUint16(off+28,true); const elen=dv.getUint16(off+30,true); const clen=dv.getUint16(off+32,true);
+    const name=dec.decode(buf.subarray(off+46,off+46+nlen));
+    const lho=dv.getUint32(off+42,true);
+    const lnlen=dv.getUint16(lho+26,true); const lelen=dv.getUint16(lho+28,true);
+    const start=lho+30+lnlen+lelen;
+    const comp=buf.subarray(start,start+csize);
+    out[name]= method===0? comp.slice() : await inflateRaw(comp);
+    off+=46+nlen+elen+clen;
+  }
+  return out;
+}
+function colIdx(ref){ let n=0; for(let i=0;i<ref.length;i++) n=n*26+(ref.charCodeAt(i)-64); return n-1; }
+function parseSharedStrings(xml){ const arr=[]; const re=/<si>([\s\S]*?)<\/si>/g; let m; while((m=re.exec(xml))){ const ts=[...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>xmlDec(x[1])); arr.push(ts.join("")); } return arr; }
+function parseSheetRows(xml,shared){
+  const rows=[]; const rowRe=/<row[^>]*>([\s\S]*?)<\/row>/g; let rm;
+  while((rm=rowRe.exec(xml))){
+    const cells={}; const cRe=/<c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g; let cm;
+    while((cm=cRe.exec(rm[1]))){
+      const attrs=cm[1]; const inner=cm[2]||"";
+      const rM=attrs.match(/r="([A-Z]+)\d+"/); if(!rM) continue;
+      const idx=colIdx(rM[1]);
+      const tM=attrs.match(/t="(\w+)"/); const type=tM?tM[1]:"n";
+      let v="";
+      if(type==="s"){ const vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=shared[+vm[1]]||""; }
+      else if(type==="inlineStr"){ const tm=inner.match(/<t[^>]*>([\s\S]*?)<\/t>/); if(tm) v=xmlDec(tm[1]); }
+      else { const vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=xmlDec(vm[1]); }
+      cells[idx]=String(v).trim();
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+async function readStudentsFile(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith(".csv")){
+    const text=await file.text();
+    return text.split(/\r?\n/).filter(x=>x.trim()).map(line=>{ const cells={}; line.split(/[;\t,]/).forEach((v,i)=>{ cells[i]=v.trim().replace(/^"|"$/g,""); }); return cells; });
+  }
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const files=await unzipXlsx(buf);
+  const dec=new TextDecoder("utf-8");
+  let sheetPath="xl/worksheets/sheet1.xml";
+  if(files["xl/workbook.xml"]&&files["xl/_rels/workbook.xml.rels"]){
+    const wb=dec.decode(files["xl/workbook.xml"]); const rels=dec.decode(files["xl/_rels/workbook.xml.rels"]);
+    const sm=wb.match(/<sheet[^>]*r:id="([^"]+)"/);
+    if(sm){ const rm2=rels.match(new RegExp('Id="'+sm[1]+'"[^>]*Target="([^"]+)"')); if(rm2){ const t=rm2[1].replace(/^\//,""); sheetPath=t.startsWith("xl/")?t:"xl/"+t; } }
+  }
+  if(!files[sheetPath]){ const alt=Object.keys(files).find(k=>/xl\/worksheets\/sheet\d+\.xml$/.test(k)); if(alt)sheetPath=alt; else throw new Error("no sheet"); }
+  const shared=files["xl/sharedStrings.xml"]? parseSharedStrings(dec.decode(files["xl/sharedStrings.xml"])) : [];
+  return parseSheetRows(dec.decode(files[sheetPath]), shared);
+}
+function mapImportRows(rows){
+  let numI=0, nameI=1, schoolI=2, govI=-1, attI=-1, noteI=-1, startRow=0;
+  const first=rows[0]||{}; let headerFound=false;
+  Object.keys(first).forEach(k=>{ const i=+k, v=first[k];
+    if(/رقم|امتحان/.test(v)){ numI=i; headerFound=true; }
+    if(/الطالب|الاسم/.test(v)){ nameI=i; headerFound=true; }
+    if(/مدرسة/.test(v)){ schoolI=i; headerFound=true; }
+    if(/محافظ/.test(v)){ govI=i; headerFound=true; }
+    if(/حضور/.test(v)){ attI=i; headerFound=true; }
+    if(/ملاحظ/.test(v)){ noteI=i; headerFound=true; }
+  });
+  if(headerFound) startRow=1;
+  const out=[];
+  for(let r=startRow;r<rows.length;r++){
+    const row=rows[r];
+    const num=String(row[numI]||"").replace(/\.0$/,"");
+    const nm=row[nameI]||""; const sch=row[schoolI]||"";
+    if(!nm||!num) continue;
+    out.push({name:nm,num:num,school:sch,gov:govI>=0?String(row[govI]||""):"",att:attI>=0?String(row[attI]||""):"",note:noteI>=0?String(row[noteI]||""):""});
+  }
+  return out;
+}
+$("btnImportFile").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change", async ()=>{
+  const f=$("importFile").files[0]; if(!f)return;
+  const res=$("impResult"); res.textContent="جارٍ قراءة الملف...";
+  try{
+    const parsed=mapImportRows(await readStudentsFile(f));
+    if(!parsed.length){ res.textContent=""; msg("لم تُوجد بيانات طلاب صالحة في الملف"); $("importFile").value=""; return; }
+    const grade=$("impGrade").value, defSchool=$("impSchool").value.trim();
+    let added=0, dup=0, seq=nextSeq();
+    const existing=new Set(db.students.map(s=>String(s.num)));
+    parsed.forEach(p=>{ if(existing.has(p.num)){ dup++; return; } existing.add(p.num); db.students.push({id:uid(),seq:seq++,name:p.name,num:p.num,grade:grade,school:p.school||defSchool,gov:p.gov||"",att:p.att||"",note:p.note||""}); added++; });
+    save(); renderStudents(); renderDistAll();
+    res.textContent="تم استيراد "+added+" طالب"+(dup?" — تُخطّي "+dup+" طالب برقم مكرر":"");
+    msg("تم استيراد "+added+" طالب من الملف", added>0);
+  }catch(e){ res.textContent=""; msg("تعذّرت قراءة الملف — تأكد أنه ملف Excel سليم"); }
+  $("importFile").value="";
+});
+
+/* ---------- النسخ الاحتياطي ---------- */
+$("btnBackup").addEventListener("click",()=>{
+  const bytes=new TextEncoder().encode(JSON.stringify(db,null,1));
+  const d=new Date(); const name="نسخة-احتياطية-القاعات-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".json";
+  saveFile(name,"application/json",bytes);
+});
+$("btnRestore").addEventListener("click",()=>$("restoreFile").click());
+$("restoreFile").addEventListener("change",()=>{
+  const f=$("restoreFile").files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(String(r.result));
+      if(!d||!Array.isArray(d.students)||!Array.isArray(d.halls)||!Array.isArray(d.exams)) throw new Error("bad");
+      if(!d.dist)d.dist={};
+      if(!confirm("ستُستبدل البيانات الحالية ببيانات النسخة الاحتياطية. متابعة؟"))return;
+      db=d; save(); cancelEditStudent(); fillProfileForm(); applySettings(); renderCenterLine();
+renderStudents(); renderHalls(); renderExams(); renderDistAll();
+      msg("تمت استعادة النسخة الاحتياطية بنجاح",true);
+    }catch(e){ msg("ملف النسخة الاحتياطية غير صالح"); }
+    $("restoreFile").value="";
+  };
+  r.readAsText(f);
+});
+$("btnWipe").addEventListener("click",()=>{
+  if(!confirm("حذف كل البيانات (الطلاب والقاعات والامتحانات والتوزيعات)؟ لا يمكن التراجع."))return;
+  if(!confirm("تأكيد أخير: حذف كل شيء؟"))return;
+  db={students:[],halls:[],exams:[],dist:{}}; save(); cancelEditStudent(); renderStudents(); renderHalls(); renderExams(); renderDistAll();
+  msg("تم حذف كل البيانات",true);
+});
+
+/* ---------- معلومات المركز والخط ---------- */
+function applySettings(){
+  const st=db.settings||{font:"Segoe UI",size:14};
+  document.body.style.fontFamily="'"+st.font+"',Tahoma,Arial,sans-serif";
+  const zoom={11:0.9,12:0.95,14:1,16:1.1,18:1.2,20:1.3}[st.size]||1;
+  document.body.style.zoom=zoom;
+}
+function renderCenterLine(){
+  const p=db.profile||{}; const parts=[];
+  if(p.centerName)parts.push(p.centerName);
+  if(p.centerNum)parts.push("رقم المركز: "+p.centerNum);
+  $("centerLine").textContent=parts.join(" — ");
+}
+function fillProfileForm(){
+  const p=db.profile||{};
+  $("pCenterName").value=p.centerName||""; $("pCenterNum").value=p.centerNum||"";
+  $("pYear").value=p.year||""; $("pRound").value=p.round||""; $("pBranch").value=p.branch||"";
+  $("pDirector").value=p.director||""; $("pCenterAddr").value=p.centerAddr||""; $("pDirectorPhone").value=p.directorPhone||"";
+  const st=db.settings||{font:"Segoe UI",size:14};
+  $("fFont").value=st.font; $("fSize").value=String(st.size);
+}
+$("btnProfileSave").addEventListener("click",()=>{
+  db.profile={ centerName:$("pCenterName").value.trim(), centerNum:$("pCenterNum").value.trim(), centerAddr:$("pCenterAddr").value.trim(), year:$("pYear").value.trim(), round:$("pRound").value, branch:$("pBranch").value, director:$("pDirector").value.trim(), directorPhone:$("pDirectorPhone").value.trim() };
+  db.settings={ font:$("fFont").value, size:+($("fSize").value||14) };
+  save(); applySettings(); renderCenterLine();
+  msg("تم حفظ معلومات المركز والخط",true);
+});
+function weekdayAr(ds){ if(!ds)return ""; const dt=new Date(ds+"T00:00:00"); if(isNaN(dt.getTime()))return ""; return ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][dt.getDay()]; }
+function clicheLines(exam,hall){
+  const p=db.profile||{}; const R=[],L=[];
+  if(p.centerName)R.push("اسم المركز الامتحاني: "+p.centerName);
+  if(p.centerNum)R.push("رقم المركز: "+p.centerNum);
+  if(p.centerAddr)R.push("عنوان المركز: "+p.centerAddr);
+  if(hall){ if(p.round)L.push("الدور: "+p.round); L.push("رقم القاعة: "+hall.name); }
+  else { if(p.round)L.push("الدور: "+p.round); if(exam&&exam.subject)L.push("المادة: "+exam.subject); const wd=exam?weekdayAr(exam.date):""; if(wd)L.push("اليوم: "+wd); if(exam&&exam.date)L.push("التأريخ: "+dateFmt(exam.date)); }
+  return {R:R,C:p.year?("العام الدراسي: "+p.year):"",L:L};
+}
+function clicheRows(exam,hall,ncols){
+  const cl=clicheLines(exam,hall); const n=Math.max(cl.R.length,cl.L.length,1); const rows=[];
+  for(let i=0;i<n;i++){ const row=new Array(ncols).fill(""); row[0]=cl.R[i]||""; if(i===0)row[Math.floor(ncols/2)]=cl.C; row[ncols-1]=cl.L[i]||""; rows.push(row); }
+  rows.push([]); return rows;
+}
+function directorRowLeft(ncols){
+  const p=db.profile||{}; if(!p.director&&!p.directorPhone)return [];
+  const parts=[]; if(p.director)parts.push("اسم مدير المركز الامتحاني: "+p.director); if(p.directorPhone)parts.push("رقم الموبايل: "+p.directorPhone);
+  const row=new Array(ncols).fill(""); row[ncols-1]=parts.join("  |  "); return [[],row];
+}
+
+/* ---------- بدء ---------- */
+fillGrades($("stGrade")); fillGrades($("bulkGrade")); fillGrades($("exGrade")); fillGrades($("impGrade"));
+$("hRows").innerHTML=[3,4,5,6,7,8,9,10,11,12].map(n=>'<option value="'+n+'"'+(n===8?" selected":"")+">"+n+" صفوف</option>").join("");
+$("subjectsList").innerHTML=SUBJECTS.map(s=>'<option value="'+esc(s)+'">').join("");
+(function(){ const t=new Date(); const mm=String(t.getMonth()+1).padStart(2,"0"), dd=String(t.getDate()).padStart(2,"0"); $("exDate").value=t.getFullYear()+"-"+mm+"-"+dd; })();
+fillProfileForm(); applySettings(); renderCenterLine();
+renderStudents(); renderHalls(); renderExams(); renderDistAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الكودي بلس</title>
+<style>
+:root{
+  --bg:#0e1626; --bg2:#131f38; --card:#1a2947; --card2:#21335a;
+  --ink:#eef3fb; --mut:#93a5c4; --acc:#2ea6ff; --acc2:#7b5cff;
+  --me:#2b5278; --them:#1d2c4b; --gold:#e9c869; --red:#ff5d6c; --grn:#37d67a;
+  --rad:18px; --fs:16px; --fontfam:"Segoe UI", Tahoma, sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; height:100%}
+body{font-family:var(--fontfam); background:var(--bg); color:var(--ink); font-size:var(--fs); overflow:hidden}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+input,textarea,select{font-family:inherit; font-size:1rem; color:var(--ink)}
+::-webkit-scrollbar{width:0; height:0}
+.screen{position:fixed; inset:0; display:none; flex-direction:column; background:linear-gradient(165deg, var(--bg2), var(--bg) 55%)}
+.screen.on{display:flex}
+.glass{background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.12); box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter:blur(8px)}
+.btn3d{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:16px; font-weight:700; font-size:1rem; color:#fff;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 88%, #fff 12%), var(--acc) 55%, color-mix(in srgb, var(--acc) 72%, #000 28%));
+  box-shadow:0 8px 20px rgba(0,0,0,.45), 0 3px 0 color-mix(in srgb, var(--acc) 55%, #000 45%), inset 0 1px 0 rgba(255,255,255,.5); transition:transform .08s, box-shadow .08s}
+.btn3d:active{transform:translateY(3px); box-shadow:0 3px 10px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4)}
+.btn3d.gold{background:linear-gradient(180deg,#f6dd8e,#e9c869 55%,#b98f2e); color:#3a2c05; box-shadow:0 8px 20px rgba(0,0,0,.45), 0 3px 0 #8a6a1f, inset 0 1px 0 #fff8}
+.btn3d.ghost{background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); box-shadow:0 6px 16px rgba(0,0,0,.35), 0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn3d:disabled{opacity:.45}
+.inp{width:100%; padding:14px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.28); box-shadow:inset 0 3px 8px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.07); outline:none}
+.inp:focus{border-color:var(--acc)}
+.av{border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; flex:none; overflow:hidden;
+  box-shadow:0 6px 14px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,255,255,.45), inset 0 -4px 8px rgba(0,0,0,.3); text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.av img{width:100%; height:100%; object-fit:cover}
+#scrLogin{align-items:center; justify-content:flex-start; overflow-y:auto; padding:34px 22px 26px;
+  background:radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--acc) 32%, transparent), transparent 60%), linear-gradient(170deg, var(--bg2), var(--bg) 60%)}
+.logo3d{width:118px; height:118px; border-radius:34px; display:flex; align-items:center; justify-content:center; font-size:56px;
+  background:linear-gradient(155deg, color-mix(in srgb, var(--acc) 90%, #fff 10%), var(--acc2));
+  box-shadow:0 24px 44px rgba(0,0,0,.55), 0 6px 0 color-mix(in srgb, var(--acc2) 60%, #000 40%), inset 0 2px 2px rgba(255,255,255,.55), inset 0 -10px 18px rgba(0,0,0,.28)}
+.appname{font-size:1.9rem; font-weight:900; margin:18px 0 2px; text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.appsub{color:var(--mut); margin:0 0 24px}
+.loginCard{width:100%; max-width:420px; border-radius:24px; padding:22px 20px}
+.loginCard label{display:block; color:var(--mut); font-size:.86rem; margin:12px 2px 6px}
+.codeBoxes{display:flex; gap:10px; justify-content:center; direction:ltr; margin:8px 0 4px}
+.codeBoxes input{width:56px; height:64px; text-align:center; font-size:1.7rem; font-weight:800; border-radius:16px; border:1px solid rgba(255,255,255,.16); background:rgba(0,0,0,.3); box-shadow:inset 0 3px 8px rgba(0,0,0,.5); outline:none}
+.codeBoxes input:focus{border-color:var(--acc)}
+.demoCode{margin:14px auto 0; max-width:420px; width:100%; text-align:center; border-radius:14px; padding:10px 12px; color:#ffe9a8; background:rgba(233,200,105,.12); border:1px dashed rgba(233,200,105,.5); font-size:.92rem}
+.credit{margin-top:auto; padding-top:22px; text-align:center; color:var(--mut); font-size:.85rem; line-height:1.9}
+.credit .gold3d{font-weight:900; font-size:1.02rem; background:linear-gradient(180deg,#fdf0bc,#e9c869 55%,#a87f24); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 6px rgba(0,0,0,.25); filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(233,200,105,.3))}
+.topbar{display:flex; align-items:center; gap:10px; padding:12px 14px 10px; position:relative; z-index:5;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 26%, var(--bg2)), var(--bg2)); border-bottom:1px solid rgba(255,255,255,.08); box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.topbar .ttl{font-size:1.22rem; font-weight:900; text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.topbar .sub{color:var(--mut); font-size:.78rem}
+.iconbtn{width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.15rem;
+  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); box-shadow:0 5px 12px rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.3)}
+.iconbtn:active{transform:translateY(2px)}
+.searchRow{padding:10px 14px 4px}
+.searchRow .inp{border-radius:999px; padding:11px 18px}
+.chips{display:flex; gap:8px; padding:10px 14px 6px; overflow-x:auto}
+.chip{flex:none; padding:8px 16px; border-radius:999px; font-weight:700; font-size:.88rem; color:var(--mut);
+  background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); box-shadow:0 4px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.2)}
+.chip.on{color:#fff; background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 90%, #fff 10%), color-mix(in srgb, var(--acc) 70%, #000 30%)); box-shadow:0 6px 14px rgba(0,0,0,.4), 0 2px 0 color-mix(in srgb, var(--acc) 50%, #000 50%), inset 0 1px 0 rgba(255,255,255,.5)}
+.view{flex:1; overflow-y:auto; display:none; padding:6px 10px 90px}
+.view.on{display:block}
+.row{display:flex; align-items:center; gap:12px; width:100%; text-align:right; padding:11px 10px; border-radius:var(--rad); position:relative}
+.row:active{background:rgba(255,255,255,.05)}
+.row .grow{flex:1; min-width:0}
+.row .nm{font-weight:800; display:flex; align-items:center; gap:6px}
+.row .pv{color:var(--mut); font-size:.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.row .tm{color:var(--mut); font-size:.72rem; flex:none}
+.badge{min-width:22px; height:22px; padding:0 6px; border-radius:999px; background:var(--grn); color:#06300f; font-size:.74rem; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.badge.mut{background:#5a6c8d; color:#e6edf8}
+.onlineDot{position:absolute; bottom:2px; inset-inline-start:2px; width:13px; height:13px; border-radius:50%; background:var(--grn); border:2.5px solid var(--bg); box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.avWrap{position:relative; flex:none}
+.empty{color:var(--mut); text-align:center; padding:44px 20px; line-height:2}
+.empty .big{font-size:2.6rem; display:block; margin-bottom:6px}
+.fab{position:absolute; bottom:86px; inset-inline-end:18px; width:60px; height:60px; border-radius:20px; font-size:1.5rem; color:#fff; z-index:6;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 90%, #fff 10%), color-mix(in srgb, var(--acc) 68%, #000 32%));
+  box-shadow:0 14px 28px rgba(0,0,0,.5), 0 4px 0 color-mix(in srgb, var(--acc) 50%, #000 50%), inset 0 1px 0 rgba(255,255,255,.5)}
+.fab:active{transform:translateY(3px)}
+.bottomnav{position:absolute; bottom:0; left:0; right:0; display:flex; padding:8px 6px calc(10px + env(safe-area-inset-bottom)); z-index:5;
+  background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.25)); border-top:1px solid rgba(255,255,255,.1); backdrop-filter:blur(10px)}
+.bottomnav button{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 0 3px; border-radius:14px; color:var(--mut); font-size:.72rem; font-weight:700}
+.bottomnav button .ic{font-size:1.3rem}
+.bottomnav button.on{color:#fff; background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 55%, transparent), color-mix(in srgb, var(--acc) 25%, transparent)); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 4px 10px rgba(0,0,0,.3)}
+#scrChat{background:linear-gradient(180deg, var(--bg2), var(--bg))}
+.chatHead{display:flex; align-items:center; gap:10px; padding:10px 12px; background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 24%, var(--bg2)), var(--bg2)); border-bottom:1px solid rgba(255,255,255,.08); box-shadow:0 8px 20px rgba(0,0,0,.3); z-index:4}
+.chatHead .nm{font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chatHead .st{color:var(--mut); font-size:.76rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chatHead .iconbtn{width:42px; height:42px; flex:none}
+.chatHead{gap:7px}
+#msgList{flex:1; overflow-y:auto; padding:14px 12px 8px; display:flex; flex-direction:column; gap:3px;
+  background:radial-gradient(90% 40% at 50% 0%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 70%)}
+.daySep{align-self:center; color:var(--mut); font-size:.74rem; background:rgba(0,0,0,.35); padding:4px 14px; border-radius:999px; margin:10px 0 6px; box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.msg{max-width:78%; padding:9px 13px 6px; border-radius:18px; line-height:1.55; position:relative; word-break:break-word; box-shadow:0 5px 14px rgba(0,0,0,.32)}
+.msg.me{align-self:flex-start; background:linear-gradient(165deg, color-mix(in srgb, var(--me) 88%, #fff 12%), var(--me)); border-bottom-left-radius:6px}
+.msg.them{align-self:flex-end; background:linear-gradient(165deg, color-mix(in srgb, var(--them) 88%, #fff 10%), var(--them)); border-bottom-right-radius:6px}
+.msg .mt{font-size:.68rem; color:rgba(255,255,255,.55); margin-top:3px; text-align:left; direction:ltr; display:flex; gap:4px}
+.msg .mt .tk{color:#7fd4ff}
+.msg img.ph{max-width:210px; border-radius:12px; display:block; margin-bottom:4px}
+.msg .who{font-size:.74rem; font-weight:800; margin-bottom:2px}
+.composer{display:flex; align-items:flex-end; gap:8px; overflow:hidden;}
+.composer .iconbtn{flex:none} padding:10px 10px calc(10px + env(safe-area-inset-bottom)); background:rgba(0,0,0,.22); border-top:1px solid rgba(255,255,255,.07); position:relative}
+.composer .box{flex:1 1 auto; min-width:0; display:flex; align-items:flex-end; border-radius:24px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); box-shadow:inset 0 3px 8px rgba(0,0,0,.35)}
+.composer textarea{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; resize:none; padding:12px 16px; max-height:110px; line-height:1.5}
+.sendBtn{width:50px; height:50px; border-radius:50%; font-size:1.25rem; color:#fff; flex:none;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 90%, #fff 10%), color-mix(in srgb, var(--acc) 68%, #000 32%));
+  box-shadow:0 10px 20px rgba(0,0,0,.45), 0 3px 0 color-mix(in srgb, var(--acc) 50%, #000 50%), inset 0 1px 0 rgba(255,255,255,.5)}
+.sendBtn:active{transform:translateY(2px)}
+.attachMenu{position:absolute; bottom:84px; inset-inline-start:12px; z-index:8; border-radius:18px; padding:8px; display:none; min-width:210px}
+.attachMenu.on{display:block}
+.attachMenu button{display:flex; gap:10px; align-items:center; width:100%; text-align:right; padding:11px 12px; border-radius:12px; font-weight:700}
+.attachMenu button:active{background:rgba(255,255,255,.08)}
+.sheetWrap{position:fixed; inset:0; background:rgba(2,6,14,.6); display:none; z-index:20; align-items:flex-end; justify-content:center}
+.sheetWrap.on{display:flex}
+.sheet{width:100%; max-width:560px; max-height:88vh; overflow-y:auto; border-radius:26px 26px 0 0; padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid rgba(255,255,255,.12); box-shadow:0 -18px 44px rgba(0,0,0,.55)}
+.sheet h3{margin:2px 0 14px; font-size:1.12rem}
+.sheet label{display:block; color:var(--mut); font-size:.85rem; margin:13px 2px 6px}
+.sheet .rowBtns{display:flex; gap:10px; margin-top:18px}
+.sheet .rowBtns .btn3d{flex:1}
+.optRow{display:flex; align-items:center; gap:12px; width:100%; text-align:right; padding:13px 10px; border-radius:14px; font-weight:700}
+.optRow:active{background:rgba(255,255,255,.06)}
+.optRow .ic{font-size:1.3rem; width:34px; text-align:center}
+.seg{display:flex; background:rgba(0,0,0,.3); border-radius:14px; padding:4px; gap:4px; box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.seg button{flex:1; padding:9px 4px; border-radius:11px; font-weight:700; color:var(--mut); font-size:.88rem}
+.seg button.on{color:#fff; background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 88%, #fff 12%), color-mix(in srgb, var(--acc) 70%, #000 30%)); box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.switch{position:relative; width:52px; height:30px; flex:none}
+.switch input{opacity:0; width:100%; height:100%; position:absolute; margin:0; cursor:pointer; z-index:2}
+.switch .tr{position:absolute; inset:0; border-radius:999px; background:rgba(255,255,255,.15); box-shadow:inset 0 2px 5px rgba(0,0,0,.4); transition:.2s}
+.switch .tr::after{content:""; position:absolute; top:3px; right:3px; width:24px; height:24px; border-radius:50%; background:linear-gradient(180deg,#fff,#cfd8e6); box-shadow:0 3px 7px rgba(0,0,0,.4); transition:.2s}
+.switch input:checked + .tr{background:var(--acc)}
+.switch input:checked + .tr::after{transform:translateX(22px)}
+.setRow{display:flex; align-items:center; gap:12px; padding:14px 12px; border-radius:16px; width:100%; text-align:right}
+.setRow:active{background:rgba(255,255,255,.05)}
+.setRow .ic{font-size:1.25rem; width:40px; height:40px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:13px; background:linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.04)); box-shadow:0 4px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.25)}
+.setRow .grow{flex:1}
+.setRow .d{color:var(--mut); font-size:.8rem; margin-top:1px}
+.card3d{border-radius:20px; padding:16px; margin:12px 4px}
+.themeDots{display:flex; gap:12px; flex-wrap:wrap; padding:6px 2px}
+.themeDot{width:52px; height:52px; border-radius:50%; border:3px solid transparent; box-shadow:0 8px 16px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,255,255,.5)}
+.themeDot.on{border-color:#fff}
+.linkBox{direction:ltr; text-align:center; background:rgba(0,0,0,.3); border:1px dashed rgba(255,255,255,.25); border-radius:12px; padding:11px; font-size:.9rem; word-break:break-all; color:#a8d8ff}
+#scrCall{align-items:center; padding:60px 22px 40px; background:radial-gradient(100% 55% at 50% 0%, color-mix(in srgb, var(--acc) 30%, transparent), transparent 65%), linear-gradient(180deg, var(--bg2), var(--bg)); z-index:30}
+#scrCall .av{width:132px; height:132px; font-size:3rem; margin-top:26px}
+#scrCall .nm{font-size:1.5rem; font-weight:900; margin-top:20px}
+#scrCall .st{color:var(--mut); margin-top:6px}
+.callBtns{display:flex; gap:20px; margin-top:auto}
+.callBtn{width:64px; height:64px; border-radius:50%; font-size:1.5rem; display:flex; align-items:center; justify-content:center; color:#fff;
+  background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.05)); box-shadow:0 10px 22px rgba(0,0,0,.45), 0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4)}
+.callBtn.end{background:linear-gradient(180deg,#ff7a86,var(--red) 60%,#c22f3d); box-shadow:0 10px 22px rgba(0,0,0,.45), 0 3px 0 #7e1f29, inset 0 1px 0 rgba(255,255,255,.5)}
+.callBtn.off{opacity:.45}
+.toast{position:fixed; bottom:110px; left:50%; transform:translateX(-50%); z-index:60; background:rgba(10,18,32,.94); border:1px solid rgba(255,255,255,.16); color:#fff; padding:11px 20px; border-radius:999px; font-size:.9rem; font-weight:700; box-shadow:0 12px 28px rgba(0,0,0,.5); display:none; max-width:88vw; text-align:center}
+.toast.on{display:block}
+.hiddenFile{position:fixed; width:1px; height:1px; opacity:0; pointer-events:none}
+.danger{color:var(--red) !important}
+.goldName{font-weight:900; background:linear-gradient(180deg,#fdf0bc,#e9c869 55%,#c39a35); -webkit-background-clip:text; background-clip:text; color:transparent}
+.bluestar{color:#38b6ff; font-size:.95em; text-shadow:0 0 8px rgba(56,182,255,.7)}
+.fileCard{display:flex; align-items:center; gap:11px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:10px 12px; min-width:210px}
+.fileCard .fic{font-size:1.7rem}
+.fileCard .fnm{font-weight:800; font-size:.92rem; word-break:break-all}
+.fileCard .fsz{color:var(--mut); font-size:.76rem}
+.voiceRow{display:flex; align-items:center; gap:10px; min-width:190px}
+.vPlay{width:40px; height:40px; border-radius:50%; flex:none; color:#fff; font-size:1rem; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 90%, #fff 10%), color-mix(in srgb, var(--acc) 68%, #000 32%)); box-shadow:0 5px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.5)}
+.vBars{display:flex; align-items:center; gap:2.5px; flex:1}
+.vBars i{display:block; width:3.5px; border-radius:2px; background:rgba(255,255,255,.65)}
+.msg video.vid{max-width:230px; border-radius:12px; display:block}
+#btnMic.rec{background:linear-gradient(180deg,#ff7a86,var(--red) 60%,#c22f3d) !important; animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,93,108,.55)}100%{box-shadow:0 0 0 14px rgba(255,93,108,0)}}
+.roleTag{font-size:.7rem; font-weight:800; padding:2px 9px; border-radius:999px; background:rgba(233,200,105,.18); color:#f3d27a; border:1px solid rgba(233,200,105,.45)}
+.creditGold{background:linear-gradient(180deg,#fdf0bc 5%,#e9c869 42%,#9c7a22 78%,#e9c869); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:900; filter:drop-shadow(0 2px 2px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(233,200,105,.25))}
+.onlineStrip{display:flex; gap:14px; overflow-x:auto; padding:12px 14px 4px; scrollbar-width:none}
+.onlineStrip::-webkit-scrollbar{display:none}
+.onlineItem{display:flex; flex-direction:column; align-items:center; gap:5px; flex:none; width:62px; cursor:pointer}
+.onlineItem .nm{font-size:.72rem; color:var(--mut); max-width:62px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.actBtn{margin-top:8px; width:100%; padding:10px; border-radius:12px; font-weight:800; color:#fff;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 92%, #fff 8%), color-mix(in srgb, var(--acc) 66%, #000 34%)); box-shadow:0 5px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+
+<!-- ======== LOGIN ======== -->
+<div class="screen on" id="scrLogin">
+  <div class="logo3d">✈️</div>
+  <div class="appname">الكودي بلس</div>
+  <p class="appsub">Alkodi plus — راسل أصدقاءك وعائلتك بسرعة وأمان</p>
+  <div class="loginCard glass" id="loginStep1">
+    <label>الاسم الكامل</label>
+    <input class="inp" id="liName" placeholder="مثال: محمد علي" autocomplete="off">
+    <label>رقم الموبايل</label>
+    <input class="inp" id="liPhone" placeholder="07xxxxxxxxx" inputmode="tel" style="direction:ltr; text-align:left" autocomplete="off">
+    <div style="height:18px"></div>
+    <button class="btn3d" id="btnToCode" style="width:100%">متابعة ←</button>
+  </div>
+  <div class="loginCard glass" id="loginStep2" style="display:none">
+    <h3 style="margin:2px 0 4px; text-align:center">أدخل رمز التأكيد</h3>
+    <p style="color:var(--mut); text-align:center; margin:0 0 10px; font-size:.9rem">أرسلنا رمزًا من 4 أرقام إلى رقمك</p>
+    <div class="codeBoxes">
+      <input maxlength="1" inputmode="numeric" class="cb"><input maxlength="1" inputmode="numeric" class="cb"><input maxlength="1" inputmode="numeric" class="cb"><input maxlength="1" inputmode="numeric" class="cb">
+    </div>
+    <div class="demoCode" id="demoCodeBox"></div>
+    <div style="height:16px"></div>
+    <button class="btn3d gold" id="btnLogin" style="width:100%">تأكيد الدخول</button>
+    <button class="btn3d ghost" id="btnBackPhone" style="width:100%; margin-top:10px">تغيير رقم الموبايل</button>
+  </div>
+  <div class="credit">برمجة وتصميم<br><span class="gold3d">صدام كامل كودي</span><br><span dir="ltr">07830819695</span></div>
+</div>
+
+<!-- ======== MAIN ======== -->
+<div class="screen" id="scrMain">
+  <div class="topbar">
+    <div class="avWrap"><div class="av" id="meAv" style="width:46px; height:46px; font-size:1.1rem"></div></div>
+    <div style="flex:1; min-width:0">
+      <div class="ttl">الكودي بلس</div>
+      <div class="sub" id="meLine"></div>
+    </div>
+    <button class="iconbtn" id="btnNewMenu" title="جديد">＋</button>
+  </div>
+  <div class="searchRow"><input class="inp" id="searchInp" placeholder="🔍 بحث..."></div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">الكل</button>
+    <button class="chip" data-f="online">🟢 المتصلون</button>
+    <button class="chip" data-f="dm">المراسلة</button>
+    <button class="chip" data-f="group">الكروبات</button>
+    <button class="chip" data-f="channel">القنوات</button>
+  </div>
+  <div class="view on" id="viewChats"></div>
+  <div class="view" id="viewContacts"></div>
+  <div class="view" id="viewCalls"></div>
+  <div class="view" id="viewSettings"></div>
+  <button class="fab" id="fabNew">✏️</button>
+  <div class="bottomnav" id="bottomnav">
+    <button data-v="Chats" class="on"><span class="ic">💬</span>المحادثات<span class="badge" id="navBadge" style="display:none; position:absolute; margin-inline-start:44px; margin-top:-6px"></span></button>
+    <button data-v="Contacts"><span class="ic">👥</span>جهات الاتصال</button>
+    <button data-v="Calls"><span class="ic">📞</span>المكالمات</button>
+    <button data-v="Settings"><span class="ic">⚙️</span>الإعدادات</button>
+  </div>
+</div>
+
+<!-- ======== CHAT ======== -->
+<div class="screen" id="scrChat">
+  <div class="chatHead">
+    <button class="iconbtn" id="btnBack">➜</button>
+    <div class="avWrap"><div class="av" id="chAv" style="width:46px; height:46px"></div><span class="onlineDot" id="chDot" style="display:none"></span></div>
+    <div style="flex:1; min-width:0" id="chHeadTap">
+      <div class="nm" id="chName"></div>
+      <div class="st" id="chStatus"></div>
+    </div>
+    <button class="iconbtn" id="btnCallV" title="مكالمة صوتية">📞</button>
+    <button class="iconbtn" id="btnCallVid" title="مكالمة فيديو">🎥</button>
+    <button class="iconbtn" id="btnChatMenu" title="خيارات">⋮</button>
+  </div>
+  <div id="msgList"></div>
+  <div class="attachMenu glass" id="attachMenu">
+    <button id="attPhoto">🖼️ صورة من الجهاز</button>
+    <button id="attFile">📄 ملف بأي صيغة</button>
+    <button id="attVideo">🎥 رسالة فيديو</button>
+    <button id="attContact">👤 إرسال جهة اتصال</button>
+  </div>
+  <div class="composer" id="composer">
+    <button class="iconbtn" id="btnAttach">📎</button>
+    <div class="box"><textarea id="msgInp" rows="1" placeholder="اكتب رسالة..."></textarea></div>
+    <button class="iconbtn" id="btnMic" title="رسالة صوتية">🎤</button>
+    <button class="sendBtn" id="btnSend">➤</button>
+  </div>
+  <div class="composer" id="channelBar" style="display:none; justify-content:center">
+    <span style="color:var(--mut)">📢 أنت مشرف هذه القناة — النشر من زر الإرسال في الأعلى</span>
+  </div>
+</div>
+
+<!-- ======== CALL ======== -->
+<div class="screen" id="scrCall">
+  <div class="av" id="callAv"></div>
+  <div class="nm" id="callName"></div>
+  <div class="st" id="callStatus">جارٍ الاتصال...</div>
+  <div class="callBtns">
+    <button class="callBtn" id="callMute">🎤</button>
+    <button class="callBtn" id="callSpk">🔊</button>
+    <button class="callBtn" id="callVid">🎥</button>
+    <button class="callBtn end" id="callEnd">📞</button>
+  </div>
+</div>
+
+<!-- ======== SHEETS ======== -->
+<div class="sheetWrap" id="sheetWrap"><div class="sheet" id="sheetBody"></div></div>
+
+<input type="file" class="hiddenFile" id="filePhoto" accept="image/*">
+<input type="file" class="hiddenFile" id="fileAny">
+<input type="file" class="hiddenFile" id="fileVideo" accept="video/*">
+<input type="file" class="hiddenFile" id="fileAvatar" accept="image/*">
+<input type="file" class="hiddenFile" id="fileVcf" accept=".vcf,text/vcard,text/x-vcard">
+<input type="file" class="hiddenFile" id="fileImport" accept=".json,application/json">
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY="iqKodyChatV1";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PALETTE=[["#f857a6","#ff5858"],["#2ea6ff","#7b5cff"],["#37d67a","#1a9e54"],["#ffb347","#ff7847"],["#c471f5","#fa71cd"],["#4facfe","#00f2fe"],["#f6d365","#fda085"],["#84fab0","#2ea6ff"],["#e9c869","#b98f2e"],["#a18cd1","#fbc2eb"]];
+function colorOf(name){let h=0;for(const c of String(name||"?"))h=(h*31+c.charCodeAt(0))>>>0;return PALETTE[h%PALETTE.length]}
+function avHTML(o,size){size=size||52;const ini=o.bot?"🤖":esc((o.name||"?").trim().charAt(0)||"?");
+  if(o.img)return `<div class="av" style="width:${size}px;height:${size}px"><img src="${o.img}" alt=""></div>`;
+  const c=colorOf(o.name);return `<div class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px;background:linear-gradient(150deg,${c[0]},${c[1]})">${ini}</div>`}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("on"),2400)}
+function fmtT(ts){const d=new Date(ts),now=new Date();const hm=d.toLocaleTimeString("ar-IQ",{hour:"numeric",minute:"2-digit"});
+  if(d.toDateString()===now.toDateString())return hm;
+  const y=new Date(now);y.setDate(now.getDate()-1);if(d.toDateString()===y.toDateString())return "أمس "+hm;
+  return d.toLocaleDateString("ar-IQ",{day:"numeric",month:"numeric",year:"2-digit"})}
+function fmtDay(ts){const d=new Date(ts),now=new Date();if(d.toDateString()===now.toDateString())return "اليوم";
+  const y=new Date(now);y.setDate(now.getDate()-1);if(d.toDateString()===y.toDateString())return "أمس";
+  return d.toLocaleDateString("ar-IQ",{weekday:"long",day:"numeric",month:"long"})}
+function fmtDur(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+const THEMES={
+  blue:{name:"أزرق ليلي",acc:"#2ea6ff",acc2:"#7b5cff",me:"#2b5278"},
+  emerald:{name:"زمردي",acc:"#1fbf8f",acc2:"#37d67a",me:"#14532d"},
+  royal:{name:"ملكي بنفسجي",acc:"#8b5cf6",acc2:"#ec4899",me:"#3b2a63"},
+  sunset:{name:"غروب وردي",acc:"#ff7847",acc2:"#f857a6",me:"#63303a"},
+  sand:{name:"رملي ذهبي",acc:"#d9a441",acc2:"#e9c869",me:"#5c4a1f"},
+  teal:{name:"فيروزي",acc:"#12b5cb",acc2:"#2ea6ff",me:"#0f4c5c"},
+  crimson:{name:"قرمزي",acc:"#ef476f",acc2:"#ff7847",me:"#5c1f2e"},
+  olive:{name:"زيتوني",acc:"#9cb23c",acc2:"#37d67a",me:"#3d4a14"}
+};
+const FONTS={
+  kufi:{name:"الكوفي",fam:'"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif'},
+  plex:{name:"بلكس عربي",fam:'"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif'},
+  trad:{name:"تقليدي",fam:'"Traditional Arabic","Times New Roman",serif'},
+  system:{name:"النظام",fam:'"Segoe UI",Tahoma,sans-serif'}
+};
+let db=null;
+function freshDB(){return{loggedIn:false,me:{name:"",phone:"",img:""},contacts:[],chats:[],calls:[],
+  settings:{theme:"blue",font:16,fontFam:"kufi",hideNumber:false,notif:true,sound:true,preview:true},seeded:false,contactsImported:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){db=JSON.parse(r);
+    db.settings=Object.assign(freshDB().settings,db.settings||{});if(db.loggedIn&&!db.chats.some(c=>c.kind==="bot"))db.chats.unshift(botChat());return}}catch(e){} db=freshDB()}
+function applyTheme(){const t=THEMES[db.settings.theme]||THEMES.blue;const r=document.documentElement.style;
+  r.setProperty("--acc",t.acc);r.setProperty("--acc2",t.acc2);r.setProperty("--me",t.me);r.setProperty("--fs",db.settings.font+"px");
+  r.setProperty("--fontfam",(FONTS[db.settings.fontFam]||FONTS.kufi).fam)}
+function botChat(){return{id:"botdl",kind:"bot",name:"بوت تحميل الفيديو",img:"",pinned:true,unread:0,onlyAdmins:false,link:"",members:[],
+  msgs:[{id:uid(),from:"them",text:"🤖 أهلًا بك في بوت تحميل الفيديو!\nأرسل لي رابط فيديو من يوتيوب أو فيسبوك أو تيك توك أو تويتر (X) أو رابط ملف مباشر، وسأستخرج رابط التحميل وأحمّله لك داخل التطبيق وأحفظه في معرض هاتفك — تيك توك بدون علامة مائية.",ts:Date.now(),read:true}]}}
+function seedDemo(){
+  const cs=[["أحمد الجبوري","07701234567"],["أم زينب","07801112233"],["أبو حسين","07902223344"],["الأستاذ محمد","07713334455"],["خالتي سعاد","07814445566"]];
+  db.contacts=cs.map(([n,p])=>({id:uid()+n.length,name:n,phone:p,img:"",blocked:false,online:Math.random()<0.5}));
+  const now=Date.now();
+  const dm=(ci,msgs,unread)=>({id:uid()+ci,kind:"dm",contactId:db.contacts[ci].id,name:db.contacts[ci].name,img:"",pinned:false,unread:unread||0,onlyAdmins:false,link:"",msgs});
+  db.chats=[
+    dm(0,[{id:uid(),from:"them",text:"السلام عليكم أستاذ، شلونك؟",ts:now-36e5*5,read:true},{id:uid(),from:"me",text:"وعليكم السلام أحمد، الحمد لله. وصلتك الدرجات؟",ts:now-36e5*4.6,read:true},{id:uid(),from:"them",text:"إي وصلت، شكرًا جزيلًا 🌹",ts:now-36e5*4.2,read:true}],0),
+    dm(1,[{id:uid(),from:"them",text:"أستاذ باجر أكو دوام؟",ts:now-36e5*2,read:true},{id:uid(),from:"them",text:"لأن الجو ممطر هواية",ts:now-36e5*1.9,read:false}],2),
+    {id:uid()+"g",kind:"group",name:"كروب الأصدقاء",img:"",pinned:true,unread:0,onlyAdmins:false,link:"KODY-"+Math.random().toString(36).slice(2,8).toUpperCase(),
+     owner:db.contacts[2].id,admins:[db.contacts[3].id],
+     members:db.contacts.slice(0,4).map(c=>c.id),
+     msgs:[{id:uid(),from:"them",who:"أبو حسين",text:"شباب، الجمعة الجاية طلعة للزوراء، منو يجي؟",ts:now-36e5*8,read:true},{id:uid(),from:"them",who:"الأستاذ محمد",text:"أنا جاي إن شاء الله 👍",ts:now-36e5*7.5,read:true},{id:uid(),from:"me",text:"تمام، أنا أجيب الشاي والكراسي",ts:now-36e5*7,read:true}]},
+    {id:uid()+"c",kind:"channel",name:"قناة الكودي",img:"",pinned:false,unread:1,onlyAdmins:true,link:"KODY-"+Math.random().toString(36).slice(2,8).toUpperCase(),owner:"me",admins:[],members:[],
+     msgs:[{id:uid(),from:"me",text:"📢 أهلًا بكم في قناة الكودي للمراسلة — أخبار التطبيق وتحديثاته أولًا بأول.",ts:now-36e5*26,read:true},{id:uid(),from:"me",text:"🎉 الإصدار 1.0 صار جاهزًا: محادثات وكروبات وقنوات ومكالمات، بتصميم ثلاثي الأبعاد.",ts:now-36e5*3,read:true}]}
+  ];
+  db.calls=[{id:uid(),contactId:db.contacts[2].id,name:db.contacts[2].name,dir:"in",type:"voice",ts:now-36e5*9,dur:184},
+            {id:uid(),contactId:db.contacts[0].id,name:db.contacts[0].name,dir:"out",type:"video",ts:now-36e5*30,dur:62},
+            {id:uid(),contactId:db.contacts[3].id,name:db.contacts[3].name,dir:"missed",type:"voice",ts:now-36e5*50,dur:0}];
+  db.chats.unshift(botChat());
+  db.seeded=true;
+}
+const contactById=id=>db.contacts.find(c=>c.id===id);
+const chatById=id=>db.chats.find(c=>c.id===id);
+function roleOf(ch,m){
+  if(ch.kind==="dm")return "";
+  let key=null;
+  if(m.from==="me")key="me";
+  else if(m.who){const c=db.contacts.find(x=>x.name===m.who);key=c?c.id:null}
+  if(!key)return "";
+  if(ch.owner===key)return "owner";
+  if((ch.admins||[]).includes(key))return "admin";
+  return ""}
+function whoHTML(ch,m){
+  if(ch.kind==="dm")return "";
+  const nm=m.from==="me"?db.me.name:(m.who||"");
+  if(!nm)return "";
+  const role=roleOf(ch,m);
+  if(role)return `<div class="who"><span class="bluestar">★</span> <span class="goldName">${esc(nm)}</span> <span class="roleTag">${role==="owner"?"المالك":"مشرف"}</span></div>`;
+  return `<div class="who" style="color:${colorOf(nm)[0]}">${esc(nm)}</div>`}
+function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return Math.round(b/102.4)/10+" KB";return Math.round(b/104857.6)/10+" MB"}
+function fileIcon(name){const e=(name.split(".").pop()||"").toLowerCase();
+  if(["pdf"].includes(e))return "📕";if(["doc","docx"].includes(e))return "📘";if(["xls","xlsx","csv"].includes(e))return "📗";
+  if(["zip","rar","7z"].includes(e))return "🗜️";if(["mp3","wav","m4a"].includes(e))return "🎵";if(["mp4","mov","mkv"].includes(e))return "🎬";
+  if(["jpg","jpeg","png","gif","webp"].includes(e))return "🖼️";if(["txt"].includes(e))return "📄";return "📁"}
+function chatAvatar(ch){if(ch.kind==="bot")return{name:"بوت",img:"",bot:true};if(ch.kind==="dm"){const c=contactById(ch.contactId);return c?{name:c.name,img:c.img}:{name:ch.name,img:ch.img}}return{name:ch.name,img:ch.img}}
+function chatStatus(ch){if(ch.kind==="bot")return "بوت — أرسل رابط فيديو للتحميل إلى المعرض";if(ch.kind==="dm"){const c=contactById(ch.contactId);if(!c)return"";if(c.blocked)return "محظور";return c.online?"متصل الآن":"غير متصل"}
+  if(ch.kind==="group")return (ch.members.length+1)+" أعضاء";return "قناة — المشرف ينشر فقط"}
+/* ---------- screens ---------- */
+function showScreen(id){$$(".screen").forEach(s=>s.classList.remove("on"));$("#"+id).classList.add("on")}
+let curView="Chats", curFilter="all", curChatId=null;
+function showView(v){curView=v;$$("#bottomnav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $$(".view").forEach(x=>x.classList.remove("on"));$("#view"+v).classList.add("on");
+  $("#chips").style.display=v==="Chats"?"flex":"none";$("#fabNew").style.display=v==="Settings"?"none":"block";
+  ({Chats:renderChats,Contacts:renderContacts,Calls:renderCalls,Settings:renderSettings})[v]();
+  const nb=$("#navBadge");const tot=db.chats.reduce((a,c)=>a+(c.unread||0),0);
+  nb.style.display=tot?"flex":"none";nb.textContent=tot>99?"99+":tot}
+/* ---------- login ---------- */
+let pendingCode="";
+function wireLogin(){
+  $$(".cb").forEach((inp,i,arr)=>{inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,1);if(inp.value&&i<3)arr[i+1].focus()});
+    inp.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!inp.value&&i>0)arr[i-1].focus()})});
+  $("#btnToCode").onclick=()=>{
+    const name=$("#liName").value.trim(),phone=$("#liPhone").value.replace(/[^\d]/g,"");
+    if(name.length<2)return toast("اكتب اسمك الكامل أولًا");
+    if(phone.length<7)return toast("اكتب رقم موبايل صحيح");
+    db.me.name=name;db.me.phone=phone;
+    pendingCode=String(Math.floor(1000+Math.random()*9000));
+    $("#demoCodeBox").innerHTML="📩 وضع داخل الجهاز: رمز التأكيد هو <b dir='ltr' style='font-size:1.15rem'>"+pendingCode+"</b> — اكتبه في الخانات أعلاه";
+    $("#loginStep1").style.display="none";$("#loginStep2").style.display="block";
+    $$(".cb").forEach(x=>x.value="");$(".cb").focus();
+  };
+  $("#btnBackPhone").onclick=()=>{$("#loginStep2").style.display="none";$("#loginStep1").style.display="block"};
+  $("#btnLogin").onclick=()=>{
+    const code=$$(".cb").map(x=>x.value).join("");
+    if(code!==pendingCode)return toast("الرمز غير صحيح — راجع الرمز الظاهر تحت");
+    db.loggedIn=true;if(!db.seeded)seedDemo();save();enterApp();toast("أهلًا بك "+db.me.name.split(" ")[0]+" 👋");
+  };
+}
+function enterApp(){applyTheme();$("#meAv").innerHTML="";$("#meAv").outerHTML=avHTML(db.me,46).replace('class="av"','class="av" id="meAv"');
+  $("#meLine").textContent=db.me.name+" • "+db.me.phone;showScreen("scrMain");showView("Chats")}
+/* ---------- chats list ---------- */
+function lastMsg(ch){return ch.msgs[ch.msgs.length-1]}
+function renderChats(){
+  const q=($("#searchInp").value||"").trim();
+  let list=db.chats.filter(ch=>(curFilter==="all"||ch.kind===curFilter||(curFilter==="online"&&ch.kind==="dm"&&contactById(ch.contactId)&&contactById(ch.contactId).online))&&(!q||ch.name.includes(q)));
+  list.sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||((lastMsg(b)?.ts||0)-(lastMsg(a)?.ts||0)));
+  const el=$("#viewChats");
+  if(!list.length){el.innerHTML=`<div class="empty"><span class="big">💬</span>لا توجد محادثات هنا بعد.<br>اضغط زر ＋ لبدء محادثة أو إنشاء كروب أو قناة.</div>`;return}
+  el.innerHTML=list.map(ch=>{const lm=lastMsg(ch);const av=chatAvatar(ch);const c=ch.kind==="dm"?contactById(ch.contactId):null;
+    const pv=lm?(lm.voice?"🎤 رسالة صوتية":lm.video?"🎥 رسالة فيديو":lm.file?"📄 "+lm.file.name:lm.img?"🖼️ صورة":(lm.from==="me"?"أنت: ":"")+(lm.text||"")):"لا رسائل بعد";
+    return `<button class="row" data-open="${ch.id}">
+      <span class="avWrap">${avHTML(av,54)}${c&&c.online?'<span class="onlineDot"></span>':""}</span>
+      <span class="grow"><span class="nm">${ch.pinned?'<span class="pin">📌</span>':""}${esc(ch.name)} ${ch.kind==="group"?"👥":ch.kind==="channel"?"📢":ch.kind==="bot"?"🤖":""}</span>
+      <span class="pv">${esc(pv)}</span></span>
+      ${lm?`<span class="tm">${fmtT(lm.ts)}</span>`:""}
+      ${ch.unread?`<span class="badge">${ch.unread}</span>`:""}
+    </button>`}).join("");
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openChat(b.dataset.open));
+}
+/* ---------- contacts ---------- */
+function renderContacts(){
+  const q=($("#searchInp").value||"").trim();
+  const list=db.contacts.filter(c=>!q||c.name.includes(q)||c.phone.includes(q)).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  const el=$("#viewContacts");
+  el.innerHTML=`
+    ${(()=>{const on=db.contacts.filter(c=>c.online&&!c.blocked);if(!on.length||q)return"";
+      return `<label style="margin-top:2px">🟢 المتصلون الآن (${on.length})</label><div class="onlineStrip">${on.map(c=>`<span class="onlineItem" data-dm="${c.id}"><span class="avWrap">${avHTML(c,52)}<span class="onlineDot"></span></span><span class="nm">${esc(c.name.split(" ")[0])}</span></span>`).join("")}</div>`})()}
+    <button class="optRow" id="ctImportPhone"><span class="ic">📲</span>استيراد من الهاتف تلقائيًا</button>
+    <button class="optRow" id="ctImportVcf"><span class="ic">📇</span>استيراد ملف vCard ‏(.vcf)</button>
+    <button class="optRow" id="ctAdd"><span class="ic">➕</span>إضافة جهة اتصال يدويًا</button>
+    <div style="height:8px"></div>`+
+    (list.length?list.map(c=>`<div class="row">
+      <span class="avWrap">${avHTML(c,50)}${c.online?'<span class="onlineDot"></span>':""}</span>
+      <span class="grow"><span class="nm">${esc(c.name)}${c.blocked?' <span class="badge mut">محظور</span>':""}</span><span class="pv" dir="ltr" style="text-align:right">${esc(c.phone)}</span></span>
+      <button class="iconbtn" data-call="${c.id}" title="اتصال">📞</button>
+      <button class="iconbtn" data-dm="${c.id}" title="مراسلة">💬</button>
+    </div>`).join(""):`<div class="empty"><span class="big">👥</span>لا توجد جهات اتصال بعد.</div>`);
+  $("#ctAdd").onclick=()=>sheetAddContact();
+  $("#ctImportPhone").onclick=()=>importPhoneContacts(false);
+  $("#ctImportVcf").onclick=()=>$("#fileVcf").click();
+  el.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const c=contactById(b.dataset.dm);if(c)openOrCreateDM(c)});
+  if(window.Android&&window.Android.getPhoneContacts&&!db.contactsImported&&!window.__ctAuto){
+    window.__ctAuto=true;setTimeout(()=>importPhoneContacts(true),400)}
+  el.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const c=contactById(b.dataset.dm);openOrCreateDM(c)});
+  el.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>{const c=contactById(b.dataset.call);startCall({name:c.name,img:c.img,contactId:c.id},"voice")});
+}
+function importPhoneContacts(silent){
+  if(!(window.Android&&window.Android.getPhoneContacts)){
+    if(!silent)toast("الاستيراد التلقائي يعمل في نسخة الهاتف — أو استورد ملف vCard");return false}
+  let res;try{res=window.Android.getPhoneContacts()}catch(e){res="__ERR__"}
+  if(res==="__ASK__"){if(!silent)toast("اسمح بالوصول إلى جهات الاتصال، ثم اضغط الزر مرة ثانية");return false}
+  if(!res||res==="__ERR__"){if(!silent)toast("تعذّر قراءة جهات اتصال الهاتف");return false}
+  let arr;try{arr=JSON.parse(res)}catch(e){if(!silent)toast("تعذّرت قراءة جهات الاتصال");return false}
+  let added=0;
+  for(const it of arr){const phone=String(it.phone||"").replace(/[^\d]/g,"");const name=String(it.name||"").trim();
+    if(!name||phone.length<7)continue;
+    if(db.contacts.some(c=>c.phone===phone))continue;
+    db.contacts.push({id:uid(),name,phone,img:"",blocked:false,online:false});added++}
+  db.contactsImported=true;save();
+  if(curView==="Contacts")renderContacts();
+  if(added)toast("تم استيراد "+added+" جهة اتصال من الهاتف 📲");
+  else if(!silent)toast("جهات اتصال الهاتف موجودة عندك أصلًا");
+  return true}
+function openOrCreateDM(c){let ch=db.chats.find(x=>x.kind==="dm"&&x.contactId===c.id);
+  if(!ch){ch={id:uid(),kind:"dm",contactId:c.id,name:c.name,img:"",pinned:false,unread:0,onlyAdmins:false,link:"",msgs:[]};db.chats.push(ch);save()}
+  openChat(ch.id)}
+/* ---------- calls ---------- */
+function renderCalls(){
+  const el=$("#viewCalls");
+  if(!db.calls.length){el.innerHTML=`<div class="empty"><span class="big">📞</span>لا مكالمات بعد.<br>اتصل بأي جهة اتصال وستظهر مكالماتك هنا.</div>`;return}
+  el.innerHTML=[...db.calls].sort((a,b)=>b.ts-a.ts).map(cl=>{const c=cl.contactId?contactById(cl.contactId):null;
+    const ic=cl.dir==="in"?"↙️":cl.dir==="out"?"↗️":"❌";const col=cl.dir==="missed"?"var(--red)":"var(--grn)";
+    return `<div class="row"><span class="avWrap">${avHTML(c||{name:cl.name,img:""},50)}</span>
+    <span class="grow"><span class="nm">${esc(cl.name)}</span>
+    <span class="pv"><span style="color:${col}">${ic}</span> ${cl.type==="video"?"مكالمة فيديو":"مكالمة صوتية"} • ${fmtT(cl.ts)}${cl.dur?" • "+fmtDur(cl.dur):""}</span></span>
+    <button class="iconbtn" data-recall="${cl.id}">📞</button></div>`}).join("");
+  el.querySelectorAll("[data-recall]").forEach(b=>b.onclick=()=>{const cl=db.calls.find(x=>x.id===b.dataset.recall);if(cl)startCall({name:cl.name,img:"",contactId:cl.contactId},"voice")});
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- sheets ---------- */
+function openSheet(html){$("#sheetBody").innerHTML=html;$("#sheetWrap").classList.add("on")}
+function closeSheet(){$("#sheetWrap").classList.remove("on")}
+$("#sheetWrap").addEventListener("click",e=>{if(e.target.id==="sheetWrap")closeSheet()});
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast("تم النسخ 📋")}
+/* ---------- settings ---------- */
+function renderSettings(){
+  const el=$("#viewSettings");const blocked=db.contacts.filter(c=>c.blocked);
+  el.innerHTML=`
+  <div class="card3d glass" style="display:flex; align-items:center; gap:14px">
+    ${avHTML(db.me,64)}
+    <div style="flex:1; min-width:0"><div style="font-weight:900; font-size:1.12rem">${esc(db.me.name)}</div>
+    <div style="color:var(--mut); direction:ltr; text-align:right">${db.settings.hideNumber?"🔒 رقم مخفي":esc(db.me.phone)}</div>
+    <div style="color:var(--grn); font-size:.8rem">متصل الآن</div></div>
+    <button class="btn3d ghost" id="setEditProfile" style="padding:10px 16px">تعديل</button>
+  </div>
+  <button class="setRow" id="setProfile"><span class="ic">👤</span><span class="grow">حسابي<span class="d" style="display:block">الاسم والصورة ورقم الموبايل</span></span>‹</button>
+  <button class="setRow" id="setAppear"><span class="ic">🎨</span><span class="grow">المظهر والخط<span class="d" style="display:block">الثيمات الجاهزة وحجم الخط</span></span>‹</button>
+  <button class="setRow" id="setNotif"><span class="ic">🔔</span><span class="grow">الإشعارات<span class="d" style="display:block">التنبيهات والأصوات ومعاينة الرسائل</span></span>‹</button>
+  <button class="setRow" id="setData"><span class="ic">💾</span><span class="grow">البيانات والتخزين<span class="d" style="display:block">نسخة احتياطية واستيراد ومسح البيانات</span></span>‹</button>
+  <button class="setRow" id="setBlocked"><span class="ic">🚫</span><span class="grow">الأشخاص المحظورون<span class="d" style="display:block">${blocked.length} محظور</span></span>‹</button>
+  <button class="setRow" id="setInvite"><span class="ic">✉️</span><span class="grow">دعوة الأصدقاء<span class="d" style="display:block">شارك رابط تحميل التطبيق</span></span>‹</button>
+  <button class="setRow" id="setAbout"><span class="ic">ℹ️</span><span class="grow">حول التطبيق<span class="d" style="display:block">الكودي بلس — الإصدار 1.6</span></span>‹</button>
+  <button class="setRow" id="setLogout"><span class="ic">🚪</span><span class="grow danger">تسجيل الخروج</span></button>
+  <div class="credit">برمجة وتصميم <span class="gold3d">صدام كامل كودي</span> • <span dir="ltr">07830819695</span></div>`;
+  $("#setEditProfile").onclick=sheetProfile;$("#setProfile").onclick=sheetProfile;
+  $("#setAppear").onclick=sheetAppearance;$("#setNotif").onclick=sheetNotif;$("#setData").onclick=sheetData;
+  $("#setBlocked").onclick=sheetBlocked;$("#setInvite").onclick=sheetInvite;$("#setAbout").onclick=sheetAbout;
+  $("#setLogout").onclick=()=>{db.loggedIn=false;save();$("#loginStep2").style.display="none";$("#loginStep1").style.display="block";showScreen("scrLogin");toast("تم تسجيل الخروج")};
+}
+let avatarTarget=null;
+function sheetProfile(){
+  openSheet(`<h3>👤 ملفي الشخصي</h3>
+  <div style="display:flex; justify-content:center">${avHTML(db.me,92)}</div>
+  <div class="rowBtns"><button class="btn3d ghost" id="pfPhoto">اختيار صورة</button><button class="btn3d ghost" id="pfRemove">إزالة الصورة</button></div>
+  <label>الاسم</label><input class="inp" id="pfName" value="${esc(db.me.name)}">
+  <label>رقم الموبايل</label><input class="inp" id="pfPhone" value="${esc(db.me.phone)}" style="direction:ltr; text-align:left">
+  <div class="setRow" style="padding-inline:0"><span class="grow">🔒 منع ظهور رقم الموبايل<span class="d" style="display:block">يظهر رقمك للآخرين «مخفي» في الكروبات والملف</span></span>
+  <span class="switch"><input type="checkbox" id="pfHide" ${db.settings.hideNumber?"checked":""}><span class="tr"></span></span></div>
+  <div class="rowBtns"><button class="btn3d" id="pfSave">حفظ</button><button class="btn3d ghost" id="pfCancel">إلغاء</button></div>`);
+  $("#pfHide").onchange=e=>{db.settings.hideNumber=e.target.checked;save();toast(e.target.checked?"رقمك مخفي الآن 🔒":"رقمك ظاهر")};
+  $("#pfPhoto").onclick=()=>{avatarTarget={kind:"me"};$("#fileAvatar").click()};
+  $("#pfRemove").onclick=()=>{db.me.img="";save();sheetProfile();enterAppSoft();toast("أُزيلت الصورة")};
+  $("#pfCancel").onclick=closeSheet;
+  $("#pfSave").onclick=()=>{const n=$("#pfName").value.trim(),p=$("#pfPhone").value.trim();
+    if(n.length<2)return toast("اكتب اسمًا صحيحًا");db.me.name=n;db.me.phone=p;save();closeSheet();enterAppSoft();renderSettings();toast("تم الحفظ ✅")};
+}
+function enterAppSoft(){$("#meAv").outerHTML=avHTML(db.me,46).replace('class="av"','class="av" id="meAv"');$("#meLine").textContent=db.me.name+" • "+db.me.phone}
+function sheetAppearance(){
+  const dots=Object.entries(THEMES).map(([k,t])=>`<button class="themeDot ${db.settings.theme===k?"on":""}" data-th="${k}" title="${t.name}" style="background:linear-gradient(150deg,${t.acc},${t.acc2})"></button>`).join("");
+  openSheet(`<h3>🎨 المظهر والخط</h3>
+  <label>الثيمات الجاهزة</label><div class="themeDots">${dots}</div>
+  <div style="color:var(--mut); font-size:.85rem">${THEMES[db.settings.theme].name}</div>
+  <label>نوع الخط</label>
+  <div class="seg" id="famSeg" style="flex-wrap:wrap">${Object.entries(FONTS).map(([k,t])=>`<button data-fam="${k}" class="${db.settings.fontFam===k?"on":""}" style="flex:1 1 40%">${t.name}</button>`).join("")}</div>
+  <label>حجم الخط</label>
+  <div class="seg" id="fontSeg" style="flex-wrap:wrap">${[14,15,16,17,18,20].map(f=>`<button data-f="${f}" class="${db.settings.font===f?"on":""}" style="flex:1 1 28%">${f}</button>`).join("")}</div>
+  <div class="rowBtns"><button class="btn3d" id="apClose">تم</button></div>`);
+  $$("#sheetBody [data-th]").forEach(b=>b.onclick=()=>{db.settings.theme=b.dataset.th;save();applyTheme();sheetAppearance()});
+  $$("#famSeg button").forEach(b=>b.onclick=()=>{db.settings.fontFam=b.dataset.fam;save();applyTheme();sheetAppearance()});
+  $$("#fontSeg button").forEach(b=>b.onclick=()=>{db.settings.font=+b.dataset.f;save();applyTheme();sheetAppearance()});
+  $("#apClose").onclick=closeSheet;
+}
+function sheetNotif(){
+  const s=db.settings;
+  const row=(k,ic,t,d)=>`<div class="setRow"><span class="ic">${ic}</span><span class="grow">${t}<span class="d" style="display:block">${d}</span></span>
+    <span class="switch"><input type="checkbox" data-nk="${k}" ${s[k]?"checked":""}><span class="tr"></span></span></div>`;
+  openSheet(`<h3>🔔 الإشعارات</h3>${row("notif","🔔","تنبيهات الرسائل","إشعار عند وصول رسالة جديدة")}${row("sound","🔊","الأصوات","صوت عند الإرسال والاستلام")}${row("preview","👁️","معاينة الرسالة","إظهار نص الرسالة في الإشعار")}
+  <div class="rowBtns"><button class="btn3d" id="ntClose">تم</button></div>`);
+  $$("#sheetBody [data-nk]").forEach(inp=>inp.onchange=()=>{db.settings[inp.dataset.nk]=inp.checked;save();toast("تم الحفظ")});
+  $("#ntClose").onclick=closeSheet;
+}
+function sheetData(){
+  const kb=Math.round((localStorage.getItem(KEY)||"").length/102.4)/10;
+  openSheet(`<h3>💾 البيانات والتخزين</h3>
+  <div class="card3d glass" style="margin:4px 0">حجم البيانات المحفوظة على الجهاز: <b>${kb} KB</b><br><span style="color:var(--mut); font-size:.86rem">كل محادثاتك وجهات اتصالك محفوظة على جهازك فقط.</span></div>
+  <button class="optRow" id="dtExport"><span class="ic">📤</span>تصدير نسخة احتياطية (JSON)</button>
+  <button class="optRow" id="dtImport"><span class="ic">📥</span>استيراد نسخة احتياطية</button>
+  <button class="optRow danger" id="dtClear"><span class="ic">🗑️</span><span id="dtClearTx">مسح كل البيانات</span></button>
+  <div class="rowBtns"><button class="btn3d ghost" id="dtClose">إغلاق</button></div>`);
+  $("#dtClose").onclick=closeSheet;
+  $("#dtExport").onclick=exportBackup;
+  $("#dtImport").onclick=()=>$("#fileImport").click();
+  $("#dtClear").onclick=e=>{const tx=$("#dtClearTx");if(tx.dataset.arm){localStorage.removeItem(KEY);db=freshDB();save();closeSheet();$("#loginStep2").style.display="none";$("#loginStep1").style.display="block";showScreen("scrLogin");toast("تم مسح كل البيانات")}else{tx.dataset.arm="1";tx.textContent="متأكد؟ اضغط مرة ثانية للمسح النهائي";setTimeout(()=>{tx.dataset.arm="";tx.textContent="مسح كل البيانات"},3000)}};
+}
+function sheetBlocked(){
+  const blocked=db.contacts.filter(c=>c.blocked);
+  openSheet(`<h3>🚫 الأشخاص المحظورون (${blocked.length})</h3>`+
+    (blocked.length?blocked.map(c=>`<div class="row">${avHTML(c,46)}<span class="grow"><span class="nm">${esc(c.name)}</span><span class="pv" dir="ltr" style="text-align:right">${esc(c.phone)}</span></span><button class="btn3d ghost" data-unblock="${c.id}" style="padding:9px 14px">إلغاء الحظر</button></div>`).join(""):`<div class="empty">لا يوجد محظورون.</div>`)+
+    `<div class="rowBtns"><button class="btn3d" id="blClose">تم</button></div>`);
+  $$("#sheetBody [data-unblock]").forEach(b=>b.onclick=()=>{contactById(b.dataset.unblock).blocked=false;save();sheetBlocked();toast("تم إلغاء الحظر")});
+  $("#blClose").onclick=()=>{closeSheet();renderSettings()};
+}
+function sheetInvite(){
+  const txt="جرّب تطبيق «الكودي بلس» — محادثات وكروبات وقنوات ومكالمات بتصميم ثلاثي الأبعاد. حمّله الآن وكلّمني منه!";
+  openSheet(`<h3>✉️ دعوة الأصدقاء لتحميل التطبيق</h3>
+  <div class="card3d glass" style="margin:4px 0; line-height:1.8">${esc(txt)}</div>
+  <div class="rowBtns"><button class="btn3d" id="invShare">إرسال دعوة لتحميل التطبيق</button></div>
+  <div class="rowBtns"><button class="btn3d gold" id="invAll">📣 إرسال الدعوة إلى جميع جهات الاتصال</button></div>
+  <div class="rowBtns"><button class="btn3d ghost" id="invCopy">نسخ نص الدعوة</button><button class="btn3d ghost" id="invClose">إغلاق</button></div>`);
+  $("#invAll").onclick=()=>{const n=inviteAll(txt);closeSheet();toast("أُرسلت الدعوة إلى "+n+" جهة اتصال 📣")};
+  $("#invShare").onclick=()=>{if(navigator.share)navigator.share({title:"الكودي بلس",text:txt}).catch(()=>{});else copyText(txt)};
+  $("#invCopy").onclick=()=>copyText(txt);
+  $("#invClose").onclick=closeSheet;
+}
+function sheetAbout(){
+  openSheet(`<h3>ℹ️ حول</h3>
+  <div style="text-align:center; padding:8px 0">
+    <div class="logo3d" style="margin:0 auto; width:92px; height:92px; font-size:44px; border-radius:28px">✈️</div>
+    <div style="font-weight:900; font-size:1.25rem; margin-top:12px">الكودي بلس</div>
+    <div style="color:var(--mut)">الإصدار 1.6 — يعمل على جهازك بالكامل</div>
+    <div class="credit" style="margin-top:14px">برمجة وتصميم<br><span class="gold3d">صدام كامل كودي</span><br><span dir="ltr">07830819695</span><br>لا تنسونا من الدعاء لي ولوالديّ</div>
+  </div>
+  <div class="rowBtns"><button class="btn3d" id="abClose">إغلاق</button></div>`);
+  $("#abClose").onclick=closeSheet;
+}
+/* ---------- backup ---------- */
+async function dlBytes(name,mime,bytes){
+  if(window.Android&&window.Android.saveFileBase64){
+    let bin="";const u8=new Uint8Array(bytes);for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+    window.Android.saveFileBase64(name,mime,btoa(bin));return true}
+  const url=URL.createObjectURL(new Blob([bytes],{type:mime}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);return true}
+async function exportBackup(){
+  const bytes=await new Blob([JSON.stringify(db,null,1)],{type:"application/json"}).arrayBuffer();
+  await dlBytes("kody-chat-backup.json","application/json",bytes);toast("تم تصدير النسخة الاحتياطية 📤")}
+/* ---------- new chat / group / channel ---------- */
+function sheetNew(){
+  openSheet(`<h3>✨ جديد</h3>
+  <button class="optRow" id="nwDm"><span class="ic">💬</span>محادثة جديدة</button>
+  <button class="optRow" id="nwGroup"><span class="ic">👥</span>كروب جديد</button>
+  <button class="optRow" id="nwChannel"><span class="ic">📢</span>قناة جديدة</button>
+  <button class="optRow" id="nwJoin"><span class="ic">🔗</span>الانضمام برابط دعوة</button>`);
+  $("#nwDm").onclick=sheetPickContact;
+  $("#nwGroup").onclick=()=>sheetNewGC("group");
+  $("#nwChannel").onclick=()=>sheetNewGC("channel");
+  $("#nwJoin").onclick=sheetJoin;
+}
+function sheetPickContact(){
+  openSheet(`<h3>💬 محادثة جديدة</h3>`+
+    (db.contacts.length?db.contacts.map(c=>`<button class="row" data-pick="${c.id}"><span class="avWrap">${avHTML(c,48)}${c.online?'<span class="onlineDot"></span>':""}</span><span class="grow"><span class="nm">${esc(c.name)}</span><span class="pv">${c.online?"متصل الآن":"غير متصل"}</span></span></button>`).join(""):`<div class="empty">أضف جهات اتصال أولًا من تبويب جهات الاتصال.</div>`)+
+    `<div class="rowBtns"><button class="btn3d ghost" id="pkClose">إلغاء</button></div>`);
+  $$("#sheetBody [data-pick]").forEach(b=>b.onclick=()=>{closeSheet();openOrCreateDM(contactById(b.dataset.pick))});
+  $("#pkClose").onclick=closeSheet;
+}
+function sheetNewGC(kind){
+  const isG=kind==="group";
+  openSheet(`<h3>${isG?"👥 كروب جديد":"📢 قناة جديدة"}</h3>
+  <label>${isG?"اسم الكروب":"اسم القناة"}</label><input class="inp" id="gcName" placeholder="${isG?"مثال: كروب العائلة":"مثال: قناة الأخبار"}">
+  <label>نبذة (اختياري)</label><input class="inp" id="gcAbout" placeholder="وصف قصير">
+  ${isG?`<label>اختر الأعضاء</label><div id="gcMembers">${db.contacts.map(c=>`<div class="row"><span class="grow"><span class="nm">${esc(c.name)}</span></span><span class="switch"><input type="checkbox" data-mem="${c.id}"><span class="tr"></span></span></div>`).join("")||'<div class="empty">لا جهات اتصال بعد</div>'}</div>`:""}
+  <div class="rowBtns"><button class="btn3d" id="gcCreate">إنشاء</button><button class="btn3d ghost" id="gcCancel">إلغاء</button></div>`);
+  $("#gcCancel").onclick=closeSheet;
+  $("#gcCreate").onclick=()=>{
+    const name=$("#gcName").value.trim();if(name.length<2)return toast("اكتب الاسم أولًا");
+    const members=isG?$$("#sheetBody [data-mem]").filter(x=>x.checked).map(x=>x.dataset.mem):[];
+    const ch={id:uid(),kind,name,img:"",pinned:false,unread:0,onlyAdmins:!isG,link:"KODY-"+Math.random().toString(36).slice(2,8).toUpperCase(),owner:"me",admins:[],members,
+      msgs:[{id:uid(),from:"them",who:"النظام",text:isG?"🎉 أُنشئ الكروب. أهلًا بالجميع!":"📢 أُنشئت القناة. ترقّبوا المنشورات هنا.",ts:Date.now(),read:true}]};
+    db.chats.push(ch);save();closeSheet();openChat(ch.id);toast(isG?"أُنشئ الكروب 👥":"أُنشئت القناة 📢")};
+}
+function sheetJoin(){
+  openSheet(`<h3>🔗 الانضمام برابط دعوة</h3>
+  <label>الصق رابط الدعوة أو رمزه</label><input class="inp" id="jnLink" placeholder="KODY-XXXXXX" style="direction:ltr; text-align:left">
+  <div class="rowBtns"><button class="btn3d" id="jnGo">انضمام</button><button class="btn3d ghost" id="jnCancel">إلغاء</button></div>`);
+  $("#jnCancel").onclick=closeSheet;
+  $("#jnGo").onclick=()=>{const code=$("#jnLink").value.trim().toUpperCase().replace(/.*KODY-/,"KODY-");
+    if(!code.startsWith("KODY-"))return toast("الرابط غير صحيح");
+    const found=db.chats.find(c=>c.link===code);
+    if(found){closeSheet();openChat(found.id);toast("أنت عضو في «"+found.name+"» أصلًا");return}
+    const ch={id:uid(),kind:"group",name:"كروب "+code.slice(5),img:"",pinned:false,unread:0,onlyAdmins:false,link:code,owner:"",admins:[],members:[],
+      msgs:[{id:uid(),from:"them",who:"النظام",text:"🎉 انضممت إلى هذا الكروب برابط الدعوة.",ts:Date.now(),read:true}]};
+    db.chats.push(ch);save();closeSheet();openChat(ch.id);toast("تم الانضمام 🎉")};
+}
+function sheetAddContact(){
+  openSheet(`<h3>➕ إضافة جهة اتصال</h3>
+  <label>الاسم</label><input class="inp" id="acName" placeholder="اسم جهة الاتصال">
+  <label>رقم الموبايل</label><input class="inp" id="acPhone" placeholder="07xxxxxxxxx" style="direction:ltr; text-align:left" inputmode="tel">
+  <div class="rowBtns"><button class="btn3d" id="acSave">حفظ</button><button class="btn3d ghost" id="acCancel">إلغاء</button></div>`);
+  $("#acCancel").onclick=closeSheet;
+  $("#acSave").onclick=()=>{const n=$("#acName").value.trim(),p=$("#acPhone").value.replace(/[^\d]/g,"");
+    if(n.length<2)return toast("اكتب الاسم");if(p.length<7)return toast("اكتب رقمًا صحيحًا");
+    if(db.contacts.some(c=>c.phone===p))return toast("هذا الرقم موجود أصلًا");
+    db.contacts.push({id:uid(),name:n,phone:p,img:"",blocked:false,online:false});save();closeSheet();renderContacts();toast("أُضيفت جهة الاتصال ✅")};
+}
+/* ---------- chat window ---------- */
+const REPLIES=["تمام، وصلت الرسالة 👍","زين، شكرًا لك","إن شاء الله، نتكلم بعدين","😂😂","حاضر أستاذ","تم، أنا أرتبها وأرد عليك","الله يبارك بيك 🌹","أي صحيح، اتفقنا","بعد شوية أكون عندك","زين زين، فهمت عليك"];
+const GREPLIES=["تمام شباب 👍","أتفق وياكم","😂","زين، خلينا نرتبها","إن شاء الله","حاضر، أنا موجود"];
+function openChat(id){
+  const ch=chatById(id);if(!ch)return;curChatId=id;ch.unread=0;save();
+  $("#chAv").outerHTML=avHTML(chatAvatar(ch),46).replace('class="av"','class="av" id="chAv"');
+  $("#chName").textContent=ch.name;$("#chStatus").textContent=chatStatus(ch);
+  const c=ch.kind==="dm"?contactById(ch.contactId):null;
+  $("#chDot").style.display=c&&c.online?"block":"none";
+  $("#msgInp").placeholder=ch.kind==="channel"?"انشر في القناة...":"اكتب رسالة...";
+  renderMsgs();showScreen("scrChat");
+}
+function renderMsgs(){
+  const ch=chatById(curChatId);if(!ch)return;const el=$("#msgList");let lastDay="";
+  el.innerHTML=ch.msgs.map(m=>{const day=fmtDay(m.ts);const sep=day!==lastDay?`<div class="daySep">${day}</div>`:"";lastDay=day;
+    const who=ch.kind!=="dm"?whoHTML(ch,m):"";
+    const ticks=m.from==="me"?`<span class="tk">${m.read?"✓✓":"✓"}</span>`:"";
+    let body="";
+    if(m.img)body+=`<img class="ph" src="${m.img}" alt="">`;
+    if(m.video)body+=`<video class="vid" src="${m.video}" controls preload="metadata"></video>`;
+    if(m.voice)body+=`<div class="voiceRow"><button class="vPlay" data-vplay="${m.id}">▶</button><span class="vBars">${[10,18,26,14,22,30,16,24,12,20,28,15,21,11,19,25,13,17].map(h=>`<i style="height:${h}px"></i>`).join("")}</span><span style="font-size:.8rem; color:var(--mut)">${fmtDur(m.voice.dur||0)}</span></div>`;
+    if(m.file)body+=`<div class="fileCard"><span class="fic">${fileIcon(m.file.name)}</span><span style="flex:1; min-width:0"><span class="fnm">${esc(m.file.name)}</span><br><span class="fsz">${fmtSize(m.file.size)}${m.file.data?"":" • محفوظ بالاسم فقط"}</span></span>${m.file.data?`<button class="btn3d ghost" data-fsave="${m.id}" style="padding:8px 13px">⬇ حفظ</button>`:""}</div>`;
+    if(m.text)body+=`<span>${esc(m.text)}</span>`;
+    if(m.act)body+=`<button class="actBtn" data-act="${m.id}">${esc(m.act.label)}</button>`;
+    return sep+`<div class="msg ${m.from}">${who}${body}<div class="mt"><span>${fmtT(m.ts)}</span>${ticks}</div></div>`}).join("");
+  el.scrollTop=el.scrollHeight;
+  el.querySelectorAll("[data-vplay]").forEach(b=>b.onclick=()=>{const m=ch.msgs.find(x=>x.id===b.dataset.vplay);if(!m||!m.voice)return;
+    if(b.dataset.playing){b.textContent="▶";b.dataset.playing="";if(window.__au){window.__au.pause();window.__au=null}return}
+    if(window.__au)window.__au.pause();
+    const au=new Audio(m.voice.data);window.__au=au;b.textContent="⏸";b.dataset.playing="1";
+    au.onended=()=>{b.textContent="▶";b.dataset.playing=""};au.play().catch(()=>{b.textContent="▶";b.dataset.playing="";toast("تعذّر تشغيل الرسالة الصوتية")})});
+  el.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const m=ch.msgs.find(x=>x.id===b.dataset.act);if(!m||!m.act)return;
+    if(window.Android&&window.Android.openUrl)window.Android.openUrl(m.act.url);else window.open(m.act.url,"_blank")});
+  el.querySelectorAll(".msg").forEach((node,i)=>{node.onclick=e=>{if(e.target.closest("button,video,audio"))return;const m=ch.msgs[i];if(m)sheetMsgActions(ch,m)}});
+  el.querySelectorAll("[data-fsave]").forEach(b=>b.onclick=async()=>{const m=ch.msgs.find(x=>x.id===b.dataset.fsave);if(!m||!m.file||!m.file.data)return;
+    try{const bytes=await (await fetch(m.file.data)).arrayBuffer();await dlBytes(m.file.name,m.file.mime||"application/octet-stream",bytes);toast("تم حفظ الملف ⬇")}catch(e){toast("تعذّر حفظ الملف")}});
+}
+function pushMsg(ch,m){m.id=uid();m.ts=Date.now();m.read=false;ch.msgs.push(m);save();
+  if(curChatId===ch.id&&$("#scrChat").classList.contains("on"))renderMsgs()}
+function scheduleReply(ch){
+  if(ch.kind==="channel")return;
+  const c=ch.kind==="dm"?contactById(ch.contactId):null;
+  if(c&&c.blocked)return;
+  setTimeout(()=>{ch.msgs.forEach(m=>{if(m.from==="me")m.read=true});
+    if(curChatId===ch.id&&$("#scrChat").classList.contains("on"))renderMsgs()},900);
+  if(Math.random()<0.25)return;
+  setTimeout(()=>{
+    let m;
+    if(ch.kind==="group"){const mem=ch.members.map(contactById).filter(Boolean);const who=mem.length?mem[Math.floor(Math.random()*mem.length)].name:"صديق";
+      m={from:"them",who,text:GREPLIES[Math.floor(Math.random()*GREPLIES.length)]}}
+    else m={from:"them",text:REPLIES[Math.floor(Math.random()*REPLIES.length)]};
+    const inChat=curChatId===ch.id&&$("#scrChat").classList.contains("on");
+    if(!inChat)ch.unread=(ch.unread||0)+1;
+    pushMsg(ch,m);
+    const nb=$("#navBadge");const tot=db.chats.reduce((a,x)=>a+(x.unread||0),0);nb.style.display=tot?"flex":"none";nb.textContent=tot>99?"99+":tot;
+  },1800+Math.random()*2200);
+}
+function botSay(ch,text,act){const m={from:"them",text};if(act)m.act=act;pushMsg(ch,m)}
+let dlSeq=0;const dlWaiters={};
+window.__onNativeDl=(id,ok)=>{const w=dlWaiters[id];if(w){delete dlWaiters[id];w(!!ok)}};
+function nativeDownload(url,name){
+  return new Promise(res=>{
+    if(!(window.Android&&window.Android.downloadFile)){res(false);return}
+    const id="dl"+(++dlSeq)+"_"+Date.now();
+    dlWaiters[id]=res;
+    try{window.Android.downloadFile(url,name,id)}catch(e){delete dlWaiters[id];res(false);return}
+    setTimeout(()=>{if(dlWaiters[id]){delete dlWaiters[id];res(false)}},240000);
+  });
+}
+async function botDownload(ch,url,nameHint){
+  const name=nameHint||("video_"+Date.now()+".mp4");
+  if(window.Android&&window.Android.downloadFile){
+    if(await nativeDownload(url,name)){botSay(ch,"✅ تم التحميل والحفظ في معرض الهاتف: "+name);return true}
+  }
+  try{
+    const r=await fetch(url);if(!r.ok)throw 0;
+    const b=await r.blob();
+    await dlBytes(name,b.type||"video/mp4",await b.arrayBuffer());
+    botSay(ch,"✅ تم التحميل والحفظ في معرض الهاتف: "+name+" ("+fmtSize(b.size)+")");
+    return true;
+  }catch(e){return false}
+}
+async function apiJson(url,method,body){
+  if(window.Android&&window.Android.httpJson){
+    const r=window.Android.httpJson(url,method||"GET",body||"");
+    if(!r||r==="__ERR__")throw new Error("native http failed");
+    return JSON.parse(r);
+  }
+  const r=await fetch(url,{method:method||"GET",headers:{"Accept":"application/json","Content-Type":"application/json"},body:body||undefined});
+  return await r.json();
+}
+async function resolveViaApis(url){
+  if(/tiktok\./i.test(url)){
+    for(const h of ["https://www.tikwm.com","https://tikwm.com"]){
+      try{const j=await apiJson(h+"/api/?url="+encodeURIComponent(url));
+        if(j&&j.data&&(j.data.play||j.data.wmplay))return{src:j.data.play||j.data.wmplay,name:"tiktok_"+(j.data.id||Date.now())+".mp4",note:j.data.play?"بدون علامة مائية":""};
+      }catch(e){}
+    }
+  }
+  if(/youtu\.be|youtube\.com/i.test(url)){
+    const idm=url.match(/(?:youtu\.be\/|(?:[?&]v=)|shorts\/|embed\/)([\w-]{6,})/);
+    if(idm){
+      try{const j=await apiJson("https://api.piped.private.coffee/streams/"+idm[1]);
+        const vs=((j&&j.videoStreams)||[]).filter(x=>x&&x.videoOnly===false&&/mp4/i.test(x.mimeType||"")&&x.url);
+        if(vs.length){vs.sort((a,b)=>((parseInt(b.quality)||0)-(parseInt(a.quality)||0)));
+          return{src:vs[0].url,name:"youtube_"+idm[1]+".mp4",note:""};}
+      }catch(e){}
+    }
+  }
+  const instances=["https://api.cobalt.liubquanti.click/"];
+  for(const api of instances){
+    try{const j=await apiJson(api,"POST",JSON.stringify({url,videoQuality:"max",filenameStyle:"basic"}));
+      if(j&&(j.status==="tunnel"||j.status==="redirect")&&j.url)return{src:j.url,name:j.filename||"video.mp4",note:""};
+      if(j&&j.status==="picker"&&j.picker&&j.picker.length){const v=j.picker.find(p=>p.type==="video")||j.picker[0];if(v&&v.url)return{src:v.url,name:"video.mp4",note:""}}
+    }catch(e){}
+  }
+  return null;
+}
+async function handleBotLink(ch,text){
+  const m=text.match(/https?:\/\/[^\s]+/i);
+  if(!m){botSay(ch,"أرسل لي رابط فيديو من يوتيوب أو فيسبوك أو تيك توك أو تويتر (X) أو رابط ملف مباشر (mp4)، وسأحمّله لك داخل التطبيق وأحفظه في معرض هاتفك.");return}
+  const url=m[0];
+  const host=((url.match(/:\/\/(www\.)?([^\/]+)/i)||[])[2]||"").toLowerCase();
+  const social=/(youtube\.|youtu\.be|facebook\.|fb\.watch|tiktok\.|twitter\.|x\.com)/.test(host);
+  const direct=/\.(mp4|mov|mkv|webm|mp3|m4a|jpe?g|png|gif|webp)(\?|#|$)/i.test(url);
+  if(direct){
+    botSay(ch,"⏳ جارٍ تحميل الملف بسرعة عالية...");
+    const name=(decodeURIComponent((url.split("/").pop()||"video.mp4").split("?")[0])||"video.mp4");
+    if(await botDownload(ch,url,name))return;
+    botSay(ch,"❌ تعذّر التحميل — الموقع قد يمنع التحميل المباشر أو الرابط منتهٍ. جرّب رابطًا آخر.");
+    return;
+  }
+  if(social){
+    botSay(ch,"⏳ جارٍ استخراج رابط التحميل المباشر من "+host+" والتحميل بسرعة عالية...");
+    const res=await resolveViaApis(url);
+    if(res){
+      if(res.note)botSay(ch,"🎬 تم استخراج الرابط ("+res.note+") — جارٍ الحفظ في المعرض...");
+      if(await botDownload(ch,res.src,res.name))return;
+    }
+    botSay(ch,"تعذّر الاستخراج المباشر هذه المرة — الخدمات الوسيطة تتغير باستمرار. افتح الرابط في المتصفح وحمّله من هناك، أو أعد المحاولة بعد قليل.",{label:"🌐 فتح الرابط في المتصفح",url});
+    return;
+  }
+  botSay(ch,"لم أتعرف على هذا الرابط. أرسل رابط يوتيوب أو فيسبوك أو تيك توك أو تويتر، أو رابط ملف مباشرًا ينتهي بـ mp4.");
+}
+function sendCurrent(){
+  const ch=chatById(curChatId);if(!ch)return;const inp=$("#msgInp");const text=inp.value.trim();if(!text)return;
+  const c=ch.kind==="dm"?contactById(ch.contactId):null;
+  if(c&&c.blocked)return toast("هذه الجهة محظورة — ألغِ الحظر من الإعدادات أولًا");
+  if(ch.kind==="group"&&ch.onlyAdmins)return toast("النشر في هذا الكروب للمشرفين فقط");
+  inp.value="";inp.style.height="auto";pushMsg(ch,{from:"me",text});
+  if(ch.kind==="bot"){setTimeout(()=>handleBotLink(ch,text),600);return}
+  scheduleReply(ch);
+}
+let recording=false,webRec=null,webChunks=[];
+async function toggleMic(){
+  const ch=chatById(curChatId);if(!ch)return;
+  const btn=$("#btnMic");
+  if(recording){
+    recording=false;btn.classList.remove("rec");btn.textContent="🎤";
+    if(window.Android&&window.Android.stopRecord){
+      let r;try{r=window.Android.stopRecord()}catch(e){r="__ERR__"}
+      if(r&&r!=="__ERR__"){try{const o=JSON.parse(r);pushMsg(ch,{from:"me",voice:{data:"data:audio/mp4;base64,"+o.b64,dur:o.dur},text:""});scheduleReply(ch);return}catch(e){}}
+      toast("تعذّر حفظ التسجيل");return}
+    if(webRec){webRec.stop();return}
+    return}
+  const c=ch.kind==="dm"?contactById(ch.contactId):null;
+  if(c&&c.blocked)return toast("هذه الجهة محظورة — ألغِ الحظر أولًا");
+  if(ch.kind==="group"&&ch.onlyAdmins)return toast("النشر في هذا الكروب للمشرفين فقط");
+  if(window.Android&&window.Android.startRecord){
+    const r=window.Android.startRecord();
+    if(r==="__ASK__")return toast("اسمح بالوصول إلى الميكروفون، ثم اضغط 🎤 مرة ثانية");
+    if(r!=="ok")return toast("تعذّر بدء التسجيل");
+    recording=true;btn.classList.add("rec");btn.textContent="⏹";toast("جارٍ التسجيل… اضغط ⏹ للإرسال");return}
+  if(navigator.mediaDevices&&window.MediaRecorder){
+    try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      webChunks=[];webRec=new MediaRecorder(stream);
+      const t0=Date.now();
+      webRec.ondataavailable=e=>webChunks.push(e.data);
+      webRec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());
+        const blob=new Blob(webChunks,{type:webRec.mimeType||"audio/webm"});
+        const rd=new FileReader();rd.onload=()=>{pushMsg(ch,{from:"me",voice:{data:rd.result,dur:Math.max(1,Math.round((Date.now()-t0)/1000))},text:""});scheduleReply(ch)};rd.readAsDataURL(blob)};
+      webRec.start();recording=true;btn.classList.add("rec");btn.textContent="⏹";toast("جارٍ التسجيل… اضغط ⏹ للإرسال");
+    }catch(e){toast("تعذّر الوصول إلى الميكروفون")}
+    return}
+  toast("التسجيل الصوتي متاح في نسخة الهاتف")}
+function inviteAll(text){
+  let n=0;
+  for(const c of db.contacts){if(c.blocked)continue;
+    let ch=db.chats.find(x=>x.kind==="dm"&&x.contactId===c.id);
+    if(!ch){ch={id:uid(),kind:"dm",contactId:c.id,name:c.name,img:"",pinned:false,unread:0,onlyAdmins:false,link:"",msgs:[]};db.chats.push(ch)}
+    ch.msgs.push({id:uid(),from:"me",text,ts:Date.now(),read:true});n++}
+  save();return n}
+function sheetMsgActions(ch,m){
+  openSheet(`<h3>خيارات الرسالة</h3>
+  ${m.text?`<button class="optRow" id="maCopy"><span class="ic">📋</span>نسخ النص</button>
+  <button class="optRow" id="maShare"><span class="ic">🔗</span>مشاركة الرسالة</button>`:""}
+  <button class="optRow danger" id="maDel"><span class="ic">🗑️</span>حذف الرسالة</button>
+  <div class="rowBtns"><button class="btn3d ghost" id="maClose">إغلاق</button></div>`);
+  const cp=$("#maCopy");if(cp)cp.onclick=()=>{copyText(m.text);closeSheet()};
+  const sh=$("#maShare");if(sh)sh.onclick=()=>{if(navigator.share)navigator.share({text:m.text}).catch(()=>{});else copyText(m.text);closeSheet()};
+  $("#maDel").onclick=()=>{ch.msgs=ch.msgs.filter(x=>x.id!==m.id);save();closeSheet();renderMsgs();renderChats();toast("حُذفت الرسالة")};
+  $("#maClose").onclick=closeSheet;
+}
+function sheetChatInfo(){
+  const ch=chatById(curChatId);if(!ch)return;const c=ch.kind==="dm"?contactById(ch.contactId):null;
+  if(ch.kind==="bot"){openSheet(`<h3>🤖 بوت تحميل الفيديو</h3><p style="color:var(--mut); line-height:1.9">أرسل للبوت رابط فيديو من يوتيوب أو فيسبوك أو تيك توك أو تويتر أو رابط ملف مباشر، فيستخرج البوت رابط التحميل ويحمّله داخل التطبيق بسرعة عالية ويحفظه في معرض هاتفك — تيك توك بدون علامة مائية. إن تعذّر الاستخراج يفتح لك الرابط في المتصفح.</p><div class="rowBtns"><button class="btn3d" id="biClose">إغلاق</button></div>`);$("#biClose").onclick=closeSheet;return}
+  const kindTx=ch.kind==="dm"?"محادثة فردية":ch.kind==="group"?"كروب":"قناة";
+  openSheet(`<h3>${ch.kind==="channel"?"📢":"👤"} معلومات المحادثة</h3>
+  <div style="display:flex; align-items:center; gap:14px">${avHTML(chatAvatar(ch),64)}
+    <div><div style="font-weight:900; font-size:1.1rem">${esc(ch.name)}</div><div style="color:var(--mut)">${kindTx}${c?" • "+esc(c.phone):""}</div>
+    <div style="color:var(--mut); font-size:.84rem">${esc(chatStatus(ch))}</div></div></div>
+  ${ch.kind!=="dm"?`<label>🔗 دعوة للانضمام</label><div class="linkBox">kody://join/${esc(ch.link||"")}</div>
+    <div class="rowBtns"><button class="btn3d ghost" id="ciCopy">نسخ الرابط</button><button class="btn3d ghost" id="ciReLink">إعادة تعيين الرابط</button></div>`:""}
+  ${ch.kind!=="dm"?`<button class="optRow" id="ciInvAll"><span class="ic">📣</span>إرسال رابط الدعوة لجميع جهات الاتصال</button>`:""}
+  ${ch.kind==="channel"?`<div class="row">${avHTML(db.me,42)}<span class="grow"><span class="nm"><span class="bluestar">★</span> <span class="goldName">${esc(db.me.name)}</span> <span class="roleTag">المالك</span></span><span class="pv">${db.settings.hideNumber?"🔒 رقم مخفي":esc(db.me.phone)}</span></span></div>`:""}
+  ${ch.kind==="group"?`<label>👥 الأعضاء (${ch.members.length+1})</label>
+    ${(()=>{const myRole=ch.owner==="me"?"owner":(ch.admins||[]).includes("me")?"admin":"";
+      return `<div class="row">${avHTML(db.me,42)}<span class="grow"><span class="nm">${myRole?`<span class="bluestar">★</span> <span class="goldName">${esc(db.me.name)}</span> <span class="roleTag">${myRole==="owner"?"المالك":"مشرف"}</span>`:esc(db.me.name)+" (أنت)"}</span><span class="pv">${db.settings.hideNumber?"🔒 رقم مخفي":esc(db.me.phone)}</span></span></div>`})()}
+    ${ch.members.map(mid=>{const m=contactById(mid);if(!m)return"";
+      const r=ch.owner===mid?"owner":(ch.admins||[]).includes(mid)?"admin":"";
+      return `<div class="row">${avHTML(m,42)}<span class="grow"><span class="nm">${r?`<span class="bluestar">★</span> <span class="goldName">${esc(m.name)}</span> <span class="roleTag">${r==="owner"?"المالك":"مشرف"}</span>`:esc(m.name)}</span></span>
+      ${ch.owner==="me"&&r!=="owner"?`<button class="btn3d ghost" data-admtoggle="${mid}" style="padding:8px 12px">${r==="admin"?"إزالة الإشراف":"تعيين مشرف"}</button>`:""}</div>`}).join("")}
+    <div class="setRow"><span class="grow">صلاحيات الأعضاء<span class="d" style="display:block">النشر للمشرفين فقط</span></span>
+    <span class="switch"><input type="checkbox" id="ciOnlyAdmins" ${ch.onlyAdmins?"checked":""}><span class="tr"></span></span></div>`:""}
+  <button class="optRow" id="ciPin"><span class="ic">📌</span>${ch.pinned?"إلغاء تثبيت المحادثة":"تثبيت المحادثة"}</button>
+  ${c?`<button class="optRow" id="ciBlock"><span class="ic">🚫</span>${c.blocked?"إلغاء حظر هذا الشخص":"حظر هذا الشخص"}</button>`:""}
+  <button class="optRow danger" id="ciDelete"><span class="ic">🗑️</span><span id="ciDelTx">حذف هذه المحادثة نهائيًا</span></button>
+  <div class="rowBtns"><button class="btn3d ghost" id="ciClose">إغلاق</button></div>`);
+  $("#ciClose").onclick=closeSheet;
+  $("#ciPin").onclick=()=>{ch.pinned=!ch.pinned;save();closeSheet();toast(ch.pinned?"ثُبّتت المحادثة 📌":"أُلغي التثبيت")};
+  const cp=$("#ciCopy");if(cp)cp.onclick=()=>copyText("kody://join/"+ch.link);
+  const rl=$("#ciReLink");if(rl)rl.onclick=()=>{ch.link="KODY-"+Math.random().toString(36).slice(2,8).toUpperCase();save();sheetChatInfo();toast("أُنشئ رابط جديد")};
+  const oa=$("#ciOnlyAdmins");if(oa)oa.onchange=()=>{ch.onlyAdmins=oa.checked;save();toast("تم حفظ الصلاحيات")};
+  const ia=$("#ciInvAll");if(ia)ia.onclick=()=>{const n=inviteAll("انضم إلى «"+ch.name+"» في تطبيق الكودي بلس: kody://join/"+ch.link);closeSheet();toast("أُرسل رابط الدعوة إلى "+n+" جهة اتصال 📣")};
+  $$("#sheetBody [data-admtoggle]").forEach(b=>b.onclick=()=>{const mid=b.dataset.admtoggle;ch.admins=ch.admins||[];
+    const i=ch.admins.indexOf(mid);if(i>=0)ch.admins.splice(i,1);else ch.admins.push(mid);
+    save();sheetChatInfo();toast(i>=0?"أُزيل الإشراف":"عُيّن مشرفًا ★")});
+  const bl=$("#ciBlock");if(bl)bl.onclick=()=>{c.blocked=!c.blocked;save();closeSheet();openChat(ch.id);toast(c.blocked?"تم الحظر 🚫":"تم إلغاء الحظر")};
+  $("#ciDelete").onclick=()=>{const tx=$("#ciDelTx");
+    if(tx.dataset.arm){db.chats=db.chats.filter(x=>x.id!==ch.id);save();closeSheet();curChatId=null;showScreen("scrMain");showView("Chats");toast("حُذفت المحادثة")}
+    else{tx.dataset.arm="1";tx.textContent="متأكد؟ اضغط مرة ثانية للحذف النهائي";setTimeout(()=>{tx.dataset.arm="";tx.textContent="حذف هذه المحادثة نهائيًا"},3000)}};
+}
+/* ---------- calls ---------- */
+let callTimer=null,callSecs=0,callTarget=null,callConnected=false;
+function startCall(target,type){
+  if(chatById(curChatId)&&chatById(curChatId).kind==="bot")return toast("البوت لا يستقبل مكالمات 🤖");
+  callTarget=target;callSecs=0;callConnected=false;
+  $("#callAv").outerHTML=avHTML(target,132).replace('class="av"','class="av" id="callAv"');
+  $("#callName").textContent=target.name;
+  $("#callStatus").textContent=type==="video"?"مكالمة فيديو — جارٍ الاتصال...":"جارٍ الاتصال...";
+  showScreen("scrCall");
+  setTimeout(()=>{if(!$("#scrCall").classList.contains("on"))return;callConnected=true;$("#callStatus").textContent="00:00";
+    callTimer=setInterval(()=>{callSecs++;$("#callStatus").textContent=fmtDur(callSecs)},1000)},1700);
+}
+function endCall(){
+  if(callTimer)clearInterval(callTimer);callTimer=null;
+  if(callTarget){db.calls.push({id:uid(),contactId:callTarget.contactId||"",name:callTarget.name,dir:"out",type:"voice",ts:Date.now(),dur:callConnected?callSecs:0});save()}
+  if(curChatId&&chatById(curChatId)){showScreen("scrChat")}else{showScreen("scrMain");showView(curView)}
+  toast("انتهت المكالمة");
+}
+/* ---------- files ---------- */
+function downscaleImg(file,cb){const img=new Image();const url=URL.createObjectURL(file);
+  img.onload=()=>{const sc=Math.min(1,640/Math.max(img.width,img.height));const cv=document.createElement("canvas");
+    cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);cb(cv.toDataURL("image/jpeg",0.82))};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("تعذّرت قراءة الصورة")};img.src=url}
+function wireFiles(){
+  $("#filePhoto").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const ch=chatById(curChatId);if(!ch)return;
+    downscaleImg(f,url=>{pushMsg(ch,{from:"me",img:url,text:""});scheduleReply(ch)})});
+  $("#fileAny").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const ch=chatById(curChatId);if(!ch)return;
+    const MAX=2*1024*1024;
+    if(f.size<=MAX){const rd=new FileReader();rd.onload=()=>{pushMsg(ch,{from:"me",file:{name:f.name,size:f.size,mime:f.type||"application/octet-stream",data:rd.result},text:""});scheduleReply(ch)};rd.readAsDataURL(f)}
+    else{pushMsg(ch,{from:"me",file:{name:f.name,size:f.size,mime:f.type||"application/octet-stream",data:""},text:""});scheduleReply(ch);toast("الملف كبير — حُفظ اسمه وحجمه داخل الجهاز فقط")}});
+  $("#fileVideo").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const ch=chatById(curChatId);if(!ch)return;
+    const MAX=2*1024*1024;
+    if(f.size>MAX)return toast("رسالة الفيديو داخل الجهاز حتى 2 MB — اختر مقطعًا أقصر");
+    const rd=new FileReader();rd.onload=()=>{pushMsg(ch,{from:"me",video:rd.result,text:""});scheduleReply(ch)};rd.readAsDataURL(f)});
+  $("#fileAvatar").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f||!avatarTarget)return;
+    downscaleImg(f,url=>{if(avatarTarget.kind==="me"){db.me.img=url;save();sheetProfile();enterAppSoft()}avatarTarget=null;toast("تم تعيين الصورة ✅")})});
+  $("#fileVcf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    f.text().then(t=>{let added=0;const cards=t.split(/BEGIN:VCARD/i).slice(1);
+      for(const card of cards){const fn=(card.match(/FN[^:\r\n]*:([^\r\n]+)/i)||[])[1];const tel=(card.match(/TEL[^:\r\n]*:([^\r\n]+)/i)||[])[1];
+        if(!fn||!tel)continue;const phone=tel.replace(/[^\d]/g,"");if(phone.length<7)continue;
+        if(db.contacts.some(c=>c.phone===phone))continue;
+        db.contacts.push({id:uid(),name:fn.trim(),phone,img:"",blocked:false,online:false});added++}
+      save();renderContacts();toast(added?("تم استيراد "+added+" جهة اتصال 📇"):"لم أجد جهات جديدة في الملف")}).catch(()=>toast("تعذّرت قراءة الملف"))});
+  $("#fileImport").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    f.text().then(t=>{try{const obj=JSON.parse(t);if(!obj||!obj.me||!Array.isArray(obj.chats))throw 0;
+      db=obj;save();applyTheme();closeSheet();enterApp();toast("تم استيراد النسخة الاحتياطية ✅")}catch(_){toast("الملف ليس نسخة احتياطية صالحة")}}).catch(()=>toast("تعذّرت قراءة الملف"))});
+}
+/* ---------- global wiring ---------- */
+function wireApp(){
+  $$("#bottomnav button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+  $$("#chips .chip").forEach(b=>b.onclick=()=>{curFilter=b.dataset.f;$$("#chips .chip").forEach(x=>x.classList.toggle("on",x===b));renderChats()});
+  $("#searchInp").addEventListener("input",()=>{if(curView==="Chats")renderChats();else if(curView==="Contacts")renderContacts()});
+  $("#btnNewMenu").onclick=sheetNew;$("#fabNew").onclick=sheetNew;
+  $("#btnBack").onclick=()=>{curChatId=null;showScreen("scrMain");showView("Chats")};
+  $("#btnSend").onclick=sendCurrent;
+  $("#msgInp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendCurrent()}});
+  $("#msgInp").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(110,e.target.scrollHeight)+"px"});
+  $("#btnAttach").onclick=e=>{e.stopPropagation();$("#attachMenu").classList.toggle("on")};
+  document.addEventListener("click",e=>{if(!e.target.closest("#attachMenu")&&!e.target.closest("#btnAttach"))$("#attachMenu").classList.remove("on")});
+  $("#attPhoto").onclick=()=>{$("#attachMenu").classList.remove("on");$("#filePhoto").click()};
+  $("#attFile").onclick=()=>{$("#attachMenu").classList.remove("on");$("#fileAny").click()};
+  $("#attVideo").onclick=()=>{$("#attachMenu").classList.remove("on");$("#fileVideo").click()};
+  $("#btnMic").onclick=toggleMic;
+  $("#attContact").onclick=()=>{$("#attachMenu").classList.remove("on");
+    openSheet(`<h3>👤 إرسال جهة اتصال</h3>`+db.contacts.map(c=>`<button class="row" data-sc="${c.id}">${avHTML(c,46)}<span class="grow"><span class="nm">${esc(c.name)}</span><span class="pv" dir="ltr" style="text-align:right">${esc(c.phone)}</span></span></button>`).join("")+
+    `<div class="rowBtns"><button class="btn3d ghost" id="scClose">إلغاء</button></div>`);
+    $$("#sheetBody [data-sc]").forEach(b=>b.onclick=()=>{const c=contactById(b.dataset.sc);const ch=chatById(curChatId);closeSheet();
+      if(ch){pushMsg(ch,{from:"me",text:"👤 "+c.name+"\n"+c.phone});scheduleReply(ch)}});
+    $("#scClose").onclick=closeSheet};
+  $("#btnChatMenu").onclick=sheetChatInfo;$("#chHeadTap").onclick=sheetChatInfo;
+  $("#btnCallV").onclick=()=>{const ch=chatById(curChatId);if(!ch)return;
+    if(ch.kind!=="dm")return toast("المكالمات للمحادثات الفردية فقط");
+    const c=contactById(ch.contactId);startCall({name:c.name,img:c.img,contactId:c.id},"voice")};
+  $("#btnCallVid").onclick=()=>{const ch=chatById(curChatId);if(!ch)return;
+    if(ch.kind!=="dm")return toast("المكالمات للمحادثات الفردية فقط");
+    const c=contactById(ch.contactId);startCall({name:c.name,img:c.img,contactId:c.id},"video")};
+  $("#callEnd").onclick=endCall;
+  [["#callMute","🎤"],["#callSpk","🔊"],["#callVid","🎥"]].forEach(([s])=>{$(s).onclick=e=>e.currentTarget.classList.toggle("off")});
+}
+/* ---------- init ---------- */
+load();applyTheme();wireLogin();wireApp();wireFiles();
+if(db.loggedIn&&db.me.name)enterApp();else showScreen("scrLogin");
+</script>
+</body>
+</html>
