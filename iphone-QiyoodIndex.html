@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرس القيود</title>
+<style>
+:root{ --main:#0b5fa5; --teal:#0f8a8e; --gold:#c9a227; --ink:#1d2a38; --line:#cfd9e2; --card:#ffffff; }
+*{box-sizing:border-box}
+body{margin:0;font-family:'Traditional Arabic','Segoe UI',Tahoma,sans-serif;background:#e9eff5;color:var(--ink);font-size:16px}
+header{background:linear-gradient(135deg,#083a5c,#0b5fa5 55%,#0f8a8e);color:#fff;padding:16px;text-align:center}
+header .t{font-size:26px;font-weight:900}
+header .sub{font-size:13.5px;opacity:.92;margin-top:3px}
+.credit{margin:9px auto 2px;display:inline-block;background:linear-gradient(180deg,#ffe27a,#c9a227);color:#4a3503;font-weight:800;font-size:13px;padding:6px 16px;border-radius:999px;box-shadow:0 3px 0 #8a6d00,0 6px 14px rgba(0,0,0,.3)}
+.dua{font-size:12.5px;color:#ffe9a8;margin-top:5px}
+main{max-width:920px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,50,90,.06)}
+h3{margin:2px 0 10px;color:#0b3f6e}
+label{display:block;font-size:13px;font-weight:700;margin:7px 0 4px;color:#33506e}
+input,select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.btn{border:none;border-radius:11px;padding:10px 14px;font-family:inherit;font-size:14.5px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(180deg,#57a8ec,#0b5fa5);text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.18),0 4px 0 #06345c,0 8px 14px rgba(11,95,165,.3)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 2px 0 #06345c}
+.btn.green{background:linear-gradient(180deg,#3ecf7a,#177245);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.18),0 4px 0 #0b4d2a,0 8px 14px rgba(23,114,69,.3)}
+.btn.gold{background:linear-gradient(180deg,#ffd94d,#b98e0a);color:#3a2a00;text-shadow:none;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 10px rgba(0,0,0,.15),0 4px 0 #8a6d00,0 8px 14px rgba(185,142,10,.3)}
+.btn.red{background:linear-gradient(180deg,#ef6a5e,#b3261e);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.18),0 4px 0 #6e130e,0 8px 14px rgba(179,38,30,.3)}
+.btn.teal{background:linear-gradient(180deg,#2bb3b8,#0f8a8e);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.18),0 4px 0 #075e60,0 8px 14px rgba(15,138,142,.3)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabbtn{flex:1;border:1px solid var(--main);border-radius:12px;padding:12px 6px;font-size:15.5px;cursor:pointer;font-family:inherit;font-weight:800;color:var(--main);background:linear-gradient(180deg,#ffffff,#dcebfb);box-shadow:inset 0 2px 0 #fff,inset 0 -8px 12px rgba(11,95,165,.12),0 4px 0 #9db9d4,0 8px 14px rgba(15,51,87,.18)}
+.tabbtn.on{background:linear-gradient(180deg,#ffe97a,var(--gold) 60%,#a8861c);color:#231a00;border-color:#a8861c;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -8px 12px rgba(0,0,0,.12),0 4px 0 #8a6d14,0 8px 14px rgba(160,125,20,.3)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+th{background:#dcebfb;color:#0b3f6e}
+td.nm,th.nm{text-align:right}
+tr td{background:#fff}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{flex:1;min-width:120px;background:linear-gradient(180deg,#f4f9ff,#dcebfb);border:1px solid #b9cfe2;border-radius:11px;padding:9px;text-align:center;font-size:13px;box-shadow:inset 0 2px 0 #fff}
+.stat b{display:block;font-size:21px;color:#0b3f6e;margin-top:2px}
+.meta{font-size:12.5px;color:#5a7186}
+#msg{display:none;margin:0 0 12px;padding:9px 12px;border-radius:10px;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){ .row2{grid-template-columns:1fr} }
+.modal{display:none;position:fixed;inset:0;background:rgba(8,25,43,.55);z-index:100;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.modal .box.wide{max-width:760px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:11px}
+.pcard{border:1.5px solid var(--line);border-radius:12px;padding:9px;background:#fff}
+.pcard img{width:100%;height:190px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer;background:#f4f6f8}
+.pcard .lk{font-size:12.5px;background:#eef7f5;border:1px solid #bfe3dd;border-radius:8px;padding:5px 8px;margin-top:7px}
+.pcard .lk b{color:#0a5563}
+.thumb{width:44px;height:56px;object-fit:cover;border-radius:5px;border:1px solid var(--line);cursor:pointer;vertical-align:middle}
+#printArea{display:none}
+@media print{
+  body>*{display:none!important}
+  body>#printArea{display:block!important;color:#000}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12.5px}
+  #printArea th,#printArea td{border:1px solid #999;padding:5px 6px;text-align:center}
+  #printArea td.nm,#printArea th.nm{text-align:right}
+  #printArea h2{text-align:center;margin:4px 0}
+  #printArea .pfoot{margin-top:16px;display:flex;justify-content:space-between;font-size:12px}
+}
+</style>
+<style id="dynPage"></style>
+</head>
+<body>
+<header>
+  <div class="t">📑 فهرس القيود</div>
+  <div class="sub">فهرس طلاب المدرسة برقم السجل ورقم الصفحة — استيراد Excel، حذف المكررات بشرط تطابق السجل والصفحة، وربط صور صفحات القيود بأسماء الطلاب تلقائيًا</div>
+  <div><span class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</span></div>
+  <div class="dua">لا تنسونا من صالح دعائكم — الدعاء لي ولوالديّ بالرحمة والمغفرة وحسن الخاتمة</div>
+</header>
+
+<main>
+  <div id="msg"></div>
+
+  <div class="card">
+    <div class="stats">
+      <div class="stat">عدد الطلاب في الفهرس<b id="stStudents">0</b></div>
+      <div class="stat">عدد السجلات<b id="stRegs">0</b></div>
+      <div class="stat">صفحات قيود مصوّرة<b id="stPages">0</b></div>
+      <div class="stat">طلاب لهم صفحة مصوّرة<b id="stLinked">0</b></div>
+    </div>
+    <div class="row2" style="margin-top:10px">
+      <div><label>اسم المدرسة (افتراضي — يظهر في الطباعة ويُعتمد عند غيابه في الملف)</label><input id="setSchool" placeholder="اسم المدرسة"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tabbtn on" data-tab="index">📑 فهرس الطلاب</button>
+    <button class="tabbtn" data-tab="pages">🖼️ صفحات القيود</button>
+    <button class="tabbtn" data-tab="tools">⚙️ أدوات</button>
+  </div>
+
+  <section id="tab-index">
+  <div class="card">
+    <h3>📑 فهرس الطلاب</h3>
+    <div class="row2">
+      <div><label>🔎 البحث عن اسم (أو رقم سجل / صفحة)</label><input id="qSearch" placeholder="اكتب اسم الطالب للبحث…"></div>
+      <div><label>ترتيب العرض</label><select id="qSort">
+        <option value="alpha">أبجدي حسب الاسم</option>
+        <option value="regpage">حسب رقم السجل ثم الصفحة</option>
+        <option value="entry">حسب ترتيب الإدخال</option>
+      </select></div>
+    </div>
+    <div class="actions" style="margin-top:11px">
+      <button class="btn teal" id="btnImport" style="flex:1">📥 استيراد ملف Excel</button>
+      <input type="file" id="fileImp" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none">
+      <button class="btn green" id="btnAdd">➕ إضافة طالب</button>
+      <button class="btn gold" id="btnDedupe">🧹 حذف الأسماء المكررة</button>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="impDedupe" style="width:auto" checked> حذف المكررات تلقائيًا بعد الاستيراد — <b>بشرط تطابق الاسم ورقم السجل ورقم الصفحة معًا</b> (الاسم المتشابه بسجل أو صفحة مختلفة لا يُحذف أبدًا)</label>
+    <div class="meta" id="impInfo" style="margin-top:7px">ملف Excel بأعمدة: اسم الطالب | رقم السجل | رقم الصفحة | اسم المدرسة (تُكتشف الأعمدة من عناوينها، أو بالترتيب إن لم توجد عناوين). يُقبل CSV أيضًا.</div>
+    <div class="actions" style="margin-top:11px">
+      <button class="btn sm" id="btnPrint">🖨️ طباعة الفهرس / PDF</button>
+      <button class="btn sm green" id="btnExcel">📊 تصدير الفهرس Excel</button>
+      <span class="meta" id="listCount" style="align-self:center"></span>
+    </div>
+    <div style="overflow-x:auto;margin-top:10px">
+      <table>
+        <thead><tr><th>ت</th><th class="nm">اسم الطالب</th><th>رقم السجل</th><th>رقم الصفحة</th><th class="nm">اسم المدرسة</th><th>صفحة القيد</th><th>إجراءات</th></tr></thead>
+        <tbody id="idxBody"></tbody>
+      </table>
+      <div class="meta" id="idxEmpty" style="padding:10px">لا طلاب بعد — استورد ملف Excel أو أضف طالبًا.</div>
+    </div>
+  </div>
+  </section>
+
+  <section id="tab-pages" style="display:none">
+  <div class="card">
+    <h3>🖼️ صفحات القيود المصوّرة</h3>
+    <div class="meta">أدرج صور صفحات القيود (من معرض الصور أو الكاميرا) واكتب لكل صورة <b>رقم السجل ورقم الصفحة</b> — ستُربط تلقائيًا بكل طالب في الفهرس له نفس رقم السجل والصفحة، وتظهر أسماؤهم تحت الصورة، ويظهر زر «عرض صفحة القيد» بجانب اسم الطالب في الفهرس.</div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn teal" id="btnAddPages" style="flex:1">🖼️ إدراج صور صفحات القيود (يمكن تحديد أكثر من صورة)</button>
+      <input type="file" id="filePages" accept="image/*" multiple style="display:none">
+    </div>
+    <div class="pgrid" id="pageGrid" style="margin-top:12px"></div>
+    <div class="meta" id="pageEmpty" style="padding:8px">لا صفحات مصوّرة بعد.</div>
+  </div>
+  </section>
+
+  <section id="tab-tools" style="display:none">
+  <div class="card">
+    <h3>⚙️ أدوات ونسخ احتياطي</h3>
+    <div class="actions">
+      <button class="btn sm" id="btnBackup">⬇️ نسخة احتياطية (JSON)</button>
+      <button class="btn sm gold" id="btnRestore">⬆️ استعادة نسخة</button>
+      <input type="file" id="fileBak" accept=".json,application/json" style="display:none">
+      <button class="btn sm teal" id="btnDemo">🧪 بيانات تجريبية</button>
+      <button class="btn sm red" id="btnWipe">🗑️ مسح كل البيانات</button>
+    </div>
+    <div class="meta" style="margin-top:9px">النسخة الاحتياطية تشمل الفهرس وصور الصفحات كلها. البيانات محفوظة على هذا الجهاز فقط ولا تُرفع لأي خادم. ملاحظة الحذف: يُحذف الاسم المكرر فقط إذا تطابق الاسم ورقم السجل ورقم الصفحة جميعًا؛ أما الاسم نفسه بسجل مختلف أو صفحة مختلفة فيبقى كما هو لأنه قيد آخر.</div>
+  </div>
+  </section>
+</main>
+
+<div class="modal" id="stuModal">
+  <div class="box">
+    <h3 id="stuTitle">طالب</h3>
+    <label>اسم الطالب</label><input id="fName">
+    <div class="row2">
+      <div><label>رقم السجل</label><input id="fReg" inputmode="numeric"></div>
+      <div><label>رقم الصفحة</label><input id="fPage" inputmode="numeric"></div>
+    </div>
+    <label>اسم المدرسة</label><input id="fSchool">
+    <div id="stuLink" style="margin-top:9px"></div>
+    <div class="actions" style="margin-top:13px">
+      <button class="btn green" id="btnStuSave" style="flex:1">حفظ</button>
+      <button class="btn red" id="btnStuDelete">حذف</button>
+      <button class="btn" id="btnStuCancel" style="background:linear-gradient(180deg,#e7edf4,#c9d6e4);color:#0b3f6e;box-shadow:inset 0 2px 0 #fff,0 4px 0 #9db9d4">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="imgModal">
+  <div class="box wide">
+    <h3 id="imgTitle">صفحة القيد</h3>
+    <img id="imgFull" style="width:100%;border-radius:10px;border:1px solid var(--line)" alt="صفحة القيد">
+    <div class="meta" id="imgMeta" style="margin-top:7px"></div>
+    <div class="actions" style="margin-top:11px">
+      <button class="btn" id="btnImgClose" style="flex:1">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function msg(t,ok){ const m=$("msg"); m.style.display="block"; m.style.background=ok===false? "#fdecea":"#e2f3e5"; m.style.color=ok===false? "#8c1d18":"#14521f"; m.style.border="1px solid "+(ok===false? "#e0a8a2":"#9ed3a7"); m.textContent=t; clearTimeout(msg._t); msg._t=setTimeout(()=>m.style.display="none",6000); }
+function setPage(land){ const d=$("dynPage"); if(d) d.textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:9mm}"; }
+function xmlDec(s){ return String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,"&"); }
+function xesc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+async function inflateStream(data, format){ const ds=new DecompressionStream(format); const buf=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer(); return new Uint8Array(buf); }
+async function unzipXlsx(buf){
+  const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  let eocd=-1; for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error("bad zip");
+  const count=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true);
+  const dec=new TextDecoder("utf-8"); const out={};
+  for(let n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50) break;
+    const method=dv.getUint16(off+10,true); const csize=dv.getUint32(off+20,true);
+    const nlen=dv.getUint16(off+28,true); const elen=dv.getUint16(off+30,true); const clen=dv.getUint16(off+32,true);
+    const name=dec.decode(buf.subarray(off+46,off+46+nlen));
+    const lho=dv.getUint32(off+42,true);
+    const lnlen=dv.getUint16(lho+26,true); const lelen=dv.getUint16(lho+28,true);
+    const start=lho+30+lnlen+lelen;
+    const comp=buf.subarray(start,start+csize);
+    out[name]= method===0? comp.slice() : await inflateStream(comp,"deflate-raw");
+    off+=46+nlen+elen+clen;
+  }
+  return out;
+}
+function colIdx(ref){ let n=0; for(let i=0;i<ref.length;i++) n=n*26+(ref.charCodeAt(i)-64); return n-1; }
+function parseSharedStrings(xml){ const arr=[]; const re=/<si>([\s\S]*?)<\/si>/g; let m; while((m=re.exec(xml))){ const ts=[...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>xmlDec(x[1])); arr.push(ts.join("")); } return arr; }
+function parseSheetRows(xml,shared){
+  const rows=[]; const rowRe=/<row[^>]*>([\s\S]*?)<\/row>/g; let rm;
+  while((rm=rowRe.exec(xml))){
+    const cells={}; const cRe=/<c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g; let cm;
+    while((cm=cRe.exec(rm[1]))){
+      const attrs=cm[1]; const inner=cm[2]||"";
+      const rM=attrs.match(/r="([A-Z]+)\d+"/); if(!rM) continue;
+      const idx=colIdx(rM[1]);
+      const tM=attrs.match(/t="(\w+)"/); const type=tM?tM[1]:"n";
+      let v="";
+      if(type==="s"){ const vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=shared[+vm[1]]||""; }
+      else if(type==="inlineStr"){ const tm=inner.match(/<t[^>]*>([\s\S]*?)<\/t>/); if(tm) v=xmlDec(tm[1]); }
+      else { const vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=xmlDec(vm[1]); }
+      cells[idx]=String(v).trim();
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+async function readTableFile(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith(".csv")){
+    const text=await file.text();
+    return text.split(/\r?\n/).filter(x=>x.trim()).map(line=>{ const cells={}; line.split(/[;\t,]/).forEach((v,i)=>{ cells[i]=v.trim().replace(/^"|"$/g,""); }); return cells; });
+  }
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const files=await unzipXlsx(buf);
+  const dec=new TextDecoder("utf-8");
+  let sheetPath="xl/worksheets/sheet1.xml";
+  if(files["xl/workbook.xml"]&&files["xl/_rels/workbook.xml.rels"]){
+    const wb=dec.decode(files["xl/workbook.xml"]); const rels=dec.decode(files["xl/_rels/workbook.xml.rels"]);
+    const sm=wb.match(/<sheet[^>]*r:id="([^"]+)"/);
+    if(sm){ const rm2=rels.match(new RegExp('Id="'+sm[1]+'"[^>]*Target="([^"]+)"')); if(rm2){ const t=rm2[1].replace(/^\//,""); sheetPath=t.startsWith("xl/")?t:"xl/"+t; } }
+  }
+  if(!files[sheetPath]){ const alt=Object.keys(files).find(k=>/xl\/worksheets\/sheet\d+\.xml$/.test(k)); if(alt)sheetPath=alt; else throw new Error("no sheet"); }
+  const shared=files["xl/sharedStrings.xml"]? parseSharedStrings(dec.decode(files["xl/sharedStrings.xml"])) : [];
+  return parseSheetRows(dec.decode(files[sheetPath]), shared);
+}
+function crc32(buf){ let t=crc32.t; if(!t){ t=crc32.t=[]; for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } } let crc=0xFFFFFFFF; for(let i=0;i<buf.length;i++)crc=t[(crc^buf[i])&0xFF]^(crc>>>8); return (crc^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(); const chunks=[]; const central=[]; let offset=0;
+  files.forEach(f=>{
+    const nameB=enc.encode(f.name); const crc=crc32(f.data); const size=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,size,true); lh.setUint32(22,size,true); lh.setUint16(26,nameB.length,true);
+    chunks.push(new Uint8Array(lh.buffer),nameB,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,size,true); ch.setUint32(24,size,true); ch.setUint16(28,nameB.length,true); ch.setUint32(42,offset,true);
+    central.push({h:new Uint8Array(ch.buffer),nameB}); offset+=30+nameB.length+size;
+  });
+  const cdStart=offset; let cdSize=0;
+  central.forEach(c=>{ chunks.push(c.h,c.nameB); cdSize+=46+c.nameB.length; });
+  const eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(8,files.length,true); eo.setUint16(10,files.length,true); eo.setUint32(12,cdSize,true); eo.setUint32(16,cdStart,true);
+  chunks.push(new Uint8Array(eo.buffer));
+  let total=0; chunks.forEach(c=>total+=c.length);
+  const out=new Uint8Array(total); let p=0; chunks.forEach(c=>{ out.set(c,p); p+=c.length; });
+  return out;
+}
+function cellRef(c,r){ let s=""; c++; while(c>0){ const m=(c-1)%26; s=String.fromCharCode(65+m)+s; c=(c-1-m)/26; } return s+r; }
+function b64(bytes){ let s=""; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH)); return btoa(s); }
+function saveFile(name,mime,bytes){
+  if(window.Android&&typeof Android.saveFileBase64==="function"){ Android.saveFileBase64(name,mime,b64(bytes)); msg("تم حفظ الملف: "+name,true); return; }
+  const blob=new Blob([bytes],{type:mime}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  msg("تم تنزيل الملف: "+name,true);
+}
+function buildWorkbook(sheets){
+  const enc=new TextEncoder(); const files=[];
+  let ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+  sheets.forEach((s,i)=>{ ct+='<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
+  ct+='<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  files.push({name:"[Content_Types].xml",data:enc.encode(ct)});
+  files.push({name:"_rels/.rels",data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')});
+  let wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
+  sheets.forEach((s,i)=>{ wb+='<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'; });
+  wb+="</sheets></workbook>";
+  files.push({name:"xl/workbook.xml",data:enc.encode(wb)});
+  let rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+  sheets.forEach((s,i)=>{ rels+='<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; });
+  rels+='<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  files.push({name:"xl/_rels/workbook.xml.rels",data:enc.encode(rels)});
+  files.push({name:"xl/styles.xml",data:enc.encode(stylesXml())});
+  sheets.forEach((s,i)=>files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:enc.encode(sheetXml(s.rows, s.widths))}));
+  return zipStore(files);
+}
+function sheetXml(rows, widths){
+  let cols="";
+  if(widths&&widths.length) cols="<cols>"+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+"</cols>";
+  let out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>'+cols+'<sheetData>';
+  rows.forEach((row,ri)=>{
+    const cells=Array.isArray(row)? row : row.cells;
+    const s=Array.isArray(row)? 1 : (row.s||1);
+    out+='<row r="'+(ri+1)+'">';
+    cells.forEach((v,ci)=>{ const val=Array.isArray(v)? v[0] : v; const cs=Array.isArray(v)? v[1] : s; if(val===""||val==null)return; out+='<c r="'+cellRef(ci,ri+1)+'" s="'+cs+'" t="inlineStr"><is><t>'+xesc(String(val))+'</t></is></c>'; });
+    out+="</row>";
+  });
+  return out+"</sheetData></worksheet>";
+}
+function stylesXml(){
+  const st=Object.assign({font:"Traditional Arabic",size:14}, (typeof state!=="undefined"&&state.settings)||{});
+  const border='<left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom>';
+  const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+  +'<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFFFFFFF"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font></fonts>'
+  +'<fills count="4"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFDCEBFb")+fillSolid("FF174A7C")+fillSolid("FFFDF3CD")+'</fills>'
+  +'<borders count="2"><border/><border>'+border+'</border></borders>'
+  +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+  +'<cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
+  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1"/>'
+  +'<xf numFmtId="0" fontId="3" fillId="2" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
+  +'<xf numFmtId="0" fontId="1" fillId="1" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
+  +'<xf numFmtId="0" fontId="1" fillId="3" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
+  +'<xf numFmtId="0" fontId="5" fillId="0" borderId="0" applyFont="1"/>'
+  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/>'
+  +'<xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/>'
+  +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+}
+
+/* ================= منطق فهرس القيود ================= */
+const KEY="iqQiyoodIndexV1";
+let state=loadState();
+function loadState(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&Array.isArray(s.students)) { if(!s.settings)s.settings={}; if(!Array.isArray(s.pages))s.pages=[]; return s; } }catch(e){} return { settings:{font:"Traditional Arabic",size:14,school:""}, students:[], pages:[] }; }
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ msg("تنبيه: مساحة تخزين الجهاز ممتلئة — لم تُحفظ آخر التغييرات. احذف بعض صور الصفحات أو خذ نسخة احتياطية.", false); } }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function digits(v){ return String(v==null?"":v).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g,""); }
+function normName(s){ return String(s||"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ـ/g,"").replace(/\s+/g," ").trim(); }
+function dedupeKey(s){ return normName(s.name)+"|"+digits(s.reg)+"|"+digits(s.page); }
+function dedupe(){
+  const seen=new Set(); const before=state.students.length; const kept=[];
+  state.students.forEach(s=>{ const k=dedupeKey(s); if(seen.has(k))return; seen.add(k); kept.push(s); });
+  state.students=kept;
+  const groups={};
+  kept.forEach(s=>{ const n=normName(s.name); if(!groups[n])groups[n]=new Set(); groups[n].add(digits(s.reg)+"/"+digits(s.page)); });
+  const similar=Object.values(groups).filter(g=>g.size>1).length;
+  return { removed: before-kept.length, similar };
+}
+function linkedPagesFor(stu){ const r=digits(stu.reg), p=digits(stu.page); if(!r||!p)return []; return state.pages.filter(pg=>digits(pg.reg)===r&&digits(pg.page)===p); }
+function studentsForPage(pg){ const r=digits(pg.reg), p=digits(pg.page); if(!r||!p)return []; return state.students.filter(s=>digits(s.reg)===r&&digits(s.page)===p); }
+function studentsFromRows(rows){
+  if(!rows.length)return [];
+  let nameI=0, regI=1, pageI=2, schoolI=3, start=0, core=false;
+  const first=rows[0]||{};
+  let dName=0, dReg=1, dPage=2, dSchool=3;
+  Object.keys(first).forEach(k=>{ const i=+k, v=String(first[k]||"");
+    if(/مدرس/.test(v)){ dSchool=i; }
+    else if(/سجل/.test(v)){ dReg=i; core=true; }
+    else if(/صفح/.test(v)){ dPage=i; core=true; }
+    else if(/اسم|طالب/.test(v)){ dName=i; core=true; }
+  });
+  if(core){ nameI=dName; regI=dReg; pageI=dPage; schoolI=dSchool; start=1; }
+  else if(rows.length>1 && !/\d/.test(String(first[regI]||"")) && !/\d/.test(String(first[pageI]||""))) start=1;
+  const out=[];
+  for(let r=start;r<rows.length;r++){
+    const row=rows[r]; const name=String(row[nameI]||"").trim(); if(!name)continue;
+    out.push({ id:uid()+r, name, reg:digits(row[regI]), page:digits(row[pageI]), school:String(row[schoolI]||"").trim()||state.settings.school||"" });
+  }
+  return out;
+}
+function sortedStudents(){
+  let list=state.students.slice();
+  const mode=$("qSort").value;
+  if(mode==="alpha") list.sort((a,b)=>a.name.localeCompare(b.name,"ar")||(+a.reg||0)-(+b.reg||0)||(+a.page||0)-(+b.page||0));
+  else if(mode==="regpage") list.sort((a,b)=>(+a.reg||0)-(+b.reg||0)||(+a.page||0)-(+b.page||0)||a.name.localeCompare(b.name,"ar"));
+  const q=$("qSearch").value.trim(), qd=digits(q), qn=normName(q);
+  if(q) list=list.filter(s=>normName(s.name).includes(qn)||(qd&&(digits(s.reg).includes(qd)||digits(s.page).includes(qd))));
+  return list;
+}
+function renderStats(){
+  $("stStudents").textContent=state.students.length;
+  $("stRegs").textContent=new Set(state.students.map(s=>digits(s.reg)).filter(Boolean)).size;
+  $("stPages").textContent=state.pages.length;
+  $("stLinked").textContent=state.students.filter(s=>linkedPagesFor(s).length).length;
+}
+function renderIndex(){
+  const list=sortedStudents();
+  $("listCount").textContent="المعروض: "+list.length+" من "+state.students.length+" طالب";
+  $("idxEmpty").style.display=state.students.length? "none":"";
+  $("idxBody").innerHTML=list.map((s,i)=>{
+    const lp=linkedPagesFor(s);
+    const cell= lp.length? "<img class='thumb' src='"+lp[0].img+"' data-view='"+lp[0].id+"' alt='صفحة القيد'> <button class='btn sm teal' data-view='"+lp[0].id+"'>📄 عرض ("+lp.length+")</button>" : "<span class='meta'>لا صورة</span>";
+    return "<tr><td>"+(i+1)+"</td><td class='nm'><b>"+esc(s.name)+"</b></td><td>"+esc(s.reg||"—")+"</td><td>"+esc(s.page||"—")+"</td><td class='nm'>"+esc(s.school||"—")+"</td><td>"+cell+"</td><td><button class='btn sm' data-edit='"+s.id+"'>✏️ تعديل</button></td></tr>";
+  }).join("");
+  $("idxBody").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openStudent(b.dataset.edit)));
+  $("idxBody").querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>openViewer(b.dataset.view)));
+  renderStats();
+}
+function renderPages(){
+  $("pageEmpty").style.display=state.pages.length? "none":"";
+  $("pageGrid").innerHTML=state.pages.map(pg=>{
+    const linked=studentsForPage(pg);
+    const lk= (!digits(pg.reg)||!digits(pg.page))? "<div class='lk'>✍️ اكتب رقم السجل والصفحة لربط الصورة بالطلاب تلقائيًا</div>"
+      : linked.length? "<div class='lk'>🔗 مرتبطة تلقائيًا بـ <b>"+linked.length+"</b> طالب: "+linked.map(s=>esc(s.name)).join("، ")+"</div>"
+      : "<div class='lk'>لا طالب في الفهرس بهذا السجل والصفحة بعد</div>";
+    return "<div class='pcard'><img src='"+pg.img+"' data-view='"+pg.id+"' alt='صفحة قيد'>"
+      +"<div class='row2' style='margin-top:7px'><div><label style='margin-top:0'>رقم السجل</label><input data-pr='"+pg.id+"' value='"+esc(pg.reg||"")+"' inputmode='numeric'></div>"
+      +"<div><label style='margin-top:0'>رقم الصفحة</label><input data-pp='"+pg.id+"' value='"+esc(pg.page||"")+"' inputmode='numeric'></div></div>"
+      +lk
+      +"<div class='actions' style='margin-top:8px'><button class='btn sm teal' data-view='"+pg.id+"'>🔍 عرض كبير</button><button class='btn sm red' data-pdel='"+pg.id+"'>🗑️ حذف الصورة</button></div></div>";
+  }).join("");
+  $("pageGrid").querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>openViewer(b.dataset.view)));
+  $("pageGrid").querySelectorAll("[data-pdel]").forEach(b=>b.addEventListener("click",()=>{ if(!confirm("حذف صورة صفحة القيد هذه؟"))return; state.pages=state.pages.filter(x=>x.id!==b.dataset.pdel); persist(); renderPages(); renderIndex(); }));
+  $("pageGrid").querySelectorAll("[data-pr]").forEach(inp=>inp.addEventListener("change",()=>{ const pg=state.pages.find(x=>x.id===inp.dataset.pr); if(pg){ pg.reg=digits(inp.value); persist(); renderPages(); renderIndex(); } }));
+  $("pageGrid").querySelectorAll("[data-pp]").forEach(inp=>inp.addEventListener("change",()=>{ const pg=state.pages.find(x=>x.id===inp.dataset.pp); if(pg){ pg.page=digits(inp.value); persist(); renderPages(); renderIndex(); } }));
+  renderStats();
+}
+function openViewer(pageId){
+  const pg=state.pages.find(x=>x.id===pageId); if(!pg)return;
+  $("imgFull").src=pg.img;
+  const linked=studentsForPage(pg);
+  $("imgTitle").textContent="صفحة القيد — سجل "+(pg.reg||"؟")+" / صفحة "+(pg.page||"؟");
+  $("imgMeta").textContent= linked.length? "الطلاب في هذه الصفحة: "+linked.map(s=>s.name).join("، ") : "اكتب رقم السجل والصفحة للصورة لترتبط بالطلاب تلقائيًا";
+  $("imgModal").classList.add("open");
+}
+$("btnImgClose").addEventListener("click",()=>$("imgModal").classList.remove("open"));
+let editId=null;
+function openStudent(id){
+  editId=id||null;
+  const s=id? state.students.find(x=>x.id===id) : null;
+  $("stuTitle").textContent= s? "تعديل بيانات الطالب" : "إضافة طالب";
+  $("fName").value=s? s.name:""; $("fReg").value=s? s.reg:""; $("fPage").value=s? s.page:""; $("fSchool").value=s? s.school : (state.settings.school||"");
+  $("btnStuDelete").style.display=s? "":"none";
+  const lp=s? linkedPagesFor(s):[];
+  $("stuLink").innerHTML= lp.length? "<div class='meta'>🔗 لهذا الطالب صفحة قيد مصوّرة: </div>"+lp.map(p=>"<img class='thumb' src='"+p.img+"' data-view='"+p.id+"' style='margin:4px'>").join("") : (s? "<div class='meta'>لا صفحة مصوّرة مرتبطة بهذا السجل والصفحة بعد — أضفها من تبويب «صفحات القيود»</div>":"");
+  $("stuLink").querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>openViewer(b.dataset.view)));
+  $("stuModal").classList.add("open");
+}
+$("btnAdd").addEventListener("click",()=>openStudent(null));
+$("btnStuCancel").addEventListener("click",()=>$("stuModal").classList.remove("open"));
+$("btnStuSave").addEventListener("click",()=>{
+  const name=$("fName").value.trim(); if(!name)return msg("اكتب اسم الطالب أولًا",false);
+  const rec={ name, reg:digits($("fReg").value), page:digits($("fPage").value), school:$("fSchool").value.trim() };
+  if(editId){ const s=state.students.find(x=>x.id===editId); if(s)Object.assign(s,rec); }
+  else state.students.push({ id:uid(), ...rec });
+  persist(); $("stuModal").classList.remove("open"); renderIndex(); renderPages(); msg("حُفظت بيانات الطالب",true);
+});
+$("btnStuDelete").addEventListener("click",()=>{ if(!editId)return; if(!confirm("حذف الطالب من الفهرس؟"))return; state.students=state.students.filter(x=>x.id!==editId); persist(); $("stuModal").classList.remove("open"); renderIndex(); renderPages(); });
+$("qSearch").addEventListener("input",renderIndex);
+$("qSort").addEventListener("change",renderIndex);
+$("btnImport").addEventListener("click",()=>$("fileImp").click());
+$("fileImp").addEventListener("change",async()=>{
+  const f=$("fileImp").files[0]; $("fileImp").value="";
+  if(!f)return;
+  $("impInfo").textContent="جارٍ قراءة «"+f.name+"»…";
+  try{
+    const rows=await readTableFile(f);
+    const recs=studentsFromRows(rows);
+    if(!recs.length){ $("impInfo").textContent="لم تُقرأ أي أسماء من هذا الملف"; return msg("لم تُقرأ أي أسماء من «"+f.name+"» — تأكد من الأعمدة: الاسم، السجل، الصفحة",false); }
+    state.students=state.students.concat(recs);
+    let note="✔ «"+f.name+"» — استُورد "+recs.length+" طالبًا. ";
+    if($("impDedupe").checked){ const r=dedupe(); note+="حُذف "+r.removed+" اسمًا مكررًا (نفس الاسم والسجل والصفحة)"+(r.similar? "، وبقي "+r.similar+" اسمًا متشابهًا بسجل أو صفحة مختلفة (قيود أخرى لم تُحذف)" : "")+"."; }
+    persist(); renderIndex(); renderPages();
+    $("impInfo").textContent=note; msg("اكتمل الاستيراد: "+recs.length+" طالبًا",true);
+  }catch(e){ $("impInfo").textContent="تعذّرت قراءة الملف"; msg("تعذّرت قراءة «"+f.name+"» — تأكد أنه ملف Excel ‏(xlsx) أو CSV سليم",false); }
+});
+$("btnDedupe").addEventListener("click",()=>{
+  const r=dedupe(); persist(); renderIndex(); renderPages();
+  msg(r.removed? "حُذف "+r.removed+" اسمًا مكررًا (تطابق الاسم ورقم السجل ورقم الصفحة)"+(r.similar? " — وبقي "+r.similar+" اسمًا متشابهًا يختلف في السجل أو الصفحة فلم يُحذف" : "") : "لا أسماء مكررة بالشرط (نفس الاسم والسجل والصفحة)"+(r.similar? " — توجد "+r.similar+" أسماء متشابهة بسجل أو صفحة مختلفة وهي قيود أخرى محفوظة" : ""), true);
+});
+$("btnAddPages").addEventListener("click",()=>$("filePages").click());
+$("filePages").addEventListener("change",async()=>{
+  const files=[...$("filePages").files]; $("filePages").value="";
+  if(!files.length)return;
+  let added=0;
+  for(const f of files){
+    try{ const url=await downscaleImage(f,1600); state.pages.push({ id:uid()+added, reg:"", page:"", img:url }); added++; }catch(e){}
+  }
+  persist(); renderPages(); renderIndex();
+  if(added) { msg("أُضيفت "+added+" صورة صفحة قيد — اكتب رقم السجل والصفحة لكل صورة لربطها بالطلاب تلقائيًا",true); document.querySelector('[data-tab="pages"]').click(); }
+  else msg("تعذّرت قراءة الصور",false);
+});
+function downscaleImage(file,maxDim){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{ try{
+      const sc=Math.min(1, maxDim/Math.max(img.width,img.height));
+      const w=Math.max(1,Math.round(img.width*sc)), h=Math.max(1,Math.round(img.height*sc));
+      const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+      const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,w,h); cx.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(img.src);
+      res(cv.toDataURL("image/jpeg",0.85));
+    }catch(e){ rej(e); } };
+    img.onerror=rej;
+    img.src=URL.createObjectURL(file);
+  });
+}
+$("btnPrint").addEventListener("click",()=>{
+  if(!state.students.length)return msg("لا طلاب في الفهرس بعد",false);
+  setPage(false);
+  const list=sortedStudents();
+  let h="<div style='direction:rtl;color:#000'><h2>فهرس القيود — "+esc(state.settings.school||"")+"</h2>";
+  h+="<table><tr><th>ت</th><th class='nm'>اسم الطالب</th><th>رقم السجل</th><th>رقم الصفحة</th><th class='nm'>اسم المدرسة</th></tr>";
+  list.forEach((s,i)=>{ h+="<tr><td>"+(i+1)+"</td><td class='nm'>"+esc(s.name)+"</td><td>"+esc(s.reg||"—")+"</td><td>"+esc(s.page||"—")+"</td><td class='nm'>"+esc(s.school||"—")+"</td></tr>"; });
+  h+="</table><div class='pfoot'><span>عدد الطلاب: "+list.length+"</span><span>برمجة وتصميم: صدام كامل كودي — 07830819695</span></div></div>";
+  $("printArea").innerHTML=h;
+  if(window.Android&&typeof Android.printPage==="function")Android.printPage(); else window.print();
+});
+$("btnExcel").addEventListener("click",()=>{
+  if(!state.students.length)return msg("لا طلاب في الفهرس بعد",false);
+  const list=sortedStudents();
+  const rows=[];
+  rows.push([["فهرس القيود — "+(state.settings.school||""),5]]);
+  rows.push([]);
+  rows.push([["ت",2],["اسم الطالب",2],["رقم السجل",2],["رقم الصفحة",2],["اسم المدرسة",2]]);
+  list.forEach((s,i)=>rows.push([[i+1,1],[s.name,1],[s.reg||"",1],[s.page||"",1],[s.school||"",1]]));
+  rows.push([]);
+  rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695",7]]);
+  saveFile("فهرس-القيود.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"فهرس القيود", rows, widths:[7,42,14,14,30]}]));
+});
+$("btnBackup").addEventListener("click",()=>{
+  const bytes=new TextEncoder().encode(JSON.stringify(state));
+  saveFile("نسخة-احتياطية-فهرس-القيود.json","application/json",bytes);
+});
+$("btnRestore").addEventListener("click",()=>$("fileBak").click());
+$("fileBak").addEventListener("change",async()=>{
+  const f=$("fileBak").files[0]; $("fileBak").value="";
+  if(!f)return;
+  try{ const s=JSON.parse(await f.text()); if(!s||!Array.isArray(s.students))throw new Error("bad");
+    state=s; if(!state.settings)state.settings={font:"Traditional Arabic",size:14,school:""}; if(!Array.isArray(state.pages))state.pages=[];
+    persist(); $("setSchool").value=state.settings.school||""; renderIndex(); renderPages(); msg("تمت استعادة النسخة الاحتياطية",true);
+  }catch(e){ msg("ملف نسخة غير صالح",false); }
+});
+$("btnWipe").addEventListener("click",()=>{ if(!confirm("مسح الفهرس وصور الصفحات كلها؟"))return; state.students=[]; state.pages=[]; persist(); renderIndex(); renderPages(); msg("تم مسح كل البيانات",true); });
+$("btnDemo").addEventListener("click",()=>{
+  const sch=state.settings.school||"مدرسة النور الابتدائية";
+  const demo=[
+    {name:"علي حسن جاسم", reg:"3", page:"12"}, {name:"علي حسن جاسم", reg:"3", page:"12"},
+    {name:"علي حسن جاسم", reg:"3", page:"20"}, {name:"زينب محمد كريم", reg:"3", page:"12"},
+    {name:"حسين علاء فاضل", reg:"4", page:"7"}, {name:"فاطمة سامر ناصر", reg:"4", page:"7"},
+    {name:"يوسف حيدر عباس", reg:"5", page:"31"}
+  ];
+  demo.forEach((d,i)=>state.students.push({ id:uid()+"d"+i, name:d.name, reg:d.reg, page:d.page, school:sch }));
+  const cv=document.createElement("canvas"); cv.width=760; cv.height=980; const cx=cv.getContext("2d");
+  cx.fillStyle="#fdfdf8"; cx.fillRect(0,0,760,980); cx.strokeStyle="#0b5fa5"; cx.lineWidth=5; cx.strokeRect(18,18,724,944);
+  cx.fillStyle="#0b3f6e"; cx.font="bold 40px 'Traditional Arabic',serif"; cx.textAlign="center";
+  cx.fillText("قيد الطلاب — سجل رقم 3",380,90);
+  cx.font="28px 'Traditional Arabic',serif"; cx.fillStyle="#333";
+  cx.fillText("صفحة 12 (مثال تجريبي)",380,140);
+  cx.strokeStyle="#b9cfe2"; cx.lineWidth=2;
+  const names=["علي حسن جاسم","زينب محمد كريم","أحمد وليد سامي","نور الهدى قاسم"];
+  names.forEach((n,i)=>{ const y=220+i*90; cx.strokeRect(60,y-52,640,72); cx.fillStyle="#1d2a38"; cx.font="30px 'Traditional Arabic',serif"; cx.textAlign="right"; cx.fillText(n,670,y); cx.font="22px Tahoma"; cx.fillStyle="#5a7186"; cx.fillText(String(i+1),110,y); });
+  state.pages.push({ id:uid()+"demo", reg:"3", page:"12", img:cv.toDataURL("image/jpeg",0.88) });
+  persist(); renderIndex(); renderPages();
+  msg("أُضيفت بيانات تجريبية: لاحظ أن «علي حسن جاسم» مكرر بنفس السجل والصفحة (يُحذف بزر الحذف) وموجود مرة أخرى بصفحة مختلفة (يبقى)، وصفحة القيد التجريبية ارتبطت تلقائيًا بطلاب السجل 3 صفحة 12",true);
+});
+$("setSchool").addEventListener("change",()=>{ state.settings.school=$("setSchool").value.trim(); persist(); });
+document.querySelectorAll(".tabbtn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabbtn").forEach(x=>x.classList.toggle("on",x===b));
+  ["index","pages","tools"].forEach(t=>{ $("tab-"+t).style.display= t===b.dataset.tab? "" : "none"; });
+}));
+$("setSchool").value=state.settings.school||"";
+renderIndex(); renderPages();
+</script>
+</body>
+</html>

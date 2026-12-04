@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>رحلة نجاح</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--vio:#7C4DFF;--vio2:#651FFF;--bg:#F2F3F7;--card:#fff;--ink:#263238;--mut:#78909C;--grn:#2EAF5B;--gold:#C9A227}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:30px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit}
+.hdr{position:sticky;top:0;z-index:50;background:#fff;border-radius:0 0 20px 20px;box-shadow:0 2px 12px rgba(80,60,180,.12);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.hdr .cap{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#B388FF,#7C4DFF);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(124,77,255,.35)}
+.hdr h1{font-size:21px;color:var(--vio);font-weight:800;flex:1}
+.hdr .icobtn{width:40px;height:40px;border-radius:12px;background:#F1EFFF;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--vio)}
+.slider{margin:14px 14px 4px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(124,77,255,.28)}
+.slide{display:none;padding:26px 20px 30px;color:#fff;text-align:center;background:linear-gradient(135deg,#8E6BFF,#651FFF 60%,#4A0FD6)}
+.slide.on{display:block;animation:fin .5s}
+@keyframes fin{from{opacity:.2}to{opacity:1}}
+.slide .big{font-size:52px;line-height:1}
+.slide h2{font-size:21px;margin:8px 0 6px;font-weight:800}
+.slide p{font-size:14px;opacity:.92;line-height:1.8}
+.dots{position:absolute;bottom:9px;right:0;left:0;display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:#fff;width:20px;border-radius:6px}
+.freebar{margin:12px 14px 0;background:linear-gradient(90deg,#E8F7EE,#D8F3E3);border:1.5px solid #9BD8B4;color:#177245;border-radius:14px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center}
+.tabs{display:flex;gap:8px;margin:14px 14px 4px;background:#fff;border-radius:16px;padding:5px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tabs button{flex:1;padding:11px;border-radius:12px;font-size:15px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:linear-gradient(135deg,#8E6BFF,#651FFF);color:#fff;box-shadow:0 4px 12px rgba(124,77,255,.3)}
+.gradeblk{margin:16px 14px 0}
+.gtitle{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:16px;padding:7px 16px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.subjgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:11px}
+.subj{background:var(--card);border-radius:18px;padding:14px 6px 11px;text-align:center;box-shadow:0 3px 10px rgba(38,50,56,.07);border:2px solid transparent}
+.subj:active{transform:scale(.97)}
+.subj .ic{width:52px;height:52px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;color:#fff}
+.subj .nm{font-size:13.5px;font-weight:800;line-height:1.4}
+.subj .cnt{font-size:11px;color:var(--mut);margin-top:2px}
+.subj .pr{height:5px;background:#ECEFF1;border-radius:4px;margin:7px 8px 0;overflow:hidden}
+.subj .pr i{display:block;height:100%;background:var(--grn);border-radius:4px}
+.coursecard{margin:16px 14px 0;background:linear-gradient(135deg,#263238,#37474F);border-radius:20px;padding:18px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.coursecard .abc{display:inline-block;background:#FFB300;color:#263238;font-weight:900;border-radius:10px;padding:3px 12px;font-size:15px}
+.coursecard h3{font-size:19px;margin:9px 0 4px}
+.coursecard p{font-size:13px;opacity:.85;line-height:1.8}
+.coursecard button{margin-top:11px;background:var(--grn);color:#fff;font-weight:800;border-radius:12px;padding:10px 18px;font-size:14.5px}
+.page{display:none;padding:0 0 10px}
+.page.on{display:block}
+.backrow{display:flex;align-items:center;gap:9px;margin:14px 14px 0}
+.backrow .bk{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:17px;color:var(--vio)}
+.backrow h2{font-size:18px;font-weight:800}
+.subban{margin:12px 14px 0;border-radius:18px;padding:16px;color:#fff}
+.subban h3{font-size:19px;font-weight:800}
+.subban p{font-size:13px;opacity:.92;margin-top:3px}
+.greenban{margin:12px 14px 0;background:#E8F7EE;border:1.5px solid #9BD8B4;color:#177245;border-radius:14px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center}
+.progwrap{margin:12px 14px 0;background:#fff;border-radius:14px;padding:11px 14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.progwrap .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut)}
+.progwrap .bar{height:9px;background:#ECEFF1;border-radius:6px;margin-top:7px;overflow:hidden}
+.progwrap .bar i{display:block;height:100%;background:linear-gradient(90deg,#43D17C,#2EAF5B)}
+.chap{margin:16px 16px 2px;font-size:14.5px;font-weight:800;color:var(--vio)}
+.lrow{display:flex;align-items:center;gap:11px;background:#fff;margin:9px 14px 0;border-radius:16px;padding:12px 13px;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:right;width:calc(100% - 28px)}
+.lrow .play{width:42px;height:42px;flex:none;border-radius:50%;background:#E8F7EE;color:var(--grn);display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid #BDE5CC}
+.lrow.done .play{background:var(--grn);color:#fff;border-color:var(--grn)}
+.lrow .tt{flex:1;font-size:15px;font-weight:700;line-height:1.6}
+.badge{display:inline-block;background:#FFF3E0;color:#E65100;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+.lrow .adm{display:flex;gap:5px}
+.lrow .adm button{width:32px;height:32px;border-radius:9px;background:#F1EFFF;color:var(--vio);font-size:14px}
+.addbtn{display:block;width:calc(100% - 28px);margin:13px 14px 0;background:#fff;border:2px dashed #B39DDB;color:var(--vio);font-weight:800;border-radius:16px;padding:13px;font-size:15px}
+.empty{margin:22px 14px 0;text-align:center;color:var(--mut);font-size:14px;line-height:2;background:#fff;border-radius:16px;padding:20px 14px}
+.crumb{margin:14px 16px 0;font-size:13px;color:var(--mut);font-weight:700}
+.lsntitle{margin:6px 16px 0;font-size:20px;font-weight:800;line-height:1.6}
+.vidwrap{margin:13px 14px 0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.vidwrap .ratio{position:relative;padding-top:56.25%}
+.vidwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumbwrap{position:relative;cursor:pointer}
+.thumbwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbwrap .pover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(20,10,40,.25);color:#fff;font-weight:800;font-size:15px}
+.thumbwrap .pbtn{width:66px;height:66px;border-radius:50%;background:#FF0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 8px 22px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.85)}
+.vidhint{margin:8px 16px 0;font-size:12px;color:var(--mut);text-align:center}
+.novid{margin:13px 14px 0;background:#FFF8E1;border:1.5px dashed #FFB300;color:#8D6E00;border-radius:16px;padding:20px 14px;text-align:center;font-size:14px;line-height:2}
+.btnrow{display:flex;gap:9px;margin:14px 14px 0}
+.btnrow button{flex:1;padding:13px;border-radius:14px;font-size:15px;font-weight:800}
+.btn-done{background:#ECEFF1;color:#546E7A}
+.btn-done.on{background:var(--grn);color:#fff}
+.btn-yt{background:#FFEBEE;color:#C62828;border:1.5px solid #FFCDD2}
+.navrow{display:flex;gap:9px;margin:10px 14px 0}
+.navrow button{flex:1;padding:11px;border-radius:13px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:14px;font-weight:800;color:var(--vio)}
+.tagchip{display:inline-block;margin:14px 16px 0;background:#EDE7F6;color:var(--vio);font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 12px}
+.searchbar{display:none;margin:12px 14px 0}
+.searchbar.on{display:block}
+.searchbar input{width:100%;padding:13px 15px;border-radius:14px;border:2px solid #D1C4E9;font-size:15px;background:#fff;outline:none}
+.overlay{position:fixed;inset:0;background:rgba(20,10,50,.45);z-index:90;display:none}
+.overlay.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:280px;background:#fff;z-index:99;transform:translateX(110%);transition:.3s;box-shadow:0 0 30px rgba(0,0,0,.2);padding:20px 16px;overflow:auto}
+[dir=rtl] .drawer{transform:translateX(-110%)}
+.drawer.on{transform:translateX(0)!important}
+.drawer h3{color:var(--vio);font-size:18px;margin-bottom:4px}
+.drawer .mi{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:13px 10px;border-radius:12px;font-size:15px;font-weight:700;color:var(--ink)}
+.drawer .mi:active{background:#F1EFFF}
+.drawer hr{border:none;border-top:1px solid #ECEFF1;margin:8px 0}
+.txtcard{margin:14px;background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);line-height:2;font-size:14.5px}
+.txtcard h3{color:var(--vio);font-size:16.5px;margin:12px 0 4px}
+.txtcard h3:first-child{margin-top:0}
+.socrow{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.soc{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;text-decoration:none}
+.credit{margin:22px 14px 0;text-align:center;background:linear-gradient(180deg,#2b2b30,#101014);border-radius:18px;padding:16px 12px}
+.dua{font-size:16.5px;font-weight:800;background:linear-gradient(180deg,#FFFFFF,#C0C6CE 45%,#F4F6F8 55%,#8E97A3);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.12)}
+.cname{margin-top:7px;font-size:15px;font-weight:900;background:linear-gradient(180deg,#FFE082,#C9A227 55%,#FFECB3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wa{display:inline-flex;align-items:center;gap:7px;margin-top:11px;background:#25D366;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:9px 18px;text-decoration:none;box-shadow:0 4px 12px rgba(37,211,102,.4)}
+.ver{margin-top:9px;font-size:11px;color:#90A4AE}
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.5);z-index:120;display:none;align-items:flex-end}
+.modal.on{display:flex}
+.mbox{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px 16px 24px;max-height:88vh;overflow:auto}
+.mbox h3{font-size:17px;color:var(--vio);margin-bottom:12px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:5px}
+.fld input{width:100%;padding:12px;border:2px solid #E0E0E0;border-radius:12px;font-size:15px;outline:none}
+.fld input:focus{border-color:var(--vio)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:4px 0 12px}
+.mbtns{display:flex;gap:9px}
+.mbtns button{flex:1;padding:13px;border-radius:13px;font-size:15px;font-weight:800}
+.btn-p{background:linear-gradient(135deg,#8E6BFF,#651FFF);color:#fff}
+.btn-c{background:#ECEFF1;color:#546E7A}
+.toast{position:fixed;bottom:26px;right:50%;transform:translateX(50%);background:#263238;color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:200;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="cap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3L1 8l11 5 9-4.09V15h2V8L12 3z" fill="#fff"/><path d="M5 10.6V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-5.4l-7 3.18-7-3.18z" fill="#FFE082"/></svg></div>
+  <h1>رحلة نجاح</h1>
+  <button class="icobtn" id="btnSearch" aria-label="بحث">🔍</button>
+  <button class="icobtn" id="btnMenu" aria-label="القائمة">☰</button>
+</div>
+
+<div class="page on" id="pg-home">
+  <div class="slider" id="slider"></div>
+  <div class="freebar">🎁 مجاني بالكامل — كل الدروس مفتوحة، بلا اشتراك وبلا كود تفعيل</div>
+  <div class="searchbar" id="searchbar"><input id="searchInp" type="text" placeholder="🔍 ابحث عن درس…"></div>
+  <div id="searchRes"></div>
+  <div class="tabs">
+    <button id="tabPrim" class="on">المرحلة الابتدائية</button>
+    <button id="tabCourse">دورات خاصة</button>
+  </div>
+  <div id="gradesWrap"></div>
+  <div id="coursesWrap" style="display:none">
+    <div class="coursecard">
+      <span class="abc">ABC</span>
+      <h3>دورة تعلم اللغة الإنكليزية</h3>
+      <p>استماع وفهم ✓ · بناء المفردات ✓ · أهم 1000 كلمة ✓ · العبارات اليومية ✓<br>المستوى الأول — 50 درسًا — مجانًا بالكامل</p>
+      <button id="btnCourse">ابدأ الدورة ←</button>
+    </div>
+  </div>
+  <div class="credit" id="creditHome"></div>
+</div>
+
+<div class="page" id="pg-subject">
+  <div class="backrow"><button class="bk" data-back>→</button><h2 id="subTitle"></h2></div>
+  <div class="subban" id="subBan"></div>
+  <div class="greenban">✅ كل الدروس مفتوحة — مجانًا وبلا اشتراك</div>
+  <div class="progwrap" id="subProg"></div>
+  <div id="lessonList"></div>
+  <button class="addbtn" id="btnAddLesson" style="display:none">➕ إضافة درس جديد</button>
+  <div class="credit" id="creditSub"></div>
+</div>
+
+<div class="page" id="pg-lesson">
+  <div class="backrow"><button class="bk" data-back>→</button><h2>الدرس</h2></div>
+  <div class="crumb" id="lsnCrumb"></div>
+  <div class="lsntitle" id="lsnTitle"></div>
+  <div id="vidArea"></div>
+  <div class="btnrow">
+    <button class="btn-done" id="btnDone">✓ أكملت الدرس</button>
+    <button class="btn-yt" id="btnYt">▶ افتح في يوتيوب</button>
+  </div>
+  <div class="navrow">
+    <button id="btnPrev">→ الدرس السابق</button>
+    <button id="btnNext">الدرس التالي ←</button>
+  </div>
+  <span class="tagchip" id="lsnTag"></span>
+  <div class="credit" id="creditLsn"></div>
+</div>
+
+<div class="page" id="pg-about">
+  <div class="backrow"><button class="bk" data-back>→</button><h2>من نحن</h2></div>
+  <div class="txtcard">
+    <h3>🎯 رؤيتنا ورسالتنا</h3>
+    <p>منصة «رحلة نجاح» التعليمية — دروس مبسطة وملخصات تفاعلية لتأسيس طلاب المرحلة الابتدائية، بخطوات متدرجة من الصف الأول حتى السادس.</p>
+    <h3>✨ لماذا منصة «رحلة نجاح»؟</h3>
+    <p>• تأسيس متين للمرحلة الابتدائية بأسلوب مبسط ومحبب للأطفال<br>• مجاني بالكامل — بلا اشتراك وبلا كود تفعيل<br>• تنظيم دقيق: صفوف ومواد ودروس مرتبة كالمنهج<br>• متابعة تقدّم الطالب درسًا بعد درس على نفس الجهاز<br>• تجربة مثالية مصممة للهواتف والأجهزة اللوحية</p>
+    <h3>👪 رسالتنا لأولياء الأمور</h3>
+    <p>نحن معكم خطوة بخطوة: تابعوا دروس أبنائكم، وراقبوا تقدّمهم من شريط الإنجاز في كل مادة، واحصلوا على الدرجات الكاملة مع كل درس يُنهى بنجاح.</p>
+    <h3>🤝 نحن معك دائمًا</h3>
+    <p>لأي استفسار أو اقتراح تواصلوا معنا عبر واتساب من زر التواصل أسفل الصفحة.</p>
+  </div>
+  <div class="credit" id="creditAbout"></div>
+</div>
+
+<div class="page" id="pg-contact">
+  <div class="backrow"><button class="bk" data-back>→</button><h2>اتصل بنا</h2></div>
+  <div class="txtcard" style="text-align:center">
+    <p>يسعدنا تواصلكم واستفساراتكم في أي وقت</p>
+    <div class="socrow">
+      <a class="soc" id="socWa" href="#" style="background:#25D366">💬</a>
+    </div>
+    <p style="margin-top:10px">واتساب — تواصل واستفسار</p>
+  </div>
+  <div class="credit" id="creditContact"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <h3>🎓 رحلة نجاح</h3>
+  <p style="color:var(--mut);font-size:12.5px;margin-bottom:8px">منصة تعليمية مجانية للمرحلة الابتدائية</p>
+  <button class="mi" data-nav="pg-home">🏠 الرئيسية</button>
+  <button class="mi" data-nav="pg-about">ℹ️ من نحن</button>
+  <button class="mi" data-nav="pg-contact">📞 اتصل بنا</button>
+  <hr>
+  <button class="mi" id="miAdmin">🔐 وضع الإدارة: <b id="adminState">مغلق</b></button>
+  <button class="mi" id="miExport">💾 تصدير نسخة احتياطية</button>
+  <button class="mi" id="miImport">📥 استيراد نسخة احتياطية</button>
+  <input type="file" id="fileImp" accept=".json,application/json" style="display:none">
+  <hr>
+  <p style="font-size:12px;color:var(--mut);line-height:1.9">وضع الإدارة يتيح إضافة الدروس وروابط فيديوهاتها وتعديلها وحذفها لكل مادة.</p>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3 id="modalTitle">إضافة درس</h3>
+    <div class="fld"><label>عنوان الدرس</label><input id="fTitle" type="text" placeholder="مثال: مفهوم الطرح"></div>
+    <div class="fld"><label>رابط فيديو يوتيوب (أو معرّفه)</label><input id="fYt" type="text" dir="ltr" placeholder="https://youtu.be/xxxxxxxxxxx"></div>
+    <div class="fld"><label>الفصل (اختياري — لتنظيم الدروس في مجموعات)</label><input id="fChap" type="text" placeholder="مثال: الفصل الأول"></div>
+    <label class="chk"><input type="checkbox" id="fSample"> درس تجريبي (يظهر بشارة «درس تجريبي»)</label>
+    <div class="mbtns">
+      <button class="btn-p" id="btnSaveLesson">💾 حفظ</button>
+      <button class="btn-c" id="btnCancelLesson">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var KEY="iqRihlatNajahV1";
+var GRADES=[
+ {n:1,name:"الصف الأول الابتدائي",short:"الصف الأول",bg:"linear-gradient(135deg,#FFB300,#FB8C00)"},
+ {n:2,name:"الصف الثاني الابتدائي",short:"الصف الثاني",bg:"linear-gradient(135deg,#66BB6A,#43A047)"},
+ {n:3,name:"الصف الثالث الابتدائي",short:"الصف الثالث",bg:"linear-gradient(135deg,#26C6DA,#00ACC1)"},
+ {n:4,name:"الصف الرابع الابتدائي",short:"الصف الرابع",bg:"linear-gradient(135deg,#F06292,#EC407A)"},
+ {n:5,name:"الصف الخامس الابتدائي",short:"الصف الخامس",bg:"linear-gradient(135deg,#42A5F5,#1E88E5)"},
+ {n:6,name:"الصف السادس الابتدائي",short:"الصف السادس",bg:"linear-gradient(135deg,#9575CD,#7C4DFF)"}
+];
+var SUBJ_YOUNG=[["reading","القراءة","📖","#EF5350"],["english","اللغة الانكليزية","Aa","#FB8C00"],["math","الرياضيات","🧮","#1E88E5"],["science","العلوم","🧪","#43A047"],["islamic","الإسلامية","🕌","#00ACC1"]];
+var SUBJ_OLD=[["arabic","اللغة العربية","📖","#EF5350"],["english","اللغة الانكليزية","Aa","#FB8C00"],["math","الرياضيات","🧮","#1E88E5"],["science","العلوم","🧪","#43A047"],["islamic","الإسلامية","🕌","#00ACC1"],["social","الاجتماعيات","🌍","#8E24AA"]];
+function subjectsOf(g){return g<=3?SUBJ_YOUNG:SUBJ_OLD}
+function skey(g,s){return "g"+g+"-"+s}
+var COURSE_KEY="eng-course";
+var SEED={"g2-reading": [{"id": "sd-g2-reading-0", "t": "الأرنب الوفي", "yt": "sWzBAZKR2N8", "ch": "", "sample": true}], "g3-reading": [{"id": "sd-g3-reading-0", "t": "الدرس الأول", "yt": "nH1HhN-nHgs", "ch": "", "sample": true}], "g1-english": [{"id": "sd-g1-english-0", "t": "الدرس الأول", "yt": "L14RGFQDeA4", "ch": "", "sample": true}, {"id": "sd-g1-english-1", "t": "الدرس الثاني", "yt": "kv4Vn6SiUjU", "ch": "", "sample": true}], "g2-english": [{"id": "sd-g2-english-0", "t": "الدرس الأول", "yt": "0v1B8YTO2eU", "ch": "", "sample": true}], "g3-english": [{"id": "sd-g3-english-0", "t": "الدرس الأول", "yt": "fUD3TyeaOIo", "ch": "", "sample": true}], "g1-islamic": [{"id": "sd-g1-islamic-0", "t": "سورة الفاتحة", "yt": "OcgouLw6z6Q", "ch": "", "sample": true}, {"id": "sd-g1-islamic-1", "t": "هوية المسلم", "yt": "QLurxqwfGN4", "ch": "", "sample": true}], "g2-islamic": [{"id": "sd-g2-islamic-0", "t": "سورة القدر", "yt": "ugZjMGF4RP8", "ch": "", "sample": true}], "g3-islamic": [{"id": "sd-g3-islamic-0", "t": "سورة الفلق", "yt": "F3P9-NqwYY8", "ch": "", "sample": true}], "g4-islamic": [{"id": "sd-g4-islamic-0", "t": "آية الكرسي", "yt": "HC6vQFrODy0", "ch": "", "sample": true}], "g5-islamic": [{"id": "sd-g5-islamic-0", "t": "سورة الملك", "yt": "e9AJzJ5-QEg", "ch": "", "sample": true}], "g6-islamic": [{"id": "sd-g6-islamic-0", "t": "سورة لقمان", "yt": "TDrm3ecSmB0", "ch": "", "sample": true}], "g1-math": [{"id": "sd-g1-math-0", "t": "مفهوم الطرح", "yt": "34Lq_rg5_bs", "ch": "", "sample": true}, {"id": "sd-g1-math-1", "t": "حقائق الطرح", "yt": "Hm-xPES6ets", "ch": "", "sample": true}, {"id": "sd-g1-math-2", "t": "الحقائق المترابطة", "yt": "cD6Hq_-dXJI", "ch": "", "sample": true}], "g2-math": [{"id": "sd-g2-math-0", "t": "مقارنة الأعداد", "yt": "CxFKchrhTk8", "ch": "", "sample": true}], "g3-math": [{"id": "sd-g3-math-0", "t": "تقدير ناتج الجمع", "yt": "NbJisj6fGHw", "ch": "", "sample": true}], "g4-math": [{"id": "sd-g4-math-0", "t": "القسمة على عدد من مرتبة واحدة", "yt": "jUsmg0qlc-Q", "ch": "", "sample": true}], "g5-math": [{"id": "sd-g5-math-0", "t": "القسمة على عدد من مرتبة واحدة", "yt": "pQqrKiw26Ec", "ch": "", "sample": true}], "g1-science": [{"id": "sd-g1-science-0", "t": "المخاليط", "yt": "Sn_1X3YTYog", "ch": "", "sample": true}, {"id": "sd-g1-science-1", "t": "الطفو والغطس", "yt": "4_gljKR19rc", "ch": "", "sample": true}], "g2-science": [{"id": "sd-g2-science-0", "t": "الدرس الأول", "yt": "_M_WL3R84p8", "ch": "", "sample": true}], "g3-science": [{"id": "sd-g3-science-0", "t": "النبات يصنع غذاءه", "yt": "_6Wwx5kZ5yg", "ch": "", "sample": true}], "g4-science": [{"id": "sd-g4-science-0", "t": "الآلات البسيطة", "yt": "m69TH3H11aI", "ch": "", "sample": true}], "g5-science": [{"id": "sd-g5-science-0", "t": "النباتات الزهرية", "yt": "d9CTzb355fY", "ch": "", "sample": true}], "g6-science": [{"id": "sd-g6-science-0", "t": "التكاثر بالبذور", "yt": "vGT0PFKVtO0", "ch": "", "sample": true}], "g4-social": [{"id": "sd-g4-social-0", "t": "الخريطة", "yt": "o6w0GPkTTGQ", "ch": "", "sample": true}], "g5-social": [{"id": "sd-g5-social-0", "t": "السهل الرسوبي والهضبة الغربية", "yt": "8M1ILF9E8zA", "ch": "", "sample": true}], "g6-social": [{"id": "sd-g6-social-0", "t": "محافظة دهوك", "yt": "l_1qWU3W0E4", "ch": "", "sample": true}], "g5-arabic": [{"id": "sd-g5-arabic-0", "t": "أقسام الفعل", "yt": "FobiyisSPfg", "ch": "", "sample": true}], "g6-arabic": [{"id": "sd-g6-arabic-0", "t": "النكرة والمعرفة", "yt": "FxbWIDkNt5Q", "ch": "", "sample": true}], "g5-english": [{"id": "sd-g5-english-0", "t": "الدرس الأول", "yt": "YTVJqJz5Img", "ch": "", "sample": true}], "g6-english": [{"id": "sd-g6-english-0", "t": "الدرس الأول", "yt": "8qY1oEt_RbI", "ch": "", "sample": true}], "g6-math": [{"id": "sd-g6-math-0", "t": "الأعداد الصحيحة وتمثيلها على مستقيم الأعداد", "yt": "NZmk3Monbzo", "ch": "", "sample": true}], "g1-reading": [{"id": "sd-g1-reading-0", "t": "حرف ( ت ) قراءة", "yt": "fcjwQmfDjcg", "ch": "", "sample": true}, {"id": "sd-g1-reading-1", "t": "حرف ( ت ) نشاط", "yt": "rRVDDfOzlwU", "ch": "", "sample": true}, {"id": "sd-g1-reading-2", "t": "حرف ( ت ) قراءة — الدرس الثالث", "yt": "svCeTh6gwQg", "ch": "", "sample": true}, {"id": "sd-g1-reading-3", "t": "حرف ( ت ) نشاط — الدرس الرابع", "yt": "JopwQH1Za2A", "ch": "", "sample": true}], "g4-english": [{"id": "sd-g4-english-0", "t": "الدرس الأول", "yt": "rDjFnrFlmek", "ch": "", "sample": true}]};
+var state;
+function load(){
+ try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
+ if(!state||!state.lessons){state={lessons:JSON.parse(JSON.stringify(SEED)),done:{},admin:false,tab:"prim",seedV:2}}
+ else if(state.seedV!==2){
+  Object.keys(SEED).forEach(function(k){
+   if(!state.lessons[k])state.lessons[k]=[];
+   SEED[k].forEach(function(sl){
+    var ex=null;
+    state.lessons[k].forEach(function(l){if(l.t===sl.t)ex=l});
+    if(ex){if(!ex.yt&&sl.yt)ex.yt=sl.yt}
+    else state.lessons[k].push(JSON.parse(JSON.stringify(sl)));
+   });
+  });
+  state.seedV=2;save();
+ }
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function lessonsOf(k){return state.lessons[k]||[]}
+function subjMeta(k){
+ if(k===COURSE_KEY)return{name:"دورة اللغة الإنكليزية — المستوى الأول",gradeName:"دورات خاصة",short:"دورة اللغة الإنكليزية",c:"#37474F",bg:"linear-gradient(135deg,#455A64,#263238)",icon:"ABC"};
+ var m=k.match(/^g(\d+)-(.+)$/);var g=+m[1];var subs=subjectsOf(g);
+ for(var i=0;i<subs.length;i++)if(subs[i][0]===m[2])return{name:subs[i][1],gradeName:GRADES[g-1].name,short:GRADES[g-1].short,c:subs[i][3],bg:GRADES[g-1].bg,icon:subs[i][2]};
+ return{name:k,gradeName:"",short:"",c:"#7C4DFF",bg:"",icon:"📚"};
+}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2200)}
+function openExt(u){if(window.Android&&Android.openExternal){Android.openExternal(u)}else{window.open(u,"_blank")}}
+var WA="https://wa.me/9647830819695";
+var CREDIT='<div class="dua">نسألكم الدعاء لي ولوالديّ</div><div class="cname">برمجة وتصميم: صدام كامل كودي — 07830819695</div><br><a class="wa" href="#" onclick="return waGo()">💬 تواصل واستفسار — واتساب</a><div class="ver">رحلة نجاح v1.2 — مجاني بالكامل</div>';
+function waGo(){openExt(WA);return false}
+["creditHome","creditSub","creditLsn","creditAbout","creditContact"].forEach(function(id){document.getElementById(id).innerHTML=CREDIT});
+document.getElementById("socWa").addEventListener("click",function(e){e.preventDefault();openExt(WA)});
+
+var SLIDES=[
+ {i:"🎓",h:"منصة رحلة نجاح التعليمية",p:"دروس مبسطة، وملخصات تفاعلية لتأسيس طلاب المرحلة الابتدائية"},
+ {i:"🏆",h:"حقق نجاحك خطوة بخطوة",p:"تابع دروسك واحصل على الدرجات الكاملة مع كل درس تُنهيه بنجاح"},
+ {i:"🚀",h:"خطوتك الأولى للتفوق",p:"بيئة دراسية متكاملة تضمن تفوق أبنائك بأحدث الطرق التعليمية"}
+];
+var sIdx=0,sTimer=null;
+function renderSlider(){
+ var el=document.getElementById("slider");var s=SLIDES[sIdx];
+ el.innerHTML='<div class="slide on"><div class="big">'+s.i+'</div><h2>'+s.h+'</h2><p>'+s.p+'</p></div><div class="dots">'+SLIDES.map(function(_,i){return '<i class="'+(i===sIdx?"on":"")+'"></i>'}).join("")+'</div>';
+}
+function startSlider(){renderSlider();if(sTimer)clearInterval(sTimer);sTimer=setInterval(function(){sIdx=(sIdx+1)%SLIDES.length;renderSlider()},4500)}
+
+var curPage="pg-home",curSubj=null,curLesson=null,backStack=[];
+function showPage(id){
+ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===id)});
+ if(curPage!==id)backStack.push(curPage);
+ curPage=id;window.scrollTo(0,0);
+}
+function goBack(){
+ var prev=backStack.pop()||"pg-home";
+ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===prev)});
+ curPage=prev;window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",goBack)});
+
+function subjProgress(k){var ls=lessonsOf(k);if(!ls.length)return 0;var d=0;ls.forEach(function(l){if(state.done[l.id])d++});return Math.round(d/ls.length*100)}
+function renderHome(){
+ var w=document.getElementById("gradesWrap");var h="";
+ GRADES.forEach(function(g){
+  h+='<div class="gradeblk"><span class="gtitle" style="background:'+g.bg+'">'+g.name+'</span><div class="subjgrid">';
+  subjectsOf(g.n).forEach(function(s){
+   var k=skey(g.n,s[0]);var cnt=lessonsOf(k).length;var pr=subjProgress(k);
+   h+='<button class="subj" data-subj="'+k+'"><span class="ic" style="background:'+s[3]+'">'+s[2]+'</span><div class="nm">'+s[1]+'</div><div class="cnt">'+(cnt?cnt+" درس":"لا دروس بعد")+'</div>'+(cnt?'<div class="pr"><i style="width:'+pr+'%"></i></div>':"")+'</button>';
+  });
+  h+='</div></div>';
+ });
+ w.innerHTML=h;
+ w.querySelectorAll("[data-subj]").forEach(function(b){b.addEventListener("click",function(){openSubject(b.getAttribute("data-subj"))})});
+ document.getElementById("gradesWrap").style.display=state.tab==="prim"?"block":"none";
+ document.getElementById("coursesWrap").style.display=state.tab==="course"?"block":"none";
+ document.getElementById("tabPrim").classList.toggle("on",state.tab==="prim");
+ document.getElementById("tabCourse").classList.toggle("on",state.tab==="course");
+}
+document.getElementById("tabPrim").addEventListener("click",function(){state.tab="prim";save();renderHome()});
+document.getElementById("tabCourse").addEventListener("click",function(){state.tab="course";save();renderHome()});
+document.getElementById("btnCourse").addEventListener("click",function(){openSubject(COURSE_KEY)});
+
+function openSubject(k){
+ curSubj=k;var meta=subjMeta(k);var ls=lessonsOf(k);
+ document.getElementById("subTitle").textContent=meta.name;
+ var ban=document.getElementById("subBan");ban.style.background=meta.bg||"#7C4DFF";
+ ban.innerHTML='<h3>'+esc(meta.icon)+' '+esc(meta.name)+'</h3><p>'+esc(meta.gradeName)+' — '+ls.length+' درسًا متاحًا الآن</p>';
+ var done=0;ls.forEach(function(l){if(state.done[l.id])done++});
+ var pct=ls.length?Math.round(done/ls.length*100):0;
+ document.getElementById("subProg").innerHTML='<div class="t"><span>📈 تقدّم الطالب</span><span>أنجزت '+done+' من '+ls.length+' ('+pct+'%)</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+ var list=document.getElementById("lessonList");
+ if(!ls.length){list.innerHTML='<div class="empty">لا توجد دروس مضافة في هذه المادة بعد.'+(state.admin?'<br>استخدم زر «إضافة درس» بالأسفل لإضافة أول درس.':'<br>ستُضاف الدروس قريبًا.')+'</div>'}
+ else{
+  var h="";var lastChap="__none__";
+  ls.forEach(function(l,i){
+   var ch=l.ch||"";
+   if(ch!==lastChap){if(ch)h+='<div class="chap">📚 '+esc(ch)+'</div>';lastChap=ch}
+   h+='<button class="lrow'+(state.done[l.id]?" done":"")+'" data-lsn="'+i+'"><span class="play">'+(state.done[l.id]?"✓":"▶")+'</span><span class="tt">'+esc(l.t)+(l.sample?'<span class="badge">درس تجريبي</span>':"")+'</span>'+(state.admin?'<span class="adm"><button data-edit="'+i+'">✏️</button><button data-del="'+i+'">🗑️</button></span>':"")+'</button>';
+  });
+  list.innerHTML=h;
+  list.querySelectorAll("[data-lsn]").forEach(function(b){b.addEventListener("click",function(e){
+   if(e.target.hasAttribute("data-edit")||e.target.hasAttribute("data-del"))return;
+   openLesson(+b.getAttribute("data-lsn"));
+  })});
+  list.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();editLesson(+b.getAttribute("data-edit"))})});
+  list.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();delLesson(+b.getAttribute("data-del"))})});
+ }
+ document.getElementById("btnAddLesson").style.display=state.admin?"block":"none";
+ showPage("pg-subject");
+}
+
+function ytEmbed(id){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1"}
+function openLesson(i){
+ var ls=lessonsOf(curSubj);var l=ls[i];if(!l)return;curLesson=i;var meta=subjMeta(curSubj);
+ document.getElementById("lsnCrumb").textContent=meta.gradeName+" / "+meta.name;
+ document.getElementById("lsnTitle").textContent=l.t;
+ document.getElementById("lsnTag").textContent="#"+(meta.short||meta.gradeName);
+ var va=document.getElementById("vidArea");
+ if(l.yt){va.innerHTML='<div class="vidwrap"><div class="ratio thumbwrap" id="thumbWrap"><img src="https://i.ytimg.com/vi/'+l.yt+'/hqdefault.jpg" alt=""><span class="pover"><span class="pbtn">▶</span>شاهد الدرس</span></div></div><div class="vidhint">يُشغَّل الفيديو من يوتيوب — يحتاج اتصالًا بالإنترنت. إن لم يعمل المشغّل هنا، اضغط زر «افتح في يوتيوب» بالأسفل.</div>';
+  document.getElementById("thumbWrap").addEventListener("click",function(){
+   va.innerHTML='<div class="vidwrap"><div class="ratio"><iframe src="'+ytEmbed(l.yt)+'&autoplay=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="فيديو الدرس"></iframe></div></div>';
+  });}
+ else{va.innerHTML='<div class="novid">🎬 لم يُضف رابط فيديو لهذا الدرس بعد.'+(state.admin?" أضفه من زر التعديل ✏️ في قائمة الدروس.":"")+'</div>'}
+ var bd=document.getElementById("btnDone");
+ bd.classList.toggle("on",!!state.done[l.id]);
+ bd.textContent=state.done[l.id]?"✓ أُكمل هذا الدرس":"✓ أكملت الدرس";
+ document.getElementById("btnYt").style.display=l.yt?"block":"none";
+ document.getElementById("btnPrev").style.visibility=i>0?"visible":"hidden";
+ document.getElementById("btnNext").style.visibility=i<ls.length-1?"visible":"hidden";
+ showPage("pg-lesson");
+}
+document.getElementById("btnDone").addEventListener("click",function(){
+ var ls=lessonsOf(curSubj);var l=ls[curLesson];if(!l)return;
+ if(state.done[l.id])delete state.done[l.id];else state.done[l.id]=true;
+ save();
+ var bd=document.getElementById("btnDone");
+ bd.classList.toggle("on",!!state.done[l.id]);
+ bd.textContent=state.done[l.id]?"✓ أُكمل هذا الدرس":"✓ أكملت الدرس";
+ toast(state.done[l.id]?"أحسنت! أُكمل الدرس 🎉":"أُلغي الإكمال");
+});
+document.getElementById("btnYt").addEventListener("click",function(){
+ var ls=lessonsOf(curSubj);var l=ls[curLesson];if(l&&l.yt)openExt("https://www.youtube.com/watch?v="+l.yt);
+});
+document.getElementById("btnPrev").addEventListener("click",function(){if(curLesson>0)openLesson(curLesson-1)});
+document.getElementById("btnNext").addEventListener("click",function(){var ls=lessonsOf(curSubj);if(curLesson<ls.length-1)openLesson(curLesson+1)});
+
+var editIdx=-1;
+function ytId(v){
+ v=(v||"").trim();if(!v)return "";
+ var m=v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+ if(m)return m[1];
+ if(/^[A-Za-z0-9_-]{11}$/.test(v))return v;
+ return "";
+}
+function editLesson(i){
+ var ls=lessonsOf(curSubj);var l=ls[i];editIdx=i;
+ document.getElementById("modalTitle").textContent="تعديل درس";
+ document.getElementById("fTitle").value=l?l.t:"";
+ document.getElementById("fYt").value=l&&l.yt?("https://youtu.be/"+l.yt):"";
+ document.getElementById("fChap").value=l?(l.ch||""):"";
+ document.getElementById("fSample").checked=l?!!l.sample:false;
+ document.getElementById("modal").classList.add("on");
+}
+function delLesson(i){
+ var ls=lessonsOf(curSubj);var l=ls[i];if(!l)return;
+ if(delLesson.arm===i){state.lessons[curSubj].splice(i,1);delete state.done[l.id];delLesson.arm=-1;save();openSubject(curSubj);renderHome();toast("حُذف الدرس")}
+ else{delLesson.arm=i;toast("اضغط 🗑️ مرة أخرى لتأكيد الحذف");setTimeout(function(){delLesson.arm=-1},2600)}
+}
+delLesson.arm=-1;
+document.getElementById("btnAddLesson").addEventListener("click",function(){
+ editIdx=-1;document.getElementById("modalTitle").textContent="إضافة درس جديد";
+ document.getElementById("fTitle").value="";document.getElementById("fYt").value="";document.getElementById("fChap").value="";document.getElementById("fSample").checked=false;
+ document.getElementById("modal").classList.add("on");
+});
+document.getElementById("btnCancelLesson").addEventListener("click",function(){document.getElementById("modal").classList.remove("on")});
+document.getElementById("btnSaveLesson").addEventListener("click",function(){
+ var t=document.getElementById("fTitle").value.trim();
+ if(!t){toast("اكتب عنوان الدرس أولًا");return}
+ var raw=document.getElementById("fYt").value.trim();
+ var id=ytId(raw);
+ if(raw&&!id){toast("رابط يوتيوب غير صحيح");return}
+ var obj={t:t,yt:id,ch:document.getElementById("fChap").value.trim(),sample:document.getElementById("fSample").checked};
+ if(!state.lessons[curSubj])state.lessons[curSubj]=[];
+ if(editIdx>=0){obj.id=state.lessons[curSubj][editIdx].id;state.lessons[curSubj][editIdx]=obj}
+ else{obj.id="l"+Date.now().toString(36);state.lessons[curSubj].push(obj)}
+ save();document.getElementById("modal").classList.remove("on");openSubject(curSubj);renderHome();toast("تم الحفظ ✓");
+});
+
+var drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
+function closeDrawer(){drawer.classList.remove("on");overlay.classList.remove("on")}
+document.getElementById("btnMenu").addEventListener("click",function(){drawer.classList.add("on");overlay.classList.add("on")});
+overlay.addEventListener("click",closeDrawer);
+document.querySelectorAll("[data-nav]").forEach(function(b){b.addEventListener("click",function(){closeDrawer();showPage(b.getAttribute("data-nav"))})});
+function syncAdmin(){document.getElementById("adminState").textContent=state.admin?"مفتوح":"مغلق"}
+document.getElementById("miAdmin").addEventListener("click",function(){
+ state.admin=!state.admin;save();syncAdmin();closeDrawer();renderHome();
+ if(curPage==="pg-subject"){backStack.pop();openSubject(curSubj)}
+ toast(state.admin?"وضع الإدارة مفتوح — يمكنك إضافة الدروس وتعديلها":"أُغلق وضع الإدارة");
+});
+
+function dlBytes(name,mime,bytes){
+ if(window.Android&&Android.saveFileBase64){
+  var bin="";var CH=0x8000;for(var i=0;i<bytes.length;i+=CH){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH))}
+  Android.saveFileBase64(name,mime,btoa(bin));return;
+ }
+ var blob=new Blob([bytes],{type:mime});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+document.getElementById("miExport").addEventListener("click",function(){
+ closeDrawer();
+ var bytes=new TextEncoder().encode(JSON.stringify(state));
+ dlBytes("rihlat-najah-backup.json","application/json",bytes);toast("تم تصدير النسخة الاحتياطية");
+});
+document.getElementById("miImport").addEventListener("click",function(){closeDrawer();document.getElementById("fileImp").click()});
+document.getElementById("fileImp").addEventListener("change",function(){
+ var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var obj=JSON.parse(r.result);if(!obj.lessons)throw 0;state=obj;save();syncAdmin();renderHome();showPage("pg-home");toast("تم الاستيراد ✓")}catch(e){toast("ملف غير صالح")}};
+ r.readAsText(f);this.value="";
+});
+
+document.getElementById("btnSearch").addEventListener("click",function(){
+ var sb=document.getElementById("searchbar");sb.classList.toggle("on");
+ if(sb.classList.contains("on"))document.getElementById("searchInp").focus();
+ else{document.getElementById("searchRes").innerHTML="";document.getElementById("searchInp").value=""}
+});
+document.getElementById("searchInp").addEventListener("input",function(){
+ var q=this.value.trim();var box=document.getElementById("searchRes");
+ if(q.length<2){box.innerHTML="";return}
+ var h="";var found=0;
+ Object.keys(state.lessons).forEach(function(k){
+  var meta=subjMeta(k);
+  state.lessons[k].forEach(function(l,i){
+   if(l.t.indexOf(q)>=0){found++;h+='<button class="lrow" data-sk="'+k+'" data-li="'+i+'"><span class="play">▶</span><span class="tt">'+esc(l.t)+'<br><small style="color:var(--mut)">'+esc(meta.gradeName)+" / "+esc(meta.name)+'</small></span></button>'}
+  });
+ });
+ box.innerHTML=found?h:'<div class="empty">لا نتائج لـ «'+esc(q)+'»</div>';
+ box.querySelectorAll("[data-sk]").forEach(function(b){b.addEventListener("click",function(){curSubj=b.getAttribute("data-sk");openLesson(+b.getAttribute("data-li"))})});
+});
+
+load();syncAdmin();renderHome();startSlider();
+window.__RN={get state(){return state},openSubject:openSubject,openLesson:openLesson,ytId:ytId,lessonsOf:lessonsOf,renderHome:renderHome};
+</script>
+</body>
+</html>

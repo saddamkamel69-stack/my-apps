@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استمارة واقع حال الطالب — الامتحانات التمهيدية</title>
+<style>
+  :root { --fs: 14pt; --pz: 0.75; --nfs: 16pt; --nff: "Sakkal Majalla"; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Sakkal Majalla", "Traditional Arabic", "Amiri", "Noto Naskh Arabic", serif; background: #2b3446; color: #111; }
+  /* ---------- control bar (never printed) ---------- */
+  .bar { position: sticky; top: 0; z-index: 50; background: linear-gradient(180deg, #14213d, #0d1526); color: #fff; padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .bar .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  .bar h1 { font-size: 17px; color: #f2b33d; width: 100%; text-align: center; margin-bottom: 2px; }
+  .btn { border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: linear-gradient(180deg, #ffd97a, #f2b33d); color: #23180a; box-shadow: 0 2px 0 #a8741a; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: #22304f; color: #dbe4f5; box-shadow: 0 2px 0 #0a1120; }
+  .btn.danger { background: linear-gradient(180deg, #e88, #c0452f); color: #fff; box-shadow: 0 2px 0 #6e2318; }
+  .bar label { font-size: 14px; color: #cdd8ee; }
+  .bar select { font-family: inherit; font-size: 15px; font-weight: 700; padding: 7px 10px; border-radius: 8px; border: 1px solid #41527a; background: #fff; color: #111; }
+  .credit { text-align: center; margin-top: 7px; font-size: 13.5px; }
+  .gold3d { color: #f6c453; font-weight: 800; text-shadow: 0 1px 0 #a8741a, 0 2px 0 #7c5510, 0 3px 4px rgba(0,0,0,.55); }
+  .silver3d { color: #eef2f7; font-weight: 800; text-shadow: 0 1px 0 #9aa4b1, 0 2px 0 #6e7885, 0 3px 0 #4c545f, 0 5px 6px rgba(0,0,0,.5); }
+  .hint { text-align: center; color: #93a5c9; font-size: 12.5px; margin-top: 4px; }
+  .barMain { max-height: 640px; overflow: hidden; transition: max-height .35s ease, opacity .3s ease; }
+  .bar.closed .barMain { max-height: 0; opacity: 0; }
+  .trow { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .bar.closed .trow { margin-top: 0; }
+  .btn.sm { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+  .scaler { position: relative; width: 100%; max-width: 794px; margin: 0 auto; }
+  .scaler .sheet { position: absolute; top: 0; right: 0; transform-origin: top right; width: 210mm; max-width: none; }
+  /* ---------- the sheet ---------- */
+  .wrap { padding: 14px 6px 26px; }
+  .sheet { background: #fff; width: 210mm; max-width: 100%; padding: 7mm 8mm 6mm; box-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  .frame { border: 3.5px double #000; padding: 10px 12px 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  .head td { vertical-align: middle; }
+  .ministry { font-weight: 800; font-size: 13pt; line-height: 1.55; text-align: right; }
+  .photobox { border: 1.6px solid #000; border-radius: 12px; padding: 6px 8px; font-size: 9.6pt; font-weight: 700; line-height: 1.5; text-align: center; }
+  .red { color: #b30000; }
+  .title { text-align: center; font-weight: 900; font-size: 15.5pt; margin: 8px 0 10px; }
+  .line { display: flex; align-items: flex-end; gap: 8px; margin: 7px 0; }
+  .line .lab { font-weight: 800; font-size: 12pt; white-space: nowrap; }
+  .line .box { flex: 1; border: 1.4px solid #000; min-height: 27px; display: flex; align-items: center; padding: 1px 8px; }
+  .ft { margin-top: 9px; }
+  .ft td { border: 1.3px solid #000; padding: 3px 6px; vertical-align: middle; }
+  .ft .lab { font-weight: 800; font-size: 11.5pt; text-align: right; }
+  .ft .hd { font-weight: 800; font-size: 11.5pt; text-align: center; }
+  .ft .val { text-align: center; }
+  .sig { height: 56px; font-weight: 800; font-size: 11.5pt; }
+  .sig2 { height: 44px; }
+  input.fi { width: 100%; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: var(--fs); font-weight: 700; color: #111; text-align: center; padding: 1px 2px; }
+  .line input.fi { text-align: right; }
+  input.fi:focus { background: #fff8e1; }
+  .pv { display: none; font-size: var(--fs); font-weight: 700; white-space: pre-wrap; }
+  .note-red { color: #b30000; font-weight: 800; font-size: 10.8pt; line-height: 1.6; }
+  .foot { margin-top: 8px; text-align: center; }
+  /* ---------- print ---------- */
+  @page { size: A4; margin: 5mm; }
+  @media print {
+    body { background: #fff; }
+    .bar, .noprint { display: none !important; }
+    .wrap { padding: 0; display: block; }
+    .scaler { height: auto !important; max-width: none; }
+    .sheet { box-shadow: none; width: 100%; max-width: 100%; padding: 0; position: static !important; transform: none !important; }
+    .frame { padding: 8px 9px 9px; }
+    table { table-layout: fixed; }
+    td { overflow-wrap: break-word; }
+    .line .lab { white-space: normal; }
+    .title { font-size: calc(14.5pt * var(--pz)); margin: 5px 0 6px; }
+    .ministry { font-size: calc(12pt * var(--pz)); line-height: 1.35; }
+    .ft .lab, .ft .hd { font-size: calc(11.5pt * var(--pz)); }
+    .ft td { line-height: 1.25; }
+    .sig { font-size: calc(11.5pt * var(--pz)); }
+    .line .lab { font-size: calc(12pt * var(--pz)); }
+    .pv { font-size: calc(var(--fs) * var(--pz)); }
+    .pv.name { font-size: var(--nfs); font-family: var(--nff); }
+    .ft { margin-top: calc(5px * var(--pz)); }
+    .ft td { padding: calc(2px * var(--pz)) 5px; }
+    .sig { height: calc(40px * var(--pz)); }
+    .sig2 { height: calc(31px * var(--pz)); }
+    .line { margin: calc(4px * var(--pz)) 0; }
+    .line .box { min-height: calc(23px * var(--pz)); }
+    .photobox { font-size: calc(9pt * var(--pz)); padding: 4px 6px; line-height: 1.35; }
+    .foot { margin-top: 5px; }
+    .note-red { font-size: calc(10pt * var(--pz)); line-height: 1.4; }
+    input.fi { display: none !important; }
+    .pv { display: inline !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  body.printing input.fi { display: none !important; }
+  body.printing .pv { display: inline !important; }
+  body.printing .bar { display: none !important; }
+  body.printing .sheet { box-shadow: none; position: static !important; transform: none !important; }
+  body.printing .scaler { height: auto !important; }
+</style>
+</head>
+<body>
+<div class="bar noprint" id="bar">
+<div class="barMain" id="barMain">
+  <div class="row">
+    <h1>📋 استمارة واقع حال الطالب — الامتحانات التمهيدية ٢٠٢٦/٢٠٢٧</h1>
+    <label>حجم الخط المكتوب بالاستمارة:
+      <input type="hidden" id="selFs" value="14">
+      <span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle">
+        <button type="button" class="btn ghost sm" id="fsMinus" style="min-width:38px;font-size:16px">➖</button>
+        <b id="fsVal" style="min-width:34px;text-align:center;font-size:16px">14</b>
+        <button type="button" class="btn ghost sm" id="fsPlus" style="min-width:38px;font-size:16px">➕</button>
+      </span>
+    </label>
+    <label>حجم خط المطبوع بالورقة:
+      <input type="hidden" id="selPz" value="0.75">
+      <span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle">
+        <button type="button" class="btn ghost sm" id="pzMinus" style="min-width:38px;font-size:16px">➖</button>
+        <b id="pzVal" style="min-width:44px;text-align:center;font-size:16px">٧٥٪</b>
+        <button type="button" class="btn ghost sm" id="pzPlus" style="min-width:38px;font-size:16px">➕</button>
+      </span>
+    </label>
+    <label>خط الاسم عند الطباعة:
+      <input type="hidden" id="selNfs" value="16">
+      <span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle">
+        <button type="button" class="btn ghost sm" id="nfsMinus" style="min-width:38px;font-size:16px">➖</button>
+        <b id="nfsVal" style="min-width:34px;text-align:center;font-size:16px">16</b>
+        <button type="button" class="btn ghost sm" id="nfsPlus" style="min-width:38px;font-size:16px">➕</button>
+      </span>
+      <select id="selNff">
+        <option value="Sakkal Majalla">خط المجلة</option>
+        <option value="Traditional Arabic">عربي تقليدي</option>
+        <option value="Times New Roman">تايمز</option>
+        <option value="Arial">آريال</option>
+        <option value="Noto Naskh Arabic">نسخ</option>
+      </select>
+    </label>
+    <button class="btn" id="btnPrint">🖨️ طباعة / PDF</button>
+    <button class="btn" id="btnWord">📄 حفظ بصيغة Word</button>
+    <button class="btn danger" id="btnReset">🧹 استمارة جديدة</button>
+  </div>
+  <div class="credit"><span class="gold3d">✦ صدام كامل كودي · 07830819695 ✦</span></div>
+  <div class="credit"><span class="silver3d">نسألكم الدعاء لي ولوالديّ</span></div>
+  <div class="hint">تُحفظ البيانات تلقائيًا على جهازك أثناء الكتابة. زر الطباعة يفتح معاينة A4 — ومنها اختر الطابعة أو «حفظ كـ PDF».</div>
+</div>
+  <div class="trow">
+    <button class="btn ghost sm" id="btnPrint2">🖨️ طباعة / PDF</button>
+    <button class="btn ghost sm" id="btnBar">▲ طيّ الشريط إلى الأعلى</button>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="scaler" id="scaler">
+<div class="sheet" id="sheet">
+<div class="frame">
+
+  <table class="head"><tr>
+    <td style="width:38%"><div class="ministry">وزارة التربية<br>اللجنة الفرعية للامتحانات العامة<br>المديرية العامة للتربية في محافظة الأنبار</div></td>
+    <td style="width:28%; text-align:center">
+    </td>
+    <td style="width:34%"><div class="photobox">الصورة الشخصية للطالب:<br>كتابة اسم الطالب على ظهر جميع الصور المقدمة من قبل الطالب <span class="red">(ختم وتوقيع الصورة الملصقة)</span> من قبل مدير المدرسة</div></td>
+  </tr></table>
+
+  <div class="title">استمارة واقع حال الطالب المتقدم للاشتراك في الامتحانات التمهيدية للعام الدراسي ٢٠٢٦/٢٠٢٧</div>
+
+  <div class="line"><span class="lab">قضاء الطالب الحالي /</span><span class="box"><input class="fi" data-f="qada"></span></div>
+  <div class="line"><span class="lab">المرحلة الدراسية التي يتقدم اليها الطالب:</span><span class="box"><input class="fi" data-f="stage"></span></div>
+  <div class="line"><span class="lab">اسم اخر مدرسة للطالب وترك الدراسة فيها:</span><span class="box"><input class="fi" data-f="lastSchool"></span></div>
+
+  <table class="ft"><tr>
+    <td class="lab" rowspan="2" style="width:19%">اسم الطالب الرباعي</td>
+    <td class="hd">اسم الطالب</td><td class="hd">اسم الاب</td><td class="hd">اسم الجد</td><td class="hd">اسم اب الجد</td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="n1"></td><td class="val"><input class="fi" data-f="n2"></td>
+    <td class="val"><input class="fi" data-f="n3"></td><td class="val"><input class="fi" data-f="n4"></td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td class="lab" rowspan="2" style="width:19%">المواليد:</td>
+    <td class="hd">يوم</td><td class="hd">شهر</td><td class="hd">سنة</td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="bd"></td><td class="val"><input class="fi" data-f="bm"></td><td class="val"><input class="fi" data-f="by"></td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td class="lab" rowspan="2" style="width:19%">اسم الام:</td>
+    <td class="hd">اسم الام</td><td class="hd">اسم اب الام</td><td class="hd">اسم جد الام</td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="m1"></td><td class="val"><input class="fi" data-f="m2"></td><td class="val"><input class="fi" data-f="m3"></td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td class="lab" rowspan="2" style="width:20%">العنوان حسب ما مثبت في بطاقة السكن</td>
+    <td class="hd" style="width:13%">القضاء</td><td class="hd" style="width:24%">تاريخ اصدار بطاقة السكن</td><td class="hd" style="width:12%">الحي</td><td class="hd" style="width:8.5%">المحلة</td><td class="hd" style="width:8.5%">الزقاق</td><td class="hd" style="width:14%">رقم الدار</td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="aQada"></td><td class="val"><input class="fi" data-f="aCard"></td>
+    <td class="val"><input class="fi" data-f="aHay"></td><td class="val"><input class="fi" data-f="aMahalla"></td>
+    <td class="val"><input class="fi" data-f="aZuqaq"></td><td class="val"><input class="fi" data-f="aDar"></td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td class="lab" rowspan="2" style="width:24%">اخر صف كان فيه الطالب وترك الدراسة:</td>
+    <td class="hd">الصف</td><td class="hd">العام الدراسي</td><td class="hd">النتيجة</td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="lClass"></td><td class="val"><input class="fi" data-f="lYear"></td><td class="val"><input class="fi" data-f="lResult"></td>
+  </tr><tr>
+    <td class="lab">سنوات الترك لاخر صف <span class="red">(الرسوب بالترك هو ان الطالب الذي لم يباشر بالدوام ولو ليوم واحد)</span></td>
+    <td class="val" colspan="3"><input class="fi" data-f="leaveYears"></td>
+  </tr><tr>
+    <td class="lab">سنوات الرسوب في اخر صف: <span class="red">(عدا سنوات الرسوب بالترك)</span></td>
+    <td class="val" colspan="3"><input class="fi" data-f="failYears"></td>
+  </tr><tr>
+    <td class="lab" style="width:24%">رقم هاتف الطالب:</td>
+    <td class="val"><input class="fi" data-f="phStudent"></td>
+    <td class="lab" style="text-align:center">رقم هاتف ولي الامر</td>
+    <td class="val"><input class="fi" data-f="phGuardian"></td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td class="lab" rowspan="4" style="width:22%">الوثائق التي زود بها الطالب <span class="red">لغرض الدراسة فقط</span></td>
+    <td class="hd">رقم الوثيقة</td><td class="hd">تاريخها</td><td class="hd">الجهة التي أرسلت اليها</td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="d1n"></td><td class="val"><input class="fi" data-f="d1d"></td><td class="val"><input class="fi" data-f="d1to"></td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="d2n"></td><td class="val"><input class="fi" data-f="d2d"></td><td class="val"><input class="fi" data-f="d2to"></td>
+  </tr><tr>
+    <td class="val"><input class="fi" data-f="d3n"></td><td class="val"><input class="fi" data-f="d3d"></td><td class="val"><input class="fi" data-f="d3to"></td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td class="sig" style="width:50%">توقيع الطالب:</td>
+    <td class="sig">بصمة الابهام الايسر للطالب:</td>
+  </tr></table>
+
+  <table class="ft"><tr>
+    <td style="width:52%; vertical-align:top">
+      <div class="lab" style="font-size:12pt">خاص إدارة المدرسة:</div>
+      <div class="line" style="margin-top:10px"><span class="lab">هاتف مدير المدرسة:</span><span class="box" style="border:0; border-bottom:1.2px solid #000"><input class="fi" data-f="sPhone"></span></div>
+      <div class="note-red" style="margin-top:10px">يكون تقديم الطلبة الذين كانت اخر مدرسة لهم في مديريات خارج محافظة الانبار عليهم جلب استمارة واقع حال من اخر مدرسة ومصادق عليها من المديرية العامة التابعة لها.</div>
+    </td>
+    <td style="vertical-align:top; padding:0">
+      <table><tr><td class="sig" class="sig sig2" style="border:0; border-bottom:1.3px solid #000">توقيع مدير المدرسة:</td></tr>
+      <tr><td class="sig" class="sig sig2" style="border:0; border-bottom:1.3px solid #000">اسم مدير المدرسة:</td></tr>
+      <tr><td class="sig" class="sig sig2" style="border:0">ختم إدارة المدرسة:</td></tr></table>
+    </td>
+  </tr></table>
+
+</div>
+<div class="foot note-red">١- على مدير المدرسة قراءة الاستمارة بدقة قبل البدء بكتابتها. &nbsp; ٢- عدم تزويد الطالب بواقع حال في حال تم تزويده بوثيقة دراسية الى مدرسة أخرى.</div>
+</div>
+</div>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const A = window.Android || null;
+const LS_KEY = "iqWaqi3HalV1";
+let state = { fields: {}, fs: 14, pz: 0.85 };
+try { const raw = localStorage.getItem(LS_KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+
+/* ---- print-value spans (inputs don't print reliably everywhere) ---- */
+$$("input.fi").forEach(inp => {
+  const sp = document.createElement("span");
+  sp.className = "pv" + (["n1", "n2", "n3", "n4"].indexOf(inp.dataset.f) >= 0 ? " name" : ""); sp.dataset.for = inp.dataset.f;
+  inp.after(sp);
+});
+function syncPv() { $$(".pv").forEach(sp => { const inp = document.querySelector('input.fi[data-f="' + sp.dataset.for + '"]'); sp.textContent = inp ? inp.value : ""; }); }
+function collect() {
+  const fields = {};
+  $$("input.fi").forEach(i => { fields[i.dataset.f] = i.value; });
+  return fields;
+}
+let saveT = null;
+function save() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    state.fields = collect(); state.fs = +$("#selFs").value; state.pz = +$("#selPz").value; state.nfs = +$("#selNfs").value; state.nff = $("#selNff").value;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }, 250);
+}
+function restore() {
+  $("#selFs").value = String(state.fs || 14);
+  $("#fsVal").textContent = String(state.fs || 14);
+  document.documentElement.style.setProperty("--fs", (state.fs || 14) + "pt");
+  if (!state.v13) { state.v13 = 1; if (+state.pz === 0.85) state.pz = 0.8; }
+  if (!state.v14) { state.v14 = 1; if (+state.pz === 0.8) state.pz = 0.75; } // v1.4: back to portrait, default print font 75%
+  $("#selPz").value = String(state.pz || 0.75);
+  document.documentElement.style.setProperty("--pz", state.pz || 0.75);
+  $("#pzVal").textContent = pzLabel(state.pz || 0.75);
+  $("#selNfs").value = String(state.nfs || 16);
+  $("#nfsVal").textContent = String(state.nfs || 16);
+  document.documentElement.style.setProperty("--nfs", (state.nfs || 16) + "pt");
+  if (state.nff) $("#selNff").value = state.nff;
+  document.documentElement.style.setProperty("--nff", '"' + (state.nff || "Sakkal Majalla") + '"');
+  $$("input.fi").forEach(i => { if (state.fields && state.fields[i.dataset.f] != null) i.value = state.fields[i.dataset.f]; });
+  syncPv();
+}
+document.addEventListener("input", e => { if (e.target.classList && e.target.classList.contains("fi")) { save(); syncPv(); } });
+$("#selPz").addEventListener("change", () => {
+  document.documentElement.style.setProperty("--pz", $("#selPz").value);
+  save();
+});
+function setFs(n) {
+  n = Math.max(10, Math.min(20, n));
+  $("#selFs").value = String(n);
+  $("#fsVal").textContent = String(n);
+  document.documentElement.style.setProperty("--fs", n + "pt");
+  save();
+}
+$("#fsMinus").addEventListener("click", () => setFs((+$("#selFs").value || 14) - 1));
+$("#fsPlus").addEventListener("click", () => setFs((+$("#selFs").value || 14) + 1));
+const PZ_STEPS = [1, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65];
+function pzLabel(v) { return String(Math.round(v * 100)).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]) + "٪"; }
+function setPz(v) {
+  let i = PZ_STEPS.indexOf(v); if (i < 0) i = PZ_STEPS.indexOf(0.75);
+  v = PZ_STEPS[Math.max(0, Math.min(PZ_STEPS.length - 1, i))];
+  $("#selPz").value = String(v);
+  $("#pzVal").textContent = pzLabel(v);
+  document.documentElement.style.setProperty("--pz", v);
+  save();
+}
+$("#pzMinus").addEventListener("click", () => { const i = PZ_STEPS.indexOf(+$("#selPz").value || 0.75); setPz(PZ_STEPS[Math.min(PZ_STEPS.length - 1, (i < 0 ? 4 : i) + 1)]); });
+$("#pzPlus").addEventListener("click", () => { const i = PZ_STEPS.indexOf(+$("#selPz").value || 0.75); setPz(PZ_STEPS[Math.max(0, (i < 0 ? 4 : i) - 1)]); });
+function setNfs(n) {
+  n = Math.max(10, Math.min(24, n));
+  $("#selNfs").value = String(n);
+  $("#nfsVal").textContent = String(n);
+  document.documentElement.style.setProperty("--nfs", n + "pt");
+  save();
+}
+$("#nfsMinus").addEventListener("click", () => setNfs((+$("#selNfs").value || 16) - 1));
+$("#nfsPlus").addEventListener("click", () => setNfs((+$("#selNfs").value || 16) + 1));
+$("#selNff").addEventListener("change", () => {
+  document.documentElement.style.setProperty("--nff", '"' + $("#selNff").value + '"');
+  save();
+});
+
+/* ---- print / PDF ---- */
+function doPrint() {
+  syncPv();
+  document.body.classList.add("printing");
+  const done = () => setTimeout(() => document.body.classList.remove("printing"), 600);
+  if (A && A.printPage) { try { A.printPage(); } catch (e) {} setTimeout(done, 1500); }
+  else { window.addEventListener("afterprint", done, { once: true }); setTimeout(() => window.print(), 60); setTimeout(done, 4000); }
+}
+$("#btnPrint").addEventListener("click", doPrint);
+$("#btnPrint2").addEventListener("click", doPrint);
+$("#btnBar").addEventListener("click", () => {
+  const bar = $("#bar"), closed = bar.classList.toggle("closed");
+  $("#btnBar").textContent = closed ? "▼ إظهار الشريط" : "▲ طيّ الشريط إلى الأعلى";
+  setTimeout(fitSheet, 380);
+});
+/* fit the whole A4 sheet proportionally to the screen width */
+function fitSheet() {
+  const sc = $("#scaler"), sh = $("#sheet");
+  if (!sc || !sh) return;
+  const avail = sc.clientWidth, W = sh.offsetWidth || 794;
+  const scale = Math.min(1, avail / W);
+  sh.style.transform = "scale(" + scale + ")";
+  sc.style.height = (sh.offsetHeight * scale) + "px";
+}
+window.addEventListener("resize", fitSheet);
+window.addEventListener("orientationchange", () => setTimeout(fitSheet, 350));
+
+/* ---- reset (two-tap, no confirm()) ---- */
+let armReset = false, armT = null;
+$("#btnReset").addEventListener("click", () => {
+  const b = $("#btnReset");
+  if (!armReset) {
+    armReset = true; b.textContent = "⚠️ متأكد؟ اضغط مجددًا لمسح كل الحقول";
+    armT = setTimeout(() => { armReset = false; b.textContent = "🧹 استمارة جديدة"; }, 3500);
+    return;
+  }
+  clearTimeout(armT); armReset = false; b.textContent = "🧹 استمارة جديدة";
+  $$("input.fi").forEach(i => { i.value = ""; });
+  syncPv(); save();
+});
+
+/* ---- file saving ---- */
+function b64encode(bytes) {
+  let bin = ""; const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin);
+}
+async function saveBytes(name, mime, bytes) {
+  if (A && A.saveFileBase64) { A.saveFileBase64(name, mime, b64encode(bytes)); return true; }
+  const blob = new Blob([bytes], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return true;
+}
+
+/* ---- minimal stored-ZIP writer (for the .docx package) ---- */
+const CRC_TABLE = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const nameB = enc.encode(f.name), data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+    const crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+    lh.setUint16(26, nameB.length, true);
+    parts.push(new Uint8Array(lh.buffer), nameB, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, nameB.length, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), nameB);
+    offset += 30 + nameB.length + data.length;
+  }
+  let cenSize = 0; central.forEach(p => { cenSize += p.length; });
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cenSize, true); end.setUint32(16, offset, true);
+  const all = [...parts, ...central, new Uint8Array(end.buffer)];
+  const total = all.reduce((n, p) => n + p.length, 0);
+  const out = new Uint8Array(total); let o = 0;
+  all.forEach(p => { out.set(p, o); o += p.length; });
+  return out;
+}
+
+/* ---- Word (.docx) export: same form, same tables ---- */
+function xesc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function buildDocx() {
+  const F = collect();
+  const fsHalf = (+$("#selFs").value || 14) * 2;
+  const FONT = "Sakkal Majalla";
+  function run(t, o) {
+    o = o || {};
+    const sz = o.sz || fsHalf, bold = o.b ? "<w:b/>" : "", col = o.c ? '<w:color w:val="' + o.c + '"/>' : "";
+    const fnt = o.f || FONT;
+    return "<w:r><w:rPr><w:rFonts w:ascii=\"" + fnt + "\" w:hAnsi=\"" + fnt + "\" w:cs=\"" + fnt + "\"/><w:sz w:val=\"" + sz + "\"/><w:szCs w:val=\"" + sz + "\"/>" + bold + col + '<w:rtl w:val="1"/></w:rPr><w:t xml:space="preserve">' + xesc(t) + "</w:t></w:r>";
+  }
+  function par(runsXml, o) {
+    o = o || {};
+    const jc = o.c ? '<w:jc w:val="center"/>' : "";
+    return '<w:p><w:pPr><w:bidi w:val="1"/>' + jc + '<w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>' + runsXml + "</w:p>";
+  }
+  function cell(content, o) {
+    o = o || {};
+    const span = o.span ? '<w:gridSpan w:val="' + o.span + '"/>' : "";
+    const vmerge = o.vm ? '<w:vMerge w:val="restart"/>' : (o.vmc ? '<w:vMerge/>' : "");
+    const wdt = o.w ? '<w:tcW w:w="' + o.w + '" w:type="dxa"/>' : "";
+    return "<w:tc><w:tcPr>" + wdt + span + vmerge + '<w:vAlign w:val="center"/><w:tcMar><w:top w:w="30" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar></w:tcPr>' + content + "</w:tc>";
+  }
+  const LAB = t => par(run(t, { b: 1, sz: 23 }));
+  const HD = t => par(run(t, { b: 1, sz: 23 }), { c: 1 });
+  const VAL = v => par(run(v || "", { b: 1 }), { c: 1 });
+  const VALN = v => par(run(v || "", { b: 1, sz: (+$("#selNfs").value || 16) * 2, f: $("#selNff").value || FONT }), { c: 1 });
+  const RED = "B30000";
+  function tbl(rows, widths) {
+    const grid = widths.map(w => '<w:gridCol w:w="' + w + '"/>').join("");
+    const trs = rows.map(r => {
+      const h = r.h ? '<w:trPr><w:trHeight w:val="' + r.h + '" w:hRule="atLeast"/></w:trPr>' : "<w:trPr/>";
+      return "<w:tr>" + h + r.cells.join("") + "</w:tr>";
+    }).join("");
+    return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:bidiVisual/><w:tblBorders>' +
+      ["top", "left", "bottom", "right", "insideH", "insideV"].map(e => '<w:' + e + ' w:val="single" w:sz="8" w:space="0" w:color="000000"/>').join("") +
+      "</w:tblBorders></w:tblPr><w:tblGrid>" + grid + "</w:tblGrid>" + trs + "</w:tbl>";
+  }
+  const SP = par(run("", { sz: 8 }));
+  let body = "";
+  /* header */
+  body += tbl([{ cells: [
+    cell(par(run("وزارة التربية", { b: 1, sz: 26 })) + par(run("اللجنة الفرعية للامتحانات العامة", { b: 1, sz: 26 })) + par(run("المديرية العامة للتربية في محافظة الأنبار", { b: 1, sz: 26 })), { w: 3900 }),
+    cell(par(run("", { sz: 20 })), { w: 2400 }),
+    cell(par(run("الصورة الشخصية للطالب: كتابة اسم الطالب على ظهر جميع الصور المقدمة من قبل الطالب ", { b: 1, sz: 19 }) + run("(ختم وتوقيع الصورة الملصقة)", { b: 1, sz: 19, c: RED }) + run(" من قبل مدير المدرسة", { b: 1, sz: 19 }), { c: 1 }), { w: 3400 })
+  ] }], [3900, 2400, 3400]);
+  body += par(run("استمارة واقع حال الطالب المتقدم للاشتراك في الامتحانات التمهيدية للعام الدراسي ٢٠٢٦/٢٠٢٧", { b: 1, sz: 31 }), { c: 1 });
+  function line(lab, val) {
+    return tbl([{ cells: [cell(LAB(lab), { w: 3300 }), cell(VAL(val), { w: 6400 })] }], [3300, 6400]) + SP;
+  }
+  body += line("قضاء الطالب الحالي /", F.qada);
+  body += line("المرحلة الدراسية التي يتقدم اليها الطالب:", F.stage);
+  body += line("اسم اخر مدرسة للطالب وترك الدراسة فيها:", F.lastSchool);
+  /* quad name */
+  body += tbl([
+    { cells: [cell(LAB("اسم الطالب الرباعي"), { vm: 1, w: 1800 }), cell(HD("اسم الطالب")), cell(HD("اسم الاب")), cell(HD("اسم الجد")), cell(HD("اسم اب الجد"))] },
+    { cells: [cell("", { vmc: 1 }), cell(VALN(F.n1)), cell(VALN(F.n2)), cell(VALN(F.n3)), cell(VALN(F.n4))] }
+  ], [1800, 1975, 1975, 1975, 1975]) + SP;
+  /* birth */
+  body += tbl([
+    { cells: [cell(LAB("المواليد:"), { vm: 1, w: 1800 }), cell(HD("يوم")), cell(HD("شهر")), cell(HD("سنة"))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.bd)), cell(VAL(F.bm)), cell(VAL(F.by))] }
+  ], [1800, 2633, 2633, 2634]) + SP;
+  /* mother */
+  body += tbl([
+    { cells: [cell(LAB("اسم الام:"), { vm: 1, w: 1800 }), cell(HD("اسم الام")), cell(HD("اسم اب الام")), cell(HD("اسم جد الام"))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.m1)), cell(VAL(F.m2)), cell(VAL(F.m3))] }
+  ], [1800, 2633, 2633, 2634]) + SP;
+  /* address */
+  body += tbl([
+    { cells: [cell(LAB("العنوان حسب ما مثبت في بطاقة السكن"), { vm: 1, w: 1900 }), cell(HD("القضاء")), cell(HD("تاريخ اصدار بطاقة السكن")), cell(HD("الحي")), cell(HD("المحلة")), cell(HD("الزقاق")), cell(HD("رقم الدار"))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.aQada)), cell(VAL(F.aCard)), cell(VAL(F.aHay)), cell(VAL(F.aMahalla)), cell(VAL(F.aZuqaq)), cell(VAL(F.aDar))] }
+  ], [1900, 1300, 2300, 1300, 900, 900, 1100]) + SP;
+  /* last class block */
+  body += tbl([
+    { cells: [cell(LAB("اخر صف كان فيه الطالب وترك الدراسة:"), { vm: 1, w: 2300 }), cell(HD("الصف")), cell(HD("العام الدراسي")), cell(HD("النتيجة"))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.lClass)), cell(VAL(F.lYear)), cell(VAL(F.lResult))] },
+    { cells: [cell(par(run("سنوات الترك لاخر صف ", { b: 1, sz: 23 }) + run("(الرسوب بالترك هو ان الطالب الذي لم يباشر بالدوام ولو ليوم واحد)", { b: 1, sz: 21, c: RED }))), cell(VAL(F.leaveYears), { span: 3 })] },
+    { cells: [cell(par(run("سنوات الرسوب في اخر صف: ", { b: 1, sz: 23 }) + run("(عدا سنوات الرسوب بالترك)", { b: 1, sz: 21, c: RED }))), cell(VAL(F.failYears), { span: 3 })] },
+    { cells: [cell(LAB("رقم هاتف الطالب:")), cell(VAL(F.phStudent)), cell(par(run("رقم هاتف ولي الامر", { b: 1, sz: 23 }), { c: 1 })), cell(VAL(F.phGuardian))] }
+  ], [2300, 2466, 2467, 2467]) + SP;
+  /* documents */
+  body += tbl([
+    { cells: [cell(par(run("الوثائق التي زود بها الطالب ", { b: 1, sz: 23 }) + run("لغرض الدراسة فقط", { b: 1, sz: 23, c: RED })), { vm: 1, w: 2100 }), cell(HD("رقم الوثيقة")), cell(HD("تاريخها")), cell(HD("الجهة التي أرسلت اليها"))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.d1n)), cell(VAL(F.d1d)), cell(VAL(F.d1to))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.d2n)), cell(VAL(F.d2d)), cell(VAL(F.d2to))] },
+    { cells: [cell("", { vmc: 1 }), cell(VAL(F.d3n)), cell(VAL(F.d3d)), cell(VAL(F.d3to))] }
+  ], [2100, 2533, 2533, 2534]) + SP;
+  /* signatures */
+  body += tbl([{ h: 1100, cells: [cell(LAB("توقيع الطالب:"), { w: 4850 }), cell(LAB("بصمة الابهام الايسر للطالب:"), { w: 4850 })] }], [4850, 4850]) + SP;
+  /* school administration */
+  body += tbl([
+    { cells: [
+      cell(par(run("خاص إدارة المدرسة:", { b: 1, sz: 24 })) + par(run("هاتف مدير المدرسة: ", { b: 1, sz: 23 }) + run(F.sPhone || "", { b: 1 })) + par(run("يكون تقديم الطلبة الذين كانت اخر مدرسة لهم في مديريات خارج محافظة الانبار عليهم جلب استمارة واقع حال من اخر مدرسة ومصادق عليها من المديرية العامة التابعة لها.", { b: 1, sz: 21, c: RED })), { w: 5000 }),
+      cell(par(run("توقيع مدير المدرسة:", { b: 1, sz: 23 })) + par(run("اسم مدير المدرسة:", { b: 1, sz: 23 })) + par(run("ختم إدارة المدرسة:", { b: 1, sz: 23 })), { w: 4700 })
+    ] }
+  ], [5000, 4700]) + SP;
+  body += par(run("١- على مدير المدرسة قراءة الاستمارة بدقة قبل البدء بكتابتها.  ٢- عدم تزويد الطالب بواقع حال في حال تم تزويده بوثيقة دراسية الى مدرسة أخرى.", { b: 1, sz: 21, c: RED }), { c: 1 });
+
+  const documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body +
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="283" w:right="340" w:bottom="283" w:left="340"/></w:sectPr></w:body></w:document>';
+  const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + FONT + '" w:hAnsi="' + FONT + '" w:cs="' + FONT + '"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:rtl w:val="1"/></w:rPr></w:rPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  return zipStore([
+    { name: "[Content_Types].xml", data: contentTypes },
+    { name: "_rels/.rels", data: rels },
+    { name: "word/document.xml", data: documentXml },
+    { name: "word/styles.xml", data: styles }
+  ]);
+}
+$("#btnWord").addEventListener("click", async () => {
+  const bytes = buildDocx();
+  const nm = "استمارة-واقع-حال" + (collect().n1 ? "-" + collect().n1 : "") + ".docx";
+  await saveBytes(nm, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", bytes);
+});
+
+restore();
+fitSheet();
+setTimeout(fitSheet, 350);
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="gold">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SADDAM MAX DOWNLOAD 3D</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0c;--bg2:#121214;--card:#17171a;--card2:#101013;--txt:#f5edd8;--mut:#b8a888;--gold:#d4af37;--gold2:#f7e08a;--goldT:#2a1e05;--line:#3a3a42;--soft:#1e1c14;--red:#e35d6a;--grn:#4caf7d}
+html{background:var(--bg)}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(120% 60% at 50% 0%,#1c1a12 0%,var(--bg) 55%);color:var(--txt);min-height:100vh;padding-bottom:86px;font-weight:600}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font-family:inherit}
+.gold3d{background:linear-gradient(180deg,#fff3c4 0%,#f7e08a 30%,#d4af37 52%,#9a7b1e 74%,#f7e08a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+.silver3d{background:linear-gradient(180deg,#ffffff 0%,#dfe6ee 35%,#9fb0c3 55%,#e8eef5 78%,#8496ab 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#topbar{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#191914,#0d0d0f);border-bottom:1px solid #4a3d14}
+#topbar .tt{font-size:19px;font-weight:900;letter-spacing:.4px}
+#topbar .sub{font-size:11px;color:var(--mut)}
+main{padding:12px 12px 4px;max-width:560px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.card h3{font-size:16px;margin-bottom:8px;color:var(--gold2)}
+.mut{color:var(--mut);font-size:12.5px;line-height:1.9}
+.btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#a37c22);color:var(--goldT);font-weight:900;border-radius:12px;padding:10px 16px;font-size:14.5px;box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 #fff8;cursor:pointer;justify-content:center}
+.btn.alt{background:linear-gradient(180deg,#3a3a42,#232328);color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.red{background:linear-gradient(180deg,#f0929c,#c2434f);color:#fff}
+.inp{width:100%;background:#0c0c0e;border:1.5px solid var(--line);border-radius:12px;color:var(--txt);padding:11px 12px;font-size:14.5px;outline:none}
+.inp:focus{border-color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tile{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(233,199,102,.20),rgba(60,45,8,.5));border:1.5px solid rgba(212,175,55,.55);border-radius:16px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;aspect-ratio:1/1;box-shadow:inset 0 1px 0 rgba(255,240,190,.25),0 5px 12px rgba(0,0,0,.45)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 46%);pointer-events:none}
+.tile .ic{font-size:25px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.tile .tl{font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);text-align:center;line-height:1.35}
+.trow{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.trow .nm{font-weight:800;font-size:14.5px;word-break:break-all}
+.trow .sb{color:var(--mut);font-size:12px;margin-top:3px}
+.bar{height:9px;background:#0c0c0e;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9a7b1e,var(--gold2));border-radius:99px;transition:width .5s}
+.chip{display:inline-block;background:var(--soft);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldT);border-color:#8a6d1f}
+nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,#17171a,#0c0c0e);border-top:1px solid #4a3d14;display:flex;z-index:50;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);padding:6px 0;border-radius:12px}
+nav button .ni{font-size:20px}
+nav button.on{color:var(--goldT);background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:95;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--card);border-radius:18px 18px 0 0;border-top:2px solid var(--gold);padding:16px;width:100%;max-width:540px}
+select.inp{appearance:none}
+.qbtn{display:block;width:100%;text-align:right;background:#0c0c0e;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;font-weight:800;color:var(--txt)}
+.qbtn small{display:block;color:var(--mut);font-weight:600;margin-top:2px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#22201a;border:1px solid var(--gold);color:var(--txt);padding:9px 16px;border-radius:99px;font-size:13.5px;font-weight:800;z-index:99;display:none;box-shadow:0 8px 20px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+.logrow{font-size:12.5px;padding:7px 4px;border-bottom:1px solid var(--line);color:var(--mut)}
+.logrow b{color:var(--red)}
+.credit{text-align:center;padding:10px 6px 2px}
+.credit .nm{font-size:19px;font-weight:900}
+</style>
+</head>
+<body>
+<div id="topbar">
+ <div style="font-size:26px">👑</div>
+ <div class="grow"><div class="tt gold3d">SADDAM MAX DOWNLOAD 3D</div><div class="sub">مدير التنزيلات الذهبي — ملفات · فيديو · تورنت · حماية</div></div>
+ <span class="chip" id="modeChip">…</span>
+</div>
+<main>
+ <section class="view on" id="v-home">
+  <div class="card">
+   <h3>📥 تنزيل جديد</h3>
+   <input class="inp" id="inUrl" placeholder="الصق رابط الملف أو الفيديو هنا...">
+   <div class="row" style="margin-top:9px">
+    <button class="btn grow" id="btnAdd">⬇️ بدء التنزيل</button>
+    <button class="btn alt" id="btnClip">📋 من الحافظة</button>
+   </div>
+   <div class="mut" style="margin-top:8px">يقرأ الرابط من الحافظة تلقائيًا عند فتح التطبيق · يدعم الاستئناف بعد انقطاع الإنترنت · حتى ١٦ جزءًا متزامنًا للملف الواحد — وسقف السرعة ٥٠ MB/s</div>
+  </div>
+  <div class="grid" id="homeGrid"></div>
+  <div class="card" style="margin-top:12px">
+   <h3>⚡ تنزيلات جارية الآن</h3>
+   <div id="homeActive"><div class="mut">لا تنزيلات جارية</div></div>
+  </div>
+  <div class="credit">
+   <div class="nm gold3d">برمجة وتصميم: صدام كامل كودي</div>
+   <div class="silver3d" style="font-size:15px;font-weight:800;margin-top:2px">نسألكم الدعاء لي ولوالديّ</div>
+   <div style="margin-top:8px"><a id="waLink" href="https://wa.me/9647830819695" target="_blank" style="text-decoration:none"><button class="btn sm" type="button">💬 تواصل واستفسار — واتساب</button></a></div>
+  </div>
+ </section>
+ <section class="view" id="v-video">
+  <div class="card">
+   <h3>🎬 تنزيل الفيديو والصوت</h3>
+   <input class="inp" id="inVid" placeholder="رابط يوتيوب أو تيك توك أو فيسبوك أو X...">
+   <button class="btn" id="btnVid" style="margin-top:9px;width:100%">🔎 استخراج روابط التنزيل</button>
+   <div id="vidOut"></div>
+   <div class="row" style="margin-top:12px">
+    <div class="grow"><div class="mut">✂️ تنزيل جزء من الفيديو — من (دقيقة:ثانية)</div><input class="inp" id="inFrom" placeholder="0:30" style="margin-top:4px"></div>
+    <div class="grow"><div class="mut">إلى (دقيقة:ثانية)</div><input class="inp" id="inTo" placeholder="1:45" style="margin-top:4px"></div>
+   </div>
+   <div class="mut" style="margin-top:6px">اتركهما فارغين لتنزيل الفيديو كاملًا — عند تعبئتهما يُنزَّل الفيديو ثم يُقصّ الجزء المطلوب ويُحفظ وحده (أندرويد)</div>
+   <div class="mut" style="margin-top:8px">تظهر الجودات المتاحة عند توفرها، ويمكنك تنزيل الصوت فقط. التنزيل بحسب ما تسمح به كل منصة وحقوق المحتوى — لا يمكن ضمان التنزيل من كل منصة.</div>
+  </div>
+ </section>
+ <section class="view" id="v-dls">
+  <div class="card"><h3>⬇️ قيد التنفيذ</h3><div id="listActive"><div class="mut">لا شيء بعد</div></div></div>
+  <div class="card"><h3>✅ المكتملة</h3><div id="listDone"><div class="mut">لا شيء بعد</div></div></div>
+ </section>
+ <section class="view" id="v-browse">
+  <div class="card">
+   <h3>🌐 المتصفح الذكي</h3>
+   <div class="mut">اكتب رابط أي صفحة ويب — يستخرج لك كل روابط الملفات والفيديو والصوت القابلة للتنزيل منها</div>
+   <input class="inp" id="inPage" placeholder="https://example.com/page" style="margin-top:9px">
+   <button class="btn" id="btnSniff" style="margin-top:9px;width:100%">🔍 استخراج روابط الصفحة</button>
+   <div id="sniffOut"></div>
+  </div>
+  <div class="card">
+   <h3>🧲 تورنت</h3>
+   <div class="mut">الصق رابط Magnet أو رابط ملف ‎.torrent‎ — يُفتح المغناطيس في تطبيق التورنت على جهازك، ويُنزَّل ملف التورنت كأي ملف. تنزيل التورنت من داخل التطبيق مباشرة يحتاج محركًا أصليًا غير مضمّن في هذه النسخة.</div>
+   <input class="inp" id="inMag" placeholder="magnet:?xt=urn:btih:..." style="margin-top:9px">
+   <div class="row" style="margin-top:9px">
+    <button class="btn grow" id="btnMag">🧲 فتح المغناطيس</button>
+    <button class="btn alt" id="btnTorFile">⬇️ تنزيل .torrent</button>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="v-more">
+  <div class="card">
+   <h3>🛡️ الحماية</h3>
+   <div class="row"><div class="grow"><b>حظر المواقع الإباحية المعروفة</b><div class="mut">يُفحص كل رابط قبل التنزيل ويُحظر إن كان من موقع معروف بمحتوى إباحي</div></div><button class="chip on" id="swProtect">مفعّل</button></div>
+   <div class="row" style="margin-top:10px"><div class="grow"><b>التحذير من الملفات المشبوهة</b><div class="mut">امتداد مزدوج مخادع مثل ‎.pdf.exe‎ أو ملف تنفيذي متنكّر</div></div><button class="chip on" id="swWarn">مفعّل</button></div>
+   <div class="mut" style="margin-top:10px">روابط حُظرت حتى الآن: <b id="blkCount" style="color:var(--gold2)">٠</b></div>
+   <div class="mut" style="margin-top:6px">ملاحظة صادقة: الحظر يعتمد على قوائم تصنيف معروفة ولا يمكن ضمان حظر جميع المواقع بنسبة ١٠٠٪، والفحص هنا فلترة روابط وتحذيرات — وليس برنامج مكافحة فيروسات كاملًا.</div>
+   <div id="protLog" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+   <h3>⚙️ الإعدادات</h3>
+   <div class="mut">أجزاء التنزيل المتزامنة للملف الواحد (تقسيم الملف يسرّع التنزيل)</div>
+   <select class="inp" id="selSegs" style="margin-top:6px"><option value="1">جزء واحد</option><option value="2">جزءان</option><option value="4">٤ أجزاء</option><option value="8">٨ أجزاء</option><option value="16">١٦ جزءًا — أقصى سرعة</option></select>
+   <div class="mut" style="margin-top:10px">عدد الملفات المتزامنة</div>
+   <select class="inp" id="selPar" style="margin-top:6px"><option value="1">ملف واحد</option><option value="2">ملفان</option><option value="3">٣ ملفات</option><option value="5">٥ ملفات</option></select>
+   <div class="mut" style="margin-top:10px">حد السرعة</div>
+   <select class="inp" id="selLimit" style="margin-top:6px"><option value="0">بلا حد — أقصى سرعة</option><option value="1024">١ MB/s</option><option value="5120">٥ MB/s</option><option value="10240">١٠ MB/s</option><option value="25600">٢٥ MB/s</option><option value="51200">٥٠ MB/s</option></select>
+   <div class="row" style="margin-top:12px"><div class="grow"><b>حفظ الفيديو والصور في الاستوديو</b><div class="mut">وإلا حُفظت في مجلد التنزيلات/SaddamMax</div></div><button class="chip on" id="swGallery">مفعّل</button></div>
+  </div>
+  <div class="card">
+   <h3>عن التطبيق</h3>
+   <div class="mut">SADDAM MAX DOWNLOAD 3D — الإصدار 1.5<br>مدير تنزيلات ذهبي: ملفات مقسّمة قابلة للاستئناف، تنزيل فيديو وصوت، متصفح روابط ذكي، وحماية من المواقع الإباحية والملفات المشبوهة.</div>
+   <div class="credit">
+    <div class="nm gold3d">برمجة وتصميم: صدام كامل كودي</div>
+    <div class="silver3d" style="font-size:15px;font-weight:800;margin-top:2px">نسألكم الدعاء لي ولوالديّ</div>
+    <div class="mut" style="margin-top:4px">07830819695</div>
+   </div>
+  </div>
+ </section>
+</main>
+<nav id="nav">
+ <button data-v="home" class="on"><span class="ni">🏠</span>الرئيسية</button>
+ <button data-v="video"><span class="ni">🎬</span>الفيديو</button>
+ <button data-v="dls"><span class="ni">⬇️</span>التنزيلات</button>
+ <button data-v="browse"><span class="ni">🌐</span>المتصفح</button>
+ <button data-v="more"><span class="ni">🛡️</span>المزيد</button>
+</nav>
+<div id="toast"></div>
+<div id="modalHost"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR='٠١٢٣٤٥٦٧٨٩'; const toAr=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
+const A=window.Android||null;
+const NATIVE=!!(A&&A.dlAdd);
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2600); }
+function fmtB(n){ if(n==null||n<0)return '؟'; if(n<1024)return n+' B'; if(n<1048576)return (n/1024).toFixed(1)+' KB'; if(n<1073741824)return (n/1048576).toFixed(1)+' MB'; return (n/1073741824).toFixed(2)+' GB'; }
+function fmtEta(done,total,speed){ if(!speed||total<=0)return ''; const s=Math.round((total-done)/speed); if(s<60)return 'بقي '+toAr(s)+' ثا'; if(s<3600)return 'بقي '+toAr(Math.round(s/60))+' د'; return 'بقي '+toAr((s/3600).toFixed(1))+' س'; }
+let S={segs:16,par:3,limitKB:0,gallery:true,protect:true,warn:true,blocked:0,log:[]};
+try{ const s=JSON.parse(localStorage.getItem('iqSaddamMaxV1')); if(s)S=Object.assign(S,s); }catch(e){}
+if(!S.v13){ if(S.segs<16)S.segs=16; S.v13=1; }
+function save(){ try{ localStorage.setItem('iqSaddamMaxV1',JSON.stringify(S)); }catch(e){} }
+function pushCfg(){ if(NATIVE&&A.dlConfig)A.dlConfig(JSON.stringify({segs:S.segs,par:S.par,limitKB:S.limitKB,gallery:S.gallery})); }
+/* ---------- protection ---------- */
+const BLOCKED=['pornhub.com','xvideos.com','xnxx.com','redtube.com','youporn.com','brazzers.com','xhamster.com','pornhd.com','tube8.com','spankbang.com','eporner.com','hentaihaven.xxx','rule34.xxx','nhentai.net','hanime.tv','hentai2read.com','fakku.net','chaturbate.com','livejasmin.com','stripchat.com','bongacams.com','myfreecams.com','cam4.com','xhamsterlive.com','sex.com','porn.com','adultfriendfinder.com','onlyfans.com','fansly.com','manyvids.com','clips4sale.com','iwantclips.com','frivol.com','motherless.com','porndig.com','porntrex.com','hqporner.com','sxyprn.com','pornone.com','4tube.com','drtuber.com','pornerbros.com','sunporno.com','alotporn.com','tnaflix.com','empflix.com','hardsextube.com','meloncube.com','userload.co','fikfap.com','erome.com','redgifs.com','imagefap.com','8muses.com','simpcity.su','leakedzone.com'];
+function hostOf(u){ try{ return new URL(u).hostname.toLowerCase().replace(/^www\./,''); }catch(e){ return ''; } }
+function isBlocked(u){ const h=hostOf(u); if(!h)return false; return BLOCKED.some(d=>h===d||h.endsWith('.'+d)); }
+function linkKind(u){ if(/^magnet:/i.test(u))return 'magnet'; let h=''; try{ h=new URL(u).hostname.toLowerCase(); }catch(e){ return 'file'; } if(/(^|\.)(youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|x\.com|twitter\.com)$/.test(h))return 'video'; return 'file'; }
+function nameFromUrl(u){ try{ const p=new URL(u).pathname; let n=decodeURIComponent(p.substring(p.lastIndexOf('/')+1)); return n||'file'; }catch(e){ return 'file'; } }
+function suspicious(name){ const n=name.toLowerCase(); if(/\.(pdf|jpg|jpeg|png|doc|docx|mp4|mp3|zip)\.(exe|scr|bat|cmd|jar|msi|com)$/.test(n))return true; if(/\.(exe|scr|bat|cmd)\.(zip|rar)$/.test(n))return true; return false; }
+function logBlock(u){ S.blocked++; S.log.unshift({u:u,t:new Date().toLocaleString('ar-IQ')}); S.log=S.log.slice(0,20); save(); renderProt(); }
+/* ---------- add download ---------- */
+function parseTime(v){ v=(v||'').trim(); if(!v)return -1; const p=v.split(':').map(x=>parseInt(x,10)); if(p.some(isNaN))return -1; if(p.length===1)return p[0]; if(p.length===2)return p[0]*60+p[1]; if(p.length===3)return p[0]*3600+p[1]*60+p[2]; return -1; }
+function curClip(){ const f=parseTime($('inFrom')?$('inFrom').value:''), t=parseTime($('inTo')?$('inTo').value:''); return (f>=0&&t>f)?{s:f,e:t}:null; }
+let webTasks=[];
+function addDownload(url,name,clip){
+ url=(url||'').trim(); if(!url){ toast('ضع الرابط أولًا'); return false; }
+ if(!/^https?:\/\//i.test(url)&&!/^magnet:/i.test(url)){ toast('الرابط غير صالح'); return false; }
+ name=(name&&name.trim())||nameFromUrl(url);
+ if(S.protect&&isBlocked(url)){ logBlock(url); toast('⛔ رابط محظور — موقع إباحي معروف'); return false; }
+ if(linkKind(url)==='video'){ go('video'); $('inVid').value=url; toast('رابط فيديو — نُقل إلى تبويب الفيديو لاستخراج التنزيل 🎬'); setTimeout(()=>{ try{ resolveVideo(); }catch(e){} },300); return true; }
+ if(S.warn&&suspicious(name)){ confirmModal('⚠️ ملف مشبوه','الاسم «'+name+'» يبدو ملفًا تنفيذيًا متنكّرًا بامتداد مزدوج. تنزيله على مسؤوليتك؟',()=>startDownload(url,name,clip)); return true; }
+ startDownload(url,name,clip); return true;
+}
+function startDownload(url,name,clip){
+ if(NATIVE){ const r=(clip&&A.dlAddClip)?A.dlAddClip(url,name,clip.s,clip.e):A.dlAdd(url,name); if(r&&String(r).indexOf('err')===0){ toast('تعذر بدء التنزيل'); return; } toast(clip?'بدأ التنزيل — سيُقصّ الجزء المطلوب عند الاكتمال ✂️':'بدأ التنزيل ⬇️ '+name); poll(); go('dls'); }
+ else { if(clip)toast('قصّ الأجزاء متاح في نسخة أندرويد — سيُنزَّل كاملًا هنا'); webDownload(url,name); }
+}
+function webDownload(url,name){
+ const t={id:'w'+Date.now(),url:url,name:name,status:'downloading',total:-1,done:0,speed:0};
+ webTasks.unshift(t); renderAll();
+ fetch(url).then(async r=>{
+   t.total=+r.headers.get('content-length')||-1;
+   const reader=r.body&&r.body.getReader?r.body.getReader():null; const chunks=[]; let last=Date.now(),lastD=0;
+   if(reader){ for(;;){ const x=await reader.read(); if(x.done)break; chunks.push(x.value); t.done+=x.value.length; if(Date.now()-last>500){ t.speed=(t.done-lastD)*1000/(Date.now()-last); last=Date.now(); lastD=t.done; renderAll(); } } }
+   else { const b=await r.blob(); chunks.push(new Uint8Array(await b.arrayBuffer())); t.done=chunks[0].length; }
+   const blob=new Blob(chunks); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+   t.status='done'; t.speed=0; renderAll(); toast('اكتمل التنزيل ✓ '+name);
+ }).catch(e=>{ t.status='error'; t.err='تعذر التنزيل في وضع الويب'; renderAll(); });
+ go('dls');
+}
+function confirmModal(title,body,onYes){
+ $('modalHost').innerHTML='<div class="modal-bg"><div class="modal"><h3 style="color:var(--gold2);margin-bottom:8px">'+esc(title)+'</h3><div class="mut">'+esc(body)+'</div><div class="row" style="margin-top:12px"><button class="btn red grow" id="cmYes">تنزيل على مسؤوليتي</button><button class="btn alt grow" id="cmNo">إلغاء</button></div></div></div>';
+ $('cmNo').onclick=()=>$('modalHost').innerHTML='';
+ $('cmYes').onclick=()=>{ $('modalHost').innerHTML=''; onYes(); };
+}
+/* ---------- rendering ---------- */
+function taskRow(t){
+ const pct=t.total>0?Math.min(100,Math.round(t.done/t.total*100)):0;
+ const st={queued:'بالانتظار',downloading:'جارٍ التنزيل',paused:'متوقف مؤقتًا',error:'خطأ',done:'مكتمل'}[t.status]||t.status;
+ let sub=st+' · '+fmtB(t.done)+(t.total>0?' / '+fmtB(t.total):'');
+ const qm=t.name.match(/(\d{3,4})p/i); const qchip=qm?' <span class="chip on">'+qm[1]+'p</span>':''; const cchip=(t.clipS>=0&&t.clipE>t.clipS)?' <span class="chip">✂️ مقطع '+toAr(Math.floor(t.clipS/60))+':'+toAr(String(t.clipS%60).padStart(2,'0'))+' ← '+toAr(Math.floor(t.clipE/60))+':'+toAr(String(t.clipE%60).padStart(2,'0'))+'</span>':'';
+ if(t.status==='downloading'&&t.speed>0)sub+=' · '+fmtB(Math.round(t.speed))+'/ثا · '+fmtEta(t.done,t.total,t.speed);
+ if(t.status==='error'&&t.err)sub+=' · '+t.err;
+ let btns='';
+ if(t.status==='downloading')btns='<button class="btn sm alt" data-act="PAUSE" data-id="'+t.id+'">⏸ إيقاف</button>';
+ if(t.status==='paused'||t.status==='error'||t.status==='queued')btns='<button class="btn sm" data-act="RESUME" data-id="'+t.id+'">▶️ استئناف</button>';
+ if(t.status==='done'&&NATIVE)btns='<button class="btn sm" data-act="OPEN" data-id="'+t.id+'">📂 فتح</button>';
+ if(t.status!=='done')btns+=' <button class="btn sm red" data-act="CANCEL" data-id="'+t.id+'">✖</button>';
+ return '<div class="trow"><div class="grow"><div class="nm">'+esc(t.name)+qchip+cchip+'</div><div class="sb">'+esc(sub)+'</div>'+(t.status!=='done'?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><div style="white-space:nowrap">'+btns+'</div></div>';
+}
+let curTasks=[];
+function renderAll(){
+ const act=curTasks.filter(t=>t.status!=='done'), done=curTasks.filter(t=>t.status==='done');
+ $('listActive').innerHTML=act.length?act.map(taskRow).join(''):'<div class="mut">لا شيء بعد</div>';
+ $('listDone').innerHTML=done.length?done.map(taskRow).join(''):'<div class="mut">لا شيء بعد</div>';
+ const run=act.filter(t=>t.status==='downloading');
+ $('homeActive').innerHTML=run.length?run.map(taskRow).join(''):'<div class="mut">لا تنزيلات جارية</div>';
+ document.querySelectorAll('[data-act]').forEach(b=>{ b.onclick=()=>{ const act=b.dataset.act,id=b.dataset.id;
+   if(act==='OPEN'){ if(NATIVE)A.dlOpen(id); return; }
+   if(NATIVE)A.dlCtl(act,id); else { webTasks=webTasks.filter(t=>t.id!==id); curTasks=webTasks; renderAll(); }
+   setTimeout(poll,300);
+ };});
+}
+function poll(){ if(NATIVE){ try{ curTasks=JSON.parse(A.dlList()||'[]'); }catch(e){ curTasks=[]; } } else curTasks=webTasks; renderAll(); }
+function renderProt(){
+ $('blkCount').textContent=toAr(S.blocked);
+ $('protLog').innerHTML=S.log.length?S.log.map(l=>'<div class="logrow"><b>⛔ محظور:</b> '+esc(l.u)+' <span style="float:left">'+esc(l.t)+'</span></div>').join(''):'';
+ const sw=(id,on)=>{ const e=$(id); e.textContent=on?'مفعّل':'مغلق'; e.classList.toggle('on',!!on); };
+ sw('swProtect',S.protect); sw('swWarn',S.warn); sw('swGallery',S.gallery);
+}
+/* ---------- navigation ---------- */
+function go(v){ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on')); $('v-'+v).classList.add('on'); document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); window.scrollTo(0,0); }
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const TILES=[['file','📥','تنزيل الملفات','home'],['video','🎬','تنزيل الفيديو','video'],['tor','🧲','Torrent','browse'],['run','⚡','قيد التنفيذ','dls'],['done','✅','المكتملة','dls'],['browse','🌐','المتصفح الذكي','browse'],['prot','🛡️','الحماية','more'],['set','⚙️','الإعدادات','more']];
+$('homeGrid').innerHTML=TILES.map(t=>'<button class="tile" data-go="'+t[3]+'" data-k="'+t[0]+'"><span class="ic">'+t[1]+'</span><span class="tl">'+t[2]+'</span></button>').join('');
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{ go(b.dataset.go); if(b.dataset.k==='file')setTimeout(()=>$('inUrl').focus(),150); });
+/* ---------- main add ---------- */
+$('btnAdd').onclick=()=>{ if(addDownload($('inUrl').value))$('inUrl').value=''; };
+$('btnClip').onclick=async()=>{
+ let txt='';
+ if(NATIVE&&A.getClipboard)txt=A.getClipboard()||'';
+ if(!txt&&navigator.clipboard&&navigator.clipboard.readText){ try{ txt=await navigator.clipboard.readText(); }catch(e){} }
+ if(txt&&/^https?:\/\//i.test(txt.trim())){ $('inUrl').value=txt.trim(); toast('وُجد رابط في الحافظة 📋'); }
+ else toast('لا يوجد رابط في الحافظة');
+};
+/* ---------- video resolvers ---------- */
+function ytId(u){ const m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
+function qbtn(label,sub,url,name){ return '<button class="qbtn" data-dl="'+esc(url)+'" data-nm="'+esc(name)+'">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'; }
+async function resolveVideo(){
+ const u=$('inVid').value.trim(); const out=$('vidOut');
+ if(!u){ toast('ضع رابط الفيديو'); return; }
+ if(S.protect&&isBlocked(u)){ logBlock(u); out.innerHTML='<div class="mut" style="margin-top:10px">⛔ هذا الرابط من موقع محظور في قائمة الحماية</div>'; return; }
+ out.innerHTML='<div class="mut" style="margin-top:10px">جارٍ الاستخراج...</div>';
+ try{
+  const id=ytId(u);
+  if(id){
+   const hgt=q=>{ const m=String(q||'').match(/(\d{3,4})p/); return m?+m[1]:0; };
+   const muxed=[], vonly=[], audios=[]; let vtitle='';
+   const pins=['https://api.piped.private.coffee','https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de'];
+   for(const ins of pins){ try{ const r=await fetch(ins+'/streams/'+id); if(!r.ok)continue; const data=await r.json();
+    const good=(data.videoStreams||[]).filter(x=>x.format!=='HLS'&&!/mpegurl/i.test(x.mimeType||'')&&hgt(x.quality)>0);
+    if(good.length){ vtitle=data.title||vtitle; for(const x of good)(x.videoOnly?vonly:muxed).push({q:hgt(x.quality),label:x.quality,url:x.url,fmt:(x.format||'MP4'),mp4:/mp4/i.test(x.format||'')});
+     for(const a of (data.audioStreams||[]))audios.push({br:a.bitrate||0,url:a.url});
+     break; } }catch(e){} }
+   const invs=['https://yt.chocolatemoo53.com','https://inv.nadeko.net','https://invidious.f5.si'];
+   for(const ins of invs){ try{ const r=await fetch(ins+'/api/v1/videos/'+id); if(!r.ok)continue; const data=await r.json();
+    const vids=(data.adaptiveFormats||[]).filter(f=>/^video\//.test(f.type||'')&&hgt(f.qualityLabel)>0);
+    if(vids.length){ vtitle=vtitle||data.title||'';
+     for(const f of (data.formatStreams||[])){ const q=hgt(f.qualityLabel); if(q)muxed.push({q:q,label:f.qualityLabel,url:f.url,fmt:'MP4',mp4:true}); }
+     for(const f of vids){ const isMp4=/video\/mp4/.test(f.type); vonly.push({q:hgt(f.qualityLabel),label:f.qualityLabel,url:f.url,fmt:isMp4?'MP4':'WebM',mp4:isMp4,br:f.bitrate||0}); }
+     for(const f of (data.adaptiveFormats||[])) if(/^audio\//.test(f.type||''))audios.push({br:f.bitrate||0,url:f.url});
+     break; } }catch(e){} }
+   if(!muxed.length&&!vonly.length)throw new Error('yt');
+   const title=(vtitle||'video').replace(/[\\/:*?"<>|]/g,'').slice(0,60);
+   const mMap=new Map(); for(const x of muxed) if(!mMap.has(x.q))mMap.set(x.q,x);
+   const vMap=new Map(); for(const x of vonly){ const cur=vMap.get(x.q); if(!cur||((x.mp4&&!cur.mp4)||(!!x.mp4===!!cur.mp4&&(x.br||0)>(cur.br||0))))vMap.set(x.q,x); }
+   const mux=[...mMap.values()].sort((a,b)=>b.q-a.q), von=[...vMap.values()].sort((a,b)=>b.q-a.q);
+   let h=''; let picShown=false;
+   if(von.length&&(!mux.length||von[0].q>mux[0].q)){ h+=qbtn('🎬 أعلى جودة صورة '+von[0].label+' · '+von[0].fmt,'أعلى دقة متاحة — بدون صوت',von[0].url,title+' '+von[0].label+'.mp4'); picShown=true; }
+   if(mux.length)h+=qbtn('🎬 فيديو '+mux[0].label+' · '+mux[0].fmt+' — ⭐ الأفضل مع الصوت','بدون علامة مائية',mux[0].url,title+' '+mux[0].label+'.mp4');
+   const used=new Set(); if(picShown)used.add(von[0].url); if(mux.length)used.add(mux[0].url);
+   const rest=[...mux.slice(1).map(x=>({...x,aud:true})),...von.slice(picShown?1:0).map(x=>({...x,aud:false}))].sort((a,b)=>b.q-a.q);
+   let n=0;
+   for(const x of rest){ if(used.has(x.url))continue; used.add(x.url); if(n>=6)break; n++; h+=qbtn('🎬 فيديو '+x.label+' · '+x.fmt+(x.aud?' — مع الصوت':' — بدون صوت'),'',x.url,title+' '+x.label+'.mp4'); }
+   audios.sort((a,b)=>b.br-a.br);
+   if(audios.length)h+=qbtn('🎵 الصوت فقط MP3','استخراج الصوت من الفيديو',audios[0].url,title+'.m4a');
+   h+='<div style="margin-top:10px"><b>'+esc((vtitle||'').slice(0,90))+'</b></div>';
+   out.innerHTML=h;
+  } else if(/tiktok\.com/.test(u)){
+   const r=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(u)); const j=await r.json();
+   if(!j.data)throw new Error('tiktok');
+   let h=qbtn('🎬 فيديو بدون علامة مائية'+(j.data.hdplay?' — جودة عالية HD':''),'',''+(j.data.hdplay||j.data.play),'tiktok-'+j.data.id+'.mp4');
+   if(j.data.music)h+=qbtn('🎵 الصوت فقط','',''+j.data.music,'tiktok-'+j.data.id+'.mp3');
+   h+='<div style="margin-top:10px"><b>'+esc((j.data.title||'TikTok').slice(0,90))+'</b></div>';
+   out.innerHTML=h;
+  } else {
+   let j=null;
+   for(const api of ['https://api.cobalt.tools/','https://cobalt-api.kwiatekmiki.com/']){ try{ const r=await fetch(api,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({url:u,videoQuality:'max'})}); j=await r.json(); if(j&&(j.status==='tunnel'||j.status==='redirect'||j.status==='stream'||j.status==='picker'))break; }catch(e){} }
+   if(!j)throw new Error('cobalt');
+   if(j.status==='tunnel'||j.status==='redirect'||j.status==='stream'){ out.innerHTML='<div style="margin-top:10px">'+qbtn('🎬 تنزيل الفيديو بأعلى جودة','بدون علامة مائية · من '+hostOf(u),j.url,'video-'+Date.now()+'.mp4')+'</div>'; }
+   else if(j.status==='picker'&&j.picker&&j.picker.length){ out.innerHTML='<div style="margin-top:10px">'+j.picker.map((p,i)=>qbtn('🎬 خيار '+toAr(i+1),p.type||'',p.url,'video-'+Date.now()+'-'+i+'.mp4')).join('')+'</div>'; }
+   else throw new Error('cobalt');
+  }
+  const clip=curClip();
+  out.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>addDownload(b.dataset.dl,b.dataset.nm,clip));
+ }catch(e){
+  out.innerHTML='<div class="mut" style="margin-top:10px">تعذر الاستخراج من هذه المنصة الآن — جرّب لاحقًا أو الصق رابطًا مباشرًا للملف في الرئيسية</div>';
+ }
+}
+$('btnVid').onclick=resolveVideo;
+const __wa=$('waLink'); if(__wa) __wa.addEventListener('click',e=>{ if(window.Android&&Android.openExternal){ e.preventDefault(); Android.openExternal('https://wa.me/9647830819695'); } });
+/* ---------- smart browser ---------- */
+$('btnSniff').onclick=async()=>{
+ let u=$('inPage').value.trim(); const out=$('sniffOut');
+ if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+ if(!u){ toast('ضع رابط الصفحة'); return; }
+ if(S.protect&&isBlocked(u)){ logBlock(u); out.innerHTML='<div class="mut" style="margin-top:10px">⛔ صفحة من موقع محظور</div>'; return; }
+ out.innerHTML='<div class="mut" style="margin-top:10px">جارٍ فحص الصفحة...</div>';
+ try{
+  const r=await fetch(u); const html=await r.text();
+  const found=new Map();
+  const re=/(?:href|src)\s*=\s*"([^"]+)"|(?:href|src)\s*=\s*'([^']+)'/gi; let m;
+  while((m=re.exec(html))){ let link=m[1]||m[2]; if(!link)continue;
+   try{ link=new URL(link,u).href; }catch(e){ continue; }
+   if(/\.(mp4|mkv|webm|mov|mp3|m4a|pdf|zip|rar|7z|apk|docx?|xlsx?|torrent)(\?|#|$)/i.test(link))found.set(link,nameFromUrl(link));
+  }
+  if(!found.size){ out.innerHTML='<div class="mut" style="margin-top:10px">لم تُوجد روابط ملفات مباشرة في هذه الصفحة</div>'; return; }
+  out.innerHTML='<div style="margin-top:10px"><b>'+toAr(found.size)+' رابطًا قابلًا للتنزيل:</b></div>'+[...found.entries()].slice(0,40).map(([l,n])=>qbtn('⬇️ '+n,hostOf(l),l,n)).join('');
+  out.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>addDownload(b.dataset.dl,b.dataset.nm));
+ }catch(e){ out.innerHTML='<div class="mut" style="margin-top:10px">تعذر فتح الصفحة (قد تمنع المتصفحات الخارجية أو تحتاج تسجيل دخول)</div>'; }
+};
+/* ---------- torrent ---------- */
+$('btnMag').onclick=()=>{
+ const m=$('inMag').value.trim(); if(!m||m.indexOf('magnet:')!==0){ toast('ضع رابط Magnet صحيحًا'); return; }
+ if(NATIVE&&A.openMagnet){ if(A.openMagnet(m))toast('فُتح في تطبيق التورنت 🧲'); else toast('لا يوجد تطبيق تورنت على الجهاز'); }
+ else location.href=m;
+};
+$('btnTorFile').onclick=()=>{ const u=$('inMag').value.trim(); if(/^https?:\/\//i.test(u))addDownload(u); else toast('ضع رابط ملف .torrent'); };
+/* ---------- settings ---------- */
+function bindSettings(){
+ $('selSegs').value=String(S.segs); $('selPar').value=String(S.par); $('selLimit').value=String(S.limitKB);
+ $('selSegs').onchange=()=>{ S.segs=+$('selSegs').value; save(); pushCfg(); };
+ $('selPar').onchange=()=>{ S.par=+$('selPar').value; save(); pushCfg(); };
+ $('selLimit').onchange=()=>{ S.limitKB=+$('selLimit').value; save(); pushCfg(); };
+ $('swProtect').onclick=()=>{ S.protect=!S.protect; save(); renderProt(); };
+ $('swWarn').onclick=()=>{ S.warn=!S.warn; save(); renderProt(); };
+ $('swGallery').onclick=()=>{ S.gallery=!S.gallery; save(); pushCfg(); renderProt(); };
+}
+/* ---------- init ---------- */
+$('modeChip').textContent=NATIVE?'📱 أندرويد':'🌐 وضع الويب';
+bindSettings(); renderProt(); pushCfg(); poll();
+setInterval(poll,1000);
+let lastClip='';
+function clipCheck(modal){
+ if(!(NATIVE&&A.getClipboard))return;
+ try{ const t=(A.getClipboard()||'').trim(); if(!t||t===lastClip)return; lastClip=t;
+  if(!/^https?:\/\//i.test(t))return;
+  if(S.protect&&isBlocked(t)){ logBlock(t); toast('⛔ نُسخ رابط من موقع محظور — تم تجاهله'); return; }
+  $('inUrl').value=t;
+  if(modal){ $('modalHost').innerHTML='<div class="modal-bg"><div class="modal"><h3 style="color:var(--gold2);margin-bottom:8px">📋 نُسخ رابط جديد</h3><div class="mut" style="word-break:break-all">'+esc(t)+'</div><div class="row" style="margin-top:12px"><button class="btn grow" id="ccGo">⬇️ تنزيله الآن</button><button class="btn alt grow" id="ccNo">تجاهل</button></div></div></div>';
+   $('ccNo').onclick=()=>$('modalHost').innerHTML='';
+   $('ccGo').onclick=()=>{ $('modalHost').innerHTML=''; addDownload(t); };
+  } else toast('وُجد رابط في الحافظة 📋');
+ }catch(e){}
+}
+if(NATIVE&&A.getClipboard){ setTimeout(()=>clipCheck(false),600); document.addEventListener('visibilitychange',()=>{ if(!document.hidden)clipCheck(true); }); window.addEventListener('focus',()=>clipCheck(true)); setInterval(()=>{ if(!document.hidden)clipCheck(true); },3000); }
+window.__SMD={S:S,addDownload:addDownload,isBlocked:isBlocked,suspicious:suspicious,NATIVE:NATIVE,BLOCKED:BLOCKED,parseTime:parseTime,curClip:curClip};
+</script>
+</body>
+</html>
