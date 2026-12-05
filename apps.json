@@ -1,0 +1,407 @@
+[
+ {
+  "apk": "IraqSchoolTimetable.apk",
+  "name": "الجدول المدرسي العراقي",
+  "cat": "school",
+  "desc": "جدول الدروس الأسبوعي للمدارس العراقية مع منع تعارض المدرسين وطباعة لكل صف ومدرس وتصدير Excel وWord.",
+  "ver": "1.24",
+  "win": "SchoolTimetable-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "WeeklyTimetable.apk",
+  "name": "جدول الدروس الأسبوعي — العراق",
+  "cat": "school",
+  "desc": "توزيع تلقائي للدروس على أيام الأسبوع مع أوقات الحصص ويوم إجازة لكل مدرس وطباعة ملوّنة.",
+  "ver": "2.1",
+  "win": "WeeklyTimetable-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "SmartWeekly.apk",
+  "name": "الجدول الأسبوعي الذكي",
+  "cat": "school",
+  "desc": "منظّم جداول أسبوعية ذكي للمدارس مع توزيع متوازن للدروس على الصفوف والمدرسين.",
+  "ver": "1.0",
+  "win": "SmartWeekly-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "SmartTimetable.apk",
+  "name": "الجدول الذكي لتوزيع الدروس",
+  "cat": "school",
+  "desc": "توزيع ذكي للدروس على الصفوف والمدرسين مع كشف الشواغر والأحمال الدراسية.",
+  "ver": "2.3",
+  "win": "SmartTimetable-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "SmartSchoolOffline.apk",
+  "name": "المدرسة الذكية",
+  "cat": "school",
+  "desc": "نظام جداول مدرسية كامل يعمل دون إنترنت: مدرسون ومواد وصفوف وطباعة وتصدير.",
+  "ver": "1.5",
+  "win": "SmartSchoolOffline-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "JadwalMadrasati.apk",
+  "name": "جدول مدرستي",
+  "cat": "school",
+  "desc": "جدول دروس أسبوعي بسيط وسريع للمدرسة.",
+  "ver": "1.0",
+  "win": "JadwalMadrasati-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "JadwalHtml.apk",
+  "name": "جدول مدرستي — نسخة الويب",
+  "cat": "school",
+  "desc": "نسخة ويب خفيفة من جدول المدرسة تعمل مباشرة دون تعقيد.",
+  "ver": "1.6",
+  "win": "",
+  "twin": true
+ },
+ {
+  "apk": "SchoolSchedule.apk",
+  "name": "الجدول المدرسي",
+  "cat": "school",
+  "desc": "توزيع الدروس الأسبوعية على الصفوف والمدرسين مجانًا وبدون إنترنت.",
+  "ver": "1.1",
+  "win": "SchoolSchedule-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "SchoolSystem.apk",
+  "name": "منظومة الإدارة المدرسية الذكية",
+  "cat": "school",
+  "desc": "منظومة متكاملة: طلاب ودرجات وقواعد إعفاء ونتائج وشهادات وغيابات وفهرس قيود.",
+  "ver": "1.1",
+  "win": "SchoolSystem-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "Waqi3Hal.apk",
+  "name": "استمارة واقع الحال",
+  "cat": "school",
+  "desc": "تعبئة وطباعة استمارة واقع الحال المدرسية بسهولة ودقة.",
+  "ver": "1.6",
+  "win": "Waqi3Hal-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "RihlatNajah.apk",
+  "name": "رحلة نجاح",
+  "cat": "school",
+  "desc": "دروس فيديو مجانية للمرحلة الابتدائية لكل المواد والصفوف مع متابعة تقدّم الطالب.",
+  "ver": "1.2",
+  "win": "",
+  "twin": true
+ },
+ {
+  "apk": "ExamSchedule.apk",
+  "name": "جدول الامتحانات المدرسية",
+  "cat": "exams",
+  "desc": "تصميم وطباعة جداول الامتحانات بتصميم رسمي ذهبي مع توقيع وختم المدرسة وتصدير JPG وWord وExcel.",
+  "ver": "1.19",
+  "win": "ExamSchedule-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "ExamHalls.apk",
+  "name": "القاعات الامتحانية الوزارية",
+  "cat": "exams",
+  "desc": "تنظيم القاعات الامتحانية الوزارية وقوائم الطلاب وسجل الحضور.",
+  "ver": "1.5",
+  "win": "ExamHalls-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "ExamQuestions.apk",
+  "name": "صانع أسئلة الامتحانات",
+  "cat": "exams",
+  "desc": "كتابة وطباعة أسئلة الامتحانات بكليشة رسمية مع معادلات وورقة إجابة وتصدير Word وExcel.",
+  "ver": "2.15",
+  "win": "ExamQuestions-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "ExamDesigner.apk",
+  "name": "تصميم الأسئلة الامتحانية",
+  "cat": "exams",
+  "desc": "تصميم أوراق الأسئلة الامتحانية بتنسيقات متعددة وطباعة احترافية.",
+  "ver": "2.4",
+  "win": "ExamDesigner-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "Asillati.apk",
+  "name": "أسئلتي",
+  "cat": "exams",
+  "desc": "إنشاء أسئلة الامتحانات وحفظها وطباعتها بسهولة.",
+  "ver": "1.0",
+  "win": "Asillati-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "TeacherRegister.apk",
+  "name": "سجل المدرس",
+  "cat": "registers",
+  "desc": "سجل درجات إلكتروني للمدرس: سعي ومعدل وإكمال مع الطباعة.",
+  "ver": "1.4",
+  "win": "TeacherRegister-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "GraderRegister.apk",
+  "name": "سجل المدرس الإلكتروني",
+  "cat": "registers",
+  "desc": "سجل درجات بتصميم حديث مع حساب المعدلات تلقائيًا.",
+  "ver": "1.0",
+  "win": "GraderRegister-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "TeacherERecord.apk",
+  "name": "سجل المعلم الإلكتروني",
+  "cat": "registers",
+  "desc": "سجل إلكتروني لدرجات الطلاب ومتابعة مستواهم الدراسي.",
+  "ver": "1.2",
+  "win": "TeacherERecord-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "GradeRegister.apk",
+  "name": "سجل درجات المعلم",
+  "cat": "registers",
+  "desc": "تسجيل درجات الطلاب وحساب النتائج وطباعة القوائم.",
+  "ver": "1.0",
+  "win": "GradeRegister-Windows.zip",
+  "twin": false
+ },
+ {
+  "apk": "Darajati.apk",
+  "name": "درجاتي",
+  "cat": "registers",
+  "desc": "سجل درجات شخصي للمدرس يعمل بالكامل دون إنترنت.",
+  "ver": "1.0",
+  "win": "Darajati-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "SmartTeacher.apk",
+  "name": "معلّمي الذكي",
+  "cat": "registers",
+  "desc": "مساعد ذكي للمعلم: درجات وجداول وأسئلة امتحانات في مكان واحد.",
+  "ver": "1.0",
+  "win": "SmartTeacher-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "TeacherAssistant.apk",
+  "name": "مساعد المدرس",
+  "cat": "registers",
+  "desc": "مساعد المدرس: جداول ودرجات وغيابات وأسئلة امتحانات في تطبيق واحد.",
+  "ver": "1.1",
+  "win": "TeacherAssistant-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "StudentAbsences.apk",
+  "name": "سجل الغيابات",
+  "cat": "registers",
+  "desc": "تسجيل غيابات الطلاب ومتابعتها مع تنبيهات بدرجات التحذير.",
+  "ver": "1.2",
+  "win": "StudentAbsences-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "QiyoodIndex.apk",
+  "name": "فهرس القيود",
+  "cat": "registers",
+  "desc": "فهرس قيود الطلاب مع إزالة التكرار الدقيق وبحث سريع.",
+  "ver": "1.0",
+  "win": "QiyoodIndex-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "Wasti.apk",
+  "name": "قيد الطالب",
+  "cat": "registers",
+  "desc": "بطاقة قيد رسمية للطالب تُبنى من بياناته ودرجاته وتُطبع مطابقة للنموذج الرسمي.",
+  "ver": "1.5",
+  "win": "Wasti-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "WakilAssistant.apk",
+  "name": "مساعد الوكيل",
+  "cat": "ration",
+  "desc": "مساعد وكيل الحصة التموينية: عائلات ومخزون وتوزيع شهري وديون وتقارير ومقارنة ملفات.",
+  "ver": "1.9",
+  "win": "WakilAssistant-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "MonthlyChanges.apk",
+  "name": "كشف التغيرات الشهرية",
+  "cat": "ration",
+  "desc": "تقرير شهري بتغيرات قوائم الحصص: زيادة ونقصان وحجب وعائلات جديدة ونقل.",
+  "ver": "1.12",
+  "win": "MonthlyChanges-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "CompareLists.apk",
+  "name": "مقارنة القوائم",
+  "cat": "ration",
+  "desc": "مقارنة قائمتين للوكيل وكشف الفروقات بالألوان مع تصدير Excel.",
+  "ver": "2.12",
+  "win": "CompareLists-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "RationCuts.apk",
+  "name": "مقارنة قطع الحصص",
+  "cat": "ration",
+  "desc": "مقارنة قطع الحصص بين فترتين وكشف كل التغيرات.",
+  "ver": "1.6",
+  "win": "RationCuts-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "TwoCompare.apk",
+  "name": "مقارنة الملفين",
+  "cat": "ration",
+  "desc": "مقارنة ملفي حصص تموينية بدقة عالية مع تحديد الحقول بنفسك.",
+  "ver": "1.4",
+  "win": "TwoCompare-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "ColorCompare.apk",
+  "name": "مقارنة القوائم بالألوان",
+  "cat": "ration",
+  "desc": "مقارنة القوائم مع تلوين كل نوع تغيّر بلونه الخاص.",
+  "ver": "1.4",
+  "win": "ColorCompare-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "RafiqMuslim.apk",
+  "name": "رفيق المسلم",
+  "cat": "islamic",
+  "desc": "قرآن كامل دون إنترنت بتجويد ملوّن ومصحف المدينة، ١٤ قارئًا وتفسير وإعراب ومواقيت صلاة وأذان وأذكار.",
+  "ver": "2.6",
+  "win": "RafiqMuslim-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "SaddamMaxDownload.apk",
+  "name": "SADDAM MAX DOWNLOAD 3D",
+  "cat": "tools",
+  "desc": "منزّل سريع للفيديوهات والملفات من يوتيوب وتيك توك والمواقع مع قصّ المقاطع وحماية من المواقع الضارة.",
+  "ver": "1.5",
+  "win": "SaddamMaxDownload-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "VpnPro.apk",
+  "name": "VPN برو",
+  "cat": "tools",
+  "desc": "مولّد بروكسيات سريعة أمريكية وكندية مع اتصال VPN للتلغرام والتطبيقات.",
+  "ver": "1.9",
+  "win": "VpnPro-Windows.zip",
+  "twin": false
+ },
+ {
+  "apk": "FileConverter.apk",
+  "name": "محوّل الملفات",
+  "cat": "tools",
+  "desc": "تحويل PDF إلى Word وExcel وExcel إلى PDF مع تصحيح الأسماء العربية.",
+  "ver": "1.6",
+  "win": "FileConverter-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "PdfToExcel.apk",
+  "name": "تحويل PDF إلى Excel",
+  "cat": "tools",
+  "desc": "تحويل ملفات PDF متعددة دفعة واحدة إلى جداول Excel منظمة.",
+  "ver": "1.2",
+  "win": "",
+  "twin": true
+ },
+ {
+  "apk": "DocsOrganizer.apk",
+  "name": "مرتّب المستمسكات",
+  "cat": "tools",
+  "desc": "ترتيب وتصنيف مستمسكات العائلة وطباعتها بأحجام رسمية.",
+  "ver": "2.1",
+  "win": "",
+  "twin": true
+ },
+ {
+  "apk": "DocsPrinter.apk",
+  "name": "طابعة المستمسكات",
+  "cat": "tools",
+  "desc": "طباعة المستمسكات والوثائق مع أدوات ذكية مساعدة.",
+  "ver": "1.3",
+  "win": "DocsPrinter-Windows.zip",
+  "twin": false
+ },
+ {
+  "apk": "LogoMaker.apk",
+  "name": "صانع الشعارات",
+  "cat": "tools",
+  "desc": "تصميم شعارات للمدارس والمحلات بسهولة واحترافية.",
+  "ver": "1.0",
+  "win": "",
+  "twin": true
+ },
+ {
+  "apk": "Munqidh.apk",
+  "name": "المنقذ — أدوات ذكية",
+  "cat": "tools",
+  "desc": "مجموعة أدوات ذكية متنوعة في تطبيق واحد.",
+  "ver": "1.0",
+  "win": "Munqidh-Windows.zip",
+  "twin": false
+ },
+ {
+  "apk": "KodyChat.apk",
+  "name": "الكودي بلس",
+  "cat": "misc",
+  "desc": "مراسلة فورية بتصميم عصري مع رسائل صوتية وملفات وثيمات متعددة.",
+  "ver": "1.6",
+  "win": "KodyChat-Windows.zip",
+  "twin": true
+ },
+ {
+  "apk": "AyniParent.apk",
+  "name": "عيني عليك — ولي الأمر",
+  "cat": "misc",
+  "desc": "متابعة هاتف الابن: تقارير استخدام وقواعد وقفل عن بُعد — نسخة ولي الأمر.",
+  "ver": "2.5",
+  "win": "AyniParent-Windows.zip",
+  "twin": false
+ },
+ {
+  "apk": "AyniAlaik.apk",
+  "name": "عيني عليك — الابن",
+  "cat": "misc",
+  "desc": "نسخة الابن من تطبيق الرقابة الأبوية المعلنة «عيني عليك».",
+  "ver": "3.4",
+  "win": "",
+  "twin": false
+ },
+ {
+  "apk": "BayaPastry.apk",
+  "name": "منيو معجنات بية",
+  "cat": "misc",
+  "desc": "منيو إلكتروني لحلويات ومعجنات بية مع سلة طلب وإرسال الطلب عبر واتساب.",
+  "ver": "1.3",
+  "win": "",
+  "twin": true
+ }
+]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المالك — منصة تطبيقات صدام كامل كودي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#0a1230,#101c48 60%,#0a1230);color:#eef1ff;min-height:100vh}
+header{text-align:center;padding:26px 16px 6px}
+h1{margin:0;font-size:clamp(22px,5.5vw,34px);font-weight:900;background:linear-gradient(180deg,#fff2b0,#ffd94d 35%,#b8860b 70%,#ffe97a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c8d2ff;margin-top:8px;font-size:15px}
+.wrap{max-width:760px;margin:14px auto 40px;padding:0 14px}
+.box{background:linear-gradient(165deg,#16235c,#101c48);border:1.5px solid #d4a017;border-radius:20px;padding:18px 16px;margin-bottom:18px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.box h2{margin:0 0 12px;font-size:19px;color:#ffe97a}
+label{display:block;margin:12px 0 5px;font-size:14.5px;color:#c8d2ff}
+input[type=text],input[type=password],select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid #d4a017;background:#0d173c;color:#eef1ff;font-size:15.5px;font-family:inherit;outline:none}
+textarea{resize:vertical;min-height:56px;line-height:1.7}
+input[type=file]{width:100%;padding:10px;border-radius:11px;border:1.5px dashed #d4a017;background:#0d173c;color:#c8d2ff;font-family:inherit}
+.btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:11px;padding:11px 20px;font-size:15.5px;margin-top:14px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.gold{background:linear-gradient(180deg,#ffd94d,#d4a017);color:#231a00}
+.blue{background:linear-gradient(180deg,#4da3ff,#1663c7);color:#fff}
+.red{background:linear-gradient(180deg,#ff7a6b,#c92f1d);color:#fff}
+.ghost{background:#0d173c;color:#ffe97a;border:1.5px solid #d4a017}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.note{color:#9fb0e8;font-size:13px;line-height:1.9;margin-top:10px}
+#status{white-space:pre-wrap;background:#08102c;border:1px solid #d4a017;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.9;min-height:52px;color:#ffe97a}
+.app{display:flex;gap:12px;align-items:flex-start;border-top:1px solid rgba(212,160,23,.35);padding:14px 0}
+.app:first-of-type{border-top:none}
+.app img{width:54px;height:54px;border-radius:13px;flex:none}
+.app .info{flex:1;min-width:0}
+.app .nm{font-weight:800;font-size:16.5px}
+.app .meta{color:#9fb0e8;font-size:12.5px;margin:2px 0 6px}
+.app textarea{min-height:48px;font-size:14px}
+.app .row{display:flex;gap:8px;flex-wrap:wrap}
+.app .btn{margin-top:8px;padding:8px 14px;font-size:13.5px}
+.back{display:inline-block;margin:0 0 14px;color:#ffe97a;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>🔐 لوحة مالك المنصة</h1>
+<div class="sub">إضافة تطبيق جديد — حذف تطبيق — تعديل شرح أي تطبيق<br>التغييرات تظهر على المنصة خلال دقيقة تقريبًا من الحفظ</div>
+</header>
+<div class="wrap">
+<a class="back" href="index.html">→ العودة إلى المنصة</a>
+
+<div class="box">
+<h2>١) مفتاح الدخول (GitHub Token)</h2>
+<label>الصق المفتاح هنا مرة واحدة فقط — يُحفظ على جهازك هذا فقط ولا يُرسل لأي مكان آخر:</label>
+<input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+<button class="btn gold" id="saveToken">💾 حفظ المفتاح وتفعيل اللوحة</button>
+<button class="btn ghost" id="clearToken">مسح المفتاح من هذا الجهاز</button>
+<div class="note">بدون المفتاح لا يستطيع أحد تعديل المنصة — حتى لو فتح هذه الصفحة. لا تشارك المفتاح مع أي شخص.</div>
+</div>
+
+<div class="box">
+<h2>٢) ➕ إضافة تطبيق جديد</h2>
+<label>ملف التطبيق (APK):</label>
+<input type="file" id="fApk" accept=".apk,application/vnd.android.package-archive">
+<label>أيقونة التطبيق (صورة PNG — اختيارية):</label>
+<input type="file" id="fIcon" accept="image/png,image/*">
+<label>اسم التطبيق:</label>
+<input type="text" id="fName" placeholder="مثال: تطبيق جديد">
+<label>القسم:</label>
+<select id="fCat">
+<option value="school">📚 مدرسية</option>
+<option value="exams">📝 امتحانات</option>
+<option value="registers">📒 سجلات ودرجات</option>
+<option value="ration">🍞 الحصص والوكيل</option>
+<option value="islamic">🕌 إسلامية</option>
+<option value="tools">🛠️ أدوات</option>
+<option value="misc">✨ متنوعة</option>
+</select>
+<label>رقم الإصدار:</label>
+<input type="text" id="fVer" placeholder="مثال: 1.0">
+<label>شرح مختصر (سطرين فقط):</label>
+<textarea id="fDesc" maxlength="160" placeholder="سطرين يشرحان ما يفعله التطبيق…"></textarea>
+<button class="btn gold" id="addBtn">⬆️ رفع التطبيق إلى المنصة</button>
+<div class="note">الرفع من هنا ينشر نسخة الأندرويد. نسختا الآيفون والويندوز أضيفهما أنا (مساعدك) تلقائيًا عند كل تطبيق جديد كما هو متفق.</div>
+</div>
+
+<div class="box">
+<h2>٣) التطبيقات الحالية — تعديل الشرح أو الحذف</h2>
+<div id="list">جارٍ التحميل…</div>
+</div>
+
+<div class="box">
+<h2>سجل العمليات</h2>
+<div id="status">بانتظار أول عملية…</div>
+</div>
+</div>
+
+<script>
+var REPO='saddamkamel69-stack/my-apps', API='https://api.github.com/repos/'+REPO;
+var apps=[], appsSha=null;
+function $(id){return document.getElementById(id)}
+function log(m){var s=$('status');s.textContent=(s.textContent==='بانتظار أول عملية…'?'':s.textContent+'\n')+m;s.scrollTop=s.scrollHeight}
+function token(){try{return localStorage.getItem('ghToken')||''}catch(e){return ''}}
+function needToken(){if(!token()){log('⚠️ أدخل مفتاح الدخول أولًا واحفظه (الخطوة ١).');return false}return true}
+function b64encodeUtf8(str){var bytes=new TextEncoder().encode(str);var bin='';var CH=0x8000;for(var i=0;i<bytes.length;i+=CH){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH))}return btoa(bin)}
+function b64decodeUtf8(b64){var bin=atob(b64.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function fileToB64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(file)})}
+function gh(path,method,body){return fetch(API+path,{method:method||'GET',headers:{'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j})})}
+function getFile(path){return gh('/contents/'+path).then(function(j){return {sha:j.sha,text:b64decodeUtf8(j.content||'')}}).catch(function(e){return null})}
+function putFile(path,b64,message,sha){var body={message:message,content:b64};if(sha)body.sha=sha;return gh('/contents/'+path,'PUT',body)}
+function delFile(path,sha,message){return gh('/contents/'+path,'DELETE',{message:message,sha:sha})}
+function saveApps(message){return putFile('apps.json',b64encodeUtf8(JSON.stringify(apps,null,1)),message,appsSha).then(function(j){appsSha=j.content.sha;log('✅ حُفظت قائمة التطبيقات.')})}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function render(){
+ if(!apps.length){$('list').innerHTML='لا توجد تطبيقات.';return}
+ $('list').innerHTML=apps.map(function(a,i){
+  var base=a.apk.replace(/\.apk$/i,'');
+  return '<div class="app"><img src="icons/'+base+'.png" onerror="this.onerror=null;this.src=\'icons/default.png\'">'
+  +'<div class="info"><div class="nm">'+esc(a.name)+'</div>'
+  +'<div class="meta">الإصدار '+esc(a.ver)+' — '+esc(a.apk)+(a.win?' — له نسخة ويندوز':'')+(a.twin?' — له نسخة آيفون':'')+'</div>'
+  +'<textarea id="desc'+i+'" maxlength="160">'+esc(a.desc)+'</textarea>'
+  +'<div class="row"><button class="btn blue" data-act="save" data-i="'+i+'">💾 حفظ الشرح</button>'
+  +'<button class="btn red" data-act="del" data-i="'+i+'">🗑️ حذف التطبيق</button></div></div></div>';
+ }).join('');
+}
+$('list').addEventListener('click',function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var i=+b.dataset.i,a=apps[i];
+ if(b.dataset.act==='save'){
+  if(!needToken())return;
+  apps[i].desc=$('desc'+i).value.trim();
+  b.disabled=true;log('جارٍ حفظ شرح «'+a.name+'»…');
+  saveApps('Update description: '+a.apk).then(function(){log('✅ تم حفظ شرح «'+a.name+'». سيظهر على المنصة خلال دقيقة تقريبًا.');render()}).catch(function(e){log('❌ فشل الحفظ: '+e.message)}).then(function(){b.disabled=false});
+ }
+ if(b.dataset.act==='del'){
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='⚠️ اضغط مرة ثانية للتأكيد — سيُحذف نهائيًا';setTimeout(function(){if(b.isConnected){b.dataset.arm='';b.textContent='🗑️ حذف التطبيق'}},4000);return}
+  if(!needToken())return;
+  b.disabled=true;log('جارٍ حذف «'+a.name+'»…');
+  var base=a.apk.replace(/\.apk$/i,'');
+  getFile(a.apk).then(function(f){if(f)return delFile(a.apk,f.sha,'Delete app: '+a.apk)})
+  .then(function(){if(a.twin)return getFile('iphone-'+base+'.html').then(function(f){if(f)return delFile('iphone-'+base+'.html',f.sha,'Delete twin: '+base)})})
+  .then(function(){return getFile('icons/'+base+'.png').then(function(f){if(f)return delFile('icons/'+base+'.png',f.sha,'Delete icon: '+base)})})
+  .then(function(){
+   if(!a.win)return;
+   return gh('/releases/tags/win-v1').then(function(rel){var as=(rel.assets||[]).filter(function(x){return x.name===a.win})[0];if(as)return gh('/releases/assets/'+as.id,'DELETE')}).catch(function(e){log('ℹ️ تعذّر حذف ملف الويندوز من الإصدار ('+e.message+') — احذفه يدويًا من صفحة الإصدار إن أردت.')});
+  })
+  .then(function(){apps.splice(i,1);return saveApps('Remove app: '+a.apk)})
+  .then(function(){log('✅ حُذف «'+a.name+'» من المنصة نهائيًا.');render()})
+  .catch(function(e){log('❌ توقف الحذف: '+e.message+' — قد يكون حُذف جزء منه؛ حدّث الصفحة للتحقق.')});
+ }
+});
+$('saveToken').addEventListener('click',function(){
+ var t=$('token').value.trim();if(!t){log('⚠️ الصق المفتاح أولًا.');return}
+ try{localStorage.setItem('ghToken',t)}catch(e){}
+ log('جارٍ التحقق من المفتاح…');
+ gh('/contents/apps.json').then(function(){log('✅ المفتاح صحيح — اللوحة مفعّلة.');load()}).catch(function(e){log('❌ المفتاح لم يقبله GitHub: '+e.message)});
+});
+$('clearToken').addEventListener('click',function(){try{localStorage.removeItem('ghToken')}catch(e){}$('token').value='';log('تم مسح المفتاح من هذا الجهاز.')});
+$('addBtn').addEventListener('click',function(){
+ if(!needToken())return;
+ var f=$('fApk').files[0],name=$('fName').value.trim(),ver=$('fVer').value.trim()||'1.0',desc=$('fDesc').value.trim();
+ if(!f){log('⚠️ اختر ملف APK أولًا.');return}
+ if(!name){log('⚠️ اكتب اسم التطبيق.');return}
+ var base=f.name.replace(/\.apk$/i,'');
+ if(!/^[A-Za-z0-9._-]+$/.test(f.name)){log('⚠️ اسم ملف الـAPK يجب أن يكون بأحرف إنكليزية وأرقام فقط (مثال: MyApp.apk).');return}
+ if(apps.some(function(a){return a.apk===f.name})){log('⚠️ يوجد تطبيق بنفس اسم الملف — غيّر اسم الملف أو احذف القديم أولًا.');return}
+ var btn=this;btn.disabled=true;log('جارٍ رفع «'+name+'»… قد يستغرق دقيقة حسب حجم الملف.');
+ fileToB64(f).then(function(b64){return putFile(f.name,b64,'Add app: '+f.name)})
+ .then(function(){log('✅ رُفع ملف الـAPK.') ;
+   var ic=$('fIcon').files[0]; if(!ic)return null;
+   return fileToB64(ic).then(function(ib){return putFile('icons/'+base+'.png',ib,'Add icon: '+base)})})
+ .then(function(){apps.push({apk:f.name,name:name,cat:$('fCat').value,desc:desc,ver:ver,win:'',twin:false});return saveApps('List new app: '+f.name)})
+ .then(function(){log('✅ ظهر «'+name+'» على المنصة. نسخة الآيفون أضيفها أنا عند الحاجة.');render();btn.disabled=false})
+ .catch(function(e){log('❌ فشل الرفع: '+e.message);btn.disabled=false});
+});
+function load(){
+ fetch('apps.json').then(function(r){return r.json()}).then(function(j){apps=j;render()}).catch(function(){$('list').innerHTML='تعذّر تحميل القائمة.'});
+ if(token()){gh('/contents/apps.json').then(function(j){appsSha=j.sha}).catch(function(){})}
+}
+(function(){var t=token();if(t)$('token').value=t;load()})();
+</script>
+</body>
+</html>
