@@ -59,7 +59,7 @@
   "cat": "school",
   "desc": "نسخة ويب خفيفة من جدول المدرسة تعمل مباشرة دون تعقيد.",
   "ver": "1.6",
-  "win": "",
+  "win": "JadwalHtml-Windows.zip",
   "twin": true
  },
  {
@@ -95,7 +95,7 @@
   "cat": "school",
   "desc": "دروس فيديو مجانية للمرحلة الابتدائية لكل المواد والصفوف مع متابعة تقدّم الطالب.",
   "ver": "1.2",
-  "win": "",
+  "win": "RihlatNajah-Windows.zip",
   "twin": true
  },
  {
@@ -329,7 +329,7 @@
   "cat": "tools",
   "desc": "تحويل ملفات PDF متعددة دفعة واحدة إلى جداول Excel منظمة.",
   "ver": "1.2",
-  "win": "",
+  "win": "PdfToExcel-Windows.zip",
   "twin": true
  },
  {
@@ -338,7 +338,7 @@
   "cat": "tools",
   "desc": "ترتيب وتصنيف مستمسكات العائلة وطباعتها بأحجام رسمية.",
   "ver": "2.1",
-  "win": "",
+  "win": "DocsOrganizer-Windows.zip",
   "twin": true
  },
  {
@@ -356,7 +356,7 @@
   "cat": "tools",
   "desc": "تصميم شعارات للمدارس والمحلات بسهولة واحترافية.",
   "ver": "1.0",
-  "win": "",
+  "win": "LogoMaker-Windows.zip",
   "twin": true
  },
  {
@@ -392,7 +392,7 @@
   "cat": "misc",
   "desc": "نسخة الابن من تطبيق الرقابة الأبوية المعلنة «عيني عليك».",
   "ver": "3.4",
-  "win": "",
+  "win": "AyniAlaik-Windows.zip",
   "twin": false
  },
  {
@@ -401,7 +401,7 @@
   "cat": "misc",
   "desc": "منيو إلكتروني لحلويات ومعجنات بية مع سلة طلب وإرسال الطلب عبر واتساب.",
   "ver": "1.3",
-  "win": "",
+  "win": "BayaPastry-Windows.zip",
   "twin": true
  }
 ]
