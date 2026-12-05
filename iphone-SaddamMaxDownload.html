@@ -142,7 +142,7 @@ select.inp{appearance:none}
   </div>
   <div class="card">
    <h3>عن التطبيق</h3>
-   <div class="mut">SADDAM MAX DOWNLOAD 3D — الإصدار 1.5<br>مدير تنزيلات ذهبي: ملفات مقسّمة قابلة للاستئناف، تنزيل فيديو وصوت، متصفح روابط ذكي، وحماية من المواقع الإباحية والملفات المشبوهة.</div>
+   <div class="mut">SADDAM MAX DOWNLOAD 3D — الإصدار 1.6<br>مدير تنزيلات ذهبي: ملفات مقسّمة قابلة للاستئناف، تنزيل فيديو وصوت، متصفح روابط ذكي، وحماية من المواقع الإباحية والملفات المشبوهة.</div>
    <div class="credit">
     <div class="nm gold3d">برمجة وتصميم: صدام كامل كودي</div>
     <div class="silver3d" style="font-size:15px;font-weight:800;margin-top:2px">نسألكم الدعاء لي ولوالديّ</div>
@@ -220,16 +220,17 @@ function confirmModal(title,body,onYes){
 /* ---------- rendering ---------- */
 function taskRow(t){
  const pct=t.total>0?Math.min(100,Math.round(t.done/t.total*100)):0;
- const st={queued:'بالانتظار',downloading:'جارٍ التنزيل',paused:'متوقف مؤقتًا',error:'خطأ',done:'مكتمل'}[t.status]||t.status;
+ const st={queued:'بالانتظار',downloading:'جارٍ التنزيل',merging:'جارٍ دمج الصوت والفيديو 🎬',paused:'متوقف مؤقتًا',error:'خطأ',done:'مكتمل'}[t.status]||t.status;
  let sub=st+' · '+fmtB(t.done)+(t.total>0?' / '+fmtB(t.total):'');
  const qm=t.name.match(/(\d{3,4})p/i); const qchip=qm?' <span class="chip on">'+qm[1]+'p</span>':''; const cchip=(t.clipS>=0&&t.clipE>t.clipS)?' <span class="chip">✂️ مقطع '+toAr(Math.floor(t.clipS/60))+':'+toAr(String(t.clipS%60).padStart(2,'0'))+' ← '+toAr(Math.floor(t.clipE/60))+':'+toAr(String(t.clipE%60).padStart(2,'0'))+'</span>':'';
  if(t.status==='downloading'&&t.speed>0)sub+=' · '+fmtB(Math.round(t.speed))+'/ثا · '+fmtEta(t.done,t.total,t.speed);
  if(t.status==='error'&&t.err)sub+=' · '+t.err;
  let btns='';
+ if(t.pair)sub+=' · 🎬+🎵 دمج';
  if(t.status==='downloading')btns='<button class="btn sm alt" data-act="PAUSE" data-id="'+t.id+'">⏸ إيقاف</button>';
  if(t.status==='paused'||t.status==='error'||t.status==='queued')btns='<button class="btn sm" data-act="RESUME" data-id="'+t.id+'">▶️ استئناف</button>';
  if(t.status==='done'&&NATIVE)btns='<button class="btn sm" data-act="OPEN" data-id="'+t.id+'">📂 فتح</button>';
- if(t.status!=='done')btns+=' <button class="btn sm red" data-act="CANCEL" data-id="'+t.id+'">✖</button>';
+ if(t.status!=='done'&&t.status!=='merging')btns+=' <button class="btn sm red" data-act="CANCEL" data-id="'+t.id+'">✖</button>';
  return '<div class="trow"><div class="grow"><div class="nm">'+esc(t.name)+qchip+cchip+'</div><div class="sb">'+esc(sub)+'</div>'+(t.status!=='done'?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><div style="white-space:nowrap">'+btns+'</div></div>';
 }
 let curTasks=[];
@@ -270,6 +271,11 @@ $('btnClip').onclick=async()=>{
 /* ---------- video resolvers ---------- */
 function ytId(u){ const m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
 function qbtn(label,sub,url,name){ return '<button class="qbtn" data-dl="'+esc(url)+'" data-nm="'+esc(name)+'">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'; }
+function qbtnP(label,sub,vurl,aurl,name){ return '<button class="qbtn" data-v="'+esc(vurl)+'" data-a="'+esc(aurl)+'" data-nm="'+esc(name)+'">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'; }
+function startPairDownload(v,a,name){
+ if(NATIVE&&A.dlAddPair){ const r=A.dlAddPair(v,a,name); if(r&&String(r).indexOf('err')===0){ toast('تعذر بدء التنزيل'); return; } toast('بدأ التنزيل — سيُدمج الصوت والفيديو تلقائيًا في ملف واحد 🎬'); poll(); go('dls'); }
+ else { toast('في هذه النسخة يُنزَّل الفيديو فقط — الدمج مع الصوت متاح في نسخة أندرويد'); webDownload(v,name); }
+}
 async function resolveVideo(){
  const u=$('inVid').value.trim(); const out=$('vidOut');
  if(!u){ toast('ضع رابط الفيديو'); return; }
@@ -283,30 +289,42 @@ async function resolveVideo(){
    const pins=['https://api.piped.private.coffee','https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de'];
    for(const ins of pins){ try{ const r=await fetch(ins+'/streams/'+id); if(!r.ok)continue; const data=await r.json();
     const good=(data.videoStreams||[]).filter(x=>x.format!=='HLS'&&!/mpegurl/i.test(x.mimeType||'')&&hgt(x.quality)>0);
-    if(good.length){ vtitle=data.title||vtitle; for(const x of good)(x.videoOnly?vonly:muxed).push({q:hgt(x.quality),label:x.quality,url:x.url,fmt:(x.format||'MP4'),mp4:/mp4/i.test(x.format||'')});
+    if(good.length){ vtitle=data.title||vtitle; for(const x of good)(x.videoOnly?vonly:muxed).push({q:hgt(x.quality),label:x.quality,url:x.url,fmt:(x.format||'MP4'),mp4:/mp4/i.test(x.format||''),avc:/avc1/i.test(x.mimeType||'')});
      for(const a of (data.audioStreams||[]))audios.push({br:a.bitrate||0,url:a.url});
      break; } }catch(e){} }
-   const invs=['https://yt.chocolatemoo53.com','https://inv.nadeko.net','https://invidious.f5.si'];
+   const invs=['https://yt.chocolatemoo53.com','https://inv.nadeko.net','https://invidious.f5.si','https://yewtu.be','https://invidious.materialio.us','https://invidious.perennialte.ch'];
    for(const ins of invs){ try{ const r=await fetch(ins+'/api/v1/videos/'+id); if(!r.ok)continue; const data=await r.json();
     const vids=(data.adaptiveFormats||[]).filter(f=>/^video\//.test(f.type||'')&&hgt(f.qualityLabel)>0);
     if(vids.length){ vtitle=vtitle||data.title||'';
      for(const f of (data.formatStreams||[])){ const q=hgt(f.qualityLabel); if(q)muxed.push({q:q,label:f.qualityLabel,url:f.url,fmt:'MP4',mp4:true}); }
-     for(const f of vids){ const isMp4=/video\/mp4/.test(f.type); vonly.push({q:hgt(f.qualityLabel),label:f.qualityLabel,url:f.url,fmt:isMp4?'MP4':'WebM',mp4:isMp4,br:f.bitrate||0}); }
+     for(const f of vids){ const isMp4=/video\/mp4/.test(f.type); vonly.push({q:hgt(f.qualityLabel),label:f.qualityLabel,url:f.url,fmt:isMp4?'MP4':'WebM',mp4:isMp4,br:f.bitrate||0,avc:/avc1/.test(f.type||'')}); }
      for(const f of (data.adaptiveFormats||[])) if(/^audio\//.test(f.type||''))audios.push({br:f.bitrate||0,url:f.url});
      break; } }catch(e){} }
    if(!muxed.length&&!vonly.length)throw new Error('yt');
    const title=(vtitle||'video').replace(/[\\/:*?"<>|]/g,'').slice(0,60);
    const mMap=new Map(); for(const x of muxed) if(!mMap.has(x.q))mMap.set(x.q,x);
-   const vMap=new Map(); for(const x of vonly){ const cur=vMap.get(x.q); if(!cur||((x.mp4&&!cur.mp4)||(!!x.mp4===!!cur.mp4&&(x.br||0)>(cur.br||0))))vMap.set(x.q,x); }
+   const vScore=x=>(x.avc?4:0)+(x.mp4?2:0);
+   const vMap=new Map(); for(const x of vonly){ const cur=vMap.get(x.q); if(!cur||vScore(x)>vScore(cur)||(vScore(x)===vScore(cur)&&(x.br||0)>(cur.br||0)))vMap.set(x.q,x); }
    const mux=[...mMap.values()].sort((a,b)=>b.q-a.q), von=[...vMap.values()].sort((a,b)=>b.q-a.q);
-   let h=''; let picShown=false;
-   if(von.length&&(!mux.length||von[0].q>mux[0].q)){ h+=qbtn('🎬 أعلى جودة صورة '+von[0].label+' · '+von[0].fmt,'أعلى دقة متاحة — بدون صوت',von[0].url,title+' '+von[0].label+'.mp4'); picShown=true; }
-   if(mux.length)h+=qbtn('🎬 فيديو '+mux[0].label+' · '+mux[0].fmt+' — ⭐ الأفضل مع الصوت','بدون علامة مائية',mux[0].url,title+' '+mux[0].label+'.mp4');
-   const used=new Set(); if(picShown)used.add(von[0].url); if(mux.length)used.add(mux[0].url);
-   const rest=[...mux.slice(1).map(x=>({...x,aud:true})),...von.slice(picShown?1:0).map(x=>({...x,aud:false}))].sort((a,b)=>b.q-a.q);
-   let n=0;
-   for(const x of rest){ if(used.has(x.url))continue; used.add(x.url); if(n>=6)break; n++; h+=qbtn('🎬 فيديو '+x.label+' · '+x.fmt+(x.aud?' — مع الصوت':' — بدون صوت'),'',x.url,title+' '+x.label+'.mp4'); }
    audios.sort((a,b)=>b.br-a.br);
+   const bestA=audios.length?audios[0].url:'';
+   const canMerge=x=>!!(bestA&&x.mp4&&x.avc);
+   let h=''; let picShown=false;
+   const bestMerge=von.find(x=>canMerge(x));
+   if(bestMerge&&(!mux.length||bestMerge.q>=mux[0].q)){
+     h+=qbtnP('🎬 أعلى جودة '+bestMerge.label+' · MP4 — مع الصوت ⭐','دمج تلقائي للصوت والفيديو في ملف واحد',bestMerge.url,bestA,title+' '+bestMerge.label+'.mp4');
+     picShown=true;
+   } else if(von.length&&(!mux.length||von[0].q>mux[0].q)){
+     h+=qbtn('🎬 أعلى جودة صورة '+von[0].label+' · '+von[0].fmt,'أعلى دقة متاحة — بدون صوت',von[0].url,title+' '+von[0].label+'.mp4');
+     picShown=true;
+   }
+   if(mux.length)h+=qbtn('🎬 فيديو '+mux[0].label+' · '+mux[0].fmt+' — ⭐ الأفضل مع الصوت','بدون علامة مائية',mux[0].url,title+' '+mux[0].label+'.mp4');
+   const used=new Set(); if(picShown)used.add(bestMerge&&(!mux.length||bestMerge.q>=mux[0].q)?bestMerge.url:von[0].url); if(mux.length)used.add(mux[0].url);
+   const rest=[...mux.slice(1).map(x=>({...x,aud:true})),...von.filter(x=>!used.has(x.url)).map(x=>({...x,aud:false}))].sort((a,b)=>b.q-a.q);
+   let n=0;
+   for(const x of rest){ if(used.has(x.url))continue; used.add(x.url); if(n>=6)break; n++;
+     if(!x.aud&&canMerge(x)) h+=qbtnP('🎬 فيديو '+x.label+' · MP4 — مع الصوت','دمج تلقائي للصوت والفيديو',x.url,bestA,title+' '+x.label+'.mp4');
+     else h+=qbtn('🎬 فيديو '+x.label+' · '+x.fmt+(x.aud?' — مع الصوت':' — بدون صوت'),'',x.url,title+' '+x.label+'.mp4'); }
    if(audios.length)h+=qbtn('🎵 الصوت فقط MP3','استخراج الصوت من الفيديو',audios[0].url,title+'.m4a');
    h+='<div style="margin-top:10px"><b>'+esc((vtitle||'').slice(0,90))+'</b></div>';
    out.innerHTML=h;
@@ -327,6 +345,7 @@ async function resolveVideo(){
   }
   const clip=curClip();
   out.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>addDownload(b.dataset.dl,b.dataset.nm,clip));
+  out.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>startPairDownload(b.dataset.v,b.dataset.a,b.dataset.nm));
  }catch(e){
   out.innerHTML='<div class="mut" style="margin-top:10px">تعذر الاستخراج من هذه المنصة الآن — جرّب لاحقًا أو الصق رابطًا مباشرًا للملف في الرئيسية</div>';
  }
