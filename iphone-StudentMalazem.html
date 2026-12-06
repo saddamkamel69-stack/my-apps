@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ملازم وشروحات الطالب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d1b2e;color:#eef3f9;min-height:100vh}
+header{background:linear-gradient(135deg,#0e5a6d,#123a6d 60%,#1a237e);padding:16px 14px 12px;text-align:center;border-bottom:3px solid #f5c542;position:sticky;top:0;z-index:5}
+header h1{font-size:21px;color:#ffd968;text-shadow:0 2px 0 #7a5b00,0 3px 6px rgba(0,0,0,.5)}
+header p{font-size:12.5px;color:#cfe3f5;margin-top:4px}
+.search{margin:10px 12px 0}
+.search input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid #2c4a6b;background:#12283f;color:#fff;font-size:15px}
+main{padding:12px;max-width:760px;margin:0 auto}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:none;cursor:pointer;border-radius:16px;padding:15px 16px;margin:0 0 10px;color:#fff;font-size:17px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.gcard small{display:block;font-size:12px;font-weight:400;opacity:.9}
+.gcard .arr{margin-inline-start:auto;font-size:20px}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scard{border:none;cursor:pointer;border-radius:14px;padding:16px 10px;background:linear-gradient(160deg,#17334f,#10233a);color:#fff;font-size:15.5px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.15);border:1px solid #2c4a6b}
+.scard .em{font-size:26px;display:block;margin-bottom:6px}
+.back{border:none;cursor:pointer;background:#17334f;color:#ffd968;border:1px solid #2c4a6b;border-radius:10px;padding:8px 14px;font-size:14px;margin-bottom:12px}
+.sec{background:#12283f;border:1px solid #2c4a6b;border-radius:14px;padding:12px;margin-bottom:12px}
+.sec h3{color:#ffd968;font-size:16px;margin-bottom:10px}
+.link{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:none;cursor:pointer;border-radius:12px;padding:12px;margin-bottom:8px;font-size:15px;font-weight:700;color:#fff;box-shadow:0 3px 7px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.b1{background:linear-gradient(135deg,#00897b,#00695c)} .b2{background:linear-gradient(135deg,#5e35b1,#4527a0)}
+.b3{background:linear-gradient(135deg,#ef6c00,#e65100)} .bt{background:linear-gradient(135deg,#c62828,#8e0000)}
+.link small{display:block;font-weight:400;font-size:12px;opacity:.92}
+.link .arr{margin-inline-start:auto}
+.tch{display:inline-block;background:#1d3a57;border:1px solid #f5c542;color:#ffe082;border-radius:999px;padding:7px 13px;margin:0 0 8px 8px;font-size:14px;cursor:pointer}
+.note{font-size:12.5px;color:#a9c3dd;line-height:1.7}
+footer{text-align:center;padding:16px 12px 26px}
+.dua{font-size:15px;font-weight:800;background:linear-gradient(180deg,#fdfdfd,#c0c8d2 45%,#8f9aa8 55%,#e8edf2);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.15);margin-bottom:6px}
+.credit{color:#ffd968;font-weight:800;font-size:14.5px;text-shadow:0 2px 0 #7a5b00,0 3px 6px rgba(0,0,0,.6)}
+.wa{display:inline-block;margin-top:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:14.5px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.admbar{display:none;background:#3e2723;border:1px solid #795548;border-radius:12px;padding:10px;margin-bottom:12px}
+.admbar input,.admbar select{width:100%;padding:9px;border-radius:9px;border:1px solid #5d4037;background:#2a1a16;color:#fff;font-size:14px;margin-bottom:8px}
+.admbar button{background:#ef6c00;color:#fff;border:none;border-radius:9px;padding:9px 16px;font-weight:800;cursor:pointer}
+.del{background:#b71c1c;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;margin-inline-start:auto}
+.chrow{background:#1d3a57;border:1px solid #2c4a6b;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.chrow .ct{font-weight:800;font-size:15px;color:#fff;margin-bottom:8px}
+.chbtn{border:none;cursor:pointer;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:700;color:#fff;margin:0 0 4px 6px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.cb1{background:linear-gradient(135deg,#00897b,#00695c)} .cb2{background:linear-gradient(135deg,#c62828,#8e0000)} .cb3{background:linear-gradient(135deg,#5e35b1,#4527a0)}
+.hidden{display:none}
+</style></head><body>
+<header>
+<h1>📚 ملازم وشروحات الطالب</h1>
+<p>أحدث الملازم الدراسية للصفوف الثانوية العراقية لجميع المواد + شروحات أفضل الأساتذة على يوتيوب</p>
+<div class="search"><input id="q" type="search" placeholder="🔍 ابحث عن مادة… (مثال: فيزياء)"></div>
+</header>
+<main id="main"></main>
+<footer>
+<div class="dua">نسألكم الدعاء لي ولوالديّ</div>
+<div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</div><br>
+<a class="wa" id="waLink" href="https://wa.me/9647830819695">💬 تواصل واستفسار — واتساب</a>
+<div style="margin-top:12px"><button class="back" id="admBtn">⚙️ وضع المسؤول</button></div>
+</footer>
+<script>
+var GRADES=[{"id": "g1m", "name": "الأول المتوسط", "stage": "المرحلة المتوسطة", "c": "#7C4DFF", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "الأحياء", "e": "🧬"}, {"n": "الكيمياء", "e": "🧪"}, {"n": "الفيزياء", "e": "⚡"}, {"n": "الاجتماعيات", "e": "🌍"}, {"n": "الحاسوب", "e": "💻"}]}, {"id": "g2m", "name": "الثاني المتوسط", "stage": "المرحلة المتوسطة", "c": "#00BFA5", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "الأحياء", "e": "🧬"}, {"n": "الكيمياء", "e": "🧪"}, {"n": "الفيزياء", "e": "⚡"}, {"n": "الاجتماعيات", "e": "🌍"}, {"n": "الحاسوب", "e": "💻"}]}, {"id": "g3m", "name": "الثالث المتوسط", "stage": "المرحلة المتوسطة", "c": "#FF7043", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "الأحياء", "e": "🧬"}, {"n": "الكيمياء", "e": "🧪"}, {"n": "الفيزياء", "e": "⚡"}, {"n": "الاجتماعيات", "e": "🌍"}, {"n": "الحاسوب", "e": "💻"}]}, {"id": "g4s", "name": "الرابع العلمي", "stage": "المرحلة الإعدادية", "c": "#1E88E5", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "الفيزياء", "e": "⚡"}, {"n": "الكيمياء", "e": "🧪"}, {"n": "الأحياء", "e": "🧬"}, {"n": "الحاسوب", "e": "💻"}]}, {"id": "g4a", "name": "الرابع الأدبي", "stage": "المرحلة الإعدادية", "c": "#8E24AA", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "التاريخ", "e": "🏛️"}, {"n": "الجغرافية", "e": "🗺️"}, {"n": "الاقتصاد", "e": "📊"}, {"n": "الفلسفة", "e": "💭"}, {"n": "الحاسوب", "e": "💻"}]}, {"id": "g5s", "name": "الخامس العلمي", "stage": "المرحلة الإعدادية", "c": "#43A047", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "الفيزياء", "e": "⚡"}, {"n": "الكيمياء", "e": "🧪"}, {"n": "الأحياء", "e": "🧬"}, {"n": "علم الأرض", "e": "🌋"}]}, {"id": "g5a", "name": "الخامس الأدبي", "stage": "المرحلة الإعدادية", "c": "#FB8C00", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "التاريخ", "e": "🏛️"}, {"n": "الجغرافية", "e": "🗺️"}, {"n": "الاقتصاد", "e": "📊"}, {"n": "الفلسفة", "e": "💭"}]}, {"id": "g6s", "name": "السادس العلمي", "stage": "المرحلة الإعدادية", "c": "#C62828", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "الفيزياء", "e": "⚡"}, {"n": "الكيمياء", "e": "🧪"}, {"n": "الأحياء", "e": "🧬"}]}, {"id": "g6a", "name": "السادس الأدبي", "stage": "المرحلة الإعدادية", "c": "#00838F", "subs": [{"n": "التربية الإسلامية", "e": "🕌"}, {"n": "اللغة العربية", "e": "📖"}, {"n": "اللغة الإنكليزية", "e": "🔤"}, {"n": "الرياضيات", "e": "📐"}, {"n": "التاريخ", "e": "🏛️"}, {"n": "الجغرافية", "e": "🗺️"}, {"n": "الاقتصاد", "e": "📊"}, {"n": "الفلسفة", "e": "💭"}]}], TEACHERS={"g6s|الرياضيات": ["حيدر وليد", "حيدر عبد الأئمة", "غيداء الشمري", "قصي هاشم"], "g6s|الفيزياء": ["حسن عبد الكاظم", "مؤيد سليم", "حسين محمد"], "g6s|الكيمياء": ["هاشم الغرباوي", "مهند السوداني", "حسين الهاشمي"], "g6s|الأحياء": ["سالم المنصور", "جعفر الحسني", "محمد العنزي"], "g6s|اللغة العربية": ["عقيل الزبيدي", "حمزة الجابري", "حسين عبيدة"], "g6s|اللغة الإنكليزية": ["أحمد فوزي", "علاء السعداوي", "محمد العبيدي"], "g6s|التربية الإسلامية": ["عدنان البياتي"], "g6a|اللغة العربية": ["حمزة الجابري", "عقيل الزبيدي", "ريزان الجاف"], "g6a|اللغة الإنكليزية": ["علاء السعداوي", "أحمد فوزي"], "g5s|الرياضيات": ["حيدر وليد"], "g5s|الفيزياء": ["حسن عبد الكاظم"], "g5s|الكيمياء": ["هاشم الغرباوي"]}, CHAPTERS_T={"g6s|الرياضيات": ["الأعداد المركبة", "القطوع المخروطية", "تطبيقات التفاضل", "التكامل", "المعادلات التفاضلية", "الهندسة الفضائية"], "g6s|الفيزياء": ["المتسعات", "الحث الكهرومغناطيسي", "التيار المتناوب", "الموجات الكهرومغناطيسية", "البصريات الفيزيائية", "الفيزياء الحديثة", "إلكترونيات الحالة الصلبة", "الأطياف الذرية", "الليزر", "الفيزياء النووية"], "g6s|الكيمياء": ["الثرموديناميك", "الاتزان الكيميائي", "الاتزان الأيوني", "الكيمياء الكهربائية", "الكيمياء التناسقية", "الكيمياء التحليلية", "الكيمياء العضوية", "الكيمياء الحياتية"], "g6s|الأحياء": ["الخلية", "الأنسجة", "التكاثر", "التكوين الجنيني", "الوراثة"], "g6s|اللغة الإنكليزية": ["الوحدة 1", "الوحدة 2", "الوحدة 3", "الوحدة 4", "الوحدة 5", "الوحدة 6", "الوحدة 7", "الوحدة 8"]}, MALAZEM={"g6s|الرياضيات": ["حيدر وليد", "عقيل السراي", "حيدر عبد الأئمة"], "g6s|الفيزياء": ["حسين محمد", "حسن عبد الكاظم", "مؤيد سليم"], "g6s|الكيمياء": ["هاشم الغرباوي", "حسين الهاشمي", "يوسف الربيعي"], "g6s|الأحياء": ["ماهر نايف", "مصطفى الحافظ", "سالم المنصور"], "g6s|اللغة العربية": ["عقيل الزبيدي", "مهدي العكيلي", "مصطفى الإبراهيمي", "حمزة الجابري"], "g6s|اللغة الإنكليزية": ["علاء السعداوي", "أحمد الفتلاوي", "محمد النداوي"], "g6a|اللغة العربية": ["عقيل الزبيدي", "حمزة الجابري"], "g6a|اللغة الإنكليزية": ["علاء السعداوي", "أحمد فوزي"]};
+var curSubIdx=0;
+function aiHTML(ctx){ return '<div class="sec"><h3>🤖 حل أي سؤال بالذكاء الاصطناعي</h3>'
+ +'<textarea id="aiQ" rows="3" placeholder="اكتب سؤالك هنا… (مثال: ما ناتج تكامل س^٢؟ أو اشرح قانون نيوتن الثاني)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2c4a6b;background:#0d1b2e;color:#fff;font-size:14.5px;margin-bottom:8px"></textarea>'
+ +'<button class="link b1" id="aiG"><span>🤖</span><span>الحل عبر ChatGPT<small>يفتح السؤال جاهزًا عند الذكاء الاصطناعي</small></span><span class="arr">‹</span></button>'
+ +'<button class="link b2" id="aiP"><span>🔮</span><span>الحل عبر Perplexity<small>بديل آخر بإجابات موثّقة بالمصادر</small></span><span class="arr">‹</span></button></div>' }
+function wireAI(ctx){ var g=$('aiG'),p=$('aiP'); if(!g)return;
+ function q(){ var t=$('aiQ').value.trim(); if(!t){alert('اكتب السؤال أولًا');return null} return (ctx?('حل واشرح بالتفصيل هذا السؤال من '+ctx+' حسب المنهج العراقي: '):'حل واشرح بالتفصيل هذا السؤال حسب المنهج العراقي: ')+t }
+ g.onclick=function(){var s=q(); if(s)ext('https://chatgpt.com/?q='+encodeURIComponent(s))};
+ p.onclick=function(){var s=q(); if(s)ext('https://www.perplexity.ai/search?q='+encodeURIComponent(s))};
+}
+var NUMW=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+function defChapters(key){ if(CHAPTERS_T[key])return CHAPTERS_T[key].slice(); var a=[]; for(var i=0;i<6;i++)a.push('الفصل '+NUMW[i]); return a }
+function chapters(key){ var c=S.chapters&&S.chapters[key]; return (c&&c.length)?c:defChapters(key) }
+var KEY='iqStudentMalazemV1';
+var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+if(!S.links)S.links={};
+if(!S.chapters)S.chapters={};
+var admin=false, cur=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ext(u){ if(window.Android&&Android.openExternal){Android.openExternal(u)} else {window.open(u,'_blank')} }
+function yt(q){ ext('https://www.youtube.com/results?search_query='+encodeURIComponent(q)) }
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function renderHome(filter){
+ var m=$('main'); var h='';
+ if(!filter)h+=aiHTML('');
+
+ GRADES.forEach(function(g){
+   var subs=g.subs.filter(function(s){return !filter||s.n.indexOf(filter)>=0});
+   if(filter&&!subs.length)return;
+   h+='<button class="gcard" style="background:linear-gradient(135deg,'+g.c+','+g.c+'cc)" data-g="'+g.id+'"><span>🎓</span><span>'+g.name+'<small>'+g.stage+' — '+g.subs.length+' مواد</small></span><span class="arr">‹</span></button>';
+ });
+ if(!h)h='<p class="note">لا توجد نتائج مطابقة لبحثك.</p>';
+ m.innerHTML=h;
+ wireAI('');
+ m.querySelectorAll('.gcard').forEach(function(b){b.onclick=function(){openGrade(b.getAttribute('data-g'))}});
+}
+function openGrade(gid){
+ cur=GRADES.filter(function(g){return g.id===gid})[0]; if(!cur)return;
+ var gi=GRADES.indexOf(cur);
+ var prevG=GRADES[(gi+GRADES.length-1)%GRADES.length], nextG=GRADES[(gi+1)%GRADES.length];
+ var m=$('main'); var h='<button class="back" id="bk">‹ كل الصفوف</button>'
+ +'<div style="display:flex;gap:8px;margin-bottom:10px"><button class="back" style="flex:1;margin:0" id="gPrev">‹‹ الصف السابق: '+prevG.name+'</button><button class="back" style="flex:1;margin:0" id="gNext">الصف التالي: '+nextG.name+' ››</button></div>'
+ +'<h2 style="color:#ffd968;margin-bottom:10px">🎓 '+cur.name+'</h2><div class="subs">';
+ cur.subs.forEach(function(s,i){ h+='<button class="scard" data-i="'+i+'"><span class="em">'+s.e+'</span>'+s.n+'</button>' });
+ h+='</div>'; m.innerHTML=h;
+ $('bk').onclick=function(){renderHome($('q').value.trim())};
+ $('gPrev').onclick=function(){openGrade(prevG.id)};
+ $('gNext').onclick=function(){openGrade(nextG.id)};
+ m.querySelectorAll('.scard').forEach(function(b){b.onclick=function(){openSubject(cur.subs[+b.getAttribute('data-i')], +b.getAttribute('data-i'))}});
+ window.scrollTo(0,0);
+}
+function openSubject(sub, idx){
+ if(typeof idx==='number')curSubIdx=idx;
+ var m=$('main'); var key=cur.id+'|'+sub.n; var tch=TEACHERS[key]||[];
+ var nSub=cur.subs.length;
+ var prevS=cur.subs[(curSubIdx+nSub-1)%nSub], nextS=cur.subs[(curSubIdx+1)%nSub];
+ var h='<button class="back" id="bk">‹ '+cur.name+'</button>'
+ +'<div style="display:flex;gap:8px;margin-bottom:10px"><button class="back" style="flex:1;margin:0" id="sPrev">‹‹ المادة السابقة: '+prevS.n+'</button><button class="back" style="flex:1;margin:0" id="sNext">المادة التالية: '+nextS.n+' ››</button></div>'
+ +'<h2 style="color:#ffd968;margin-bottom:10px">'+sub.e+' '+sub.n+' — '+cur.name+'</h2>';
+ h+='<div class="sec"><h3>📚 الملازم والكتب (أحدث الإصدارات)</h3>';
+ h+='<button class="link b1" id="lz1"><span>📗</span><span>ملازم '+sub.n+' — موقع طلاب العراق<small>ملازم أحدث الأساتذة مرتبة حسب المادة — مجانًا</small></span><span class="arr">‹</span></button>';
+ h+='<button class="link b2" id="lz2"><span>📕</span><span>كتاب '+sub.n+' المنهجي PDF<small>الكتاب الرسمي لوزارة التربية</small></span><span class="arr">‹</span></button>';
+ h+='<button class="link b3" id="lz3"><span>🔎</span><span>بحث ملزمة '+sub.n+' PDF<small>نتائج بحث Google عن أحدث الملازم</small></span><span class="arr">‹</span></button>';
+ var mlz=MALAZEM[key]||[];
+ if(mlz.length){ h+='<div style="margin-top:8px"><div class="note" style="margin-bottom:6px">⭐ ملازم أكفأ الأساتذة لهذه المادة:</div>'; mlz.forEach(function(a){ h+='<span class="tch" data-mlz="'+esc(a)+'">📗 ملزمة الأستاذ '+esc(a)+'</span>' }); h+='</div>' }
+ h+='</div>';
+ h+='<div class="sec"><h3>▶️ شروحات أفضل الأساتذة على يوتيوب</h3>';
+ if(tch.length){ h+='<div style="margin-bottom:6px">'; tch.forEach(function(t){ h+='<span class="tch" data-t="'+esc(t)+'">▶ الأستاذ '+esc(t)+'</span>' }); h+='</div>'; }
+ h+='<button class="link bt" id="ytAll"><span>▶️</span><span>شرح '+sub.n+' كامل — '+cur.name+'<small>كل الشروحات على يوتيوب</small></span><span class="arr">‹</span></button>';
+ var mine=S.links[key]||[];
+ if(mine.length){ h+='<div style="margin-top:10px"><div class="note" style="margin-bottom:6px">روابط مضافة:</div>'; mine.forEach(function(L,i){ h+='<button class="link b2" data-mine="'+i+'"><span>'+(L.kind==='yt'?'▶️':'📗')+'</span><span>'+esc(L.title)+'</span>'+(admin?'<span class="del" data-del="'+i+'">حذف</span>':'<span class="arr">‹</span>')+'</button>' }); h+='</div>'; }
+ h+='</div>';
+ h+='<div class="sec"><h3>📝 الأسئلة الوزارية</h3>';
+ h+='<button class="link b1" id="wz1"><span>🏛️</span><span>الأسئلة الوزارية — موقع طلاب العراق<small>أسئلة السنوات السابقة مرتبة حسب المادة والصف</small></span><span class="arr">‹</span></button>';
+ h+='<button class="link b3" id="wz2"><span>🔎</span><span>وزاريات '+sub.n+' مع الأجوبة النموذجية<small>بحث Google عن الأسئلة والأجوبة الرسمية</small></span><span class="arr">‹</span></button>';
+ h+='<button class="link bt" id="wz3"><span>▶️</span><span>حل الأسئلة الوزارية على يوتيوب<small>حلول مصوّرة من الأساتذة سنة بعد سنة</small></span><span class="arr">‹</span></button></div>';
+ var chs=chapters(key);
+ h+='<div class="sec"><h3>🧪 اختبارات وشرح كل فصل</h3>';
+ chs.forEach(function(ct,i){
+   h+='<div class="chrow"><div class="ct">'+(i+1)+'. '+esc(ct)+'</div>'
+     +'<button class="chbtn cb1" data-chtest="'+i+'">🧪 اختبار الفصل</button>'
+     +'<button class="chbtn cb2" data-chyt="'+i+'">▶️ شرح الفصل</button>'
+     +'<button class="chbtn cb3" data-chwz="'+i+'">📝 وزاريات الفصل</button>'
+     +(admin?'<button class="del" data-chdel="'+i+'">حذف الفصل</button>':'')
+     +'</div>';
+ });
+ if(admin){ h+='<div style="display:flex;gap:6px;margin-top:4px"><input id="chNew" placeholder="اسم فصل جديد…" style="flex:1;padding:9px;border-radius:9px;border:1px solid #2c4a6b;background:#0d1b2e;color:#fff;font-size:14px"><button class="chbtn cb1" id="chAdd">➕ إضافة فصل</button></div>' }
+ h+='</div>';
+ if(admin){
+   h+='<div class="admbar" style="display:block"><h3 style="color:#ffcc80;margin-bottom:8px">➕ إضافة رابط لهذه المادة</h3>'
+     +'<select id="adKind"><option value="pdf">📗 ملزمة / كتاب</option><option value="yt">▶️ شرح يوتيوب</option></select>'
+     +'<input id="adTitle" placeholder="العنوان (مثال: ملزمة الأستاذ فلان 2026)">'
+     +'<input id="adUrl" placeholder="الرابط https://…">'
+     +'<button id="adAdd">إضافة</button></div>';
+ }
+ h+=aiHTML('مادة '+sub.n+' للصف '+cur.name);
+ h+='<p class="note">الملازم والشروحات تُفتح من مصادرها الرسمية على الإنترنت (موقع طلاب العراق ويوتيوب) وتحتاج اتصالًا بالإنترنت، والتطبيق نفسه ينظّمها لك في مكان واحد حسب صفّك ومادتك.</p>';
+ m.innerHTML=h;
+ $('bk').onclick=function(){openGrade(cur.id)};
+ $('sPrev').onclick=function(){openSubject(prevS,(curSubIdx+nSub-1)%nSub)};
+ $('sNext').onclick=function(){openSubject(nextS,(curSubIdx+1)%nSub)};
+ wireAI('مادة '+sub.n+' للصف '+cur.name);
+ m.querySelectorAll('[data-mlz]').forEach(function(c){c.onclick=function(){ext('https://www.google.com/search?q='+encodeURIComponent('ملزمة الأستاذ '+c.getAttribute('data-mlz')+' '+sub.n+' '+cur.name+' PDF'))}});
+ $('lz1').onclick=function(){ext('https://mlizm.haltaelam.com/')};
+ $('lz2').onclick=function(){ext('https://book.haltaelam.com/')};
+ $('lz3').onclick=function(){ext('https://www.google.com/search?q='+encodeURIComponent('ملزمة '+sub.n+' '+cur.name+' PDF'))};
+ $('ytAll').onclick=function(){yt('شرح '+sub.n+' '+cur.name+' كامل')};
+ m.querySelectorAll('[data-t]').forEach(function(c){c.onclick=function(){yt('الأستاذ '+c.getAttribute('data-t')+' شرح '+sub.n+' '+cur.name)}});
+ m.querySelectorAll('[data-mine]').forEach(function(b){b.onclick=function(ev){ if(ev.target.hasAttribute('data-del'))return; ext(mine[+b.getAttribute('data-mine')].url) }});
+ m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation(); mine.splice(+b.getAttribute('data-del'),1); S.links[key]=mine; save(); openSubject(sub)}});
+ if(admin){ $('adAdd').onclick=function(){ var t=$('adTitle').value.trim(),u=$('adUrl').value.trim(); if(!t||!/^https?:\/\//.test(u)){alert('أدخل عنوانًا ورابطًا صحيحًا يبدأ بـ https');return} mine.push({kind:$('adKind').value,title:t,url:u}); S.links[key]=mine; save(); openSubject(sub) } }
+ $('wz1').onclick=function(){ext('https://haltaelam.com/')};
+ $('wz2').onclick=function(){ext('https://www.google.com/search?q='+encodeURIComponent('أسئلة وزارية '+sub.n+' '+cur.name+' مع الأجوبة النموذجية'))};
+ $('wz3').onclick=function(){yt('حل أسئلة وزارية '+sub.n+' '+cur.name)};
+ m.querySelectorAll('[data-chtest]').forEach(function(b){b.onclick=function(){var ct=chs[+b.getAttribute('data-chtest')]; ext('https://www.google.com/search?q='+encodeURIComponent('اختبار امتحان '+ct+' '+sub.n+' '+cur.name))}});
+ m.querySelectorAll('[data-chyt]').forEach(function(b){b.onclick=function(){var ct=chs[+b.getAttribute('data-chyt')]; yt('شرح '+ct+' '+sub.n+' '+cur.name)}});
+ m.querySelectorAll('[data-chwz]').forEach(function(b){b.onclick=function(){var ct=chs[+b.getAttribute('data-chwz')]; ext('https://www.google.com/search?q='+encodeURIComponent('أسئلة وزارية '+ct+' '+sub.n+' '+cur.name))}});
+ m.querySelectorAll('[data-chdel]').forEach(function(b){b.onclick=function(){var c=chapters(key).slice(); c.splice(+b.getAttribute('data-chdel'),1); S.chapters[key]=c; save(); openSubject(sub)}});
+ if(admin){ var ca=$('chAdd'); if(ca)ca.onclick=function(){var t=$('chNew').value.trim(); if(!t)return; var c=chapters(key).slice(); c.push(t); S.chapters[key]=c; save(); openSubject(sub)} }
+ window.scrollTo(0,0);
+}
+$('q').addEventListener('input',function(){renderHome(this.value.trim())});
+$('admBtn').onclick=function(){ admin=!admin; this.textContent=admin?'⚙️ إيقاف وضع المسؤول':'⚙️ وضع المسؤول'; if(cur){} renderHome($('q').value.trim()) };
+var wl=$('waLink'); if(wl){wl.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} })}
+renderHome('');
+window.__SM={GRADES:GRADES,TEACHERS:TEACHERS,openGrade:openGrade,openSubject:openSubject,S:S,chapters:chapters};
+</script></body></html>
