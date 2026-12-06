@@ -403,5 +403,14 @@
   "ver": "1.3",
   "win": "BayaPastry-Windows.zip",
   "twin": true
+ },
+ {
+  "apk": "SaddamStore.apk",
+  "name": "متجر صدام للتطبيقات والألعاب",
+  "cat": "misc",
+  "desc": "متجر تطبيقات وألعاب: تطبيقاته الـ45 وكتالوج عالمي عبر Aptoide مع بحث وتصنيفات وتنزيل سريع وتثبيت.",
+  "ver": "1.0",
+  "win": "",
+  "twin": true
  }
 ]
