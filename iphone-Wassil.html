@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>وصّل — توصيل طلبات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f6f8;color:#17242f;padding-bottom:86px}
+header{background:linear-gradient(135deg,#00a082,#00755f);color:#fff;padding:14px 14px 12px;position:sticky;top:0;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+header .loc{font-size:13px;opacity:.92}
+header h1{font-size:22px;margin:2px 0 8px}
+.search{display:flex;background:#fff;border-radius:12px;overflow:hidden}
+.search input{flex:1;border:none;padding:11px 12px;font-size:14.5px;font-family:inherit;color:#17242f}
+.search span{padding:11px 13px;color:#00a082;font-size:17px}
+main{max-width:640px;margin:0 auto;padding:12px}
+.banner{background:linear-gradient(135deg,#ffb300,#ff8f00);color:#4e2c00;border-radius:16px;padding:14px;font-weight:900;font-size:16.5px;box-shadow:0 4px 10px rgba(0,0,0,.12);margin-bottom:12px;line-height:1.6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{flex:0 0 auto;background:#fff;border:2px solid #dfe7ec;color:#40556a;border-radius:22px;padding:8px 15px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.sel{background:#00a082;border-color:#00a082;color:#fff}
+.store{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 12px rgba(20,50,80,.10);cursor:pointer}
+.cover{height:118px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+.badge{position:absolute;top:10px;right:10px;background:#e53935;color:#fff;font-size:12px;font-weight:900;padding:4px 10px;border-radius:14px}
+.badge.free{background:#00a082}
+.fav{position:absolute;top:8px;left:10px;background:rgba(255,255,255,.92);border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.sbody{padding:11px 13px}
+.sbody h3{font-size:17.5px;margin-bottom:3px}
+.meta{color:#71879a;font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+.meta b{color:#00a082}
+.item{display:flex;gap:11px;background:#fff;border-radius:14px;padding:11px;margin-bottom:10px;box-shadow:0 2px 8px rgba(20,50,80,.08);align-items:center}
+.item .ic{font-size:38px;width:58px;height:58px;background:#eef6f3;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.item h4{font-size:15.5px;margin-bottom:2px}
+.item p{color:#71879a;font-size:12.5px;line-height:1.5}
+.price{color:#00a082;font-weight:900;font-size:14.5px;margin-top:3px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:none;background:#00a082;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.qty button.minus{background:#e3ebf0;color:#40556a}
+.qty b{min-width:18px;text-align:center}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #e2eaf0;display:flex;z-index:40;box-shadow:0 -3px 12px rgba(0,0,0,.07)}
+nav button{flex:1;background:none;border:none;padding:9px 0 7px;font-family:inherit;font-size:12.5px;font-weight:800;color:#71879a;cursor:pointer;position:relative}
+nav button.on{color:#00a082}
+nav .n{position:absolute;top:4px;left:calc(50% - 24px);background:#e53935;color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:10px;line-height:19px}
+.btn{display:block;width:100%;background:linear-gradient(135deg,#00a082,#00755f);color:#fff;border:none;border-radius:12px;padding:13px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:10px}
+.btn.alt{background:#fff;color:#00a082;border:2px solid #00a082}
+.btn.red{background:linear-gradient(135deg,#c62828,#8e0000)}
+input,select,textarea{width:100%;background:#fff;color:#17242f;border:1.5px solid #cfdce5;border-radius:10px;padding:10px;font-size:14.5px;font-family:inherit;margin-bottom:9px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(20,50,80,.08)}
+.card h3{font-size:16.5px;margin-bottom:9px;color:#00755f}
+.sum{display:flex;justify-content:space-between;padding:6px 0;font-size:14.5px}
+.sum.tot{border-top:2px dashed #cfdce5;margin-top:6px;padding-top:10px;font-weight:900;font-size:16.5px}
+.step{display:flex;gap:9px;align-items:center;padding:7px 0;color:#9db2c4;font-weight:800;font-size:14.5px}
+.step.done{color:#00a082}
+.dua{text-align:center;margin:16px 0 4px;font-size:15.5px;font-weight:900;background:linear-gradient(180deg,#8a97a5,#5d6d7d 50%,#93a3b1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit{text-align:center;color:#00755f;font-weight:900;font-size:14px;margin-bottom:9px}
+.wa{display:block;text-align:center;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;text-decoration:none;font-weight:900;padding:12px;border-radius:12px;font-size:15px}
+.note{color:#71879a;font-size:12.5px;line-height:1.7}
+.hidden{display:none}
+h2.sec{font-size:18px;margin:6px 0 11px}
+.back{background:none;border:none;color:#00755f;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;margin-bottom:9px}
+</style>
+</head>
+<body>
+<header>
+ <div class="loc">📍 التوصيل إلى: <b id="locName">المنزل — بغداد</b></div>
+ <h1>وصّل 🛵 توصيل طلبات</h1>
+ <div class="search"><input id="q" placeholder="ابحث عن متجر أو أكلة…"><span>🔍</span></div>
+</header>
+<main id="view"></main>
+<nav>
+ <button id="nHome" class="on">🏠<br>الرئيسية</button>
+ <button id="nOrders">🧾<br>طلباتي</button>
+ <button id="nCart">🛒<br>السلة<span class="n hidden" id="cartN">0</span></button>
+ <button id="nAdmin">⚙️<br>الإدارة</button>
+</nav>
+<script>
+var KEY='iqWassilV1';
+var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+if(!S.cart)S.cart={};
+if(!S.orders)S.orders=[];
+if(!S.favs)S.favs=[];
+if(!S.custom)S.custom=[];
+if(!S.addr)S.addr={name:'',phone:'',address:'بغداد — '};
+if(!S.extra)S.extra={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function $(id){return document.getElementById(id)}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' د.ع'}
+var CATS=[['all','🍽️ الكل'],['rest','🍔 مطاعم'],['market','🛒 سوبرماركت'],['sweet','🍰 حلويات'],['pharm','💊 صيدلية'],['bakery','🥖 مخابز']];
+var SEED=[
+ {id:'s1',name:'مطعم كباب أربيل',cat:'rest',emoji:'🍢',grad:'#ff7043,#d84315',rate:4.8,time:'25-35',fee:2000,min:5000,badge:'خصم 20%',items:[['كباب لحم عراقي','نفر كباب مع خبز وصحن مقبلات',12000,'🍢'],['تكة دجاج','تكة متبلة مشوية على الفحم',10000,'🍗'],['دولمة عراقية','ورق عنب وبصل محشي على الأصول',9000,'🥘'],['برياني دجاج','رز برياني مع دجاج ولوز',8000,'🍚'],['مسكوف عراقي','سمك مسكوف على الحطب (نفر)',15000,'🐟'],['تشريب لحم','تشريب بامية مع لحم غنم',11000,'🍲']]},
+ {id:'s2',name:'برجر هاوس',cat:'rest',emoji:'🍔',grad:'#8d6e63,#4e342e',rate:4.6,time:'20-30',fee:1500,min:4000,badge:'',items:[['برجر لحم كلاسيك','لحم بقري 180غ مع جبن وبطاطس',7500,'🍔'],['برجر دجاج مقرمش','صدر دجاج كرسبي مع صوص خاص',6500,'🍔'],['بطاطس مقلية كبيرة','مع صوص الجبن',3000,'🍟'],['أجنحة دجاج 8 قطع','بصوص الباربكيو',6000,'🍗']]},
+ {id:'s3',name:'سوبرماركت النور',cat:'market',emoji:'🛒',grad:'#42a5f5,#1565c0',rate:4.7,time:'30-45',fee:1000,min:3000,badge:'توصيل مجاني فوق 25 ألف',items:[['رز بسمتي 5 كغم','رز هندي درجة أولى',9000,'🍚'],['زيت طبخ 1 لتر','زيت دوار الشمس',2500,'🫗'],['سكر 1 كغم','سكر أبيض ناعم',1500,'🧂'],['حليب مجفف 800غ','حليب كامل الدسم',6500,'🥛'],['شاي 500غ','شاي سيلاني فاخر',4500,'🍵'],['بيض 30 بيضة','بيض مائدة طازج',5500,'🥚']]},
+ {id:'s4',name:'حلويات الشام',cat:'sweet',emoji:'🍰',grad:'#ec407a,#880e4f',rate:4.9,time:'20-40',fee:2000,min:5000,badge:'جديد',items:[['بقلاوة مشكلة 1 كغم','بقلاوة بالفستق الحلبي',18000,'🥮'],['كنافة نابلسية','كنافة بجبن عكاوي وقطر',12000,'🧀'],['زنود الست','6 قطع محشية بالقشطة',7000,'🍮'],['كيكة شوكولاتة','كيكة عيد ميلاد متوسطة',20000,'🎂']]},
+ {id:'s5',name:'صيدلية الشفاء',cat:'pharm',emoji:'💊',grad:'#26a69a,#00695c',rate:4.8,time:'15-25',fee:1500,min:0,badge:'',items:[['باراسيتامول 500','علبة 20 قرصًا',2000,'💊'],['فيتامين C','علبة 20 قرصًا فوارًا',5000,'🍊'],['كمامات طبية','علبة 50 كمامة',4000,'😷'],['معقم يدين 250مل','كحول 70%',3000,'🧴'],['حليب أطفال','علبة 400غ — المرحلة الأولى',14000,'🍼']]},
+ {id:'s6',name:'مخبز التنور',cat:'bakery',emoji:'🥖',grad:'#ffa726,#e65100',rate:4.7,time:'15-30',fee:1000,min:2000,badge:'',items:[['خبز تنور 10 أرغفة','خبز حار من التنور',1000,'🫓'],['صمون 10 قطع','صمون عراقي طازج',1000,'🥖'],['كاهي وقيمر','فطور عراقي — نفر',6000,'🍯'],['مناقيش زعتر','4 قطع',4000,'🫓']]}
+];
+function stores(){ var base=SEED.map(function(st){ var ex=S.extra[st.id]||[]; return Object.assign({},st,{items:st.items.concat(ex)}) }); return base.concat(S.custom) }
+function getStore(id){ return stores().find(function(x){return x.id===id}) }
+var curCat='all', curStore=null, curView='home';
+function cartCount(){ var n=0; Object.keys(S.cart).forEach(function(sid){ Object.keys(S.cart[sid]).forEach(function(k){ n+=S.cart[sid][k] }) }); return n }
+function cartTotal(){ var t=0; Object.keys(S.cart).forEach(function(sid){ var st=getStore(sid); if(!st)return; Object.keys(S.cart[sid]).forEach(function(k){ var it=st.items[+k]; if(it)t+=it[2]*S.cart[sid][k] }) }); return t }
+function updBadge(){ var n=cartCount(); $('cartN').textContent=n; $('cartN').classList.toggle('hidden',n===0) }
+function setQty(sid,idx,d){ if(!S.cart[sid])S.cart[sid]={}; var v=(S.cart[sid][idx]||0)+d; if(v<=0)delete S.cart[sid][idx]; else S.cart[sid][idx]=v; if(!Object.keys(S.cart[sid]).length)delete S.cart[sid]; save(); updBadge() }
+function qtyOf(sid,idx){ return (S.cart[sid]&&S.cart[sid][idx])||0 }
+function navTo(v){ curView=v; ['nHome','nOrders','nCart','nAdmin'].forEach(function(id){$(id).classList.remove('on')}); ({home:$('nHome'),orders:$('nOrders'),cart:$('nCart'),admin:$('nAdmin')})[v].classList.add('on'); ({home:renderHome,orders:renderOrders,cart:renderCart,admin:renderAdmin})[v]() }
+$('nHome').onclick=function(){navTo('home')};
+$('nOrders').onclick=function(){navTo('orders')};
+$('nCart').onclick=function(){navTo('cart')};
+$('nAdmin').onclick=function(){navTo('admin')};
+$('q').addEventListener('input',function(){ if(curView!=='home')navTo('home'); else renderHome() });
+function storeCard(st){
+ var fav=S.favs.includes(st.id);
+ return '<div class="store" data-store="'+st.id+'"><div class="cover" style="background:linear-gradient(135deg,'+st.grad+')">'+st.emoji
+ +(st.badge?'<span class="badge'+(st.badge.indexOf('مجاني')>=0?' free':'')+'">'+esc(st.badge)+'</span>':'')
+ +'<button class="fav" data-fav="'+st.id+'">'+(fav?'❤️':'🤍')+'</button></div>'
+ +'<div class="sbody"><h3>'+esc(st.name)+'</h3><div class="meta"><span>⭐ <b>'+st.rate+'</b></span><span>🕐 '+st.time+' دقيقة</span><span>🛵 توصيل '+fmt(st.fee)+'</span>'+(st.min?'<span>الحد الأدنى '+fmt(st.min)+'</span>':'')+'</div></div></div>';
+}
+function renderHome(){
+ curStore=null;
+ var q=$('q').value.trim();
+ var list=stores().filter(function(st){ return (curCat==='all'||st.cat===curCat) && (!q || st.name.includes(q) || st.items.some(function(it){return it[0].includes(q)})) });
+ var h='<div class="banner">🎉 عرض اليوم: توصيل مجاني من «سوبرماركت النور» للطلبات فوق 25,000 د.ع</div>'
+ +'<div class="chips">'+CATS.map(function(c){return '<button class="chip'+(curCat===c[0]?' sel':'')+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>'
+ +(list.length?list.map(storeCard).join(''):'<p class="note">لا نتائج مطابقة — جرّب كلمة أخرى.</p>')
+ +'<div class="dua">نسألكم الدعاء لي ولوالديّ</div><div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</div><a class="wa" id="waLink" href="https://wa.me/9647830819695">💬 تواصل واستفسار — واتساب</a>';
+ $('view').innerHTML=h;
+ document.querySelectorAll('[data-cat]').forEach(function(b){ b.onclick=function(){ curCat=b.getAttribute('data-cat'); renderHome() } });
+ document.querySelectorAll('[data-store]').forEach(function(el){ el.onclick=function(e){ if(e.target.hasAttribute('data-fav'))return; renderStore(el.getAttribute('data-store')) } });
+ document.querySelectorAll('[data-fav]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var id=b.getAttribute('data-fav'); var i=S.favs.indexOf(id); if(i>=0)S.favs.splice(i,1); else S.favs.push(id); save(); renderHome() } });
+ var wa=$('waLink'); if(wa)wa.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} });
+}
+function renderStore(sid){
+ var st=getStore(sid); if(!st)return; curStore=sid;
+ var h='<button class="back" id="bk">‹ كل المتاجر</button><div class="store" style="cursor:default"><div class="cover" style="background:linear-gradient(135deg,'+st.grad+')">'+st.emoji+'</div><div class="sbody"><h3>'+esc(st.name)+'</h3><div class="meta"><span>⭐ <b>'+st.rate+'</b></span><span>🕐 '+st.time+' دقيقة</span><span>🛵 توصيل '+fmt(st.fee)+'</span></div></div></div>'
+ +'<h2 class="sec">القائمة</h2>'
+ +st.items.map(function(it,idx){ var q=qtyOf(sid,idx); return '<div class="item"><div class="ic">'+it[3]+'</div><div style="flex:1"><h4>'+esc(it[0])+'</h4><p>'+esc(it[1])+'</p><div class="price">'+fmt(it[2])+'</div></div><div class="qty">'+(q?'<button class="minus" data-q="'+idx+'|-1">−</button><b>'+q+'</b>':'')+'<button data-q="'+idx+'|1">+</button></div></div>' }).join('')
+ +(cartCount()?'<button class="btn" id="goCart">🛒 عرض السلة — '+fmt(cartTotal())+'</button>':'');
+ $('view').innerHTML=h;
+ $('bk').onclick=function(){ navTo('home') };
+ document.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ var p=b.getAttribute('data-q').split('|'); setQty(sid,+p[0],+p[1]); renderStore(sid) } });
+ var g=$('goCart'); if(g)g.onclick=function(){ navTo('cart') };
+}
+function renderCart(){
+ var sids=Object.keys(S.cart);
+ if(!sids.length){ $('view').innerHTML='<div class="card" style="text-align:center;padding:34px"><div style="font-size:52px">🛒</div><h3>سلتك فارغة</h3><p class="note">أضف أطباقًا أو منتجات من المتاجر وارجع هنا لإتمام الطلب.</p><button class="btn" id="goHome">تصفح المتاجر</button></div>'; $('goHome').onclick=function(){navTo('home')}; return }
+ var h='<h2 class="sec">🛒 سلة التسوق</h2>'; var fees=0;
+ sids.forEach(function(sid){ var st=getStore(sid); if(!st)return; fees+=st.fee; h+='<div class="card"><h3>'+esc(st.name)+'</h3>'; Object.keys(S.cart[sid]).forEach(function(k){ var it=st.items[+k]; var q=S.cart[sid][k]; h+='<div class="item" style="box-shadow:none;margin:0;padding:8px 0;border-bottom:1px dashed #e2eaf0"><div style="flex:1"><h4>'+esc(it[0])+'</h4><div class="price">'+fmt(it[2])+' × '+q+' = '+fmt(it[2]*q)+'</div></div><div class="qty"><button class="minus" data-cq="'+sid+'|'+k+'|-1">−</button><b>'+q+'</b><button data-cq="'+sid+'|'+k+'|1">+</button></div></div>' }); h+='</div>' });
+ var sub=cartTotal();
+ h+='<div class="card"><div class="sum"><span>المجموع الفرعي</span><span>'+fmt(sub)+'</span></div><div class="sum"><span>رسوم التوصيل</span><span>'+fmt(fees)+'</span></div><div class="sum tot"><span>الإجمالي</span><span>'+fmt(sub+fees)+'</span></div></div>'
+ +'<div class="card"><h3>📍 بيانات التوصيل</h3><input id="an" placeholder="الاسم الكامل" value="'+esc(S.addr.name)+'"><input id="ap" placeholder="رقم الهاتف" value="'+esc(S.addr.phone)+'"><input id="aa" placeholder="العنوان بالتفصيل" value="'+esc(S.addr.address)+'"><button class="btn" id="order">✅ تأكيد الطلب — '+fmt(sub+fees)+'</button></div>';
+ $('view').innerHTML=h;
+ document.querySelectorAll('[data-cq]').forEach(function(b){ b.onclick=function(){ var p=b.getAttribute('data-cq').split('|'); setQty(p[0],+p[1],+p[2]); renderCart() } });
+ $('order').onclick=function(){
+   S.addr={name:$('an').value.trim(),phone:$('ap').value.trim(),address:$('aa').value.trim()};
+   if(!S.addr.name||!S.addr.phone||!S.addr.address){ alert('أكمل الاسم والهاتف والعنوان أولًا'); return }
+   var items=[]; sids.forEach(function(sid){ var st=getStore(sid); Object.keys(S.cart[sid]).forEach(function(k){ var it=st.items[+k]; items.push(it[0]+' × '+S.cart[sid][k]) }) });
+   S.orders.unshift({id:'W'+Date.now().toString().slice(-6), at:new Date().toLocaleString('ar-IQ'), items:items, total:sub+fees, status:0, name:S.addr.name, address:S.addr.address});
+   S.cart={}; save(); updBadge(); navTo('orders');
+ };
+}
+var STEPS=['📥 تم الاستلام','👨‍🍳 قيد التحضير','🛵 في الطريق إليك','✅ تم التوصيل'];
+function renderOrders(){
+ if(!S.orders.length){ $('view').innerHTML='<div class="card" style="text-align:center;padding:34px"><div style="font-size:52px">🧾</div><h3>لا طلبات بعد</h3><p class="note">طلباتك ستظهر هنا مع حالة كل طلب.</p></div>'; return }
+ var h='<h2 class="sec">🧾 طلباتي</h2>';
+ S.orders.forEach(function(o,oi){ h+='<div class="card"><h3>طلب '+o.id+' — '+fmt(o.total)+'</h3><p class="note">'+esc(o.at)+' · '+esc(o.address)+'</p><p style="line-height:1.9;font-size:14px">'+o.items.map(esc).join('<br>')+'</p><div style="margin-top:8px">'+STEPS.map(function(s,si){ return '<div class="step'+(si<=o.status?' done':'')+'">'+(si<=o.status?'●':'○')+' '+s+'</div>' }).join('')+'</div>'+(o.status<3?'<button class="btn alt" data-adv="'+oi+'">⏩ تقدّم حالة الطلب (محاكاة)</button>':'<p class="note">بالعافية! 🌹</p>')+'</div>' });
+ $('view').innerHTML=h;
+ document.querySelectorAll('[data-adv]').forEach(function(b){ b.onclick=function(){ S.orders[+b.getAttribute('data-adv')].status++; save(); renderOrders() } });
+}
+function renderAdmin(){
+ var h='<div class="card"><h3>⚙️ وضع الإدارة — أضف متجرك ومنتجاتك</h3><input id="sn" placeholder="اسم المتجر"><select id="sc">'+CATS.slice(1).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select><div style="display:flex;gap:8px"><input id="sfee" type="number" placeholder="رسوم التوصيل" value="2000"><input id="stime" placeholder="وقت التوصيل" value="25-35"></div><button class="btn" id="addStore">➕ إضافة متجر</button></div>'
+ +'<div class="card"><h3>➕ إضافة منتج لمتجر</h3><select id="ps">'+stores().map(function(st){return '<option value="'+st.id+'">'+esc(st.name)+'</option>'}).join('')+'</select><input id="pn" placeholder="اسم المنتج"><input id="pd" placeholder="وصف قصير"><input id="pp" type="number" placeholder="السعر (د.ع)"><button class="btn" id="addProd">➕ إضافة المنتج</button></div>'
+ +(S.custom.length?'<div class="card"><h3>متاجري المضافة</h3>'+S.custom.map(function(st,i){ return '<p style="padding:5px 0">'+esc(st.name)+' ('+st.items.length+' منتجًا) <button class="chip" data-del="'+i+'" style="color:#c62828">حذف</button></p>' }).join('')+'</div>':'')
+ +'<p class="note">ملاحظة صريحة: هذا التطبيق واجهة طلبات كاملة تعمل على جهازك بمتاجر تجريبية وبيانات محلية. التشغيل الحقيقي بخدمة توصيل فعلية (متاجر وسائقون ودفع وتتبع مباشر) يحتاج نظام خادم منفصلًا — مشروعًا مستقلًا بكلفة، نقرره معًا متى أردت.</p>';
+ $('view').innerHTML=h;
+ $('addStore').onclick=function(){ var n=$('sn').value.trim(); if(!n)return; S.custom.push({id:'c'+Date.now(),name:n,cat:$('sc').value,emoji:'🏪',grad:'#78909c,#37474f',rate:5.0,time:$('stime').value||'25-35',fee:+$('sfee').value||0,min:0,badge:'جديد',items:[]}); save(); renderAdmin() };
+ $('addProd').onclick=function(){ var sid=$('ps').value; var n=$('pn').value.trim(); var pr=+$('pp').value; if(!n||!pr)return; var item=[n,$('pd').value.trim(),pr,'🧺']; var cs=S.custom.find(function(x){return x.id===sid}); if(cs)cs.items.push(item); else { if(!S.extra[sid])S.extra[sid]=[]; S.extra[sid].push(item) } save(); renderAdmin() };
+ document.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(){ S.custom.splice(+b.getAttribute('data-del'),1); save(); renderAdmin() } });
+}
+updBadge(); navTo('home');
+window.__WS={S:S,stores:stores,cartTotal:cartTotal};
+</script>
+</body>
+</html>
