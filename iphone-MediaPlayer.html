@@ -78,6 +78,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
    <button class="chip" id="rep">🔁 تكرار: إيقاف</button>
    <button class="chip" id="spd">⏱ السرعة: 1x</button>
    <button class="chip" id="fs">⛶ ملء الشاشة</button>
+   <button class="chip" id="fit">🔍 التكبير: مناسب</button>
+   <button class="chip" id="imgT">🖼️ تحسين الصورة</button>
+   <button class="chip" id="capBig">🔠 تكبير الترجمة</button>
    <button class="chip" id="sub2">💬 ترجمة</button>
    <button class="chip" id="eqT">🎚️ المعادل</button>
    <button class="chip" id="sleep">🌙 مؤقّت النوم</button>
@@ -88,7 +91,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
   <h3>🎚️ معادل الصوت الخماسي + الستريو</h3>
   <div class="eq" id="eq"></div>
   <div class="sl"><span>توازن الستريو</span><input type="range" id="bal" min="-100" max="100" value="0"><span id="balV">وسط</span></div>
-  <div class="sl"><span>تضخيم الصوت</span><input type="range" id="gain" min="0" max="200" value="100"><span id="gainV">100%</span></div>
+  <div class="sl"><span>تضخيم الصوت</span><input type="range" id="gain" min="0" max="300" value="100"><span id="gainV">100%</span></div>
   <div class="row2" style="padding:4px 0 0">
    <button class="chip" data-preset="flat">مسطّح</button>
    <button class="chip" data-preset="bass">بيس قوي</button>
@@ -98,6 +101,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
   <p class="note">المعادل يعمل عبر محرك صوت احترافي داخل التطبيق ويُحفظ ضبطك تلقائيًا.</p>
  </div>
 
+ <div class="panel hidden" id="imgPanel">
+  <h3>🖼️ تحسين دقة وجودة الصورة</h3>
+  <div class="sl"><span>السطوع</span><input type="range" id="bri" min="50" max="150" value="100"><span id="briV">100%</span></div>
+  <div class="sl"><span>التباين</span><input type="range" id="con" min="50" max="170" value="100"><span id="conV">100%</span></div>
+  <div class="sl"><span>تشبّع الألوان</span><input type="range" id="sat" min="0" max="200" value="100"><span id="satV">100%</span></div>
+  <div class="row2" style="padding:4px 0 0">
+   <button class="chip" id="imgAuto">✨ تحسين تلقائي</button>
+   <button class="chip" id="imgReset">↩ إعادة ضبط</button>
+  </div>
+  <p class="note">التحسين يُطبق مباشرة على عرض الفيديو ويُحفظ ضبطك. الدقة الأصلية للملف تبقى كما هي — هذه مرشحات عرض احترافية.</p>
+ </div>
+
+ <button class="pick" id="fetch" style="background:linear-gradient(135deg,#7b1fa2,#512da8);box-shadow:0 12px 24px rgba(123,31,162,.35)">📥 جلب الفيديوهات والصوتيات من الجهاز تلقائيًا</button>
  <button class="pick" id="pick">📂 اختيار ملفات صوت / فيديو</button>
  <input type="file" id="file" accept="audio/*,video/*,.mkv,.flac,.avi,.mov,.m4a,.opus" multiple class="hidden">
  <input type="file" id="srtFile" accept=".srt,.vtt" class="hidden">
@@ -113,6 +129,8 @@ var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 if(!S.eq)S.eq=[0,0,0,0,0];
 if(S.bal==null)S.bal=0;
 if(S.gain==null)S.gain=100;
+if(!S.img)S.img={b:100,c:100,s:100};
+if(!S.fit)S.fit=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
 var v=$('v');
@@ -149,17 +167,16 @@ function drawViz(){
 }
 function safePlay(){ try{ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}) }catch(e){} }
 function fmtT(s){ if(!isFinite(s)||s<0)s=0; var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss }
-function isVideo(f){ return f.type.indexOf('video')===0 || /\.(mp4|mkv|webm|mov|avi|m4v|3gp)$/i.test(f.name) }
+function isVideo(f){ if(f.kind)return f.kind==='v'; return (f.type||'').indexOf('video')===0 || /\.(mp4|mkv|webm|mov|avi|m4v|3gp)$/i.test(f.name) }
 function renderPl(){
  $('pl').innerHTML=list.map(function(f,i){ return '<div class="plitem'+(i===cur?' cur':'')+'" data-i="'+i+'"><span>'+(isVideo(f)?'🎬':'🎵')+'</span><span class="n">'+f.name.replace(/</g,'&lt;')+'</span><span class="k">'+(f.size/1048576).toFixed(1)+' MB</span><button data-del="'+i+'">✕</button></div>' }).join('');
  document.querySelectorAll('.plitem').forEach(function(el){ el.onclick=function(e){ if(e.target.hasAttribute('data-del'))return; playAt(+el.getAttribute('data-i')) } });
- document.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var i=+b.getAttribute('data-del'); URL.revokeObjectURL(list[i]._url); list.splice(i,1); if(i===cur){cur=-1; v.removeAttribute('src'); v.load()} else if(i<cur)cur--; renderPl() } });
+ document.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var i=+b.getAttribute('data-del'); if(list[i]._url)URL.revokeObjectURL(list[i]._url); list.splice(i,1); if(i===cur){cur=-1; v.removeAttribute('src'); v.load()} else if(i<cur)cur--; renderPl() } });
 }
 function playAt(i){
  if(i<0||i>=list.length)return;
  cur=i; var f=list[i];
- if(!f._url)f._url=URL.createObjectURL(f);
- v.src=f._url;
+ v.src=f.url?f.url:(f._url||(f._url=URL.createObjectURL(f)));
  $('ttl').textContent=f.name;
  $('subT').textContent=isVideo(f)?'فيديو — جودة أصلية كاملة':'صوت — ستريو';
  var vid=isVideo(f);
@@ -216,6 +233,19 @@ function capUpdate(){ if(!cues.length)return; var t=v.currentTime; var c=cues.fi
 $('sub2').onclick=function(){ $('srtFile').click() };
 $('srtFile').addEventListener('change',function(){ var f=$('srtFile').files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ var n=parseSRT(String(r.result)); $('sub2').classList.toggle('on',n>0); $('sub2').textContent=n?('💬 ترجمة: '+n+' سطرًا'):'💬 ترجمة' }; r.readAsText(f); $('srtFile').value='' });
 var wa=$('waLink'); if(wa)wa.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} });
+var fits=['contain','cover','fill'], fitNames=['مناسب','ملء وقصّ','تمدّد'];
+function applyFit(){ v.style.objectFit=fits[S.fit]; $('fit').textContent='🔍 التكبير: '+fitNames[S.fit] }
+$('fit').onclick=function(){ S.fit=(S.fit+1)%3; save(); applyFit() };
+applyFit();
+$('imgT').onclick=function(){ $('imgPanel').classList.toggle('hidden') };
+function applyImg(){ v.style.filter='brightness('+S.img.b+'%) contrast('+S.img.c+'%) saturate('+S.img.s+'%)'; $('bri').value=S.img.b; $('con').value=S.img.c; $('sat').value=S.img.s; $('briV').textContent=S.img.b+'%'; $('conV').textContent=S.img.c+'%'; $('satV').textContent=S.img.s+'%' }
+[['bri','b'],['con','c'],['sat','s']].forEach(function(pair){ $(pair[0]).addEventListener('input',function(){ S.img[pair[1]]=+$(pair[0]).value; save(); applyImg() }) });
+$('imgAuto').onclick=function(){ S.img={b:106,c:118,s:118}; save(); applyImg() };
+$('imgReset').onclick=function(){ S.img={b:100,c:100,s:100}; save(); applyImg() };
+applyImg();
+$('capBig').onclick=function(){ var el=$('capT'); var big=el.style.fontSize==='23px'; el.style.fontSize=big?'17px':'23px'; $('capBig').classList.toggle('on',!big) };
+if(window.Android&&Android.listMedia){ $('fetch').onclick=function(){ try{ var arr=JSON.parse(Android.listMedia()||'[]'); if(!arr.length){ $('subT').textContent='لم أجد وسائط — امنح إذن الوصول ثم أعد الضغط'; return } var added=0; arr.forEach(function(m){ var url='https://app.local/media/'+m.kind+'/'+m.id; if(list.some(function(f){return f.url===url}))return; list.push({name:m.name,size:m.size||0,kind:m.kind,url:url}); added++ }); renderPl(); $('subT').textContent='تم جلب '+added+' ملفًا من جهازك — اضغط أي ملف للتشغيل'; if(added&&cur<0)playAt(0) }catch(e){ $('subT').textContent='تعذّر الجلب — امنح إذن الوصول إلى الوسائط' } } }
+else { $('fetch').style.display='none' }
 window.__MP={list:list,S:S,playAt:playAt,parseSRT:parseSRT};
 </script>
 </body>
