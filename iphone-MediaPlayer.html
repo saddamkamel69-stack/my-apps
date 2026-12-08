@@ -83,6 +83,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
    <button class="chip" id="capBig">🔠 تكبير الترجمة</button>
    <button class="chip hidden" id="ext">📺 تشغيل بالمشغّل الخارجي</button>
    <button class="chip" id="sub2">💬 ترجمة</button>
+   <button class="chip hidden" id="trBtn">🌍 ترجم الترجمة إلى العربية</button>
+   <button class="chip hidden" id="trSave">💾 حفظ الترجمة العربية</button>
+   <select class="chip" id="trLang" style="display:none">
+    <option value="en">من الإنجليزية</option><option value="fr">من الفرنسية</option>
+    <option value="tr">من التركية</option><option value="fa">من الفارسية</option>
+    <option value="es">من الإسبانية</option><option value="ru">من الروسية</option>
+   </select>
    <button class="chip" id="eqT">🎚️ المعادل</button>
    <button class="chip" id="sleep">🌙 مؤقّت النوم</button>
   </div>
@@ -238,7 +245,7 @@ function fmtVTT(t){ var h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=(t%60).t
 function attachTrack(){ if(!cues.length)return; var old=v.querySelector('track'); if(old)old.remove(); if(trackUrl)URL.revokeObjectURL(trackUrl); var txt='WEBVTT\n\n'+cues.map(function(c){ return fmtVTT(c.a)+' --> '+fmtVTT(c.b)+'\n'+c.t }).join('\n\n'); trackUrl=URL.createObjectURL(new Blob([txt],{type:'text/vtt'})); var tr=document.createElement('track'); tr.kind='subtitles'; tr.label='الترجمة'; tr.srclang='ar'; tr.src=trackUrl; tr.default=true; v.appendChild(tr); try{ if(v.textTracks&&v.textTracks[0])v.textTracks[0].mode='showing' }catch(e){} }
 function capUpdate(){ if(!cues.length)return; if(cur>=0&&isVideo(list[cur]))return; var t=v.currentTime; var c=cues.find(function(x){return t>=x.a&&t<=x.b}); var el=$('capT'); if(c){ el.textContent=c.t; el.classList.remove('hidden') } else el.classList.add('hidden') }
 $('sub2').onclick=function(){ $('srtFile').click() };
-$('srtFile').addEventListener('change',function(){ var f=$('srtFile').files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ var txt; try{ txt=new TextDecoder('utf-8').decode(r.result); if(txt.indexOf('\uFFFD')>=0)txt=new TextDecoder('windows-1256').decode(r.result) }catch(e){ txt=String(r.result) } var n=parseSRT(txt); attachTrack(); $('sub2').classList.toggle('on',n>0); $('sub2').textContent=n?('💬 ترجمة: '+n+' سطرًا'):'💬 ترجمة' }; r.readAsArrayBuffer(f); $('srtFile').value='' });
+$('srtFile').addEventListener('change',function(){ var f=$('srtFile').files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ var txt; try{ txt=new TextDecoder('utf-8').decode(r.result); if(txt.indexOf('\uFFFD')>=0)txt=new TextDecoder('windows-1256').decode(r.result) }catch(e){ txt=String(r.result) } var n=parseSRT(txt); attachTrack(); if(n>0){ $('trBtn').classList.remove('hidden'); $('trLang').style.display='' } $('sub2').classList.toggle('on',n>0); $('sub2').textContent=n?('💬 ترجمة: '+n+' سطرًا'):'💬 ترجمة' }; r.readAsArrayBuffer(f); $('srtFile').value='' });
 var wa=$('waLink'); if(wa)wa.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} });
 var fits=['contain','cover','fill'], fitNames=['مناسب','ملء وقصّ','تمدّد'];
 function applyFit(){ v.style.objectFit=fits[S.fit]; $('fit').textContent='🔍 التكبير: '+fitNames[S.fit] }
@@ -253,6 +260,34 @@ applyImg();
 $('capBig').onclick=function(){ var el=$('capT'); var big=el.style.fontSize==='23px'; el.style.fontSize=big?'17px':'23px'; $('capBig').classList.toggle('on',!big) };
 if(window.Android&&Android.listMedia){ $('fetch').onclick=function(){ try{ var arr=JSON.parse(Android.listMedia()||'[]'); if(!arr.length){ if(window.Android&&Android.askMediaPerm)Android.askMediaPerm(); $('subT').textContent='امنح إذن الوصول إلى الوسائط من النافذة التي ستظهر، ثم اضغط الزر مرة أخرى'; return } var added=0; arr.forEach(function(m){ var url='https://app.local/media/'+m.kind+'/'+m.id; if(list.some(function(f){return f.url===url}))return; list.push({name:m.name,size:m.size||0,kind:m.kind,url:url,key:{k:m.kind,id:m.id}}); added++ }); renderPl(); $('subT').textContent='تم جلب '+added+' ملفًا من جهازك — اضغط أي ملف للتشغيل'; if(added&&cur<0)playAt(0) }catch(e){ $('subT').textContent='تعذّر الجلب — امنح إذن الوصول إلى الوسائط' } } }
 else { $('fetch').style.display='none' }
+function cuesToSRT(){ function f(t){ var h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=Math.floor(t%60),ms=Math.round((t-Math.floor(t))*1000); function z(x,n){ x=String(x); while(x.length<n)x='0'+x; return x } return z(h,2)+':'+z(m,2)+':'+z(ss,2)+','+z(ms,3) } return cues.map(function(c,i){ return (i+1)+'\n'+f(c.a)+' --> '+f(c.b)+'\n'+c.t }).join('\n\n') }
+async function translateCues(){
+ var src=$('trLang').value, btn=$('trBtn');
+ btn.textContent='⏳ جارٍ الترجمة… 0%'; btn.disabled=true;
+ var SEP=' ||| ';
+ var chunks=[], cur2=[];
+ function clen(a){ return a.join(SEP).length }
+ cues.forEach(function(c){ if(clen(cur2.concat([c.t]))>420&&cur2.length){ chunks.push(cur2); cur2=[] } cur2.push(c.t) });
+ if(cur2.length)chunks.push(cur2);
+ var done=0;
+ for(var ci=0;ci<chunks.length;ci++){
+  var chunk=chunks[ci];
+  try{
+   var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk.join(SEP))+'&langpair='+src+'|ar');
+   var j=await r.json();
+   var out=j&&j.responseData&&j.responseData.translatedText?j.responseData.translatedText:'';
+   var parts=out.split(/\s*\|\|\|\s*/);
+   if(parts.length===chunk.length){ for(var k=0;k<chunk.length;k++){ cues[done+k].t=parts[k] } }
+  }catch(e){ }
+  done+=chunk.length;
+  btn.textContent='⏳ جارٍ الترجمة… '+Math.round(done/cues.length*100)+'%';
+ }
+ attachTrack();
+ btn.disabled=false; btn.textContent='🌍 ترجمت '+cues.length+' سطرًا';
+ $('trSave').classList.remove('hidden');
+}
+$('trBtn').onclick=function(){ translateCues() };
+$('trSave').onclick=function(){ var txt=cuesToSRT(); try{ if(window.Android&&Android.saveFileBase64){ var b64=btoa(unescape(encodeURIComponent(txt))); Android.saveFileBase64('arabic-subtitles.srt','text/plain',b64) } else { var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'})); a.download='arabic-subtitles.srt'; a.click() } }catch(e){} };
 window.__MP={list:list,S:S,playAt:playAt,parseSRT:parseSRT};
 </script>
 </body>
