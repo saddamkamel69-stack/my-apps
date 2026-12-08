@@ -432,6 +432,15 @@
   "twin": true
  },
  {
+  "apk": "MediaPlayer.apk",
+  "name": "مشغّل الوسائط",
+  "cat": "tools",
+  "desc": "مشغّل صوتيات وفيديو احترافي: معادل صوت خماسي وستريو وترجمة.\nقائمة تشغيل وسرعات ومؤقّت نوم وتصميم زجاجي فاخر.",
+  "ver": "1.0",
+  "win": "MediaPlayer-Windows.zip",
+  "twin": true
+ },
+ {
   "apk": "Wassil.apk",
   "name": "وصّل — توصيل طلبات",
   "cat": "tools",

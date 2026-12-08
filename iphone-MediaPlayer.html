@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>مشغّل الوسائط</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#233a6b 0%,transparent 60%),radial-gradient(900px 500px at 0% 110%,#3d1650 0%,transparent 55%),#070b16;color:#eef3fa;min-height:100vh;padding-bottom:26px}
+header{padding:16px 14px 6px;text-align:center}
+header h1{font-size:24px;background:linear-gradient(90deg,#7ee0ff,#c792ff,#ffd968);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+header p{color:#93a7c9;font-size:12.5px;margin-top:3px}
+main{max-width:660px;margin:0 auto;padding:10px 12px}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 rgba(0,0,0,.4);transform:perspective(900px) rotateX(1.2deg)}
+video{width:100%;max-height:52vh;background:#000;display:block}
+.vinyl{display:none;padding:30px 0 8px;text-align:center;background:radial-gradient(circle at 50% 38%,#2a3f66,#0a1122 70%)}
+.disc{width:190px;height:190px;margin:0 auto;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#1d1d24 3px 6px);border:4px solid #39445e;box-shadow:0 18px 34px rgba(0,0,0,.6),inset 0 0 0 8px #0a0a0e;position:relative;animation:spin 7s linear infinite paused}
+.disc.play{animation-play-state:running}
+.disc::after{content:'🎵';position:absolute;inset:62px;background:linear-gradient(135deg,#ffb300,#ff7043);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:inset 0 3px 8px rgba(255,255,255,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#viz{width:100%;height:64px;display:block}
+#cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none}
+#cap span{background:rgba(0,0,0,.72);color:#ffe082;font-size:17px;padding:3px 12px;border-radius:8px;line-height:1.7}
+.title{padding:12px 14px 2px;font-size:16.5px;font-weight:900;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:#93a7c9;font-size:12px;text-align:center;padding-bottom:6px}
+.seek{display:flex;align-items:center;gap:9px;padding:8px 14px 2px;font-size:12px;color:#b9cbe8}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:4px;background:linear-gradient(90deg,#29b6f6,#ab47bc);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #ab47bc;box-shadow:0 2px 7px rgba(0,0,0,.5);cursor:pointer}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;padding:10px 8px 4px;flex-wrap:wrap}
+.cbtn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.cbtn:active{transform:translateY(2px)}
+.cbtn.main{width:66px;height:66px;font-size:27px;background:linear-gradient(135deg,#ff7043,#ab47bc);border:none}
+.cbtn.on{background:linear-gradient(135deg,#00c853,#009624);border:none}
+.row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 10px 13px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#dbe7fa;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.on{background:linear-gradient(135deg,#29b6f6,#0277bd);color:#fff;border:none}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:13px;margin-top:12px;box-shadow:0 14px 28px rgba(0,0,0,.4)}
+.panel h3{font-size:15px;margin-bottom:10px;color:#ffd968}
+.eq{display:flex;gap:6px;justify-content:space-between}
+.eq div{flex:1;text-align:center;font-size:11px;color:#93a7c9}
+.eq input[type=range]{writing-mode:vertical-lr;direction:rtl;width:100%;height:110px;flex:none}
+.sl{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:12.5px;color:#b9cbe8}
+.sl input{flex:1}
+.pick{display:block;width:100%;background:linear-gradient(135deg,#00c853,#009624);color:#fff;border:none;border-radius:16px;padding:15px;font-size:16.5px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 24px rgba(0,200,83,.35);margin-top:12px}
+.pl{margin-top:12px}
+.plitem{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.plitem.cur{border-color:#ffd968;background:rgba(255,217,104,.10)}
+.plitem .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.plitem .k{font-size:11px;color:#93a7c9}
+.plitem button{background:none;border:none;color:#ff8a80;font-size:16px;cursor:pointer}
+.dua{text-align:center;margin:18px 0 4px;font-size:16px;font-weight:900;background:linear-gradient(180deg,#fff,#c0c8d4 45%,#7d8797 55%,#e8edf4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit{text-align:center;color:#ffd968;font-weight:900;font-size:14px;margin-bottom:10px}
+.wa{display:block;text-align:center;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;text-decoration:none;font-weight:900;padding:12px;border-radius:12px;font-size:15px}
+.note{color:#93a7c9;font-size:12.5px;line-height:1.8}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>🎬 مشغّل الوسائط الاحترافي</h1><p>صوت ستريو نقي · معادل صوت خماسي · مؤثرات بصرية حية</p></header>
+<main>
+ <div class="stage" id="stage">
+  <video id="v" playsinline></video>
+  <div class="vinyl" id="vinyl"><div class="disc" id="disc"></div></div>
+  <canvas id="viz" width="640" height="64"></canvas>
+  <div id="cap"><span id="capT" class="hidden"></span></div>
+  <div class="title" id="ttl">اختر ملف صوت أو فيديو للبدء</div>
+  <div class="sub" id="subT">يدعم MP4 وMKV وMP3 وFLAC وWAV وOGG وWebM وغيرها حسب عتاد هاتفك</div>
+  <div class="seek"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+  <div class="controls">
+   <button class="cbtn" id="prev" title="السابق">⏮</button>
+   <button class="cbtn" id="back10" title="رجوع 10 ثوانٍ">⏪</button>
+   <button class="cbtn main" id="play">▶</button>
+   <button class="cbtn" id="fwd10" title="تقديم 10 ثوانٍ">⏩</button>
+   <button class="cbtn" id="next" title="التالي">⏭</button>
+  </div>
+  <div class="row2">
+   <button class="chip" id="shuf">🔀 عشوائي</button>
+   <button class="chip" id="rep">🔁 تكرار: إيقاف</button>
+   <button class="chip" id="spd">⏱ السرعة: 1x</button>
+   <button class="chip" id="fs">⛶ ملء الشاشة</button>
+   <button class="chip" id="sub2">💬 ترجمة</button>
+   <button class="chip" id="eqT">🎚️ المعادل</button>
+   <button class="chip" id="sleep">🌙 مؤقّت النوم</button>
+  </div>
+ </div>
+
+ <div class="panel hidden" id="eqPanel">
+  <h3>🎚️ معادل الصوت الخماسي + الستريو</h3>
+  <div class="eq" id="eq"></div>
+  <div class="sl"><span>توازن الستريو</span><input type="range" id="bal" min="-100" max="100" value="0"><span id="balV">وسط</span></div>
+  <div class="sl"><span>تضخيم الصوت</span><input type="range" id="gain" min="0" max="200" value="100"><span id="gainV">100%</span></div>
+  <div class="row2" style="padding:4px 0 0">
+   <button class="chip" data-preset="flat">مسطّح</button>
+   <button class="chip" data-preset="bass">بيس قوي</button>
+   <button class="chip" data-preset="vocal">صوت واضح</button>
+   <button class="chip" data-preset="party">حفلة</button>
+  </div>
+  <p class="note">المعادل يعمل عبر محرك صوت احترافي داخل التطبيق ويُحفظ ضبطك تلقائيًا.</p>
+ </div>
+
+ <button class="pick" id="pick">📂 اختيار ملفات صوت / فيديو</button>
+ <input type="file" id="file" accept="audio/*,video/*,.mkv,.flac,.avi,.mov,.m4a,.opus" multiple class="hidden">
+ <input type="file" id="srtFile" accept=".srt,.vtt" class="hidden">
+ <div class="pl" id="pl"></div>
+ <p class="note">💡 الصيغ المدعومة فعليًا يحددها مشغّل هاتفك المدمج (أغلب الهواتف تشغّل MP4 وMKV وMP3 وFLAC وWAV). ملفاتك لا تغادر جهازك أبدًا.</p>
+ <div class="dua">نسألكم الدعاء لي ولوالديّ</div>
+ <div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+ <a class="wa" id="waLink" href="https://wa.me/9647830819695">💬 تواصل واستفسار — واتساب</a>
+</main>
+<script>
+var KEY='iqMediaPlayerV1';
+var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+if(!S.eq)S.eq=[0,0,0,0,0];
+if(S.bal==null)S.bal=0;
+if(S.gain==null)S.gain=100;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+var v=$('v');
+var list=[], cur=-1, shuffle=false, repeat=0, speeds=[0.5,0.75,1,1.25,1.5,2], spdI=2, sleepT=null;
+var AC=null, srcNode=null, filters=[], panNode=null, gainNode=null, analyser=null;
+function ensureAudio(){
+ if(AC||!window.AudioContext)return AC;
+ try{
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  srcNode=AC.createMediaElementSource(v);
+  var freqs=[60,230,910,3600,14000];
+  var last=srcNode;
+  filters=freqs.map(function(f,i){ var bi=AC.createBiquadFilter(); bi.type=i===0?'lowshelf':(i===4?'highshelf':'peaking'); bi.frequency.value=f; bi.gain.value=S.eq[i]||0; last.connect(bi); last=bi; return bi });
+  panNode=AC.createStereoPanner?AC.createStereoPanner():null;
+  gainNode=AC.createGain(); gainNode.gain.value=S.gain/100;
+  analyser=AC.createAnalyser(); analyser.fftSize=128;
+  if(panNode){ panNode.pan.value=S.bal/100; last.connect(panNode); panNode.connect(gainNode) } else last.connect(gainNode);
+  gainNode.connect(analyser); analyser.connect(AC.destination);
+  drawViz();
+ }catch(e){ AC=null }
+ return AC;
+}
+function drawViz(){
+ var cv=$('viz'), x=cv.getContext('2d');
+ (function loop(){
+  requestAnimationFrame(loop);
+  if(!analyser)return;
+  var data=new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(data);
+  x.clearRect(0,0,cv.width,cv.height);
+  var n=36, w=cv.width/n;
+  for(var i=0;i<n;i++){ var val=data[Math.floor(i*data.length/n)]/255; var h=val*60+2; var g=x.createLinearGradient(0,64-h,0,64); g.addColorStop(0,'#c792ff'); g.addColorStop(1,'#29b6f6'); x.fillStyle=g; x.fillRect(i*w+2,64-h,w-5,h) }
+ })();
+}
+function safePlay(){ try{ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}) }catch(e){} }
+function fmtT(s){ if(!isFinite(s)||s<0)s=0; var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss }
+function isVideo(f){ return f.type.indexOf('video')===0 || /\.(mp4|mkv|webm|mov|avi|m4v|3gp)$/i.test(f.name) }
+function renderPl(){
+ $('pl').innerHTML=list.map(function(f,i){ return '<div class="plitem'+(i===cur?' cur':'')+'" data-i="'+i+'"><span>'+(isVideo(f)?'🎬':'🎵')+'</span><span class="n">'+f.name.replace(/</g,'&lt;')+'</span><span class="k">'+(f.size/1048576).toFixed(1)+' MB</span><button data-del="'+i+'">✕</button></div>' }).join('');
+ document.querySelectorAll('.plitem').forEach(function(el){ el.onclick=function(e){ if(e.target.hasAttribute('data-del'))return; playAt(+el.getAttribute('data-i')) } });
+ document.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var i=+b.getAttribute('data-del'); URL.revokeObjectURL(list[i]._url); list.splice(i,1); if(i===cur){cur=-1; v.removeAttribute('src'); v.load()} else if(i<cur)cur--; renderPl() } });
+}
+function playAt(i){
+ if(i<0||i>=list.length)return;
+ cur=i; var f=list[i];
+ if(!f._url)f._url=URL.createObjectURL(f);
+ v.src=f._url;
+ $('ttl').textContent=f.name;
+ $('subT').textContent=isVideo(f)?'فيديو — جودة أصلية كاملة':'صوت — ستريو';
+ var vid=isVideo(f);
+ v.style.display=vid?'block':'none';
+ $('vinyl').style.display=vid?'none':'block';
+ ensureAudio(); if(AC&&AC.resume)AC.resume();
+ v.playbackRate=speeds[spdI];
+ safePlay();
+ renderPl();
+}
+v.addEventListener('play',function(){ $('play').textContent='⏸'; $('disc').classList.add('play') });
+v.addEventListener('pause',function(){ $('play').textContent='▶'; $('disc').classList.remove('play') });
+v.addEventListener('timeupdate',function(){ if(v.duration)$('seek').value=Math.round(v.currentTime/v.duration*1000); $('cur').textContent=fmtT(v.currentTime); capUpdate() });
+v.addEventListener('loadedmetadata',function(){ $('dur').textContent=fmtT(v.duration) });
+v.addEventListener('ended',function(){ if(repeat===2){ v.currentTime=0; safePlay() } else nextTrack(true) });
+function nextTrack(auto){
+ if(!list.length)return;
+ if(shuffle&&list.length>1){ var n; do{ n=Math.floor(Math.random()*list.length) }while(n===cur); playAt(n); return }
+ if(cur<list.length-1)playAt(cur+1);
+ else if(repeat===1||!auto)playAt(0);
+}
+$('play').onclick=function(){ if(cur<0&&list.length){playAt(0);return} if(v.paused){ ensureAudio(); if(AC&&AC.resume)AC.resume(); safePlay() } else v.pause() };
+$('next').onclick=function(){ nextTrack(false) };
+$('prev').onclick=function(){ if(list.length)playAt(Math.max(0,cur-1)) };
+$('back10').onclick=function(){ v.currentTime=Math.max(0,v.currentTime-10) };
+$('fwd10').onclick=function(){ v.currentTime=Math.min(v.duration||0,v.currentTime+10) };
+$('seek').addEventListener('input',function(){ if(v.duration)v.currentTime=v.duration*$('seek').value/1000 });
+$('shuf').onclick=function(){ shuffle=!shuffle; $('shuf').classList.toggle('on',shuffle) };
+$('rep').onclick=function(){ repeat=(repeat+1)%3; $('rep').textContent='🔁 تكرار: '+['إيقاف','الكل','واحد'][repeat]; $('rep').classList.toggle('on',repeat>0) };
+$('spd').onclick=function(){ spdI=(spdI+1)%speeds.length; v.playbackRate=speeds[spdI]; $('spd').textContent='⏱ السرعة: '+speeds[spdI]+'x' };
+$('fs').onclick=function(){ var st=$('stage'); try{ if(v.requestFullscreen&&isVideo(list[cur]))v.requestFullscreen(); else if(st.requestFullscreen)st.requestFullscreen(); else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen() }catch(e){} };
+$('sleep').onclick=function(){ if(sleepT){ clearTimeout(sleepT); sleepT=null; $('sleep').classList.remove('on'); $('sleep').textContent='🌙 مؤقّت النوم'; return } var mins=prompt2(); if(mins){ sleepT=setTimeout(function(){ v.pause(); $('sleep').classList.remove('on'); $('sleep').textContent='🌙 مؤقّت النوم' }, mins*60000); $('sleep').classList.add('on'); $('sleep').textContent='🌙 إيقاف بعد '+mins+' د' } };
+function prompt2(){ var opts=[15,30,45,60]; var cur2=+$('sleep').getAttribute('data-i')||0; var m=opts[cur2%opts.length]; $('sleep').setAttribute('data-i',cur2+1); return m }
+$('eqT').onclick=function(){ $('eqPanel').classList.toggle('hidden') };
+$('pick').onclick=function(){ $('file').click() };
+$('file').addEventListener('change',function(){ var fs=Array.prototype.slice.call($('file').files); if(!fs.length)return; var start=list.length===0; list=list.concat(fs); renderPl(); if(start)playAt(0); $('file').value='' });
+/* EQ UI */
+var bands=['60','230','910','3.6k','14k'];
+$('eq').innerHTML=S.eq.map(function(g,i){ return '<div><input type="range" min="-12" max="12" step="1" value="'+g+'" data-eq="'+i+'"><br>'+bands[i]+'Hz</div>' }).join('');
+document.querySelectorAll('[data-eq]').forEach(function(inp){ inp.addEventListener('input',function(){ var i=+inp.getAttribute('data-eq'); S.eq[i]=+inp.value; save(); if(filters[i])filters[i].gain.value=+inp.value }) });
+document.querySelectorAll('[data-preset]').forEach(function(b){ b.onclick=function(){ var P={flat:[0,0,0,0,0],bass:[9,6,2,0,1],vocal:[-2,1,5,6,3],party:[7,4,1,4,7]}; var p=P[b.getAttribute('data-preset')]; S.eq=p.slice(); save(); document.querySelectorAll('[data-eq]').forEach(function(inp,i){ inp.value=p[i]; if(filters[i])filters[i].gain.value=p[i] }) } });
+$('bal').value=S.bal; $('balV').textContent=S.bal===0?'وسط':(S.bal<0?'يسار '+(-S.bal):'يمين '+S.bal);
+$('bal').addEventListener('input',function(){ S.bal=+$('bal').value; save(); $('balV').textContent=S.bal===0?'وسط':(S.bal<0?'يسار '+(-S.bal):'يمين '+S.bal); if(panNode)panNode.pan.value=S.bal/100 });
+$('gain').value=S.gain; $('gainV').textContent=S.gain+'%';
+$('gain').addEventListener('input',function(){ S.gain=+$('gain').value; save(); $('gainV').textContent=S.gain+'%'; if(gainNode)gainNode.gain.value=S.gain/100 });
+/* subtitles */
+var cues=[];
+function parseSRT(txt){
+ cues=[]; var blocks=txt.replace(/\r/g,'').split('\n\n');
+ blocks.forEach(function(bl){ var lines=bl.split('\n').filter(function(x){return x.trim()}); if(lines.length<2)return; var tl=lines.filter(function(x){return x.indexOf('-->')>0})[0]; if(!tl)return; var parts=tl.split('-->'); function ts(s){ var m=s.trim().replace(',','.').match(/(\d+):(\d+):(\d+)\.(\d+)/); return m?(+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000:0 } var text=lines.slice(lines.indexOf(tl)+1).join(' '); cues.push({a:ts(parts[0]),b:ts(parts[1]),t:text}) });
+ return cues.length;
+}
+function capUpdate(){ if(!cues.length)return; var t=v.currentTime; var c=cues.find(function(x){return t>=x.a&&t<=x.b}); var el=$('capT'); if(c){ el.textContent=c.t; el.classList.remove('hidden') } else el.classList.add('hidden') }
+$('sub2').onclick=function(){ $('srtFile').click() };
+$('srtFile').addEventListener('change',function(){ var f=$('srtFile').files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ var n=parseSRT(String(r.result)); $('sub2').classList.toggle('on',n>0); $('sub2').textContent=n?('💬 ترجمة: '+n+' سطرًا'):'💬 ترجمة' }; r.readAsText(f); $('srtFile').value='' });
+var wa=$('waLink'); if(wa)wa.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} });
+window.__MP={list:list,S:S,playAt:playAt,parseSRT:parseSRT};
+</script>
+</body>
+</html>
