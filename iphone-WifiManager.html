@@ -83,6 +83,27 @@ textarea{min-height:74px;resize:vertical}
  </div>
 
  <div class="card">
+  <h3>🔑 تغيير كلمة سر الواي فاي والراوتر والأونيو</h3>
+  <p class="note">اختر نوع جهازك وسيظهر لك الطريق الدقيق خطوة بخطوة، ثم اضغط الزر لفتح صفحة الجهاز وتطبيق الخطوات. التغيير الفعلي يتم داخل صفحة جهازك الرسمية بعد تسجيل دخولك — هكذا تعمل كل أجهزة الراوتر والأونيو في العالم.</p>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px" id="brands">
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand="huawei">Huawei (أونيو ألياف)</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand="zte">ZTE (أونيو)</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand="tplink">TP-Link</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand="tenda">Tenda</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand="fiberhome">FiberHome</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand="other">جهاز آخر</button>
+  </div>
+  <div class="kv" style="margin-top:10px"><div class="k">خطواتك</div><div class="v" id="steps" style="font-size:13.5px;font-weight:700;line-height:1.9">اختر نوع جهازك من الأعلى</div></div>
+  <button class="btn b-blue" id="brandGo">🔐 فتح صفحة الجهاز الآن</button>
+  <div class="grid" style="margin-top:10px">
+   <button class="btn b-dark" data-gw="192.168.100.1">أونيو: 192.168.100.1</button>
+   <button class="btn b-dark" data-gw="192.168.1.1">راوتر: 192.168.1.1</button>
+  </div>
+  <input id="fNewPass" placeholder="اكتب كلمة السر الجديدة هنا لتتذكرها (تُحفظ في جهازك فقط)">
+  <p class="note">⚠ بعد تغيير كلمة سر الواي فاي ستنقطع كل الأجهزة المتصلة — أعد وصلها بالكلمة الجديدة. كلمات الدخول الافتراضية الشائعة للأونيو: admin / admin أو root / admin (إن لم تغيّرها من قبل).</p>
+ </div>
+
+ <div class="card">
   <h3>🛠️ بلاغ عطل للصيانة</h3>
   <input id="fName" placeholder="الاسم الكامل">
   <input id="fPhone" placeholder="رقم الهاتف">
@@ -163,6 +184,19 @@ $('reportBtn').onclick=function(){
 };
 var wa=$('waLink'); if(wa)wa.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} });
 refresh();
+var BRANDS={
+ huawei:{gw:'192.168.100.1',steps:'١- افتح صفحة الجهاز وسجّل الدخول. ٢- من الأعلى: WLAN ثم WLAN Basic Configuration. ٣- غيّر SSID Name (اسم الشبكة) وWPA PreSharedKey (كلمة السر). ٤- اضغط Apply. — لكلمة سر الإدارة: System Tools ثم Modify Login Password.'},
+ zte:{gw:'192.168.1.1',steps:'١- افتح صفحة الجهاز وسجّل الدخول. ٢- Network ثم WLAN ثم Security. ٣- غيّر WPA Passphrase. ٤- اضغط Submit. — لكلمة سر الإدارة: Administration ثم User Management.'},
+ tplink:{gw:'192.168.0.1',steps:'١- افتح صفحة الجهاز وسجّل الدخول. ٢- Wireless ثم Wireless Security. ٣- غيّر Wireless Password. ٤- Save ثم أعد تشغيل الراوتر من System Tools > Reboot. — لكلمة سر الإدارة: System Tools ثم Password.'},
+ tenda:{gw:'192.168.0.1',steps:'١- افتح صفحة الجهاز وسجّل الدخول. ٢- Wireless Settings. ٣- غيّر WiFi Name وWiFi Password. ٤- اضغط OK. — لكلمة سر الإدارة: System Tools ثم Login Password.'},
+ fiberhome:{gw:'192.168.1.1',steps:'١- افتح صفحة الجهاز وسجّل الدخول. ٢- Network ثم WLAN Settings ثم Security. ٣- غيّر WPA Key. ٤- اضغط Apply. — لكلمة سر الإدارة: Management ثم User Account.'},
+ other:{gw:'',steps:'١- افتح صفحة جهازك بأحد العناوين الشائعة بالأسفل. ٢- سجّل الدخول. ٣- ابحث عن قسم Wireless / WLAN ثم Security — حقل كلمة السر اسمه عادة WPA Key أو PreSharedKey أو Password. ٤- احفظ وأعد التشغيل.'}
+};
+var curBrand=null;
+document.querySelectorAll('[data-brand]').forEach(function(b){ b.onclick=function(){ curBrand=b.getAttribute('data-brand'); $('steps').textContent=BRANDS[curBrand].steps } });
+$('brandGo').onclick=function(){ var g=(curBrand&&BRANDS[curBrand].gw)||W.gw||'192.168.1.1'; openUrl('http://'+g) };
+if(S.fNewPass)$('fNewPass').value=S.fNewPass;
+$('fNewPass').addEventListener('change',function(){ S.fNewPass=$('fNewPass').value; save() });
 window.__WM={refresh:refresh,W:W,sigWord:sigWord};
 </script>
 </body>
