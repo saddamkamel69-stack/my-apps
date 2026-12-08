@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>مدير الواي فاي والراوتر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#0d3b4c 0%,transparent 60%),radial-gradient(800px 500px at 0% 110%,#123a1e 0%,transparent 55%),#060d14;color:#eef7f2;min-height:100vh;padding-bottom:26px}
+header{padding:16px 14px 4px;text-align:center}
+header h1{font-size:23px;background:linear-gradient(90deg,#4ade80,#22d3ee,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+header p{color:#8fb8a5;font-size:12.5px;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:10px 12px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:15px;margin-top:12px;box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.card h3{font-size:15.5px;color:#4ade80;margin-bottom:10px}
+.gauge{text-align:center}
+.gauge .big{font-size:42px;font-weight:900}
+.gauge .lab{color:#8fb8a5;font-size:13px}
+.bars{display:flex;gap:5px;justify-content:center;margin:10px 0 4px}
+.bars i{width:26px;height:10px;border-radius:5px;background:#23402f}
+.bars i.on{background:linear-gradient(90deg,#22c55e,#4ade80);box-shadow:0 0 10px rgba(74,222,128,.7)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kv{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:10px}
+.kv .k{color:#8fb8a5;font-size:11.5px}
+.kv .v{font-size:15.5px;font-weight:900;margin-top:2px;word-break:break-all}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:15.5px;font-weight:900;cursor:pointer;font-family:inherit;color:#fff;margin-top:10px}
+.b-green{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 10px 22px rgba(34,197,94,.35)}
+.b-blue{background:linear-gradient(135deg,#0ea5e9,#0369a1);box-shadow:0 10px 22px rgba(14,165,233,.3)}
+.b-dark{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);color:#e8f5ee;box-shadow:none}
+.speed{text-align:center;padding:6px 0}
+.speed .num{font-size:46px;font-weight:900;color:#22d3ee}
+.speed .unit{color:#8fb8a5;font-size:13px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:11px;color:#fff;padding:11px;font-size:14.5px;font-family:inherit;margin-top:8px}
+textarea{min-height:74px;resize:vertical}
+.note{color:#8fb8a5;font-size:12.5px;line-height:1.85}
+.dua{text-align:center;margin:18px 0 4px;font-size:16px;font-weight:900;background:linear-gradient(180deg,#fff,#c0c8d4 45%,#7d8797 55%,#e8edf4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit{text-align:center;color:#ffd968;font-weight:900;font-size:14px;margin-bottom:10px}
+.wa{display:block;text-align:center;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;text-decoration:none;font-weight:900;padding:12px;border-radius:12px;font-size:15px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>📶 مدير الواي فاي والراوتر</h1><p>قوة الإشارة · قياس السرعة الحقيقي · بوابة إعدادات راوترك · بلاغات الصيانة</p></header>
+<main>
+ <div class="card gauge">
+  <h3 style="text-align:right">📡 شبكتك الآن</h3>
+  <div class="big" id="ssid">—</div>
+  <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="lab" id="sigLab">قوة الإشارة: —</div>
+  <div class="grid" style="margin-top:12px;text-align:right">
+   <div class="kv"><div class="k">قوة الإشارة</div><div class="v" id="rssi">—</div></div>
+   <div class="kv"><div class="k">سرعة الربط</div><div class="v" id="lspeed">—</div></div>
+   <div class="kv"><div class="k">التردد / القناة</div><div class="v" id="freq">—</div></div>
+   <div class="kv"><div class="k">عنوان جهازك</div><div class="v" id="ip">—</div></div>
+   <div class="kv"><div class="k">بوابة الراوتر</div><div class="v" id="gw">—</div></div>
+   <div class="kv"><div class="k">البنغ (الراوتر)</div><div class="v" id="pingGw">—</div></div>
+  </div>
+  <button class="btn b-dark" id="refresh">🔄 تحديث القراءة</button>
+  <p class="note">قوة إشارة الألياف الضوئية نفسها (Rx Power) تظهر داخل صفحة الراوتر/الألياف — زر الإعدادات بالأسفل يفتحها لك. القراءة أعلاه هي قوة اتصال هاتفك بالشبكة لحظيًا.</p>
+ </div>
+
+ <div class="card">
+  <h3>🚀 قياس سرعة الإنترنت</h3>
+  <div class="speed"><div class="num" id="spNum">—</div><div class="unit">ميغابت/ثانية — تنزيل</div></div>
+  <div class="grid">
+   <div class="kv"><div class="k">بنغ الإنترنت</div><div class="v" id="pingNet">—</div></div>
+   <div class="kv"><div class="k">آخر قياس</div><div class="v" id="spWhen">—</div></div>
+  </div>
+  <button class="btn b-green" id="speedBtn">▶ ابدأ القياس</button>
+  <p class="note">القياس حقيقي: تنزيل فعلي من خوادم Cloudflare العالمية وحساب الزمن. النتيجة تعتمد على باقتك وازدحام الشبكة لحظة القياس.</p>
+ </div>
+
+ <div class="card">
+  <h3>🎛️ إعدادات الراوتر والتحكم به</h3>
+  <p class="note">من صفحة راوترك الرسمية تستطيع: تغيير اسم الشبكة وكلمة سر الواي فاي، اختيار قناة أقل ازدحامًا (تقوية التغطية)، تحديث النظام، ومعرفة قوة إشارة الألياف. سجّل الدخول بكلمة سر الراوتر الخاصة بك — لا يوجد تطبيق يستطيع تجاوزها، وهذا أمان لشبكتك.</p>
+  <button class="btn b-blue" id="routerBtn">🔐 فتح صفحة إعدادات راوتري</button>
+  <div class="grid" style="margin-top:10px">
+   <button class="btn b-dark" data-gw="192.168.1.1">192.168.1.1</button>
+   <button class="btn b-dark" data-gw="192.168.0.1">192.168.0.1</button>
+   <button class="btn b-dark" data-gw="192.168.1.254">192.168.1.254</button>
+   <button class="btn b-dark" data-gw="10.0.0.1">10.0.0.1</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>🛠️ بلاغ عطل للصيانة</h3>
+  <input id="fName" placeholder="الاسم الكامل">
+  <input id="fPhone" placeholder="رقم الهاتف">
+  <input id="fAddr" placeholder="العنوان / أقرب نقطة دالة">
+  <select id="fType">
+   <option>انقطاع كامل</option><option>بطء شديد</option><option>تقطيع متكرر</option>
+   <option>إشارة ضعيفة</option><option>ضوء أحمر في جهاز الألياف (LOS)</option><option>مشكلة أخرى</option>
+  </select>
+  <textarea id="fNote" placeholder="تفاصيل إضافية (اختياري)"></textarea>
+  <input id="fMaint" placeholder="رقم واتساب الصيانة / الشركة (يُحفظ)">
+  <button class="btn b-green" id="reportBtn">📩 إرسال البلاغ عبر واتساب</button>
+  <p class="note">يُرسل البلاغ جاهزًا بنتائج قياسك الحالية (الإشارة والسرعة) إلى رقم الصيانة الذي تدخله — احفظه مرة واحدة ويبقى محفوظًا.</p>
+ </div>
+
+ <div class="dua">نسألكم الدعاء لي ولوالديّ</div>
+ <div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+ <a class="wa" id="waLink" href="https://wa.me/9647830819695">💬 تواصل واستفسار — واتساب</a>
+</main>
+<script>
+var KEY='iqWifiManagerV1';
+var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+var W={gw:''};
+function sigWord(rssi){ if(rssi>=-50)return 'ممتازة'; if(rssi>=-60)return 'جيدة جدًا'; if(rssi>=-67)return 'جيدة'; if(rssi>=-75)return 'متوسطة'; return 'ضعيفة' }
+function refresh(){
+ if(!(window.Android&&Android.wifiInfo)){ $('sigLab').textContent='معلومات الشبكة التلقائية متاحة في نسخة الأندرويد'; return }
+ try{
+  var w=JSON.parse(Android.wifiInfo()||'{}');
+  if(w.ssid)$('ssid').textContent='📶 '+w.ssid;
+  if(w.rssi){ $('rssi').textContent=w.rssi+' dBm'; $('sigLab').textContent='قوة الإشارة: '+sigWord(w.rssi)+' ('+w.rssi+' dBm)' }
+  if(w.level!=null){ var bs=$('bars').children; for(var i=0;i<5;i++)bs[i].className=w.level>i?'on':'' }
+  if(w.speed)$('lspeed').textContent=w.speed+' Mbps';
+  if(w.freq)$('freq').textContent=(w.freq>=5000?'5 GHz':'2.4 GHz')+' · '+w.freq+' MHz';
+  if(w.ip)$('ip').textContent=w.ip;
+  if(w.gw){ $('gw').textContent=w.gw; W.gw=w.gw }
+  if(w.gw&&Android.ping){ var p=Android.ping(w.gw); $('pingGw').textContent=p?(Math.round(parseFloat(p))+' ms'):'—' }
+ }catch(e){}
+}
+$('refresh').onclick=refresh;
+function openUrl(u){ if(window.Android&&Android.openExternal){ Android.openExternal(u) } else { window.open(u,'_blank') } }
+$('routerBtn').onclick=function(){ openUrl('http://'+(W.gw||'192.168.1.1')) };
+document.querySelectorAll('[data-gw]').forEach(function(b){ b.onclick=function(){ openUrl('http://'+b.getAttribute('data-gw')) } });
+async function speedTest(){
+ var btn=$('speedBtn'); btn.disabled=true; btn.textContent='⏳ جارٍ القياس…';
+ $('spNum').textContent='…';
+ try{
+  if(window.Android&&Android.ping){ var p=Android.ping('1.1.1.1'); if(p)$('pingNet').textContent=Math.round(parseFloat(p))+' ms' }
+  var bytes=2500000, t0=performance.now();
+  var r=await fetch('https://speed.cloudflare.com/__down?bytes='+bytes+'&r='+Date.now(),{cache:'no-store'});
+  var buf=await r.arrayBuffer();
+  var secs=(performance.now()-t0)/1000;
+  var mbps=(buf.byteLength*8/secs/1000000);
+  // second round, bigger
+  var t1=performance.now();
+  var r2=await fetch('https://speed.cloudflare.com/__down?bytes=5000000&r='+Date.now(),{cache:'no-store'});
+  var b2=await r2.arrayBuffer();
+  var s2=(performance.now()-t1)/1000;
+  mbps=Math.max(mbps,(b2.byteLength*8/s2/1000000));
+  $('spNum').textContent=mbps.toFixed(1);
+  $('spWhen').textContent=new Date().toLocaleTimeString('ar-IQ');
+  W.lastSpeed=mbps.toFixed(1);
+ }catch(e){ $('spNum').textContent='تعذّر'; }
+ btn.disabled=false; btn.textContent='▶ ابدأ القياس';
+}
+$('speedBtn').onclick=speedTest;
+['fName','fPhone','fAddr','fMaint'].forEach(function(id){ if(S[id])$(id).value=S[id]; $(id).addEventListener('change',function(){ S[id]=$(id).value; save() }) });
+$('reportBtn').onclick=function(){
+ ['fName','fPhone','fAddr','fMaint'].forEach(function(id){ S[id]=$(id).value; save() });
+ var num=(S.fMaint||'').replace(/[^0-9]/g,'');
+ if(!num){ alert('أدخل رقم واتساب الصيانة أولًا'); return }
+ if(num.length>=10&&num[0]==='0')num='964'+num.slice(1);
+ var lines=['🛠️ بلاغ عطل — إنترنت الألياف','الاسم: '+(S.fName||'—'),'الهاتف: '+(S.fPhone||'—'),'العنوان: '+(S.fAddr||'—'),'نوع العطل: '+$('fType').value];
+ if($('fNote').value)lines.push('تفاصيل: '+$('fNote').value);
+ lines.push('قوة الإشارة: '+$('rssi').textContent);
+ lines.push('السرعة المقاسة: '+($('spNum').textContent==='—'?'لم تُقس':$('spNum').textContent+' Mbps'));
+ openUrl('https://wa.me/'+num+'?text='+encodeURIComponent(lines.join('\n')));
+};
+var wa=$('waLink'); if(wa)wa.addEventListener('click',function(e){ if(window.Android&&Android.openExternal){e.preventDefault();Android.openExternal('https://wa.me/9647830819695')} });
+refresh();
+window.__WM={refresh:refresh,W:W,sigWord:sigWord};
+</script>
+</body>
+</html>
