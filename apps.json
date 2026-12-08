@@ -441,6 +441,15 @@
   "twin": true
  },
  {
+  "apk": "MushafNatiq.apk",
+  "name": "المصحف الناطق",
+  "cat": "islamic",
+  "desc": "المس الكلمة فتسمعها — قرآن كامل كلمة كلمة مع التكرار، تلاوة ٦ قرّاء مشهورين، تفسير ميسّر، مواقيت صلاة وأذكار ورقية وبوصلة قبلة.",
+  "ver": "1.0",
+  "win": "MushafNatiq-Windows.zip",
+  "twin": true
+ },
+ {
   "apk": "MediaPlayer.apk",
   "name": "مشغّل الوسائط",
   "cat": "tools",
