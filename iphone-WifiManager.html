@@ -40,7 +40,7 @@ textarea{min-height:74px;resize:vertical}
 </style>
 </head>
 <body>
-<header><h1>📶 مدير الواي فاي والراوتر</h1><p>قوة الإشارة · قياس السرعة الحقيقي · بوابة إعدادات راوترك · بلاغات الصيانة</p></header>
+<header><h1>📶 مدير الواي فاي والراوتر</h1><p>من متصل؟ · حظر الغرباء · إخفاء الشبكة · قياس السرعة · تقوية الشبكة</p></header>
 <main>
  <div class="card gauge">
   <h3 style="text-align:right">📡 شبكتك الآن</h3>
@@ -118,6 +118,37 @@ textarea{min-height:74px;resize:vertical}
   <p class="note">يُرسل البلاغ جاهزًا بنتائج قياسك الحالية (الإشارة والسرعة) إلى رقم الصيانة الذي تدخله — احفظه مرة واحدة ويبقى محفوظًا.</p>
  </div>
 
+
+ <div class="card">
+  <h3>👥 من متصل على شبكتي؟</h3>
+  <p class="note">يفحص التطبيق شبكتك ويعرض كل جهاز متصل الآن بعنوانه وعنوانه الفيزيائي (MAC). سمِّ أجهزتك المعروفة مرة واحدة، وأي جهاز بلا اسم يظهر لك «غريب ⚠» لتنتبه له.</p>
+  <button class="btn b-green" id="scanBtn">🔍 افحص المتصلين الآن</button>
+  <div id="devList" style="margin-top:10px"></div>
+ </div>
+
+ <div class="card">
+  <h3>🚫 حظر جهاز غريب + 🙈 إخفاء الشبكة</h3>
+  <p class="note">الحظر والإخفاء يتمّان داخل صفحة راوترك الرسمية (لا يستطيع أي تطبيق حظر جهاز من هاتفك مباشرة — هكذا تعمل الراوترات). اختر نوع جهازك:</p>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px" id="brands2">
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand2="huawei">Huawei</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand2="zte">ZTE</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand2="tplink">TP-Link</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand2="tenda">Tenda</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand2="fiberhome">FiberHome</button>
+   <button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-brand2="other">جهاز آخر</button>
+  </div>
+  <div class="kv" style="margin-top:10px"><div class="k">خطوات الحظر والإخفاء</div><div class="v" id="steps2" style="font-size:13.5px;font-weight:700;line-height:1.9">اختر نوع جهازك من الأعلى</div></div>
+  <button class="btn b-blue" id="brandGo2">🔐 فتح صفحة الجهاز الآن</button>
+  <p class="note">💡 أسرع طريقة لطرد كل الغرباء دفعة واحدة: غيّر كلمة سر الواي فاي من البطاقة أعلاه — سينقطع الجميع ولا يعود إلا من تعطيه الكلمة الجديدة. وإخفاء الشبكة يجعل اسمها لا يظهر للجيران، لكن أجهزتك تحتاج إدخال الاسم يدويًا أول مرة.</p>
+ </div>
+
+ <div class="card">
+  <h3>⚡ تقوية السرعة والشبكة</h3>
+  <p class="note">بصراحة: لا تطبيق يستطيع تجاوز سرعة باقتك عند الشركة. لكن هذه الخطوات تستخرج أقصى ما تسمح به باقتك وتقوّي التغطية فعليًا:</p>
+  <button class="btn b-green" id="chanBtn">📡 حلّل ازدحام القنوات حولي</button>
+  <div id="chanOut" style="margin-top:10px"></div>
+  <div class="kv" style="margin-top:10px"><div class="k">خطوات التقوية</div><div class="v" style="font-size:13.5px;font-weight:700;line-height:1.95">١- القناة: اختر القناة الأقل ازدحامًا من التحليل أعلاه وغيّرها من صفحة الراوتر (Wireless ثم Channel).<br>٢- التردد: قرّب من الراوتر واستخدم شبكة 5GHz إن وُجدت — أسرع بكثير، و2.4GHz للمسافات البعيدة.<br>٣- مكان الراوتر: وسط البيت ومرتفعًا، بعيدًا عن الجدران السميكة والأجهزة المعدنية والميكروويف.<br>٤- DNS أسرع: من صفحة الراوتر (DHCP/LAN) ضع DNS الأساسي 1.1.1.1 والثانوي 8.8.8.8 — يسرّع فتح المواقع.<br>٥- أعد تشغيل الراوتر مرة أسبوعيًا، وحدّث نظامه إن وُجد تحديث.<br>٦- افحص المتصلين أعلاه: جهاز غريب واحد يسحب سرعة البيت كله.</div></div>
+ </div>
  <div class="dua">نسألكم الدعاء لي ولوالديّ</div>
  <div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
  <a class="wa" id="waLink" href="https://wa.me/9647830819695">💬 تواصل واستفسار — واتساب</a>
@@ -198,6 +229,58 @@ $('brandGo').onclick=function(){ var g=(curBrand&&BRANDS[curBrand].gw)||W.gw||'1
 if(S.fNewPass)$('fNewPass').value=S.fNewPass;
 $('fNewPass').addEventListener('change',function(){ S.fNewPass=$('fNewPass').value; save() });
 window.__WM={refresh:refresh,W:W,sigWord:sigWord};
+var OUI={'00:1A:11':'Google','3C:5A:B4':'Google','F4:F5:D8':'Google','00:17:F2':'Apple','3C:15:C2':'Apple','8C:85:90':'Apple','AC:BC:32':'Apple','F0:18:98':'Apple','00:26:BB':'Apple','5C:3C:27':'Samsung','8C:77:12':'Samsung','CC:07:AB':'Samsung','E8:50:8B':'Samsung','50:32:75':'Samsung','64:B3:10':'Xiaomi','78:11:DC':'Xiaomi','8C:BE:BE':'Xiaomi','F8:A4:5F':'Xiaomi','00:E0:FC':'Huawei','20:F3:A3':'Huawei','48:DB:50':'Huawei','00:25:9E':'Huawei','50:01:D9':'TP-Link','A4:2B:B0':'TP-Link','EC:08:6B':'TP-Link','00:0A:EB':'TP-Link','C8:3A:35':'Tenda','00:B0:0C':'Tenda','00:1E:E3':'ZTE','34:4B:50':'ZTE','00:19:C6':'FiberHome','78:44:76':'Infinix/Tecno','E0:DC:FF':'Infinix','B8:8A:60':'Realme/Oppo','84:9E:40':'Oppo','40:4E:36':'Vivo','00:90:4C':'Honor','A0:8C:F8':'Honor'};
+function vendor(mac){ if(!mac)return ''; var k=mac.slice(0,8).toUpperCase(); return OUI[k]||'' }
+S.known=S.known||{};
+window.__onScan=function(json){
+ var devs=[]; try{devs=JSON.parse(json)}catch(e){}
+ var btn=$('scanBtn'); btn.disabled=false; btn.textContent='🔍 افحص المتصلين الآن';
+ if(!devs.length){ $('devList').innerHTML='<p class="note">لم يظهر أي جهاز — تأكد أنك متصل بشبكة الواي فاي نفسها ثم أعد الفحص.</p>'; return }
+ var strangers=0;
+ var html='<p class="note">وجدت <b>'+devs.length+'</b> جهازًا متصلًا الآن:</p>';
+ devs.forEach(function(d){
+  var mac=(d.mac||'').toUpperCase(); var known=mac&&S.known[mac];
+  var tag=d.me?'📱 هذا هاتفك':d.gw?'🎛️ الراوتر':known?'✅ '+known:'⚠ غريب';
+  if(!d.me&&!d.gw&&!known)strangers++;
+  var v=vendor(mac);
+  html+='<div class="kv" style="margin-top:8px"><div class="v" style="font-size:14.5px">'+tag+'</div>'
+   +'<div class="k" dir="ltr" style="text-align:left">'+d.ip+(mac?' · '+mac:'')+(v?' · '+v:'')+(d.host?' · '+d.host:'')+'</div>'
+   +(mac&&!d.me&&!d.gw?'<div style="display:flex;gap:7px;margin-top:8px"><input placeholder="سمِّ هذا الجهاز (مثال: هاتف أمي)" data-name="'+mac+'" value="'+(known||'')+'" style="margin:0;flex:1"><button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-save="'+mac+'">حفظ</button><button class="btn b-dark" style="width:auto;padding:10px 14px;margin:0" data-copy="'+mac+'">نسخ MAC</button></div>':'')
+   +'</div>';
+ });
+ if(strangers)html+='<p class="note" style="color:#fbbf24;margin-top:10px">⚠ يوجد '+strangers+' جهاز غير معروف. إن لم يكن من أجهزتك: غيّر كلمة سر الواي فاي فورًا، أو احظره من بطاقة الحظر بالأسفل بعد نسخ عنوان MAC الخاص به.</p>';
+ $('devList').innerHTML=html;
+ document.querySelectorAll('[data-save]').forEach(function(b){ b.onclick=function(){ var mac=b.getAttribute('data-save'); var inp=document.querySelector('[data-name="'+mac+'"]'); if(inp&&inp.value.trim()){ S.known[mac]=inp.value.trim(); save(); b.textContent='✓ حُفظ' } } });
+ document.querySelectorAll('[data-copy]').forEach(function(b){ b.onclick=function(){ var mac=b.getAttribute('data-copy'); if(navigator.clipboard)navigator.clipboard.writeText(mac); b.textContent='✓ نُسخ' } });
+};
+$('scanBtn').onclick=function(){
+ if(!(window.Android&&Android.scanLan)){ $('devList').innerHTML='<p class="note">فحص المتصلين متاح في نسخة الأندرويد من التطبيق.</p>'; return }
+ var btn=$('scanBtn'); btn.disabled=true; btn.textContent='⏳ جارٍ فحص الشبكة… (نحو ١٠ ثوانٍ)';
+ Android.scanLan();
+};
+var BRANDS2={
+ huawei:'🚫 الحظر: WLAN ثم WLAN MAC Filter — فعّل التصفية، أضف عنوان MAC للجهاز الغريب واختر Deny/Blacklist ثم Apply. 🙈 الإخفاء: WLAN ثم WLAN Basic Configuration — أزل علامة Broadcast SSID ثم Apply.',
+ zte:'🚫 الحظر: Network ثم WLAN ثم Access Control List — أضف MAC الجهاز الغريب في القائمة السوداء (Blacklist) ثم Submit. 🙈 الإخفاء: Network ثم WLAN ثم SSID Settings — فعّل Hide SSID ثم Submit.',
+ tplink:'🚫 الحظر: Wireless ثم Wireless MAC Filtering — فعّلها، Add New وأدخل MAC الغريب واختر Deny ثم Save. 🙈 الإخفاء: Wireless ثم Wireless Settings — أزل علامة Enable SSID Broadcast ثم Save.',
+ tenda:'🚫 الحظر: Advanced ثم MAC Filter (أو Wireless ثم Access Control) — أضف MAC الغريب في Blacklist ثم OK. 🙈 الإخفاء: Wireless Settings — فعّل Hide WiFi Name ثم OK.',
+ fiberhome:'🚫 الحظر: Network ثم WLAN Settings ثم Access Control — أضف MAC الغريب في Deny List ثم Apply. 🙈 الإخفاء: Network ثم WLAN Settings — فعّل Hide SSID ثم Apply.',
+ other:'🚫 الحظر: ابحث في صفحة جهازك عن MAC Filter أو Access Control أو Blacklist داخل قسم Wireless/WLAN وأضف عنوان MAC الغريب. 🙈 الإخفاء: في إعدادات Wireless ابحث عن Hide SSID أو Broadcast SSID وأوقف البث.'
+};
+var curBrand2=null;
+document.querySelectorAll('[data-brand2]').forEach(function(b){ b.onclick=function(){ curBrand2=b.getAttribute('data-brand2'); $('steps2').textContent=BRANDS2[curBrand2] } });
+$('brandGo2').onclick=function(){ var g=(curBrand2&&BRANDS[curBrand2]&&BRANDS[curBrand2].gw)||W.gw||'192.168.1.1'; openUrl('http://'+g) };
+$('chanBtn').onclick=function(){
+ if(!(window.Android&&Android.wifiScan)){ $('chanOut').innerHTML='<p class="note">تحليل القنوات متاح في نسخة الأندرويد.</p>'; return }
+ var nets=[]; try{nets=JSON.parse(Android.wifiScan()||'[]')}catch(e){}
+ var counts={1:0,6:0,11:0};
+ nets.forEach(function(n){ if(n.freq>=2400&&n.freq<2500){ var ch=Math.round((n.freq-2412)/5)+1; [1,6,11].forEach(function(c){ if(Math.abs(ch-c)<=2)counts[c]++ }) } });
+ var best=[1,6,11].sort(function(a,b){return counts[a]-counts[b]})[0];
+ var html='<div class="kv"><div class="k">شبكات 2.4GHz حولك: '+nets.filter(function(n){return n.freq<2500}).length+'</div><div class="v" style="font-size:14px;line-height:1.9">ازدحام القنوات — ١: '+counts[1]+' · ٦: '+counts[6]+' · ١١: '+counts[11]+'<br>✅ القناة الأفضل لك: <b>'+best+'</b> — غيّرها من صفحة الراوتر (Wireless ثم Channel) بدل Auto.</div></div>';
+ if(!nets.length)html='<p class="note">لم تظهر شبكات — فعّل إذن الموقع للتطبيق من إعدادات الهاتف (أندرويد يشترطه لمسح الشبكات) ثم أعد التحليل.</p>';
+ $('chanOut').innerHTML=html;
+};
+window.__WM.scan=window.__onScan; window.__WM.vendor=vendor;
+
 </script>
 </body>
 </html>
