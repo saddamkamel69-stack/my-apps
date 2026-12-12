@@ -50,12 +50,14 @@
   .msg.ok{background:#e6f4ea;color:#14532d;display:block}
   .msg.err{background:#fdecea;color:#7a1a14;display:block}
   #printArea{display:none}
-  @page{size:A4;margin:10mm}
+  @page{size:A4;margin:8mm}
   @media print{
     body>*{display:none}
     body>#printArea{display:block;color:#000}
     #printArea table{width:100%;border-collapse:collapse;font-size:11px}
-    #printArea th,#printArea td{border:1px solid #999;padding:2px 5px;text-align:center;line-height:1.3}
+    #printArea th,#printArea td{border:1px solid #999;padding:1px 4px;text-align:center;line-height:1.25}
+    #printArea thead{display:table-header-group}
+    #printArea tr{page-break-inside:avoid}
     #printArea td.nm,#printArea th.nm{text-align:right}
     #printArea h2{text-align:center;margin:4px 0}
     #printArea h3{margin:14px 0 6px}
@@ -176,6 +178,15 @@
       <button class="btn gold" id="btnSortExcel">حفظ Excel</button>
       <button class="btn gold" id="btnSortPdf">طباعة / حفظ PDF</button>
     </div>
+    <div class="row2" style="margin-top:10px">
+      <div><label>نوع الخط (الطباعة وPDF)</label>
+        <select id="sortFont"><option>Traditional Arabic</option><option>Sakkal Majalla</option><option>Arial</option><option>Tahoma</option><option>Times New Roman</option></select></div>
+      <div><label>حجم الخط: <span id="sortSizeVal">14</span></label>
+        <input type="range" id="sortSize" min="10" max="22" step="1" value="14" style="width:100%"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:800"><input type="checkbox" id="sortBold" checked style="width:20px;height:20px"> خط عريض (Bold)</label>
+    <div class="meta" style="margin-top:6px">الطباعة على ورقة A4 كاملة: تُملأ الصفحة بالأسماء حتى نهايتها، ويتكرر عنوان الجدول في كل صفحة. لملف PDF اختر «حفظ بصيغة PDF» من نافذة الطباعة.</div>
+
     <div class="meta" style="margin-top:6px">يرتّب هذا الحقل الملف المختار كاملًا (جميع الأسماء) مع الاحتفاظ بتنسيق الجدول والأحرف العربية والخط والحجم من «تنسيق الجدول»، والأرقام الفارغة تأتي أخيرًا دائمًا.</div>
   </div>
 
@@ -807,9 +818,28 @@ function detectColumns(rows){
   return Object.assign({}, m, {startRow:0, headerRow:-1});
 }
 let pendingMap=null;
+
+function verifyCardColumns(rows,det){
+  try{
+    const sample=rows.slice(det.startRow||0,(det.startRow||0)+40);
+    const colStats=i=>{ let long=0,small=0,n=0; sample.forEach(r=>{ const v=String((r||{})[i]==null?"":r[i]).replace(/[^0-9]/g,""); if(!v)return; n++; if(v.length>=6)long++; else if(+v>=1&&+v<=40)small++; }); return {long,small,n}; };
+    const maxCol=rows.reduce((a,r)=>Math.max(a,...Object.keys(r||{}).map(Number),0),0);
+    if(det.newI<0 || colStats(det.newI).long < Math.max(1,sample.length*0.3)){
+      let best=-1,bestLong=0;
+      for(let i=0;i<=maxCol;i++){ if(i===det.nameI||i===det.oldI)continue; const s=colStats(i); if(s.long>bestLong){bestLong=s.long;best=i;} }
+      if(best>=0 && bestLong>=Math.max(1,sample.length*0.3)) det.newI=best;
+    }
+    if(det.entI<0 || colStats(det.entI).small < Math.max(1,sample.length*0.3)){
+      let best=-1,bestSmall=0;
+      for(let i=0;i<=maxCol;i++){ if(i===det.nameI||i===det.oldI||i===det.newI||i===det.seqI)continue; const s=colStats(i); if(s.long===0&&s.small>bestSmall){bestSmall=s.small;best=i;} }
+      if(best>=0 && bestSmall>=Math.max(1,sample.length*0.3)) det.entI=best;
+    }
+  }catch(e){}
+  return det;
+}
 function openMapPanel(slot, rows, fname, infoId, boxId){
   pendingMap={slot:slot, rows:rows, fname:fname, infoId:infoId, boxId:boxId};
-  const det=detectColumns(rows);
+  const det=verifyCardColumns(rows,detectColumns(rows));
   const maxCol=rows.reduce((a,r)=>Math.max(a, ...Object.keys(r).map(Number), 0), 0);
   const head=det.headerRow>=0? (rows[det.headerRow]||{}) : {};
   const firstData=rows[det.startRow]||{};
@@ -1269,7 +1299,7 @@ $("btnConvPdf").addEventListener("click",()=>{
   h+="<div class='meta' style='margin-bottom:8px'>"+esc(regInfoLine())+"</div>";
   h+="<table><tr>"+LIST_HEADER.map((x,j)=>"<th"+(j===1?" class='nm' style='width:26%'":"")+">"+x+"</th>").join("")+"</tr>";
   convList.forEach((r,i)=>{ const cells=[i+1, r.name, r.oldCard||"—", r.newCard||"—", totalOf(r), r.members==null?"—":r.members, r.blocked==null?"—":r.blocked]; h+="<tr"+((r.blocked||0)>0?" style='background:#fdebd0'":"")+">"+cells.map((v,j)=>"<td"+(j===1?" class='nm'":"")+">"+esc(v)+"</td>").join("")+"</tr>"; });
-  h+="</table><div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>عدد السجلات: "+convList.length+"</div></div>";
+  h+="</tbody></table><div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>عدد السجلات: "+convList.length+"</div></div>";
   $("printArea").innerHTML=h;
   if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
 });
@@ -1296,8 +1326,9 @@ function printSorted(ctx){
   const st=state.settings||{font:"Traditional Arabic",size:14,theme:"purple"};
   const th=THEMES[st.theme]||THEMES.purple;
   const noSeq=NOSEQ_MODES.includes(ctx.mode);
+  const sFont=st.sortFont||st.font||"Traditional Arabic", sSize=st.sortSize||st.size||14, sBold=st.sortBold!==false;
   let h="<h2>"+ctx.srcLabel+" — "+ctx.modeLabel+"</h2>";
-  h+="<table style='font-family:&quot;"+esc(st.font)+"&quot;;font-size:"+st.size+"px'><tr>"+listHeader(noSeq).map(x=>"<th style='background:"+th.thead+"'>"+x+"</th>").join("")+"</tr>";
+  h+="<table style='font-family:&quot;"+esc(sFont)+"&quot;;font-size:"+sSize+"px;font-weight:"+(sBold?"700":"400")+"'><thead><tr>"+listHeader(noSeq).map(x=>"<th style='background:"+th.thead+"'>"+x+"</th>").join("")+"</tr></thead><tbody>";
   ctx.list.forEach((r,i)=>{ const bg=(r.blocked||0)>0? " style='background:#fdebd0'" : ""; const tint=NAME_BG[chgTypeOf(r.newCard)]||""; const cells=["<td>"+(i+1)+"</td>","<td class='nm'"+(tint?" style='background:"+tint+"'":"")+">"+esc(r.name)+"</td>","<td>"+esc(r.oldCard||"—")+"</td>","<td>"+esc(r.newCard||"—")+"</td>","<td>"+totalOf(r)+"</td>","<td>"+(r.members==null?"—":r.members)+"</td>","<td>"+(r.blocked==null?"—":r.blocked)+"</td>"]; h+="<tr"+bg+">"+cells.join("")+"</tr>"; });
   h+="</table><div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>عدد السجلات: "+ctx.list.length+" — الصفوف البرتقالية: عوائل فيها محجوبون</div></div>";
   $("printArea").innerHTML=h;
@@ -1588,6 +1619,11 @@ bindFile("btnNew","fileNew","newInfo","boxNew","new");
 applySettings();
 renderFileInfos();
 renderResults();
+
+(function(){ const st=state.settings||{}; const f=$("sortFont"),z=$("sortSize"),b=$("sortBold"); if(!f||!z||!b) return;
+ f.value=st.sortFont||st.font||"Traditional Arabic"; z.value=st.sortSize||st.size||14; $("sortSizeVal").textContent=z.value; b.checked=st.sortBold!==false;
+ const upd=()=>{ if(!state.settings)state.settings={}; state.settings.sortFont=f.value; state.settings.sortSize=+z.value; state.settings.sortBold=b.checked; $("sortSizeVal").textContent=z.value; persist(); };
+ f.addEventListener("change",upd); z.addEventListener("input",upd); b.addEventListener("change",upd); })();
 </script>
 </body>
 </html>

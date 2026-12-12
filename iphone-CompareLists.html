@@ -53,12 +53,14 @@
   .msg.ok{background:#e6f4ea;color:#14532d;display:block}
   .msg.err{background:#fdecea;color:#7a1a14;display:block}
   #printArea{display:none}
-  @page{size:A4;margin:10mm}
+  @page{size:A4;margin:8mm}
   @media print{
     body>*{display:none}
     body>#printArea{display:block;color:#000}
     #printArea table{width:100%;border-collapse:collapse;font-size:11px}
-    #printArea th,#printArea td{border:1px solid #999;padding:2px 5px;text-align:center;line-height:1.3}
+    #printArea th,#printArea td{border:1px solid #999;padding:1px 4px;text-align:center;line-height:1.25}
+    #printArea thead{display:table-header-group}
+    #printArea tr{page-break-inside:avoid}
     #printArea td.nm,#printArea th.nm{text-align:right}
     #printArea h2{text-align:center;margin:4px 0}
     #printArea h3{margin:14px 0 6px}
@@ -198,6 +200,15 @@
       <button class="btn gold" id="btnSortExcel">حفظ Excel</button>
       <button class="btn gold" id="btnSortPrint">طباعة / حفظ PDF</button>
     </div>
+    <div class="row2" style="margin-top:10px">
+      <div><label>نوع الخط (الطباعة وPDF)</label>
+        <select id="sortFont"><option>Traditional Arabic</option><option>Sakkal Majalla</option><option>Arial</option><option>Tahoma</option><option>Times New Roman</option></select></div>
+      <div><label>حجم الخط: <span id="sortSizeVal">14</span></label>
+        <input type="range" id="sortSize" min="10" max="22" step="1" value="14" style="width:100%"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:800"><input type="checkbox" id="sortBold" checked style="width:20px;height:20px"> خط عريض (Bold)</label>
+    <div class="meta" style="margin-top:6px">الطباعة على ورقة A4 كاملة: تُملأ الصفحة بالأسماء حتى نهايتها، ويتكرر عنوان الجدول في كل صفحة. لملف PDF اختر «حفظ بصيغة PDF» من نافذة الطباعة.</div>
+
     <div class="meta">تُحفظ القائمة كاملة مرتبة مع الاحتفاظ بتنسيق الجدول والأحرف العربية، وتُلوَّن صفوف العوائل التي حصل فيها تغيير بلون نوع التغيير بعد إجراء المقارنة. عدد السجلات: <b id="listCount">0</b></div>
     <div class="tblwrap" style="margin-top:10px">
       <table><thead><tr><th>ت</th><th class="name">اسم رب الأسرة</th><th>البطاقة القديمة</th><th>البطاقة الجديدة</th><th>مجموع الأفراد</th><th>المستحقون</th><th>المحجوبون</th></tr></thead><tbody id="listBody"></tbody></table>
@@ -753,9 +764,28 @@ function detectColumns(rows){
   return Object.assign({}, m, {startRow:0, headerRow:-1});
 }
 let pendingMap=null;
+
+function verifyCardColumns(rows,det){
+  try{
+    const sample=rows.slice(det.startRow||0,(det.startRow||0)+40);
+    const colStats=i=>{ let long=0,small=0,n=0; sample.forEach(r=>{ const v=String((r||{})[i]==null?"":r[i]).replace(/[^0-9]/g,""); if(!v)return; n++; if(v.length>=6)long++; else if(+v>=1&&+v<=40)small++; }); return {long,small,n}; };
+    const maxCol=rows.reduce((a,r)=>Math.max(a,...Object.keys(r||{}).map(Number),0),0);
+    if(det.newI<0 || colStats(det.newI).long < Math.max(1,sample.length*0.3)){
+      let best=-1,bestLong=0;
+      for(let i=0;i<=maxCol;i++){ if(i===det.nameI||i===det.oldI)continue; const s=colStats(i); if(s.long>bestLong){bestLong=s.long;best=i;} }
+      if(best>=0 && bestLong>=Math.max(1,sample.length*0.3)) det.newI=best;
+    }
+    if(det.entI<0 || colStats(det.entI).small < Math.max(1,sample.length*0.3)){
+      let best=-1,bestSmall=0;
+      for(let i=0;i<=maxCol;i++){ if(i===det.nameI||i===det.oldI||i===det.newI||i===det.seqI)continue; const s=colStats(i); if(s.long===0&&s.small>bestSmall){bestSmall=s.small;best=i;} }
+      if(best>=0 && bestSmall>=Math.max(1,sample.length*0.3)) det.entI=best;
+    }
+  }catch(e){}
+  return det;
+}
 function openMapPanel(slot, rows, fname, infoId, boxId){
   pendingMap={slot:slot, rows:rows, fname:fname, infoId:infoId, boxId:boxId};
-  const det=detectColumns(rows);
+  const det=verifyCardColumns(rows,detectColumns(rows));
   const maxCol=rows.reduce((a,r)=>Math.max(a, ...Object.keys(r).map(Number), 0), 0);
   const head=det.headerRow>=0? (rows[det.headerRow]||{}) : {};
   const firstData=rows[det.startRow]||{};
@@ -1261,6 +1291,11 @@ applySettings();
 renderFileInfos();
 renderResults();
 
+
+(function(){ const st=state.settings||{}; const f=$("sortFont"),z=$("sortSize"),b=$("sortBold"); if(!f||!z||!b) return;
+ f.value=st.sortFont||st.font||"Traditional Arabic"; z.value=st.sortSize||st.size||14; $("sortSizeVal").textContent=z.value; b.checked=st.sortBold!==false;
+ const upd=()=>{ if(!state.settings)state.settings={}; state.settings.sortFont=f.value; state.settings.sortSize=+z.value; state.settings.sortBold=b.checked; $("sortSizeVal").textContent=z.value; persist(); };
+ f.addEventListener("change",upd); z.addEventListener("input",upd); b.addEventListener("change",upd); })();
 </script>
 </body>
 </html>
