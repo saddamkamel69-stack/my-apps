@@ -81,6 +81,8 @@
 #secNav button{flex:1;border:none;cursor:pointer;font-family:inherit;color:#fff;font-weight:900;font-size:14.5px;padding:16px 6px;border-radius:18px;background:linear-gradient(160deg,#1283d6,#083a66 60%,#062a4a);box-shadow:0 16px 32px rgba(8,58,102,.5),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.4);text-shadow:0 2px 4px rgba(0,0,0,.55)}
 #secNav button:nth-child(2){background:linear-gradient(160deg,#16a34a,#065f46 60%,#043d2c)}
 #secNav button:nth-child(3){background:linear-gradient(160deg,#d97706,#92400e 60%,#5f2a08)}
+#secNav button{opacity:.55;filter:saturate(.6)}
+#secNav button.on{opacity:1;filter:none;outline:3px solid #ffd968;transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -92,13 +94,13 @@
 <main>
   <div id="msg" class="msg"></div>
   <div id="secNav">
-    <button data-sec="importCard">📊<br>كشف المتغيرات</button>
-    <button data-sec="sortCard">🔤<br>ترتيب الأسماء</button>
-    <button data-sec="convCard">🔄<br>التحويل</button>
+    <button data-goto="1">📊<br>كشف المتغيرات</button>
+    <button data-goto="2">🔤<br>ترتيب الأسماء</button>
+    <button data-goto="3">🔄<br>التحويل</button>
   </div>
 
 
-  <div class="card" id="convCard">
+  <div class="card" id="convCard" data-sec="3">
     <h3>🔄 القائمة الثالثة: التحويل — PDF إلى Excel وبالعكس</h3>
     <div class="meta">اختر أي ملف قائمة (PDF تقرير الوكيل أو Excel أو CSV — يُتعرف على نوعه من محتواه مهما كان اسمه)، ثم حوّله إلى الصيغة الأخرى بالأعمدة نفسها وبأسماء عربية منسقة وعمود اسم واسع.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
@@ -127,7 +129,7 @@
     <div class="meta">التحويل إلى PDF يفتح شاشة الطباعة — اختر منها «حفظ كـ PDF». والتحويل إلى Excel يقرأ ملف PDF ويحوّله إلى جدول Excel منظم.</div>
   </div>
 
-  <div class="card" id="importCard">
+  <div class="card" id="importCard" data-sec="1">
     <h3>📊 القائمة الأولى: كشف المتغيرات — الشهر القديم والشهر الجديد</h3>
     <div class="row2">
       <div class="filebox" id="boxOld">
@@ -163,7 +165,7 @@
       <div style="margin-top:12px"><button class="btn" id="btnCompare" style="width:100%">🔍 مقارنة الملفين وإظهار كشف المتغيرات</button></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-sec="1">
     <h3>معلومات الوجبة والوكيل (تظهر في التقرير)</h3>
     <div class="row2">
       <div><label>اسم الوجبة</label><input id="agName" placeholder="مثال: توكيل عينة"></div>
@@ -175,7 +177,7 @@
     <div class="meta" style="margin-top:6px">تُحفظ هذه المعلومات على الجهاز وتظهر في ترويسة التقرير الشهري عند المعاينة والطباعة والتصدير.</div>
   </div>
 
-  <div class="card" id="sortCard">
+  <div class="card" id="sortCard" data-sec="2">
     <h3>🔤 القائمة الثانية: ترتيب الأسماء — برقم البطاقة القديمة أو الحروف الأبجدية</h3>
     <div class="row2">
       <div><label>الملف المراد ترتيبه</label>
@@ -206,7 +208,7 @@
     <div class="meta" style="margin-top:6px">يرتّب هذا الحقل الملف المختار كاملًا (جميع الأسماء) مع الاحتفاظ بتنسيق الجدول والأحرف العربية والخط والحجم من «تنسيق الجدول»، والأرقام الفارغة تأتي أخيرًا دائمًا.</div>
   </div>
 
-  <div class="card">
+  <div class="card" data-sec="1">
     <h3>تنسيق الجدول</h3>
     <div class="row2">
       <div><label>خط الكتابة (عربي)</label>
@@ -225,7 +227,7 @@
     <div class="meta" style="margin-top:6px">ألوان المتغيرات ثابتة: الحجب أحمر، الزيادة أخضر، النقصان سمائي، المنقول أصفر — في الشاشة والتصدير والطباعة.</div>
   </div>
 
-  <div class="card" id="summaryCard" style="display:none">
+  <div class="card" id="summaryCard" data-sec="1" style="display:none">
     <h3>خلاصة المتغيرات</h3>
     <div class="stats" id="summaryStats"></div>
     <div class="meta" id="summaryNote"></div>
@@ -241,7 +243,7 @@
     </div>
   </div>
 
-  <div class="card" id="reportCard" style="display:none">
+  <div class="card" id="reportCard" data-sec="1" style="display:none">
     <h3>📋 التقرير الشهري — معاينة بالتصميم الرسمي</h3>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <button class="btn gold" id="btnRepPrint">🖨️ طباعة التقرير / حفظ PDF</button>
@@ -250,7 +252,7 @@
     <div id="reportPreview" style="overflow-x:auto"></div>
   </div>
 
-  <div class="card" id="regCard" style="display:none">
+  <div class="card" id="regCard" data-sec="1" style="display:none">
     <h3>📖 سجل العوائل الأبجدي — 8 أعمدة ملوّنة</h3>
     <div class="row2">
       <div><label>مصدر السجل</label>
@@ -265,7 +267,7 @@
     <div class="meta" style="margin-top:6px">سجل مرتب حسب الحروف الأبجدية لاسم رب الأسرة، وأعمدته: التسلسل، رقم البطاقة الجديدة، رقم البطاقة القديمة، اسم رب الأسرة، مجموع الأفراد، الأفراد المستحقة، المحجوبون، ملاحظات — وأسماء العوائل المتغيرة مظللة بلون نوع تغييرها — كل عمود بلون فاتح مختلف، وأعلى الصفحة اسم الوكيل ورقم الوكيل ورقم المركز ونوع الوكالة.</div>
   </div>
 
-  <div class="card" id="changesCard" style="display:none">
+  <div class="card" id="changesCard" data-sec="1" style="display:none">
     <h3>كشف المتغيرات (<span id="chgCount">0</span>)</h3>
     <div class="chips" id="chgChips">
       <button class="chip on" data-f="all">الكل</button>
@@ -284,7 +286,7 @@
     <div class="meta" id="chgEmpty" style="margin-top:8px">لا توجد متغيرات ضمن هذا التصنيف.</div>
   </div>
 
-  <div class="card" id="listCard" style="display:none">
+  <div class="card" id="listCard" data-sec="1" style="display:none">
     <h3>القوائم والترتيب</h3>
     <div class="row2">
       <div><label>القائمة المعروضة</label>
@@ -1644,7 +1646,18 @@ renderResults();
 (function(){
   var main=document.querySelector('main'), conv=document.getElementById('convCard'), sort=document.getElementById('sortCard');
   if(main&&conv&&sort) main.insertBefore(conv, sort.nextSibling);
-  document.querySelectorAll('#secNav button').forEach(function(b){ b.onclick=function(){ var el=document.getElementById(b.getAttribute('data-sec')); if(el) el.scrollIntoView({behavior:'smooth'}); }; });
+  function showSec(n){
+    document.querySelectorAll('[data-sec]').forEach(function(el){
+      if(el.dataset.wasHidden==null) el.dataset.wasHidden=(el.style.display==='none')?'1':'0';
+      if(el.getAttribute('data-sec')===String(n)){ el.style.display=(el.dataset.wasHidden==='1')?'none':''; }
+      else el.style.display='none';
+    });
+    document.querySelectorAll('#secNav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-goto')===String(n)); });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  window.__showSec=showSec;
+  document.querySelectorAll('#secNav button').forEach(function(b){ b.onclick=function(){ showSec(b.getAttribute('data-goto')); }; });
+  showSec(1);
 })();
 </script>
 </body>
