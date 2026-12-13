@@ -150,7 +150,7 @@
     <div class="meta" style="margin-top:8px">تُقارن العائلات برقم البطاقة الجديدة وعدد الأفراد المستحقين؛ فإذا تغيّر الرقم وبقي الاسم نفسه عُدّت «نقل»، وازدياد عدد المحجوبين يُعدّ «حجب». تُحفظ القوائم المقروءة على الجهاز لتبقى بعد إغلاق التطبيق.</div>
 <div class="card" id="mapPanel" style="display:none;border:2px solid var(--gold,#c9a227)">
     <h3 id="mapTitle">تحديد حقول الملف</h3>
-    <div class="meta">حدّد لكل حقل العمود المقابل له في هذا الملف (الحقول مُكتشفة تلقائيًا — عدّلها إن لم تطابق ملفك)، ثم اضغط «تأكيد واستيراد»:</div>
+    <div class="meta">حدّد لكل حقل العمود المقابل له في هذا الملف (الحقول مُكتشفة تلقائيًا — عدّلها إن لم تطابق ملفك)، ثم اضغط «تأكيد الملف»:</div>
     <div class="row2" style="margin-top:8px">
       <div><label>الحقل الأول: رقم البطاقة الجديد</label><select id="mapNew"></select></div>
       <div><label>الحقل الثاني: اسم رب الأسرة</label><select id="mapName"></select></div>
@@ -158,7 +158,7 @@
     </div>
     <div class="meta" id="mapPreview" style="margin-top:8px"></div>
     <div class="actions" style="margin-top:10px">
-      <button class="btn green" id="btnMapOk" style="flex:1">✔ تأكيد واستيراد</button>
+      <button class="btn green" id="btnMapOk" style="flex:1">✔ تأكيد الملف</button>
       <button class="btn" id="btnMapCancel" style="flex:1">إلغاء</button>
     </div>
   </div>
@@ -228,12 +228,12 @@
   </div>
 
   <div class="card" id="summaryCard" data-sec="1" style="display:none">
-    <h3>خلاصة المتغيرات</h3>
+    <h3>📋 خلاصة المتغيرات للشهرين</h3>
     <div class="stats" id="summaryStats"></div>
     <div class="meta" id="summaryNote"></div>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn gold" id="btnExport">تصدير النتائج كاملة إلى Excel</button>
-      <button class="btn" id="btnPrintReport">🖨️ طباعة كشف المتغيرات (A4)</button>
+      <button class="btn gold" id="btnExport">💾 حفظ الخلاصة وكشف المتغيرات Excel</button>
+      <button class="btn" id="btnPrintReport">🖨️ طباعة الخلاصة وكشف المتغيرات (A4 / PDF)</button>
       <button class="btn ghost" id="btnClear">مسح القوائم المحفوظة</button>
     </div>
     <div class="row2" style="margin-top:6px">
@@ -275,8 +275,8 @@
       <button class="chip" data-f="del">محذوفة</button>
       <button class="chip" data-f="move">نقل</button>
       <button class="chip" data-f="block">حجب</button>
-      <button class="chip" data-f="up">زيادة أفراد</button>
-      <button class="chip" data-f="down">نقصان أفراد</button>
+      <button class="chip" data-f="up">زيادة الأفراد</button>
+      <button class="chip" data-f="down">نقص الأفراد</button>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin:8px 0 2px"><label class="meta" for="kashfFs" style="margin:0">🔠 حجم خط الكشف (شاشة وطباعة):</label><input type="range" id="kashfFs" min="11" max="18" step="1" style="flex:1"><b id="kashfFsVal"></b></div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 2px"><label class="meta" for="kashfFont" style="margin:0">🔤 نوع خط الكشف:</label><select id="kashfFont" style="flex:1"><option>Traditional Arabic</option><option>Segoe UI</option><option>Tahoma</option><option>Arial</option><option>Times New Roman</option><option>Calibri</option><option>Amiri</option></select></div>
@@ -313,7 +313,8 @@
     </div>
   </div>
 
-  <div class="foot"><span>برمجة وتصميم: صدام كامل كودي — 07830819695</span></div>
+  <div class="foot"><div class="dua3d">نسألكم الدعاء لي ولوالديّ</div><span>برمجة وتصميم: صدام كامل كودي — 07830819695</span><br><button class="btn green" id="btnWhats" style="margin-top:8px">💬 تواصل واستفسار — واتساب</button></div>
+<style>.dua3d{font-size:22px;font-weight:900;text-align:center;margin:6px 0;background:linear-gradient(180deg,#fdfdfd,#c0c6ce 45%,#7d8791 55%,#e8ecf0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}</style>
 </main>
 <div id="printArea"></div>
 <script>
@@ -799,7 +800,7 @@ function compareLists(oldList, newList){
 }
 
 /* ---------- الواجهة ---------- */
-const TYPE_LABEL={ add:["العوائل الجديدة","add"], del:["محذوفة","del"], move:["نقل العوائل","move"], up:["زيادة أفراد","up"], down:["نقصان أفراد","down"], block:["حجب أفراد","block"] };
+const TYPE_LABEL={ add:["العوائل الجديدة","add"], del:["محذوفة","del"], move:["نقل العوائل","move"], up:["زيادة الأفراد","up"], down:["نقص الأفراد","down"], block:["حجب أفراد","block"] };
 const NAME_BG={ up:"#BDD7EE", down:"#FFE699", block:"#F8CBAD", add:"#A9DFBF", move:"#F8CBCC", del:"#F8CBCC" };
 function chgTypeOf(newCard){ if(!newCard||!state.changes) return null; const c=state.changes.find(x=>x.newCard===newCard); return c? c.type : null; }
 const ROW_CLASS={ block:"rblock", up:"rup", down:"rdown", move:"rmove", add:"radd" };
@@ -922,12 +923,12 @@ async function readAnyFileX(file){
 function bindFile(btnId, inputId, infoId, boxId, slot){
   $(btnId).addEventListener("click",()=>$(inputId).click());
   $(inputId).addEventListener("change", async ()=>{
-    const f=$(inputId).files[0]; if(!f) return;
+    const f=$(inputId).files[0]; $(inputId).value=""; if(!f) return;
     $(infoId).textContent="جارٍ قراءة الملف...";
     try{
       const res=await readAnyFileX(f);
-      if(res.kind==="table" && res.rows && res.rows.length){ openMapPanel(slot, res.rows, f.name, infoId, boxId); $(infoId).textContent="حدّد الحقول الثلاثة ثم اضغط «تأكيد واستيراد»"; return; }
-      if(res.kind==="pdf" && res.recs && res.recs.length){ openPdfMapPanel(slot, res.recs, f.name, infoId, boxId); $(infoId).textContent="حدّد الحقول الثلاثة ثم اضغط «تأكيد واستيراد»"; return; }
+      if(res.kind==="table" && res.rows && res.rows.length){ openMapPanel(slot, res.rows, f.name, infoId, boxId); $(infoId).textContent="حدّد الحقول الثلاثة ثم اضغط «تأكيد الملف»"; return; }
+      if(res.kind==="pdf" && res.recs && res.recs.length){ openPdfMapPanel(slot, res.recs, f.name, infoId, boxId); $(infoId).textContent="حدّد الحقول الثلاثة ثم اضغط «تأكيد الملف»"; return; }
       finishImport(slot, res.recs, f.name, infoId, boxId); return;
       /* moved into finishImport */
     }catch(e){
@@ -948,10 +949,12 @@ function finishImport(slot, rawRecs, fname, infoId, boxId){
   if(state.settings && state.settings.sortNamesOnImport && typeof sortRecords==="function") recs=sortRecords(recs,"alpha");
   if(slot==="old"){ state.oldList=recs; state.oldName=fname; } else { state.newList=recs; state.newName=fname; }
   state.changes=null; state.summary=null;
+  if(state.oldList&&state.newList){ const r=compareLists(state.oldList,state.newList); state.changes=r.changes; state.summary=r.summary; }
   persist(); renderFileInfos(); renderResults();
+  if(state.summary){ try{ $("summaryCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }
   $(infoId).textContent=readInfoLine(fname, recs);
   $(boxId).classList.add("ok");
-  msg("تمت قراءة "+recs.length+" سجل من "+(slot==="old"?"الملف القديم":"الملف الجديد"), true);
+  msg(state.summary? ("تم تأكيد الملفين — ظهرت خلاصة المتغيرات للشهرين: "+state.changes.length+" متغير") : ("تمت قراءة "+recs.length+" سجل من "+(slot==="old"?"الملف القديم":"الملف الجديد")+" — اختر الملف الآخر وحدّد حقوله الثلاثة ثم أكّده"), true);
 }
 ["mapNew","mapName","mapEnt"].forEach(id=>$(id).addEventListener("change", updateMapPreview));
 $("btnMapOk").addEventListener("click", ()=>{
@@ -983,8 +986,8 @@ function renderResults(){
       "<div class='stat del'>محذوفة<b>"+s.del+"</b></div>"+
       "<div class='stat'>نقل العوائل<b>"+s.move+"</b></div>"+
       "<div class='stat del'>حجب أفراد<b>"+s.block+"</b></div>"+
-      "<div class='stat'>زيادة أفراد<b>"+s.up+" عائلة (+"+s.upSum+")</b></div>"+
-      "<div class='stat'>نقصان أفراد<b>"+s.down+" عائلة (-"+s.downSum+")</b></div>"+
+      "<div class='stat'>زيادة الأفراد<b>"+s.up+" عائلة (+"+s.upSum+")</b></div>"+
+      "<div class='stat'>نقص الأفراد<b>"+s.down+" عائلة (-"+s.downSum+")</b></div>"+
       "<div class='stat'>بدون تغيير<b>"+s.same+"</b></div>"+
       "<div class='stat'>مستحقو القديم<b>"+s.membersOld+"</b></div>"+
       "<div class='stat'>مستحقو الجديد<b>"+s.membersNew+"</b></div>"+
@@ -1166,7 +1169,7 @@ function summaryRows(){
   return [["خلاصة مقارنة القوائم"],["الملف القديم",state.oldName||""],["الملف الجديد",state.newName||""],[],
     ["عائلات الملف القديم",s.totalOld],["عائلات الملف الجديد",s.totalNew],
     ["العوائل الجديدة",s.add],["عائلات محذوفة",s.del],["نقل العوائل",s.move],["حجب أفراد",s.block],
-    ["زيادة أفراد (المستحقون)",s.up+" عائلة (+"+s.upSum+")"],["نقصان أفراد (المستحقون)",s.down+" عائلة (-"+s.downSum+")"],
+    ["زيادة الأفراد (المستحقون)",s.up+" عائلة (+"+s.upSum+")"],["نقص الأفراد (المستحقون)",s.down+" عائلة (-"+s.downSum+")"],
     ["بدون تغيير",s.same],
     ["مجموع المستحقين — القديم",s.membersOld],["مجموع المستحقين — الجديد",s.membersNew],
     ["مجموع الأفراد الأصلي — القديم",s.totalsOld||0],["مجموع الأفراد الأصلي — الجديد",s.totalsNew||0],
@@ -1205,12 +1208,12 @@ const PRINT_BG={ up:"#BDD7EE", down:"#FFE699", block:"#F8CBAD", add:"#A9DFBF", m
 function printReport(){
   setPage(false);
   const s=state.summary;
-  let h="<style>#printArea table{font-size:"+(((state.settings||{}).kashfFs||13)-1)+"px;font-family:"+(((state.settings||{}).kashfFont)||"inherit")+"}</style><h2>خلاصة مقارنة القوائم — كشف المتغيرات</h2>";
+  let h="<style>#printArea table{font-size:"+(((state.settings||{}).kashfFs||13)-1)+"px;font-family:"+(((state.settings||{}).kashfFont)||"inherit")+"}</style><h2>خلاصة المتغيرات للشهرين — كشف التغيرات الشهرية</h2>";
   h+="<table><tr><th>البند</th><th>القيمة</th><th>البند</th><th>القيمة</th></tr>";
-  const pairs=[["عائلات القديم",s.totalOld,"عائلات الجديد",s.totalNew],["العوائل الجديدة",s.add,"محذوفة",s.del],["نقل العوائل",s.move,"حجب أفراد",s.block],["زيادة أفراد","+"+s.upSum+" ("+s.up+")","نقصان أفراد","-"+s.downSum+" ("+s.down+")"],["مستحقو القديم",s.membersOld,"مستحقو الجديد",s.membersNew],["مجموع الأفراد أصلًا (قديم)",s.totalsOld||0,"مجموع الأفراد أصلًا (جديد)",s.totalsNew||0],["المحجوبون",s.blockedOld+" ← "+s.blockedNew,"صافي تغيّر المستحقين",(s.membersNew-s.membersOld>=0?"+":"")+(s.membersNew-s.membersOld)]];
+  const pairs=[["عائلات القديم",s.totalOld,"عائلات الجديد",s.totalNew],["العوائل الجديدة",s.add,"محذوفة",s.del],["نقل العوائل",s.move,"حجب أفراد",s.block],["زيادة الأفراد","+"+s.upSum+" ("+s.up+")","نقص الأفراد","-"+s.downSum+" ("+s.down+")"],["مستحقو القديم",s.membersOld,"مستحقو الجديد",s.membersNew],["مجموع الأفراد أصلًا (قديم)",s.totalsOld||0,"مجموع الأفراد أصلًا (جديد)",s.totalsNew||0],["المحجوبون",s.blockedOld+" ← "+s.blockedNew,"صافي تغيّر المستحقين",(s.membersNew-s.membersOld>=0?"+":"")+(s.membersNew-s.membersOld)]];
   pairs.forEach(p=>{ h+="<tr><td>"+p[0]+"</td><td>"+p[1]+"</td><td>"+p[2]+"</td><td>"+p[3]+"</td></tr>"; });
   const svList=savedChanges();
-  h+="</table><div style='page-break-before:always'></div><h3>كشف المتغيرات ("+svList.length+") — بالترتيب: زيادة أفراد، نقصان أفراد، حجب أفراد، نقل العوائل، العوائل الجديدة</h3>";
+  h+="</table><div style='page-break-before:always'></div><h3>كشف المتغيرات ("+svList.length+") — بالترتيب: زيادة الأفراد، نقص الأفراد، حجب أفراد، نقل العوائل، العوائل الجديدة</h3>";
   const KHEAD="<table><tr><th>ت</th><th>النوع</th><th class='nm' style='width:36%'>اسم رب الأسرة</th><th>البطاقة الجديدة</th><th>المستحقون قبل</th><th>المستحقون بعد</th><th>الأفراد أصلًا (قبل ← بعد)</th><th>الفرق</th></tr>";
   if(!svList.length) h+=KHEAD+"</table>";
   for(let pg=0; pg<svList.length; pg+=25){ if(pg>0)h+="<div style='page-break-before:always'></div>"; h+=KHEAD;
@@ -1658,6 +1661,7 @@ renderResults();
   window.__showSec=showSec;
   document.querySelectorAll('#secNav button').forEach(function(b){ b.onclick=function(){ showSec(b.getAttribute('data-goto')); }; });
   showSec(1);
+  var bw=document.getElementById("btnWhats"); if(bw) bw.onclick=function(){ var u="https://wa.me/9647830819695"; if(window.Android&&typeof Android.openExternal==="function") Android.openExternal(u); else window.open(u,"_blank"); };
 })();
 </script>
 </body>
