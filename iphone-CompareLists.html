@@ -77,6 +77,13 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
   .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
   .chip.on{background:var(--main);color:#fff;border-color:var(--main);font-weight:700}
+  .swatches{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .swatch{width:38px;height:38px;border-radius:10px;border:2px solid #b9cfe2;cursor:pointer;padding:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 3px 6px rgba(18,52,86,.18)}
+  .swatch.on{outline:3px solid var(--gold);outline-offset:2px}
+  input[type=color]{width:64px;height:42px;padding:3px;cursor:pointer}
+  .manualbox{border:2px dashed var(--gold);border-radius:12px;padding:12px;margin:12px 0;background:#fffdf4}
+  .manualbox h4{margin:0 0 6px;font-size:15px;color:#123c66}
+  th[data-colkey]{cursor:pointer}
 </style>
 <style id="dynPage"></style>
 </head>
@@ -108,8 +115,8 @@
       <div><label>حجم الخط</label>
         <select id="fSize"><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="18">18</option><option value="20">20</option></select></div>
     </div>
-    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;font-size:15px;color:var(--ink)"><input type="checkbox" id="colorCols" style="width:22px;height:22px"> 🎨 تلوين الأعمدة والصفوف (ألوان هادئة وفاتحة — اختياري، في الشاشة والطباعة وExcel)</label>
-    <div class="meta" style="margin-top:6px">ألوان المتغيرات ثابتة: الزيادة بنفسجي، النقصان وردي، النقل برتقالي، العوائل الجديدة ذهبي، الحجب أحمر — في الشاشة والتصدير والطباعة.</div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;font-size:15px;color:var(--ink)"><input type="checkbox" id="colorCols" style="width:22px;height:22px"> 🎨 تلوين تلقائي للأعمدة والصفوف (ألوان هادئة وفاتحة — اختياري، في الشاشة والطباعة وExcel)</label>
+    <div class="meta" style="margin-top:6px">ألوان المتغيرات ثابتة: الزيادة بنفسجي، النقصان وردي، النقل برتقالي، العوائل الجديدة ذهبي، الحجب أحمر — في الشاشة والتصدير والطباعة. والتلوين اليدوي (أنت تحدد الصف أو العمود وتختار اللون) موجود في تبويب «ترتيب القوائم»، ولا يغيّر كشف المتغيرات والمقارنة أبدًا.</div>
   </div>
 
   <div class="tabs">
@@ -221,10 +228,56 @@
       <button class="btn ghost" id="btnMoveDown">⬇️ تحريك المحدد إلى الأسفل</button>
       <span class="meta" id="selCount">لم يُحدَّد أي اسم</span>
     </div>
-    <div class="meta">ضع علامة ✔ بجانب اسم أو أكثر ثم حرّكه إلى الأعلى أو الأسفل — يُحفظ الترتيب الجديد على الجهاز ويظهر في الطباعة وExcel (يتحول الترتيب تلقائيًا إلى «الترتيب اليدوي»). امسح البحث قبل التحريك.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 2px">
+      <label for="moveSeq" style="margin:0;font-weight:800;color:var(--ink)">نقل المحدد إلى التسلسل رقم:</label>
+      <input id="moveSeq" type="text" inputmode="numeric" placeholder="مثال: 5" style="width:110px;text-align:center">
+      <button class="btn" id="btnMoveSeq">↕️ نقل إلى هذا التسلسل</button>
+    </div>
+    <div class="meta">ضع علامة ✔ بجانب اسم أو أكثر ثم حرّكه إلى الأعلى أو الأسفل، أو اكتب التسلسل المطلوب واضغط «نقل إلى هذا التسلسل» فينتقل الاسم (أو الأسماء معًا بنفس ترتيبها) إلى ذلك الموضع — يُحفظ الترتيب الجديد على الجهاز ويظهر في الطباعة وExcel (يتحول الترتيب تلقائيًا إلى «الترتيب اليدوي»). امسح البحث قبل التحريك.</div>
+    <div class="manualbox" id="manualBox">
+      <h4>🎨 التلوين اليدوي — أنت تحدد الصف أو العمود وتختار اللون (اختياري)</h4>
+      <div class="meta">اختر لونًا هادئًا فاتحًا من اللوحة أو أي لون من منتقي الألوان، ثم لوّن الصفوف المحددة بعلامة ✔ أو عمودًا كاملًا تختاره. يمكنك تلوين عدة صفوف وأعمدة بألوان مختلفة، وإزالة اللون متى شئت. يُحفظ التلوين على الجهاز ويظهر في الشاشة والطباعة وExcel في «ترتيب القوائم» و«سجل الوكالة» لنفس القائمة المعروضة (الجديدة/القديمة) — أما كشف المتغيرات والمقارنة فيبقيان على ألوان أنواع التغيير كما هما دون أي تغيير. عند تلوين صف وعمود معًا يتقدّم لون الصف في نقطة التقاطع. تلميح: الضغط على عنوان عمود في الجدول يحدده هنا.</div>
+      <div class="swatches" id="manualPalette">
+        <button type="button" class="swatch" data-color="#fdecea" style="background:#fdecea" title="وردي فاتح"></button>
+        <button type="button" class="swatch" data-color="#fff2cc" style="background:#fff2cc" title="أصفر فاتح"></button>
+        <button type="button" class="swatch" data-color="#e6f4ea" style="background:#e6f4ea" title="أخضر فاتح"></button>
+        <button type="button" class="swatch" data-color="#dff2fb" style="background:#dff2fb" title="سماوي فاتح"></button>
+        <button type="button" class="swatch" data-color="#efe7fa" style="background:#efe7fa" title="بنفسجي فاتح"></button>
+        <button type="button" class="swatch" data-color="#fdebd0" style="background:#fdebd0" title="برتقالي فاتح"></button>
+        <button type="button" class="swatch" data-color="#d9f2f0" style="background:#d9f2f0" title="فيروزي فاتح"></button>
+        <button type="button" class="swatch" data-color="#fadcea" style="background:#fadcea" title="زهري فاتح"></button>
+        <button type="button" class="swatch" data-color="#e2efc9" style="background:#e2efc9" title="ليموني فاتح"></button>
+        <button type="button" class="swatch" data-color="#d9def9" style="background:#d9def9" title="نيلي فاتح"></button>
+        <button type="button" class="swatch" data-color="#f2f2f2" style="background:#f2f2f2" title="رمادي فاتح"></button>
+        <label for="manualColor" style="margin:0;font-weight:800;color:var(--ink)">أو لون من اختيارك:</label>
+        <input type="color" id="manualColor" value="#fff2cc" title="اختر أي لون">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+        <button class="btn gold" id="btnColorRows">🎨 تلوين الصفوف المحددة ✔</button>
+        <button class="btn ghost" id="btnUncolorRows">إزالة لون الصفوف المحددة</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+        <label for="manualCol" style="margin:0;font-weight:800;color:var(--ink)">العمود:</label>
+        <select id="manualCol" style="width:auto;flex:1 1 170px">
+          <option value="seq">ت (التسلسل)</option>
+          <option value="name" selected>اسم رب الأسرة</option>
+          <option value="oldCard">البطاقة القديمة</option>
+          <option value="newCard">البطاقة الجديدة</option>
+          <option value="total">مجموع الأفراد</option>
+          <option value="members">المستحقون</option>
+          <option value="blocked">المحجوبون</option>
+        </select>
+        <button class="btn gold" id="btnColorCol">🎨 تلوين هذا العمود</button>
+        <button class="btn ghost" id="btnUncolorCol">إزالة لون هذا العمود</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 2px">
+        <button class="btn ghost" id="btnUncolorAll" style="color:#b3261e;border-color:#e0a8a2">🗑️ مسح كل التلوين اليدوي لهذه القائمة</button>
+        <span class="meta" id="manualInfo">لا تلوين يدوي بعد</span>
+      </div>
+    </div>
     <div class="meta">تُحفظ القائمة كاملة مرتبة مع الاحتفاظ بتنسيق الجدول والأحرف العربية، وتُلوَّن صفوف العوائل التي حصل فيها تغيير بلون نوع التغيير بعد إجراء المقارنة. عدد السجلات: <b id="listCount">0</b></div>
     <div class="tblwrap" style="margin-top:10px">
-      <table><thead><tr><th><input type="checkbox" id="chkAll" class="rowchk" title="تحديد الكل"></th><th>ت</th><th class="name">اسم رب الأسرة</th><th>البطاقة القديمة</th><th>البطاقة الجديدة</th><th>مجموع الأفراد</th><th>المستحقون</th><th>المحجوبون</th></tr></thead><tbody id="listBody"></tbody></table>
+      <table><thead id="listHead"><tr><th><input type="checkbox" id="chkAll" class="rowchk" title="تحديد الكل"></th><th data-colkey="seq" title="اضغط لتحديد هذا العمود للتلوين">ت</th><th class="name" data-colkey="name" title="اضغط لتحديد هذا العمود للتلوين">اسم رب الأسرة</th><th data-colkey="oldCard" title="اضغط لتحديد هذا العمود للتلوين">البطاقة القديمة</th><th data-colkey="newCard" title="اضغط لتحديد هذا العمود للتلوين">البطاقة الجديدة</th><th data-colkey="total" title="اضغط لتحديد هذا العمود للتلوين">مجموع الأفراد</th><th data-colkey="members" title="اضغط لتحديد هذا العمود للتلوين">المستحقون</th><th data-colkey="blocked" title="اضغط لتحديد هذا العمود للتلوين">المحجوبون</th></tr></thead><tbody id="listBody"></tbody></table>
     </div>
   </div>
   </section>
@@ -245,7 +298,7 @@
     </div>
     <div class="meta">أعمدة السجل: التسلسل، رقم البطاقة الجديدة، رقم البطاقة القديمة، اسم رب الأسرة، مجموع الأفراد، الأفراد المستحقة، المحجوبون — كل عمود بلون فاتح مختلف، وأعلى الصفحة بيانات الوكيل. عدد السجلات: <b id="reg7Count">0</b></div>
     <div class="tblwrap" style="margin-top:10px">
-      <table><thead><tr><th>التسلسل</th><th>رقم البطاقة الجديدة</th><th>رقم البطاقة القديمة</th><th class="name">اسم رب الأسرة</th><th>مجموع الأفراد</th><th>الأفراد المستحقة</th><th>المحجوبون</th></tr></thead><tbody id="reg7Body"></tbody></table>
+      <table><thead id="reg7Head"><tr><th data-colkey="seq">التسلسل</th><th data-colkey="newCard">رقم البطاقة الجديدة</th><th data-colkey="oldCard">رقم البطاقة القديمة</th><th class="name" data-colkey="name">اسم رب الأسرة</th><th data-colkey="total">مجموع الأفراد</th><th data-colkey="members">الأفراد المستحقة</th><th data-colkey="blocked">المحجوبون</th></tr></thead><tbody id="reg7Body"></tbody></table>
     </div>
   </div>
   </section>
@@ -271,7 +324,7 @@
   <div class="foot"><span>برمجة وتصميم: صدام كامل كودي — 07830819695</span></div>
   <div class="dua">التطبيق مجاني — لا تنسونا من صالح دعائكم، الدعاء لي ولوالديّ بالرحمة والمغفرة وحسن الخاتمة</div>
   <button class="wa-btn" id="btnWhats">💬 تواصل واستفسار — واتساب</button>
-  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.14</div>
+  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.15</div>
 </main>
 <div id="printArea"></div>
 <script>
@@ -294,6 +347,7 @@ function applySettings(){
   if($("agName")){ $("agName").value=st.agentName||""; $("agNo").value=st.agencyNo||""; $("agType").value=st.agencyType||"غذائية"; $("agCenter").value=st.centerNo||""; }
   if($("impSortNames")) $("impSortNames").checked=!!st.sortNamesOnImport;
   if($("colorCols")) $("colorCols").checked=!!st.colorCols;
+  if($("manualColor")&&normColor(st.manualColor)) $("manualColor").value=normColor(st.manualColor);
 }
 function setPage(land){ const d=$("dynPage"); if(d) d.textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:9mm}"; }
 function agentLine(){ const st=state.settings; return "اسم الوكيل: "+(st.agentName||"—")+" — رقم الوكالة: "+(st.agencyNo||"—")+" — نوع الوكالة: "+(st.agencyType||"—")+" — رقم المركز: "+(st.centerNo||"—"); }
@@ -317,6 +371,44 @@ function colorOn(){ return !!(state.settings&&state.settings.colorCols); }
 function pastelBg(col,row){ return PASTEL[col%PASTEL.length][row%2]; }
 function pastelStyle(col,row){ return 20+(col%PASTEL.length)*2+(row%2); }
 const GREY_STYLE=44, GREY_BG="#f2f2f2";
+/* ---------- التلوين اليدوي: المستخدم يحدد الصف/العمود ويختار اللون ----------
+   يُحفظ لكل قائمة (جديدة/قديمة) على حدة، ويظهر في ترتيب القوائم وسجل الوكالة
+   (شاشة وطباعة وExcel وWord) فقط — كشف المتغيرات والمقارنة لا يتأثران أبدًا
+   وتبقى ألوان أنواع التغيير فيهما كما هي تمامًا. لون الصف يتقدّم على لون العمود. */
+const COL_LABEL={ seq:"ت (التسلسل)", name:"اسم رب الأسرة", oldCard:"البطاقة القديمة", newCard:"البطاقة الجديدة", total:"مجموع الأفراد", members:"المستحقون", blocked:"المحجوبون" };
+const LIST_COLKEYS=["seq","name","oldCard","newCard","total","members","blocked"];
+const REG_COLKEYS=["seq","newCard","oldCard","name","total","members","blocked"];
+function normColor(c){ c=String(c||"").trim().toLowerCase(); return /^#[0-9a-f]{6}$/.test(c)? c : ""; }
+function manualStore(slot){
+  if(!state.manualColors||typeof state.manualColors!=="object") state.manualColors={};
+  if(!state.manualColors[slot]||typeof state.manualColors[slot]!=="object") state.manualColors[slot]={rows:{},cols:{}};
+  const m=state.manualColors[slot];
+  if(!m.rows||typeof m.rows!=="object") m.rows={};
+  if(!m.cols||typeof m.cols!=="object") m.cols={};
+  return m;
+}
+function manualBg(slot,uid,colKey){
+  const m=(state.manualColors&&state.manualColors[slot])||null; if(!m) return "";
+  return normColor((uid&&m.rows&&m.rows[uid])||(colKey&&m.cols&&m.cols[colKey])||"");
+}
+function manualColBg(slot,colKey){
+  const m=(state.manualColors&&state.manualColors[slot])||null; if(!m||!m.cols) return "";
+  return normColor(m.cols[colKey]||"");
+}
+let _manualXlColors=[];
+function manualXlStyle(color){
+  color=normColor(color); if(!color) return 1;
+  let i=_manualXlColors.indexOf(color);
+  if(i<0){ _manualXlColors.push(color); i=_manualXlColors.length-1; }
+  return 20+PASTEL.length*2+1+i;
+}
+function paintHeadManual(headId,slot){
+  const head=$(headId); if(!head) return;
+  head.querySelectorAll("th[data-colkey]").forEach(th=>{
+    const bg=manualColBg(slot,th.dataset.colkey);
+    th.style.background=bg||""; th.style.color=bg? "#1d2a38" : ""; th.style.textShadow=bg? "none" : "";
+  });
+}
 function fatherKey(name){ const t=normName(name).split(" ").filter(Boolean); return ((t[1]||"")+" "+(t[2]||"")).trim(); }
 function groupShades(list){
   const counts={}; list.forEach(r=>{ const k=fatherKey(r.name); counts[k]=(counts[k]||0)+1; });
@@ -903,6 +995,8 @@ function renderFileInfos(){
 function clearSlot(slot){
   if(slot==="old"){ state.oldList=null; state.oldName=""; $("oldInfo").textContent="لم يُختر ملف بعد"; $("boxOld").classList.remove("ok"); }
   else { state.newList=null; state.newName=""; $("newInfo").textContent="لم يُختر ملف بعد"; $("boxNew").classList.remove("ok"); }
+  if(state.manualColors) delete state.manualColors[slot];
+  selectedUids.clear();
   state.changes=null; state.summary=null; persist(); renderResults();
   msg("تم مسح "+(slot==="old"?"الملف القديم":"الملف الجديد"), true);
 }
@@ -912,7 +1006,10 @@ function finishImport(slot, rawRecs, fname, infoId, boxId){
   let recs=(rawRecs||[]).filter(r=>r.newCard||r.oldCard);
   if(!recs.length){ $(infoId).textContent="لم تُقرأ أي سجلات من هذا الملف"; msg("لم تُقرأ أي سجلات — تأكد من تحديد حقول البطاقة الجديدة والاسم والمستحقين بصورة صحيحة"); return; }
   if(state.settings.sortNamesOnImport) recs=sortRecords(recs,"alpha");
+  ensureUids(recs);
   if(slot==="old"){ state.oldList=recs; state.oldName=fname; } else { state.newList=recs; state.newName=fname; }
+  if(state.manualColors) delete state.manualColors[slot];
+  selectedUids.clear();
   state.changes=null; state.summary=null;
   persist(); renderFileInfos(); renderResults();
   $(infoId).textContent=fname+" — "+recs.length+" سجل";
@@ -987,7 +1084,7 @@ $("chgChips").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",
   renderChanges();
 }));
 $("btnClearAll").addEventListener("click",()=>{
-  state.oldList=null; state.newList=null; state.oldName=""; state.newName=""; state.changes=null; state.summary=null;
+  state.oldList=null; state.newList=null; state.oldName=""; state.newName=""; state.changes=null; state.summary=null; state.manualColors={}; selectedUids.clear();
   $("oldInfo").textContent="لم يُختر ملف بعد"; $("newInfo").textContent="لم يُختر ملف بعد";
   $("boxOld").classList.remove("ok"); $("boxNew").classList.remove("ok");
   persist(); renderResults(); msg("تم مسح القوائم المحفوظة", true);
@@ -1001,6 +1098,7 @@ const TYPE_ORDER=["up","down","block","move","add","del"];
 function savedChanges(){ return (state.changes||[]).filter(c=>SAVE_TYPES.includes(c.type)).slice().sort((a,b)=> TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type)); }
 function exportChangesExcel(){
   if(!state.changes) return msg("قارن الملفين أولًا");
+  _manualXlColors=[]; /* كشف المتغيرات بلا أي تلوين يدوي */
   const list=savedChanges();
   const rows=[];
   rows.push([["كشف المتغيرات — مقارنة القوائم", 10]]);
@@ -1052,6 +1150,7 @@ $("fileConv").addEventListener("change", async ()=>{
 });
 $("btnConvClear").addEventListener("click",()=>{ convList=null; convFileName=""; $("convInfo").textContent="لم يُختر ملف بعد"; });
 function convRows(){
+  _manualXlColors=[];
   const rows=[];
   rows.push([["قائمة محوّلة — "+convFileName, 10]]);
   rows.push([[agentLine(), 11]]);
@@ -1086,14 +1185,17 @@ function sortedContext(){
   const isOld=$("sortSrc").value==="old", mode=$("sortMode").value;
   const src=isOld? state.oldList : state.newList;
   if(!src||!src.length){ msg("لا توجد قائمة لترتيبها — استورد الملف أولًا"); return null; }
-  return { src, list:sortRecords(src, mode), mode, isOld, srcLabel:isOld? "القائمة القديمة" : "القائمة الجديدة", modeLabel: mode==="alpha"? "مرتبة حسب الحروف الأبجدية" : mode==="father"? "مرتبة حسب تشابه اسم الأب والجد" : mode==="manual"? "بالترتيب اليدوي (بعد التحريك)" : "مرتبة تصاعديًا برقم البطاقة القديمة" };
+  return { src, list:sortRecords(src, mode), mode, isOld, slot:isOld? "old" : "new", srcLabel:isOld? "القائمة القديمة" : "القائمة الجديدة", modeLabel: mode==="alpha"? "مرتبة حسب الحروف الأبجدية" : mode==="father"? "مرتبة حسب تشابه اسم الأب والجد" : mode==="manual"? "بالترتيب اليدوي (بعد التحريك)" : "مرتبة تصاعديًا برقم البطاقة القديمة" };
 }
 function rowChangeType(r, cmap){ const c=cmap.get(r.newCard); return c? c.type : null; }
 const selectedUids=new Set();
 function updateSelCount(){ const el=$("selCount"); if(el) el.textContent=selectedUids.size? "المحدد: "+selectedUids.size+" اسم" : "لم يُحدَّد أي اسم"; }
 function renderList(){
-  const src=$("sortSrc").value==="old"? state.oldList : state.newList;
+  const slot=$("sortSrc").value==="old"? "old" : "new";
+  const src=slot==="old"? state.oldList : state.newList;
   const body=$("listBody");
+  paintHeadManual("listHead",slot);
+  updateManualInfo();
   if(!src||!src.length){ body.innerHTML=""; $("listCount").textContent="0"; updateSelCount(); return; }
   ensureUids(src);
   const cmap=changeMap();
@@ -1109,13 +1211,14 @@ function renderList(){
     const cls=(t? ROW_CLASS[t] : ((r.blocked||0)>0? "rorg" : ""))+(selectedUids.has(r._uid)?" selrow":"");
     const vals=[i+1, r.name, r.oldCard||"—", r.newCard||"—", totalOf(r), r.members==null?"—":r.members, r.blocked==null?"—":r.blocked];
     const cells=vals.map((v,j)=>{
-      let bg="";
-      if(j===1&&t&&NAME_BG[t]) bg=NAME_BG[t];
-      else if(colorOn()) bg=pastelBg(j,i);
-      else if(x.shade) bg=GREY_BG;
+      let bg=manualBg(slot,r._uid,LIST_COLKEYS[j]);
+      if(!bg&&j===1&&t&&NAME_BG[t]) bg=NAME_BG[t];
+      else if(!bg&&colorOn()) bg=pastelBg(j,i);
+      else if(!bg&&x.shade) bg=GREY_BG;
       return "<td"+(j===1?" class='name'":"")+(bg?" style='background:"+bg+"'":"")+">"+esc(v)+"</td>";
     }).join("");
-    return "<tr class='"+cls+"'><td><input type='checkbox' class='rowchk' data-uid='"+esc(r._uid)+"'"+(selectedUids.has(r._uid)?" checked":"")+"></td>"+cells+"</tr>";
+    const rowBg=manualBg(slot,r._uid,null);
+    return "<tr class='"+cls+"'><td"+(rowBg?" style='background:"+rowBg+"'":"")+"><input type='checkbox' class='rowchk' data-uid='"+esc(r._uid)+"'"+(selectedUids.has(r._uid)?" checked":"")+"></td>"+cells+"</tr>";
   }).join("");
   const ca=$("chkAll"); if(ca) ca.checked=pairs.length>0&&pairs.every(x=>selectedUids.has(x.r._uid));
   updateSelCount();
@@ -1137,19 +1240,100 @@ function moveSelected(dir){
   persist(); renderList();
   msg("تم تحريك "+selectedUids.size+" اسم "+(dir<0?"إلى الأعلى":"إلى الأسفل")+" وحُفظ الترتيب", true);
 }
+function moveSelectedToSeq(){
+  const isOld=$("sortSrc").value==="old";
+  const src=isOld? state.oldList : state.newList;
+  if(!src||!src.length) return msg("لا توجد قائمة — استورد الملف أولًا");
+  if(($("listSearch").value||"").trim()) return msg("امسح البحث أولًا ثم حرّك الأسماء المحددة");
+  if(!selectedUids.size) return msg("حدّد اسمًا أو أكثر بعلامة ✔ أولًا");
+  const raw=normDig($("moveSeq").value||"").trim();
+  const target=parseInt(raw,10);
+  if(!raw||isNaN(target)||target<1) return msg("اكتب التسلسل المطلوب (رقم من 1 إلى "+src.length+")");
+  ensureUids(src);
+  const order=sortRecords(src, $("sortMode").value);
+  const picked=order.filter(r=>selectedUids.has(r._uid));
+  const rest=order.filter(r=>!selectedUids.has(r._uid));
+  const at=Math.min(target, rest.length+1);
+  const next=rest.slice(0,at-1).concat(picked, rest.slice(at-1));
+  if(isOld) state.oldList=next; else state.newList=next;
+  $("sortMode").value="manual";
+  persist(); renderList(); renderRegister();
+  msg("تم نقل "+picked.length+" اسم إلى التسلسل "+at+" وحُفظ الترتيب", true);
+}
+/* ---------- إجراءات التلوين اليدوي ---------- */
+function curManualSlot(){ return $("sortSrc").value==="old"? "old" : "new"; }
+function curManualList(){ return curManualSlot()==="old"? state.oldList : state.newList; }
+function chosenManualColor(){ return normColor($("manualColor")? $("manualColor").value : "")||"#fff2cc"; }
+function updateManualInfo(){
+  const el=$("manualInfo"); if(!el) return;
+  const slot=curManualSlot();
+  const m=(state.manualColors&&state.manualColors[slot])||{rows:{},cols:{}};
+  const rn=Object.keys(m.rows||{}).length;
+  const cols=Object.keys(m.cols||{}).filter(k=>normColor(m.cols[k]));
+  el.textContent=(rn||cols.length)
+    ? "التلوين اليدوي في "+(slot==="old"?"القائمة القديمة":"القائمة الجديدة")+": "+rn+" صف"+(cols.length? " — أعمدة: "+cols.map(k=>COL_LABEL[k]||k).join("، ") : "")
+    : "لا تلوين يدوي في "+(slot==="old"?"القائمة القديمة":"القائمة الجديدة")+" بعد";
+  document.querySelectorAll("#manualPalette .swatch").forEach(b=>b.classList.toggle("on", normColor(b.dataset.color)===chosenManualColor()));
+}
+function refreshManualViews(){ persist(); renderList(); renderRegister(); }
+function colorSelectedRows(){
+  const src=curManualList();
+  if(!src||!src.length) return msg("لا توجد قائمة — استورد الملف أولًا");
+  if(!selectedUids.size) return msg("حدّد صفًا أو أكثر بعلامة ✔ أولًا ثم لوّنه");
+  ensureUids(src);
+  const m=manualStore(curManualSlot()), color=chosenManualColor();
+  let n=0; src.forEach(r=>{ if(selectedUids.has(r._uid)){ m.rows[r._uid]=color; n++; } });
+  refreshManualViews();
+  msg("تم تلوين "+n+" صف باللون المختار وحُفظ التلوين", true);
+}
+function uncolorSelectedRows(){
+  const src=curManualList();
+  if(!src||!src.length) return msg("لا توجد قائمة — استورد الملف أولًا");
+  if(!selectedUids.size) return msg("حدّد صفًا أو أكثر بعلامة ✔ أولًا ثم أزل لونه");
+  const m=manualStore(curManualSlot()); let n=0;
+  selectedUids.forEach(uid=>{ if(m.rows[uid]){ delete m.rows[uid]; n++; } });
+  refreshManualViews();
+  msg(n? "تمت إزالة لون "+n+" صف" : "الصفوف المحددة بلا تلوين يدوي أصلًا", !!n);
+}
+function colorChosenCol(){
+  const src=curManualList();
+  if(!src||!src.length) return msg("لا توجد قائمة — استورد الملف أولًا");
+  const key=$("manualCol").value;
+  manualStore(curManualSlot()).cols[key]=chosenManualColor();
+  refreshManualViews();
+  msg("تم تلوين عمود «"+(COL_LABEL[key]||key)+"» باللون المختار وحُفظ التلوين", true);
+}
+function uncolorChosenCol(){
+  const key=$("manualCol").value;
+  const m=manualStore(curManualSlot());
+  if(!m.cols[key]) return msg("عمود «"+(COL_LABEL[key]||key)+"» بلا تلوين يدوي أصلًا");
+  delete m.cols[key];
+  refreshManualViews();
+  msg("تمت إزالة لون عمود «"+(COL_LABEL[key]||key)+"»", true);
+}
+function uncolorAllManual(){
+  const slot=curManualSlot();
+  const m=(state.manualColors&&state.manualColors[slot])||null;
+  if(!m||(!Object.keys(m.rows||{}).length&&!Object.keys(m.cols||{}).length)) return msg("لا يوجد تلوين يدوي في هذه القائمة لمسحه");
+  state.manualColors[slot]={rows:{},cols:{}};
+  refreshManualViews();
+  msg("تم مسح كل التلوين اليدوي من "+(slot==="old"?"القائمة القديمة":"القائمة الجديدة"), true);
+}
 function sortedExcelRows(ctx){
+  _manualXlColors=[];
   const cmap=changeMap();
   const rows=[];
   rows.push([[ctx.srcLabel+" — "+ctx.modeLabel, 10]]);
   rows.push([[agentLine(), 11]]);
   rows.push([]);
-  rows.push(LIST_HEADER.map(h=>[h, 9]));
+  ensureUids(ctx.list);
+  rows.push(LIST_HEADER.map((h,j)=>{ const mb=manualColBg(ctx.slot,LIST_COLKEYS[j]); return [h, mb? manualXlStyle(mb) : 9]; }));
   const shades=ctx.mode==="father"? groupShades(ctx.list) : ctx.list.map(()=>false);
   ctx.list.forEach((r,i)=>{
     const t=rowChangeType(r, cmap);
     const s=t? TYPE_STYLE[t] : ((r.blocked||0)>0? 13 : 1);
     const cells=[i+1, r.name, r.oldCard||"", r.newCard||"", totalOf(r), r.members==null?"":r.members, r.blocked==null?"":r.blocked];
-    rows.push(cells.map((v,j)=>[v===""? " " : v, (j===1&&t&&NAME_STYLE[t])? NAME_STYLE[t] : colorOn()? pastelStyle(j,i) : shades[i]? GREY_STYLE : s]));
+    rows.push(cells.map((v,j)=>{ const mb=manualBg(ctx.slot,r._uid,LIST_COLKEYS[j]); return [v===""? " " : v, mb? manualXlStyle(mb) : (j===1&&t&&NAME_STYLE[t])? NAME_STYLE[t] : colorOn()? pastelStyle(j,i) : shades[i]? GREY_STYLE : s]; }));
   });
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", 12]]);
@@ -1169,14 +1353,15 @@ function printSorted(){
   const shades=ctx.mode==="father"? groupShades(ctx.list) : ctx.list.map(()=>false);
   let h="<div style='direction:rtl;color:#1d2a38;font-family:\""+fnt+"\",Tahoma,Arial,sans-serif'>"+agentBoxesHTML();
   h+="<h2 style='color:#123c66'>"+ctx.srcLabel+" — "+ctx.modeLabel+"</h2>";
-  const pHead="<table style='font-size:"+fsz+"px"+(bold?";font-weight:700":"")+"'><tr>"+LIST_HEADER.map((x,j)=>"<th style='background:#dcebfb;text-align:"+(j===1?"right":"center")+(j===1?";width:26%":"")+"'>"+x+"</th>").join("")+"</tr>";
+  ensureUids(ctx.list);
+  const pHead="<table style='font-size:"+fsz+"px"+(bold?";font-weight:700":"")+"'><tr>"+LIST_HEADER.map((x,j)=>"<th style='background:"+(manualColBg(ctx.slot,LIST_COLKEYS[j])||"#dcebfb")+";text-align:"+(j===1?"right":"center")+(j===1?";width:26%":"")+"'>"+x+"</th>").join("")+"</tr>";
   const pages=[];
   for(let pg=0; pg<ctx.list.length; pg+=perPage){ let ph=pHead;
     ctx.list.slice(pg,pg+perPage).forEach((r,j)=>{
       const i=pg+j, t=rowChangeType(r, cmap);
       const bg=t? PRINT_BG[t] : ((r.blocked||0)>0? "#fff1e0" : "#fff");
       const vals=[i+1, r.name, r.oldCard||"—", r.newCard||"—", totalOf(r), r.members==null?"—":r.members, r.blocked==null?"—":r.blocked];
-      ph+="<tr>"+vals.map((v,k)=>{ const cbg=(k===1&&t&&NAME_BG[t])? NAME_BG[t] : colorOn()? pastelBg(k,i) : shades[i]? GREY_BG : bg; return "<td"+(k===1?" class='nm'":"")+" style='background:"+cbg+"'>"+esc(v)+"</td>"; }).join("")+"</tr>";
+      ph+="<tr>"+vals.map((v,k)=>{ const cbg=manualBg(ctx.slot,r._uid,LIST_COLKEYS[k])||((k===1&&t&&NAME_BG[t])? NAME_BG[t] : colorOn()? pastelBg(k,i) : shades[i]? GREY_BG : bg); return "<td"+(k===1?" class='nm'":"")+" style='background:"+cbg+"'>"+esc(v)+"</td>"; }).join("")+"</tr>";
     });
     pages.push(ph+"</table>"); }
   if(!pages.length) pages.push(pHead+"</table>");
@@ -1193,6 +1378,25 @@ $("sortMode").addEventListener("change", renderList);
 $("listSearch").addEventListener("input", renderList);
 $("btnMoveUp").addEventListener("click", ()=>moveSelected(-1));
 $("btnMoveDown").addEventListener("click", ()=>moveSelected(1));
+$("btnMoveSeq").addEventListener("click", moveSelectedToSeq);
+$("moveSeq").addEventListener("keydown", e=>{ if(e.key==="Enter") moveSelectedToSeq(); });
+$("btnColorRows").addEventListener("click", colorSelectedRows);
+$("btnUncolorRows").addEventListener("click", uncolorSelectedRows);
+$("btnColorCol").addEventListener("click", colorChosenCol);
+$("btnUncolorCol").addEventListener("click", uncolorChosenCol);
+$("btnUncolorAll").addEventListener("click", uncolorAllManual);
+document.querySelectorAll("#manualPalette .swatch").forEach(b=>b.addEventListener("click", ()=>{
+  $("manualColor").value=normColor(b.dataset.color)||"#fff2cc";
+  if(!state.settings) state.settings={}; state.settings.manualColor=$("manualColor").value; persist(); updateManualInfo();
+}));
+$("manualColor").addEventListener("input", ()=>{
+  if(!state.settings) state.settings={}; state.settings.manualColor=$("manualColor").value; persist(); updateManualInfo();
+});
+$("listHead").addEventListener("click", e=>{
+  const th=e.target.closest? e.target.closest("th[data-colkey]") : null; if(!th) return;
+  $("manualCol").value=th.dataset.colkey;
+  msg("حُدّد عمود «"+(COL_LABEL[th.dataset.colkey]||th.dataset.colkey)+"» — اختر اللون ثم اضغط «تلوين هذا العمود»", true);
+});
 $("listBody").addEventListener("change", e=>{
   const cb=e.target.closest? e.target.closest("input.rowchk") : null; if(!cb) return;
   if(cb.checked) selectedUids.add(cb.dataset.uid); else selectedUids.delete(cb.dataset.uid);
@@ -1213,33 +1417,39 @@ function registerData7(){
   const isOld=$("regSrc7").value==="old";
   const src=isOld? state.oldList : state.newList;
   if(!src||!src.length) return null;
+  ensureUids(src);
   const sorted=sortRecords(src, $("regSort7").value);
   const shades=$("regSort7").value==="father"? groupShades(sorted) : sorted.map(()=>false);
-  const rows=sorted.map((r,i)=>({ i:i+1, newCard:r.newCard||"", oldCard:r.oldCard||"", name:r.name, tot:totalOf(r), ent:r.members==null?"":r.members, blk:r.blocked==null?"":r.blocked, shade:shades[i] }));
+  const rows=sorted.map((r,i)=>({ i:i+1, uid:r._uid, newCard:r.newCard||"", oldCard:r.oldCard||"", name:r.name, tot:totalOf(r), ent:r.members==null?"":r.members, blk:r.blocked==null?"":r.blocked, shade:shades[i] }));
   const sums={ tot:rows.reduce((a,r)=>a+(+r.tot||0),0), ent:rows.reduce((a,r)=>a+(+r.ent||0),0), blk:rows.reduce((a,r)=>a+(+r.blk||0),0) };
-  return { rows, sums, srcLabel: isOld? "الشهر السابق" : "الشهر الحالي", title:"سجل وكالة "+(state.settings.agencyType||"غذائية") };
+  return { rows, sums, slot:isOld? "old" : "new", srcLabel: isOld? "الشهر السابق" : "الشهر الحالي", title:"سجل وكالة "+(state.settings.agencyType||"غذائية") };
 }
 function reg7Values(r){ return [r.i, r.newCard, r.oldCard, r.name, r.tot, r.ent, r.blk]; }
 function renderRegister(){
   const d=registerData7();
   $("reg7Title").textContent="سجل وكالة "+(state.settings.agencyType||"غذائية");
-  if(!d){ $("reg7Body").innerHTML=""; $("reg7Count").textContent="0"; return; }
+  if(!d){ $("reg7Body").innerHTML=""; $("reg7Count").textContent="0"; paintHeadManual("reg7Head",$("regSrc7").value==="old"?"old":"new"); return; }
   $("reg7Count").textContent=d.rows.length;
   const cmap=changeMap();
-  $("reg7Body").innerHTML=d.rows.map((r,i)=>{ const cc=cmap.get(r.newCard); const tint=cc? NAME_BG[cc.type] : ""; return "<tr>"+reg7Values(r).map((v,j)=>"<td style='background:"+(j===3&&tint? tint : colorOn()? pastelBg(j,i) : r.shade? GREY_BG : "#fff")+"'"+(j===3?" class='name'":"")+">"+esc(v===""?"—":v)+"</td>").join("")+"</tr>"; }).join("")
+  paintHeadManual("reg7Head",d.slot);
+  $("reg7Body").innerHTML=d.rows.map((r,i)=>{ const cc=cmap.get(r.newCard); const tint=cc? NAME_BG[cc.type] : ""; return "<tr>"+reg7Values(r).map((v,j)=>"<td style='background:"+(manualBg(d.slot,r.uid,REG_COLKEYS[j])||(j===3&&tint? tint : colorOn()? pastelBg(j,i) : r.shade? GREY_BG : "#fff"))+"'"+(j===3?" class='name'":"")+">"+esc(v===""?"—":v)+"</td>").join("")+"</tr>"; }).join("")
     +"<tr style='font-weight:800'><td colspan='4' class='name' style='background:#dcebfb'>المجموع — "+d.rows.length+" عائلة</td><td style='background:#dcebfb'>"+d.sums.tot+"</td><td style='background:#dcebfb'>"+d.sums.ent+"</td><td style='background:#dcebfb'>"+d.sums.blk+"</td></tr>";
 }
-function stylesForCols(hdrArr, bodyArr){
+function stylesForCols(hdrArr, bodyArr, extraColors){
+  extraColors=(extraColors||[]).map(normColor).filter(Boolean);
   const st=state.settings||{font:"Traditional Arabic",size:14};
   const border='<left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom>';
   const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
   const n=hdrArr.length;
-  let fills='<fills count="'+(2+2*n)+'"><fill><patternFill patternType="none"/></fill>';
-  hdrArr.forEach(f=>fills+=fillSolid("FF"+f)); bodyArr.forEach(f=>fills+=fillSolid("FF"+f)); fills+=fillSolid("FFF2F2F2")+'</fills>';
-  let xfs='<cellXfs count="'+(4+2*n)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
+  let fills='<fills count="'+(2+2*n+extraColors.length)+'"><fill><patternFill patternType="none"/></fill>';
+  hdrArr.forEach(f=>fills+=fillSolid("FF"+f)); bodyArr.forEach(f=>fills+=fillSolid("FF"+f)); fills+=fillSolid("FFF2F2F2");
+  extraColors.forEach(c=>fills+=fillSolid("FF"+c.slice(1).toUpperCase())); fills+='</fills>';
+  let xfs='<cellXfs count="'+(5+2*n+extraColors.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
   for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+n+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
   for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="2" fillId="'+(1+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
-  xfs+='<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="'+(1+2*n)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/></cellXfs>';
+  xfs+='<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="'+(1+2*n)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
+  extraColors.forEach((c,k)=>{ xfs+='<xf numFmtId="0" fontId="1" fillId="'+(2+2*n+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'; });
+  xfs+='</cellXfs>';
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
   +'<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="17"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font></fonts>'
   +fills+'<borders count="2"><border/><border>'+border+'</border></borders>'
@@ -1253,12 +1463,13 @@ function exportRegisterExcel7(){
   rows.push([[d.title+" — "+d.srcLabel, titleS]]);
   rows.push([[agentLine(), metaS]]);
   rows.push([]);
-  rows.push(REG7_HEAD.map((h,j)=>[h, 1+n+j]));
-  d.rows.forEach(r=>rows.push(reg7Values(r).map((v,j)=>[v===""? " " : v, (!colorOn()&&r.shade)? 4+2*n : 1+j])));
+  const extra=[]; const regManualStyle=c=>{ c=normColor(c); let k=extra.indexOf(c); if(k<0){ extra.push(c); k=extra.length-1; } return 5+2*n+k; };
+  rows.push(REG7_HEAD.map((h,j)=>{ const mb=manualColBg(d.slot,REG_COLKEYS[j]); return [h, mb? regManualStyle(mb) : 1+n+j]; }));
+  d.rows.forEach(r=>rows.push(reg7Values(r).map((v,j)=>{ const mb=manualBg(d.slot,r.uid,REG_COLKEYS[j]); return [v===""? " " : v, mb? regManualStyle(mb) : (!colorOn()&&r.shade)? 4+2*n : 1+j]; })));
   rows.push(["","","","المجموع — "+d.rows.length+" عائلة", d.sums.tot, d.sums.ent, d.sums.blk].map((v,j)=>[v===""? " " : v, 1+n+j]));
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", creditS]]);
-  saveFile("سجل-الوكالة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"سجل الوكالة", rows, widths:COLW_REG, a4:true, land:true}], ()=> colorOn()? stylesForCols(REG7_HDR, REG7_BODY) : stylesForCols(REG7_HDR.map(()=>"DCEBFB"), REG7_BODY.map(()=>"FFFFFF"))));
+  saveFile("سجل-الوكالة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"سجل الوكالة", rows, widths:COLW_REG, a4:true, land:true}], ()=> colorOn()? stylesForCols(REG7_HDR, REG7_BODY, extra) : stylesForCols(REG7_HDR.map(()=>"DCEBFB"), REG7_BODY.map(()=>"FFFFFF"), extra)));
 }
 function buildRegisterDocx7(d){
   const enc=new TextEncoder();
@@ -1270,11 +1481,11 @@ function buildRegisterDocx7(d){
   body+=wPara(wRun(d.srcLabel+" — "+d.rows.length+" عائلة",{sz:22,color:"5F7285",font:F}),{jc:"center",after:40});
   body+=wPara(wRun(agentLine(),{b:1,sz:22,color:"123C66",font:F}),{jc:"center",after:140});
   let tbl="<w:tbl><w:tblPr><w:tblW w:w=\"12500\" w:type=\"dxa\"/><w:bidiVisual/>"+wBorders("single",6,"7F7F7F")+"</w:tblPr><w:tblGrid>"+widths.map(w=>"<w:gridCol w:w=\""+w+"\"/>").join("")+"</w:tblGrid>";
-  tbl+="<w:tr>"+REG7_HEAD.map((h,j)=>wCell(wPara(wRun(h,{b:1,sz:20,font:F}),{jc:j===3?"right":"center"}),{fill:colorOn()?REG7_HDR[j]:"DCEBFB",w:widths[j]})).join("")+"</w:tr>";
+  tbl+="<w:tr>"+REG7_HEAD.map((h,j)=>{ const mb=manualColBg(d.slot,REG_COLKEYS[j]); return wCell(wPara(wRun(h,{b:1,sz:20,font:F}),{jc:j===3?"right":"center"}),{fill:mb? mb.slice(1).toUpperCase() : colorOn()?REG7_HDR[j]:"DCEBFB",w:widths[j]}); }).join("")+"</w:tr>";
   d.rows.forEach(r=>{
     const vals=reg7Values(r);
     const cc=changeMap().get(r.newCard); const tint=cc? NAME_BG[cc.type] : "";
-    tbl+="<w:tr>"+vals.map((v,j)=>wCell(wPara(wRun(v,{sz:20,font:F}),{jc:j===3?"right":"center"}),{fill:(j===3&&tint)? tint.slice(1) : colorOn()? REG7_BODY[j] : r.shade? "F2F2F2" : "FFFFFF",w:widths[j]})).join("")+"</w:tr>";
+    tbl+="<w:tr>"+vals.map((v,j)=>{ const mb=manualBg(d.slot,r.uid,REG_COLKEYS[j]); return wCell(wPara(wRun(v,{sz:20,font:F}),{jc:j===3?"right":"center"}),{fill:mb? mb.slice(1).toUpperCase() : (j===3&&tint)? tint.slice(1) : colorOn()? REG7_BODY[j] : r.shade? "F2F2F2" : "FFFFFF",w:widths[j]}); }).join("")+"</w:tr>";
   });
   const totVals=["","","","المجموع — "+d.rows.length+" عائلة", d.sums.tot, d.sums.ent, d.sums.blk];
   tbl+="<w:tr>"+totVals.map((v,j)=>wCell(wPara(wRun(v,{sz:20,b:1,font:F}),{jc:j===3?"right":"center"}),{fill:"DCEBFB",w:widths[j]})).join("")+"</w:tr>";
@@ -1305,12 +1516,12 @@ function printRegister7(){
   setPage(true);
   let h="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML();
   h+="<h2 style='color:#123c66'>"+esc(d.title)+" — "+d.srcLabel+"</h2>";
-  const pHead="<table><tr>"+REG7_HEAD.map((x,j)=>"<th style='border:1px solid #aebfd0;background:"+(colorOn()?"#"+REG7_HDR[j]:"#dcebfb")+";text-align:"+(j===3?"right":"center")+"'>"+x+"</th>").join("")+"</tr>";
+  const pHead="<table><tr>"+REG7_HEAD.map((x,j)=>"<th style='border:1px solid #aebfd0;background:"+(manualColBg(d.slot,REG_COLKEYS[j])||(colorOn()?"#"+REG7_HDR[j]:"#dcebfb"))+";text-align:"+(j===3?"right":"center")+"'>"+x+"</th>").join("")+"</tr>";
   const pages=[];
   for(let pg=0; pg<d.rows.length; pg+=30){ let ph=pHead;
     d.rows.slice(pg,pg+30).forEach((r,j)=>{
       const i=pg+j, cc=cmap.get(r.newCard); const tint=cc? NAME_BG[cc.type] : "";
-      ph+="<tr>"+reg7Values(r).map((v,k)=>"<td style='border:1px solid #aebfd0;background:"+(k===3&&tint? tint : colorOn()? pastelBg(k,i) : r.shade? GREY_BG : "#fff")+";text-align:"+(k===3?"right":"center")+(k===3?";font-weight:600":"")+"'>"+esc(v===""?"—":v)+"</td>").join("")+"</tr>";
+      ph+="<tr>"+reg7Values(r).map((v,k)=>"<td style='border:1px solid #aebfd0;background:"+(manualBg(d.slot,r.uid,REG_COLKEYS[k])||(k===3&&tint? tint : colorOn()? pastelBg(k,i) : r.shade? GREY_BG : "#fff"))+";text-align:"+(k===3?"right":"center")+(k===3?";font-weight:600":"")+"'>"+esc(v===""?"—":v)+"</td>").join("")+"</tr>";
     });
     pages.push(ph+"</table>"); }
   if(!pages.length) pages.push(pHead+"</table>");
@@ -1353,10 +1564,10 @@ function stylesXml(){
   const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
   +'<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFFFFFFF"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font></fonts>'
-  +'<fills count="'+(16+PASTEL.length*2+1)+'"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFFDECEA")+fillSolid("FFD6EAF8")+fillSolid("FFFFF2CC")+fillSolid("FFFDEBD0")+fillSolid("FFD5F5E3")+fillSolid("FFECEFF1")+fillSolid("FFE3EAF2")+fillSolid("FF174A7C")+fillSolid("FFFFF1E0")+fillSolid("FFF5B7B1")+fillSolid("FFAED6F1")+fillSolid("FFF9E79F")+fillSolid("FFF5CBA7")+fillSolid("FFABEBC6")+fillSolid("FFDDE3E8")+PASTEL.map(pr=>fillSolid("FF"+pr[0].slice(1).toUpperCase())+fillSolid("FF"+pr[1].slice(1).toUpperCase())).join("")+fillSolid("FFF2F2F2")+'</fills>'
+  +'<fills count="'+(16+PASTEL.length*2+1+_manualXlColors.length)+'"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFFDECEA")+fillSolid("FFD6EAF8")+fillSolid("FFFFF2CC")+fillSolid("FFFDEBD0")+fillSolid("FFD5F5E3")+fillSolid("FFECEFF1")+fillSolid("FFE3EAF2")+fillSolid("FF174A7C")+fillSolid("FFFFF1E0")+fillSolid("FFF5B7B1")+fillSolid("FFAED6F1")+fillSolid("FFF9E79F")+fillSolid("FFF5CBA7")+fillSolid("FFABEBC6")+fillSolid("FFDDE3E8")+PASTEL.map(pr=>fillSolid("FF"+pr[0].slice(1).toUpperCase())+fillSolid("FF"+pr[1].slice(1).toUpperCase())).join("")+fillSolid("FFF2F2F2")+_manualXlColors.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+'</fills>'
   +'<borders count="2"><border/><border>'+border+'</border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-  +'<cellXfs count="'+(20+PASTEL.length*2+1)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
+  +'<cellXfs count="'+(20+PASTEL.length*2+1+_manualXlColors.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1"/>'
   +'<xf numFmtId="0" fontId="1" fillId="1" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
   +'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
@@ -1378,6 +1589,7 @@ function stylesXml(){
   +'<xf numFmtId="0" fontId="1" fillId="15" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
   +PASTEL.map((pr,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(16+k*2)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/><xf numFmtId="0" fontId="1" fillId="'+(17+k*2)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>').join("")
   +'<xf numFmtId="0" fontId="1" fillId="'+(16+PASTEL.length*2)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
+  +_manualXlColors.map((c,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(17+PASTEL.length*2+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>').join("")
   +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 }
 /* ---------- التبويبات والإعدادات ---------- */
