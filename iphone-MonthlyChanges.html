@@ -216,19 +216,27 @@ td.name,th.name{white-space:nowrap}
   </div>
 
   <div class="card" id="distCard" data-sec="2">
-    <h3>🧾 سجل التوزيع — طباعة حسب اختيار الحقول يدويًا</h3>
+    <h3>🧾 تكوين السجل حسب اختيار الوكيل للحقول</h3>
+    <div class="meta">اختر مصدر السجل وترتيبه وحقوله بنفسك، وأضف أعمدة فارغة بعناوين من عندك، ثم اضغط «تكوين السجل» لعرضه، وبعدها اطبعه أو احفظه Excel.</div>
     <div class="row2">
-      <div><label>مصدر سجل التوزيع</label>
+      <div><label>مصدر السجل</label>
         <select id="distSrc"><option value="new">القائمة الثانية — الملف الجديد</option><option value="old">القائمة الأولى — الملف القديم</option></select></div>
       <div><label>الترتيب</label>
         <select id="distSort"><option value="oldcard">رقم البطاقة القديمة</option><option value="alpha">حروف الأبجدية</option><option value="similar">الأسماء المتشابهة</option><option value="orig">التسلسل الأصلي</option></select></div>
     </div>
-    <div class="meta" style="margin-top:8px">اختر الحقول يدويًا (اضغط للتبديل) — يظهر في الجدول ما تختاره فقط:</div>
+    <div class="meta" style="margin-top:8px">اختر الحقول يدويًا (اضغط للتبديل) — يظهر في السجل ما تختاره فقط:</div>
     <div id="distColChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="btnDistPrint">🖨️ طباعة سجل التوزيع / PDF</button>
-      <button class="btn gold" id="btnDistExcel">حفظ سجل التوزيع Excel</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="distCustomTitle" placeholder="عنوان عمود فارغ جديد (مثال: الكمية / ملاحظات / البصمة)" style="flex:2;min-width:180px">
+      <button class="btn ghost" id="btnDistAddCol">➕ إضافة عمود فارغ</button>
     </div>
+    <div id="distCustomChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn green" id="btnDistBuild" style="flex:1;font-size:18px">✔ تكوين السجل</button>
+      <button class="btn" id="btnDistPrint">🖨️ حفظ PDF / طباعة السجل</button>
+      <button class="btn gold" id="btnDistExcel">💾 حفظ السجل بصيغة Excel</button>
+    </div>
+    <div id="distPreview" style="overflow-x:auto;margin-top:10px"></div>
     <div class="meta" style="margin-top:6px">الكليشة الفوق (العنوان ومعلومات الوكيل) تتكرر فوق كل ورقة، وحجم خطها من «تنسيق الجدول» في القائمة الأولى. أسفل السجل توقيع الوكيل والمستلم.</div>
   </div>
 
@@ -312,8 +320,8 @@ td.name,th.name{white-space:nowrap}
     <div class="meta" id="chgEmpty" style="margin-top:8px">لا توجد متغيرات ضمن هذا التصنيف.</div>
   </div>
 
-  <div class="card" id="listCard" data-sec="1" style="display:none">
-    <h3>القوائم والترتيب</h3>
+  <div class="card" id="listCard" data-sec="2" style="display:none">
+    <h3>📋 القوائم والترتيب — القائمة الثانية</h3>
     <div class="row2">
       <div><label>القائمة المعروضة</label>
         <select id="listSource"><option value="new">الملف الجديد</option><option value="old">الملف القديم</option></select></div>
@@ -1005,6 +1013,8 @@ function renderResults(){
   $("changesCard").style.display=has?"":"none";
   $("listCard").style.display=(state.oldList||state.newList)?"":"none";
   $("regCard").style.display=(state.oldList||state.newList)?"":"none";
+  ["summaryCard","changesCard","listCard","regCard","reportCard"].forEach(function(id){ var el=$(id); if(el) el.dataset.wasHidden=(el.style.display==="none")?"1":"0"; });
+  if(window.__showSec&&window.__curSec) window.__showSec(window.__curSec);
   if(has){
     const s=state.summary;
     $("summaryStats").innerHTML=
@@ -1676,39 +1686,64 @@ $("btnRegPrint").addEventListener("click", printRegister);
 
 /* ---------- سجل التوزيع ---------- */
 const DIST_HEAD=LIST_HEADER.concat(["توقيع المستلم"]);
-let distSelCols=DIST_HEAD.map(()=>true);
+let distSelCols=(state.settings&&Array.isArray(state.settings.distCols)&&state.settings.distCols.length===DIST_HEAD.length)?state.settings.distCols.slice():DIST_HEAD.map(()=>true);
+let distCustomCols=(state.settings&&Array.isArray(state.settings.distCustom))?state.settings.distCustom.slice():[];
+function distPersist(){ if(!state.settings)state.settings={}; state.settings.distCols=distSelCols.slice(); state.settings.distCustom=distCustomCols.slice(); persist(); }
 function initDistChips(){
-  $("distColChips").innerHTML=DIST_HEAD.map((h,i)=>"<button type='button' class='selchip' data-di='"+i+"'>"+esc(h)+"</button>").join("");
-  $("distColChips").querySelectorAll(".selchip").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.di; distSelCols[i]=!distSelCols[i]; b.classList.toggle("off",!distSelCols[i]); }));
+  $("distColChips").innerHTML=DIST_HEAD.map((h,i)=>"<button type='button' class='selchip"+(distSelCols[i]?"":" off")+"' data-di='"+i+"'>"+esc(h)+"</button>").join("");
+  $("distColChips").querySelectorAll(".selchip").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.di; distSelCols[i]=!distSelCols[i]; b.classList.toggle("off",!distSelCols[i]); distPersist(); }));
+  renderDistCustom();
+}
+function renderDistCustom(){
+  $("distCustomChips").innerHTML=distCustomCols.map((t,i)=>"<button type='button' class='selchip' data-ci='"+i+"' title='اضغط لحذف العمود'>"+esc(t)+" ✖</button>").join("");
+  $("distCustomChips").querySelectorAll(".selchip").forEach(b=>b.addEventListener("click",()=>{ distCustomCols.splice(+b.dataset.ci,1); distPersist(); renderDistCustom(); }));
 }
 initDistChips();
+$("btnDistAddCol").addEventListener("click",()=>{
+  const t=$("distCustomTitle").value.trim();
+  if(!t){ msg("اكتب عنوان العمود الفارغ أولًا"); return; }
+  if(distCustomCols.length>=6){ msg("الحد الأقصى 6 أعمدة فارغة"); return; }
+  distCustomCols.push(t); $("distCustomTitle").value=""; distPersist(); renderDistCustom();
+  msg("أُضيف عمود فارغ: "+t,true);
+});
 function distData(){
   const isOld=$("distSrc").value==="old";
   const src=isOld? state.oldList : state.newList;
-  if(!src||!src.length){ msg("استورد الملف أولًا من القائمة الأولى لإنشاء سجل التوزيع"); return null; }
-  const keep=distSelCols.map((v,i)=>v?i:-1).filter(i=>i>=0);
-  if(!keep.length){ msg("اختر حقلًا واحدًا على الأقل لسجل التوزيع"); return null; }
-  return { list:sortRecords(src,$("distSort").value), keep, srcLabel:isOld?"القائمة الأولى (القديمة)":"القائمة الثانية (الجديدة)", mode:$("distSort").value };
+  if(!src||!src.length){ msg("استورد الملف أولًا من القائمة الأولى لتكوين السجل"); return null; }
+  const W=COLW_LIST_M.concat([24]);
+  const cols=distSelCols.map((v,i)=>v?{head:DIST_HEAD[i],idx:i,width:W[i]}:null).filter(Boolean)
+    .concat(distCustomCols.map(t=>({head:t,idx:-1,width:22})));
+  if(!cols.length){ msg("اختر حقلًا واحدًا على الأقل لتكوين السجل"); return null; }
+  return { list:sortRecords(src,$("distSort").value), cols, srcLabel:isOld?"القائمة الأولى (القديمة)":"القائمة الثانية (الجديدة)", mode:$("distSort").value };
 }
 function distCells(r,i){ return listRowCells(r,i,false).concat([""]); }
+function distTableHTML(d,forPrint){
+  const sh=d.mode==="similar"? similarShades(d.list) : [];
+  let h="<table><thead>"+clicheRow("سجل التوزيع — "+d.srcLabel+" ("+d.list.length+" عائلة)",d.cols.length)+"<tr>"+d.cols.map(c=>"<th"+(c.idx===3?" class='nm' style='width:40%'":"")+">"+esc(c.head)+"</th>").join("")+"</tr></thead><tbody>";
+  d.list.forEach((r,i)=>{ const cells=distCells(r,i); h+="<tr"+(sh[i]?" style='background:"+sh[i]+"'":"")+">"+d.cols.map(c=>"<td"+(c.idx===3?" class='nm' style='white-space:nowrap'":"")+">"+esc(c.idx<0?"":(cells[c.idx]===""?"—":cells[c.idx]))+"</td>").join("")+"</tr>"; });
+  h+="</tbody></table>";
+  if(forPrint) h+="<div class='pfoot'><div>توقيع الوكيل: ....................</div><div>توقيع المستلم: ....................</div></div><div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>عدد السجلات: "+d.list.length+"</div></div>";
+  return h;
+}
+$("btnDistBuild").addEventListener("click",()=>{
+  const d=distData(); if(!d) return;
+  $("distPreview").innerHTML=distTableHTML(d,false)+"<div style='margin-top:10px;display:flex;justify-content:space-between;font-weight:800'><span>توقيع الوكيل: ....................</span><span>عدد السجلات: "+d.list.length+"</span></div>";
+  msg("تم تكوين السجل: "+d.list.length+" عائلة و"+d.cols.length+" حقل — راجعه ثم اطبع أو احفظ",true);
+  try{ $("distPreview").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+});
 $("btnDistPrint").addEventListener("click",()=>{
   const d=distData(); if(!d) return;
   setPage(false);
-  const sh=d.mode==="similar"? similarShades(d.list) : [];
-  let h="<table><thead>"+clicheRow("سجل التوزيع — "+d.srcLabel+" ("+d.list.length+" عائلة)",d.keep.length)+"<tr>"+d.keep.map(j=>"<th"+(j===3?" class='nm' style='width:40%'":"")+">"+DIST_HEAD[j]+"</th>").join("")+"</tr></thead><tbody>";
-  d.list.forEach((r,i)=>{ const cells=distCells(r,i); h+="<tr"+(sh[i]?" style='background:"+sh[i]+"'":"")+">"+d.keep.map(j=>"<td"+(j===3?" class='nm' style='white-space:nowrap'":"")+">"+esc(cells[j]===""?"—":cells[j])+"</td>").join("")+"</tr>"; });
-  h+="</tbody></table><div class='pfoot'><div>توقيع الوكيل: ....................</div><div>توقيع المستلم: ....................</div></div><div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>عدد السجلات: "+d.list.length+"</div></div>";
-  $("printArea").innerHTML=h;
+  $("printArea").innerHTML=distTableHTML(d,true);
   if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
 });
 $("btnDistExcel").addEventListener("click",()=>{
   const d=distData(); if(!d) return;
   const sh=d.mode==="similar"? similarShades(d.list) : [];
-  const rows=[["سجل التوزيع — "+d.srcLabel],[regInfoLine()],[],{cells:d.keep.map(j=>DIST_HEAD[j]),s:9}];
-  d.list.forEach((r,i)=>{ const cells=distCells(r,i); rows.push({cells:d.keep.map(j=>cells[j]), s:sh[i]?11:1}); });
+  const rows=[["سجل التوزيع — "+d.srcLabel],[regInfoLine()],[],{cells:d.cols.map(c=>c.head),s:9}];
+  d.list.forEach((r,i)=>{ const cells=distCells(r,i); rows.push({cells:d.cols.map(c=>c.idx<0?"":cells[c.idx]), s:sh[i]?11:1}); });
   rows.push([],{cells:["توقيع الوكيل: ....................    توقيع المستلم: ...................."],s:8},{cells:["برمجة وتصميم: صدام كامل كودي — 07830819695"],s:8});
-  const W=COLW_LIST_M.concat([24]);
-  saveFile("سجل-التوزيع.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"سجل التوزيع",rows,widths:d.keep.map(j=>W[j]),a4:true,land:true}]));
+  saveFile("سجل-التوزيع.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"سجل التوزيع",rows,widths:d.cols.map(c=>c.width),a4:true,land:true}]));
 });
 (function(){ const el=$("clicheFs"); if(!el) return; const v=(state.settings&&state.settings.clicheFs)||15; el.value=v; $("clicheFsVal").textContent=v;
   el.addEventListener("input",()=>{ if(!state.settings)state.settings={}; state.settings.clicheFs=+el.value; $("clicheFsVal").textContent=el.value; persist(); }); })();
@@ -1729,9 +1764,11 @@ renderResults();
  f.addEventListener("change",upd); z.addEventListener("input",upd); b.addEventListener("change",upd); })();
 
 (function(){
-  var main=document.querySelector('main'), conv=document.getElementById('convCard'), sort=document.getElementById('sortCard');
-  if(main&&conv&&sort) main.insertBefore(conv, sort.nextSibling);
-  function showSec(n){
+  var main=document.querySelector('main'), conv=document.getElementById('convCard'), sort=document.getElementById('sortCard'), list=document.getElementById('listCard'), dist=document.getElementById('distCard');
+  if(main&&sort&&list) main.insertBefore(list, sort.nextSibling);
+  if(main&&list&&dist) main.insertBefore(dist, list.nextSibling);
+  if(main&&conv&&dist) main.insertBefore(conv, dist.nextSibling);
+  function showSec(n){ window.__curSec=n;
     document.querySelectorAll('[data-sec]').forEach(function(el){
       if(el.dataset.wasHidden==null) el.dataset.wasHidden=(el.style.display==='none')?'1':'0';
       if(el.getAttribute('data-sec')===String(n)){ el.style.display=(el.dataset.wasHidden==='1')?'none':''; }
