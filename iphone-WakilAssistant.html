@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>مساعد الوكيل</title>
+<title>وكالتي</title>
 <style>
 :root{--green:#0e7a3d;--green2:#0a5c2e;--gold:#c9a227;--gold2:#f4d47c;--bg:#f3f6f2;--card:#ffffff;--ink:#1c2a1e;--mut:#6b7a6d;--line:#dce5dc;--red:#c0392b;--sky:#2471a3;--violet:#7d3c98}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,7 +34,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{border:1px solid var(--line);padding:6px 7px;text-align:center}
 th{background:#e8f3e8;color:var(--green2)}
-td.nm,th.nm{text-align:right}
+td.nm,th.nm{text-align:right;min-width:190px;white-space:nowrap;font-weight:bold}
+table{table-layout:auto}td,th{white-space:nowrap}
+.simA td{background:#f2f2f2!important}.simB td{background:#e7e7e7!important}
+.fchip{display:inline-block;border:1.5px solid var(--green);color:var(--green2);background:#eaf6ee;border-radius:18px;padding:6px 13px;margin:3px;cursor:pointer;font-weight:bold;font-size:14px}
+.fchip.off{background:#fff;color:#999;border-color:#ccc;text-decoration:line-through}
+.fchip.cust{background:#fff8e1;border-color:var(--gold);color:#6d5200}
 tr.done td{background:#eafaf0}
 .meta{font-size:12.5px;color:var(--mut)}
 .chips{display:flex;gap:9px;flex-wrap:wrap}
@@ -65,7 +70,11 @@ tr.done td{background:#eafaf0}
 .pdoc{direction:rtl;font-family:Tahoma,sans-serif;color:#111}
 .pdoc h2{text-align:center;font-size:19px;margin:4px 0}
 .pdoc .ph{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
-.pdoc table{font-size:13px}
+.pdoc table{font-size:13px;width:100%;border-collapse:collapse;table-layout:fixed}
+.pdoc td.nm,.pdoc th.nm{white-space:nowrap;overflow:hidden}
+.pdoc .cliche{text-align:center;font-weight:bold;background:#e8f3e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdoc tr.simA td{background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdoc tr.simB td{background:#e7e7e7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pdoc th{background:#e8f3e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pdoc .pf{text-align:center;margin-top:12px;font-weight:bold;color:#8a6d1f;font-size:12.5px}
 </style>
@@ -73,10 +82,13 @@ tr.done td{background:#eafaf0}
 <body>
 <div id="licLock" style="display:none"></div>
 <header>
-  <div class="t1">🧺 مساعد الوكيل</div>
+  <div class="t1">🧺 وكالتي</div>
+  <div style="color:#d8b4fe;font-weight:bold;font-size:16px;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,.4)">البرنامج للأجر فقط</div>
   <div class="t2" id="agentLine">وكيل المواد الغذائية والطحين</div>
 </header>
-<div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695 &nbsp;•&nbsp; التطبيق مجاني — لا تنسونا من صالح دعائكم لي ولوالديّ</div>
+<div class="credit">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
+<div style="text-align:center;padding:8px 6px 2px"><span style="font-size:19px;font-weight:bold;background:linear-gradient(180deg,#ffffff,#c0c8d4 45%,#7e8aa0 55%,#e8edf5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.6)">نسألكم الدعاء لي ولوالديّ</span>
+<button id="btnWhats" style="display:block;margin:7px auto 4px;background:#25d366;color:#fff;border:none;border-radius:22px;padding:9px 22px;font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)">💬 تواصل واستفسار — واتساب</button></div>
 <div id="msg"></div>
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on">🏠 الرئيسية</button>
@@ -282,8 +294,8 @@ tr.done td{background:#eafaf0}
   <div class="card">
     <h3>🔤 ترتيب الأسماء</h3>
     <div class="grid3">
-      <div><label>مصدر القائمة</label><select id="soSrc"><option value="reg">سجل المستفيدين الحالي</option><option value="import">ملف مستورد</option></select></div>
-      <div><label>طريقة الترتيب</label><select id="soMode"><option value="alpha">حسب الحروف الأبجدية</option><option value="oldcard">حسب رقم البطاقة القديمة (تصاعدي)</option><option value="oldcard-desc">حسب رقم البطاقة القديمة (تنازلي)</option><option value="newcard">حسب رقم البطاقة الجديدة</option><option value="seq">حسب التسلسل الأصلي</option></select></div>
+      <div><label>مصدر القائمة</label><select id="soSrc"><option value="reg">سجل المستفيدين الحالي</option><option value="cmpold">القائمة الأولى — الملف القديم</option><option value="cmpnew">القائمة الثانية — الملف الجديد</option><option value="import">ملف مستورد</option></select></div>
+      <div><label>طريقة الترتيب</label><select id="soMode"><option value="alpha">حسب الحروف الأبجدية</option><option value="oldcard">حسب رقم البطاقة القديمة (تصاعدي)</option><option value="oldcard-desc">حسب رقم البطاقة القديمة (تنازلي)</option><option value="newcard">حسب رقم البطاقة الجديدة</option><option value="seq">حسب التسلسل الأصلي</option><option value="similar">حسب رب الأسرة المشابه بالاسم</option></select></div>
       <div><label>استيراد ملف (Excel أو CSV أو PDF)</label><div class="actions" style="margin-top:2px"><button class="btn ghost" id="btnSortFile">📂 اختيار ملف</button></div><input type="file" id="sortFile" accept=".xlsx,.csv,.txt,.pdf" style="display:none"><div class="meta" id="sortInfo"></div></div>
     </div>
     <div class="actions"><button class="btn gold" id="btnExportSort">📊 تصدير القائمة المرتبة Excel</button><button class="btn ghost" id="btnPrintSort">🖨️ طباعة القائمة المرتبة</button></div>
@@ -291,10 +303,24 @@ tr.done td{background:#eafaf0}
       <div><label>نوع الخط (الطباعة وPDF)</label><select id="sortFont"><option>Traditional Arabic</option><option>Sakkal Majalla</option><option>Arial</option><option>Tahoma</option><option>Times New Roman</option></select></div>
       <div><label>حجم الخط: <span id="sortSizeVal">14</span></label><input type="range" id="sortSize" min="10" max="22" step="1" value="14" style="width:100%"></div>
       <div><label style="display:flex;align-items:center;gap:8px;margin-top:26px;font-weight:800"><input type="checkbox" id="sortBold" checked style="width:20px;height:20px"> خط عريض (Bold)</label></div>
+      <div><label>حجم خط الكليشة الفوق: <span id="clicheSizeVal">15</span></label><input type="range" id="clicheSize" min="11" max="26" step="1" value="15" style="width:100%"></div>
     </div>
     <div class="meta" style="margin-top:6px">الطباعة على ورقة A4 كاملة تُملأ بالأسماء حتى نهايتها مع تكرار عنوان الجدول. لملف PDF اختر «حفظ بصيغة PDF» من نافذة الطباعة.</div>
     <div class="meta" style="margin:8px 0">التصدير يحتفظ بكل تفاصيل الجدول والأحرف العربية كما هي.</div>
     <div style="overflow-x:auto"><table id="sortTable"></table></div>
+  </div>
+  <div class="card">
+    <h3>📒 تكوين السجل حسب اختيار الوكيل للحقول — سجل التوزيع</h3>
+    <div class="grid3">
+      <div><label>مصدر السجل</label><select id="regSrc"><option value="reg">سجل المستفيدين الحالي</option><option value="cmpold">القائمة الأولى — الملف القديم</option><option value="cmpnew">القائمة الثانية — الملف الجديد</option><option value="import">ملف مستورد (من بطاقة الترتيب)</option></select></div>
+      <div><label>ترتيب السجل</label><select id="regMode"><option value="oldcard">حسب رقم البطاقة القديمة</option><option value="alpha">حسب الحروف الأبجدية</option><option value="similar">حسب رب الأسرة المشابه بالاسم</option><option value="seq">حسب التسلسل الأصلي</option></select></div>
+      <div><label>عمود فارغ بعنوان من عندك</label><div style="display:flex;gap:6px"><input id="regCustomIn" placeholder="مثال: الكمية المستلمة" style="flex:1"><button class="btn ghost" id="btnRegCustom">➕ إضافة</button></div></div>
+    </div>
+    <div class="meta" style="margin-top:8px">اختر الحقول يدويًا (اضغط للتبديل):</div>
+    <div id="regChips"></div>
+    <div class="actions"><button class="btn gold" id="btnRegBuild">✔ تكوين السجل</button><button class="btn" id="btnRegXlsx">💾 حفظ السجل بصيغة Excel</button><button class="btn ghost" id="btnRegPrint">🖨️ حفظ PDF / طباعة السجل</button></div>
+    <div class="meta" id="regInfo"></div>
+    <div style="overflow-x:auto;margin-top:8px"><table id="regTable"></table></div>
   </div>
 </section>
 <!-- ============ REPORTS ============ -->
@@ -10939,7 +10965,7 @@ function partyBalances(){ const map={};
 /* ================= التنقل ================= */
 function go(tab){ document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+tab));
-  if(tab==="home")renderHome(); if(tab==="fams")renderFams(); if(tab==="stock")renderStock(); if(tab==="dist")renderDist(); if(tab==="debts")renderDebts(); if(tab==="reports")renderReports(); if(tab==="settings")renderSettings(); if(tab==="cmp")renderCmp(); if(tab==="sort")renderSort();
+  if(tab==="home")renderHome(); if(tab==="fams")renderFams(); if(tab==="stock")renderStock(); if(tab==="dist")renderDist(); if(tab==="debts")renderDebts(); if(tab==="reports")renderReports(); if(tab==="settings")renderSettings(); if(tab==="cmp")renderCmp(); if(tab==="sort"){ renderSort(); renderRegChips(); buildReg(); }
   window.scrollTo(0,0); }
 /* ================= الرئيسية ================= */
 function renderHome(){ const a=db.agent;
@@ -10986,7 +11012,8 @@ function fixName(n){ let x=String(n||"").replace(/ـ/g,"").replace(/[\u064B-\u06
   x=x.replace(/عبد\s+ال\s*/g,"عبدال").replace(/عبد\s+/g,"عبد");
   x=x.replace(/اللة/g,"الله");
   x=x.replace(/عبد\s*هللا/g,"عبدالله");
-  const NF={"عيل":"علي","يارس":"ياسر","ياسني":"ياسين","الكبييس":"الكبيسي","نارص":"ناصر","سمري":"سمير","حنس":"حسن","موىس":"موسى","عيىس":"عيسى"};
+  x=x.replace(/(^|\s)يا\s+سر(?=\s|$)/g,"$1ياسر");
+  const NF={"عيل":"علي","يارس":"ياسر","ياسني":"ياسين","الكبييس":"الكبيسي","نارص":"ناصر","سمري":"سمير","حنس":"حسن","موىس":"موسى","عيىس":"عيسى","حسني":"حسين","محنس":"محسن","محينس":"محيسن","عبدهللا":"عبدالله"};
   x=x.split(" ").map(t=>NF[t]||t).join(" ");
   x=x.replace(/(^|\s)على(?=\s|$)/g,"$1علي");
   return x; }
@@ -11224,19 +11251,91 @@ function adoptNew(){ if(!cmpNew){ msg("حمّل الملف الجديد أولً
   db.families=cmpNew.map(r=>({id:uid(),name:r.name,cardNew:r.newCard||"",cardOld:r.oldCard||"",total:r.totalMembers!=null? r.totalMembers : (r.members||0)+(r.blocked||0),entitled:r.members||0,blocked:r.blocked||0,phone:"",note:"",care:false}));
   save(); renderFams(); msg("تم اعتماد القائمة الجديدة في سجل المستفيدين ✅",true); }
 /* ================= ترتيب الأسماء ================= */
-function sortSourceList(){ if($("soSrc").value==="import"&&sortImported)return sortImported; return db.families; }
-function sortedFams(){ const list=sortSourceList();
-  const adapted=list.map((f,i)=>({name:f.name,oldCard:f.cardOld||"",newCard:f.cardNew||"",seq:String(i+1),_i:i}));
-  return sortRecords(adapted,$("soMode").value).map(r=>list[r._i]); }
-const SORT_HEAD=["ت","البطاقة القديمة","البطاقة الجديدة","اسم رب العائلة","الأفراد الكلية","الأفراد المستحقة","المحجوبون","رقم الهاتف","رعاية","ملاحظات"];
+function normFam(f){ return {name:f.name||"",cardOld:f.cardOld||f.oldCard||"",cardNew:f.cardNew||f.newCard||"",
+  total:(f.total!=null?f.total:(f.totalMembers!=null?f.totalMembers:((f.members||0)+(f.blocked||0)))),
+  entitled:(f.entitled!=null?f.entitled:(f.members||0)),blocked:f.blocked||0,phone:f.phone||"",care:!!f.care,note:f.note||""}; }
+function listBySrc(src){ if(src==="import"&&sortImported)return sortImported.map(normFam);
+  if(src==="cmpold"&&cmpOld)return cmpOld.map(normFam);
+  if(src==="cmpnew"&&cmpNew)return cmpNew.map(normFam);
+  return db.families.map(normFam); }
+function sortSourceList(){ return listBySrc($("soSrc").value); }
+function simKey(name){ const t=normName(fixName(name)).split(" ").filter(Boolean); return t.slice(0,2).join(" "); }
+function sortFams(list,mode){ const adapted=list.map((f,i)=>({name:f.name,oldCard:f.cardOld||"",newCard:f.cardNew||"",seq:String(i+1),_i:i}));
+  if(mode==="similar"){ adapted.sort((a,b)=>simKey(a.name).localeCompare(simKey(b.name),"ar")||a.name.localeCompare(b.name,"ar")); return adapted.map(r=>list[r._i]); }
+  return sortRecords(adapted,mode).map(r=>list[r._i]); }
+function sortedFams(){ return sortFams(sortSourceList(),$("soMode").value); }
+function simClasses(list){ const counts={}; list.forEach(f=>{ const k=simKey(f.name); counts[k]=(counts[k]||0)+1; });
+  let gi=-1,prev=null; return list.map(f=>{ const k=simKey(f.name); if(k!==prev){ gi++; prev=k; }
+    return counts[k]>1? (gi%2? "simB":"simA") : ""; }); }
+const SORT_HEAD=["ت","البطاقة القديمة","البطاقة الجديدة","اسم رب الأسرة","الأفراد الكلية","الأفراد المستحقة","المحجوبون","رقم الهاتف","رعاية","ملاحظات"];
+const SORT_W=[6,16,16,58,11,11,11,15,9,16];
+const SORT_PCT=[4,11,11,38,7,7,7,10,5,10];
 function sortRows(){ return sortedFams().map((f,i)=>[i+1,f.cardOld||"",f.cardNew||"",f.name,f.total||0,f.entitled||0,f.blocked||0,f.phone||"",f.care?"نعم":"",f.note||""]); }
-function renderSort(){ const list=sortedFams();
+function clicheSize(){ const el=$("clicheSize"); return (db.clicheSize|| (el? +el.value:15) || 15); }
+function clicheHTML(title,ncols){ const a=db.agent;
+  return "<tr><td class='cliche' colspan='"+ncols+"' style='font-size:"+clicheSize()+"px'>وكالتي — "+esc(title)+
+  " &nbsp;|&nbsp; الوكيل: "+esc(a.name||"—")+" ("+esc(a.no||"")+") &nbsp;|&nbsp; المركز: "+esc(a.center||"—")+" &nbsp;|&nbsp; "+esc(a.type||"")+"</td></tr>"; }
+function pTableC(title,head,rows,pct,cls){ const cg=pct? "<colgroup>"+pct.map(w=>"<col style='width:"+w+"%'>").join("")+"</colgroup>":"";
+  return "<div class='pdoc'><table>"+cg+"<thead>"+clicheHTML(title,head.length)+"<tr>"+
+  head.map((h,j)=>"<th class='"+(j===3||/اسم رب/.test(h)?"nm":"")+"'>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+
+  rows.map((r,i)=>"<tr class='"+((cls&&cls[i])||"")+"'>"+r.map((c,j)=>"<td class='"+(j===3||/اسم رب/.test(head[j]||"")?"nm":"")+"'>"+esc(c)+"</td>").join("")+"</tr>").join("")+
+  "</tbody></table><div class='pf'>توقيع الوكيل: .................... &nbsp;&nbsp; برمجة وتصميم: صدام كامل كودي — 07830819695</div></div>"; }
+function renderSort(){ const list=sortedFams(); const cls=simClasses(list);
   $("sortInfo").textContent=sortImported? "الملف المستورد: "+sortImported.length+" عائلة" : "";
-  $("sortTable").innerHTML="<tr>"+SORT_HEAD.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr>"+sortRows().map(r=>"<tr>"+r.map((c,j)=>"<td class='"+(j===3?"nm":"")+"'>"+esc(c)+"</td>").join("")+"</tr>").join(""); }
-async function exportSort(){ await saveXlsx("قائمة-مرتبة.xlsx",[{name:"القائمة المرتبة",rows:[SORT_HEAD,...sortRows()]}]); }
-function printSort(){ const f=($("sortFont")||{}).value||"Traditional Arabic", z=($("sortSize")||{}).value||14, b=!$("sortBold")||$("sortBold").checked; doPrint("<style>#printArea .pdoc{font-family:\""+f+"\"}#printArea .pdoc table{font-size:"+z+"px;font-weight:"+(b?"700":"400")+"}</style>"+pHead("القائمة المرتبة — "+$("soMode").selectedOptions[0].textContent)+pTable(SORT_HEAD,sortRows())+pFoot()); }
+  $("sortTable").innerHTML="<colgroup>"+SORT_PCT.map(w=>"<col style='width:"+w+"%'>").join("")+"</colgroup><tr>"+
+    SORT_HEAD.map((h,j)=>"<th class='"+(j===3?"nm":"")+"'>"+esc(h)+"</th>").join("")+"</tr>"+
+    sortRows().map((r,i)=>"<tr class='"+cls[i]+"'>"+r.map((c,j)=>"<td class='"+(j===3?"nm":"")+"'>"+esc(c)+"</td>").join("")+"</tr>").join(""); }
+async function exportSort(){ const list=sortedFams(), cls=simClasses(list), fills={};
+  cls.forEach((c,i)=>{ if(c)SORT_HEAD.forEach((h,j)=>fills[(i+1)+","+j]=(c==="simA"?"F2F2F2":"E7E7E7")); });
+  await saveXlsx("وكالتي-قائمة-مرتبة.xlsx",[{name:"القائمة المرتبة",rows:[SORT_HEAD,...sortRows()],widths:SORT_W,headerFill:"0E7A3D",cellFills:fills,fontSize:13}]); }
+function printSort(){ const f=($("sortFont")||{}).value||"Traditional Arabic", z=($("sortSize")||{}).value||14, b=!$("sortBold")||$("sortBold").checked;
+  const list=sortedFams();
+  doPrint("<style>#printArea .pdoc{font-family:\""+f+"\"}#printArea .pdoc table{font-size:"+z+"px;font-weight:"+(b?"700":"400")+"}</style>"+
+    pTableC("القائمة المرتبة — "+$("soMode").selectedOptions[0].textContent,SORT_HEAD,sortRows(),SORT_PCT,simClasses(list))); }
+/* ===== تكوين السجل حسب اختيار الوكيل للحقول ===== */
+const REG_FIELDS=[["seq","التسلسل",6,5],["old","رقم البطاقة القديمة",16,12],["new","رقم البطاقة الجديدة",16,12],
+  ["name","اسم رب الأسرة",58,40],["total","مجموع الأفراد",11,8],["ent","المستحقون",11,8],["blk","المحجوبون",11,8],
+  ["phone","رقم الهاتف",15,11],["sign","توقيع المستلم",20,14]];
+function regState(){ if(!db.regFields)db.regFields=REG_FIELDS.map(f=>f[0]); if(!db.regCustom)db.regCustom=[]; return db; }
+function regList(){ return sortFams(listBySrc($("regSrc").value),$("regMode").value); }
+function regCols(){ regState(); const cols=REG_FIELDS.filter(f=>db.regFields.includes(f[0]))
+    .map(f=>({key:f[0],title:f[1],w:f[2],pct:f[3]}));
+  db.regCustom.forEach(t=>cols.push({key:"cust",title:t,w:18,pct:13})); return cols; }
+function regCell(f,key,i){ return key==="seq"? i+1 : key==="old"? f.cardOld : key==="new"? f.cardNew :
+  key==="name"? f.name : key==="total"? (f.total||0) : key==="ent"? (f.entitled||0) :
+  key==="blk"? (f.blocked||0) : key==="phone"? f.phone : ""; }
+function regRows(){ const cols=regCols(); return regList().map((f,i)=>cols.map(c=>regCell(f,c.key,i))); }
+function renderRegChips(){ regState();
+  $("regChips").innerHTML=REG_FIELDS.map(f=>"<span class='fchip"+(db.regFields.includes(f[0])?"":" off")+"' data-rf='"+f[0]+"'>"+f[1]+"</span>").join("")+
+    db.regCustom.map((t,i)=>"<span class='fchip cust' data-rc='"+i+"' title='اضغط للحذف'>"+esc(t)+" ✖</span>").join("");
+  document.querySelectorAll("#regChips [data-rf]").forEach(c=>c.addEventListener("click",()=>{ const k=c.dataset.rf;
+    db.regFields=db.regFields.includes(k)? db.regFields.filter(x=>x!==k) : db.regFields.concat(k); save(); renderRegChips(); buildReg(); }));
+  document.querySelectorAll("#regChips [data-rc]").forEach(c=>c.addEventListener("click",()=>{ db.regCustom.splice(+c.dataset.rc,1); save(); renderRegChips(); buildReg(); })); }
+function buildReg(){ const cols=regCols(), list=regList(), cls=simClasses(list), rows=regRows();
+  $("regInfo").textContent="السجل: "+list.length+" عائلة • "+cols.length+" حقلًا";
+  $("regTable").innerHTML="<colgroup>"+cols.map(c=>"<col style='width:"+c.pct+"%'>").join("")+"</colgroup><tr>"+
+    cols.map(c=>"<th class='"+(c.key==="name"?"nm":"")+"'>"+esc(c.title)+"</th>").join("")+"</tr>"+
+    rows.map((r,i)=>"<tr class='"+cls[i]+"'>"+r.map((v,j)=>"<td class='"+(cols[j].key==="name"?"nm":"")+"'>"+esc(v)+"</td>").join("")+"</tr>").join(""); }
+async function exportReg(){ const cols=regCols(), list=regList(), cls=simClasses(list), fills={};
+  cls.forEach((c,i)=>{ if(c)cols.forEach((h,j)=>fills[(i+1)+","+j]=(c==="simA"?"F2F2F2":"E7E7E7")); });
+  await saveXlsx("وكالتي-سجل-التوزيع.xlsx",[{name:"سجل التوزيع",rows:[cols.map(c=>c.title),...regRows()],
+    widths:cols.map(c=>c.w),headerFill:"0E7A3D",cellFills:fills,fontSize:13}]); }
+function printReg(){ const cols=regCols(), list=regList();
+  doPrint(pTableC("سجل التوزيع",cols.map(c=>c.title),regRows(),cols.map(c=>c.pct),simClasses(list))); }
 /* ================= ربط الأحداث ================= */
-function bind(){ document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+function bind(){
+  const bw=$("btnWhats"); if(bw)bw.addEventListener("click",()=>{ const u="https://wa.me/9647830819695";
+    if(window.Android&&typeof Android.openExternal==="function")Android.openExternal(u); else window.open(u,"_blank"); });
+  const cs=$("clicheSize"); if(cs){ if(db.clicheSize){ cs.value=db.clicheSize; $("clicheSizeVal").textContent=db.clicheSize; }
+    cs.addEventListener("input",()=>{ db.clicheSize=+cs.value; $("clicheSizeVal").textContent=cs.value; save(); }); }
+  ["regSrc","regMode"].forEach(id=>{ const e=$(id); if(e)e.addEventListener("change",buildReg); });
+  const brc=$("btnRegCustom"); if(brc)brc.addEventListener("click",()=>{ regState(); const t=$("regCustomIn").value.trim();
+    if(!t){ msg("اكتب عنوان العمود",false); return; } if(db.regCustom.length>=6){ msg("الحد الأقصى 6 أعمدة إضافية",false); return; }
+    db.regCustom.push(t); $("regCustomIn").value=""; save(); renderRegChips(); buildReg(); });
+  const bb=$("btnRegBuild"); if(bb)bb.addEventListener("click",()=>{ buildReg(); msg("تم تكوين السجل ✅",true); });
+  const bx=$("btnRegXlsx"); if(bx)bx.addEventListener("click",exportReg);
+  const bp=$("btnRegPrint"); if(bp)bp.addEventListener("click",printReg);
+ document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
   document.querySelectorAll(".homecard").forEach(c=>c.addEventListener("click",()=>{ famCareOnly=c.dataset.care==="1"; if(c.dataset.go==="fams"&&!famCareOnly)famCareOnly=false; go(c.dataset.go); }));
   ["fSearch","fFilter","fSort"].forEach(id=>$(id).addEventListener("input",()=>{ famCareOnly=false; renderFams(); }));
   $("btnAddFam").addEventListener("click",()=>openFamEdit(null));
@@ -11268,7 +11367,7 @@ function bind(){ document.querySelectorAll("nav.tabs button").forEach(b=>b.addEv
   $("btnSaveAgent").addEventListener("click",()=>{ db.agent={name:$("sName").value.trim(),no:$("sNo").value.trim(),center:$("sCenter").value.trim(),type:$("sType").value}; save(); renderHome(); msg("تم حفظ بيانات الوكيل ✅",true); });
   $("btnAddMat").addEventListener("click",()=>{ const n=$("newMatName").value.trim(); if(!n){ msg("اكتب اسم المادة",false); return; }
     db.materials.push({id:uid(),name:n,quota:num($("newMatQuota").value)||1,unit:$("newMatUnit").value.trim()||"كغم"}); save(); renderSettings(); msg("أُضيفت المادة ✅",true); });
-  $("btnBackup").addEventListener("click",async()=>{ await dlBytes("مساعد-الوكيل-نسخة-احتياطية.json","application/json",new Blob([JSON.stringify(db,null,1)],{type:"application/json"})); msg("تم حفظ النسخة الاحتياطية ✅",true); });
+  $("btnBackup").addEventListener("click",async()=>{ await dlBytes("وكالتي-نسخة-احتياطية.json","application/json",new Blob([JSON.stringify(db,null,1)],{type:"application/json"})); msg("تم حفظ النسخة الاحتياطية ✅",true); });
   $("btnRestore").addEventListener("click",()=>$("jsonFile").click());
   $("jsonFile").addEventListener("change",async()=>{ const f=$("jsonFile").files[0]; $("jsonFile").value=""; if(!f)return;
     try{ const d=JSON.parse(await f.text()); if(!d||!d.agent)throw 0; db=Object.assign(freshDb(),d); save(); renderHome(); renderStock(); msg("تمت استعادة النسخة ✅",true); }catch(e){ msg("ملف النسخة غير صالح",false); } });
