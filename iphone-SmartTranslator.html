@@ -85,6 +85,31 @@ input[type=range]{width:55%}
 .spin{display:inline-block;width:17px;height:17px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .ltr{direction:ltr;text-align:left}
+
+/* ===== 8D glossy icons ===== */
+.ic8{position:relative;display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:20px;
+ background:radial-gradient(120% 90% at 30% 12%,rgba(255,255,255,.95),rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 60%),linear-gradient(155deg,var(--g1,#12c2c2),var(--g2,#077a8c) 58%,var(--g3,#0b2a52));
+ box-shadow:0 12px 22px rgba(3,18,48,.38),0 3px 0 rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.75),inset 0 -9px 14px rgba(0,0,0,.30),inset 3px 0 8px rgba(255,255,255,.22);
+ border:1.5px solid rgba(255,255,255,.55);transform:perspective(300px) rotateX(4deg)}
+.ic8 svg{width:38px;height:38px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45)) drop-shadow(0 -1px 0 rgba(255,255,255,.5))}
+.ic8:after{content:'';position:absolute;left:8%;right:8%;top:5%;height:38%;border-radius:16px 16px 60% 60%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.tile{padding:18px 10px 15px;border-radius:24px}
+.tile .ic{display:flex;justify-content:center}
+.tile:active .ic8{transform:scale(.93)}
+nav{box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+nav button{min-height:68px;font-size:12.5px;padding:7px 1px 8px}
+nav button .ic{display:flex;justify-content:center;margin-bottom:2px}
+nav .ic8{width:38px;height:38px;border-radius:13px}
+nav .ic8 svg{width:24px;height:24px}
+nav button.on .ic8{outline:2px solid var(--gold2);box-shadow:0 8px 16px rgba(0,0,0,.5),0 0 14px rgba(255,233,122,.55),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -7px 10px rgba(0,0,0,.3)}
+.btn{min-height:52px}
+.btn.big{min-height:64px;font-size:19px}
+.finfo{display:none;background:linear-gradient(160deg,var(--field),var(--card2));border:2px solid var(--teal);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 16px rgba(3,18,48,.18)}
+.finfo b{font-size:17px;word-break:break-all}
+.finfo .meta{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.8}
+.recent{margin-top:10px}
+.recent .r{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:10px 12px;margin:7px 0;font-size:14.5px}
+.recent .r span{color:var(--mut);flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -188,9 +213,9 @@ input[type=range]{width:55%}
       <h2>📄 ترجمة ملفات PDF وWord</h2>
       <p class="note">اختر ملف PDF أو Word ‏(.docx) أو نصيًا، فيستخرج التطبيق نصه ويترجمه فقرة فقرة مع شريط تقدم، ثم احفظ الترجمة Word أو PDF أو نصًا.</p>
       <div class="langbar"><select id="fSrc"></select><button class="swap" data-swap="f">⇄</button><select id="fTgt"></select></div>
-      <input type="file" id="fPick" accept=".pdf,.docx,.txt" style="display:none">
+      <input type="file" id="fPick" accept=".pdf,.docx,.doc,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,text/plain" style="display:none">
       <button class="btn gold big" id="fChoose">📂 اختيار ملف PDF / Word</button>
-      <p class="note" id="fName"></p>
+      <div class="finfo" id="fInfo"><b id="fName"></b><div class="meta" id="fMeta"></div></div><div class="recent" id="fRecent"></div>
       <div style="height:14px;background:var(--field);border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0"><div id="fBar" style="height:100%;width:0;background:linear-gradient(90deg,#12c2c2,var(--gold));transition:width .3s"></div></div>
       <p class="note" id="fProg"></p>
       <div class="row"><button class="btn" id="fSaveDocx">💾 حفظ Word</button><button class="btn navy" id="fSavePdf">🖨️ حفظ PDF / طباعة</button><button class="btn ghost" id="fSaveTxt">💾 حفظ نص</button><button class="btn ghost" data-copy="fOut">📋 نسخ الترجمة</button></div>
@@ -312,10 +337,26 @@ function fillSel(id,def,allowAuto){const el=$(id);el.innerHTML=LANGS.filter(l=>a
 $('qSrc').value='ar';$('tSrc').value='ar';
 fillSel('pLang','badini',false);$('pLang').innerHTML=[['badini','کوردی بادینی'],['ckb','کوردی سورانی'],['kmr','Kurdî Kurmancî'],['en','English'],['tr','Türkçe'],['fa','فارسی']].map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
 fillSel('lLang','ckb',false);$('lLang').innerHTML=$('pLang').innerHTML;$('lLang').value='ckb';
+
+/* ===== 8D glossy SVG icons (original, no emoji) ===== */
+const IC8={
+home:['#ffd94d','#e8a10c','#8a5a00','<path d="M32 8 56 30h-7v24H38V40H26v14H15V30H8Z" fill="#fff"/><path d="M32 8 56 30h-7L32 15 15 30H8Z" fill="#7a3b00" opacity=".55"/>'],
+tr:['#3fe0e0','#0aa6a6','#065a6e','<circle cx="32" cy="32" r="23" fill="#bff3ff"/><path d="M9 32h46M32 9c8 8 8 38 0 46M32 9c-8 8-8 38 0 46" stroke="#066" stroke-width="3.4" fill="none"/><path d="M14 20c12 6 24 6 36 0M14 44c12-6 24-6 36 0" stroke="#066" stroke-width="3" fill="none"/>'],
+voice:['#ff9d9d','#e05252','#8c1d1d','<rect x="25" y="7" width="14" height="30" rx="7" fill="#fff"/><path d="M17 28a15 15 0 0 0 30 0" stroke="#fff" stroke-width="5" fill="none"/><path d="M32 45v9M22 57h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+movie:['#c9a7ff','#7c4dff','#3d1a8f','<rect x="8" y="16" width="48" height="38" rx="6" fill="#1b1035"/><path d="M8 28h48M20 16v38M44 16v38" stroke="#fff" stroke-width="3.4"/><path d="M28 32l14 7-14 7Z" fill="#ffd94d"/>'],
+call:['#8df0a8','#22c05e','#0d6b32','<path d="M18 8h11l4 15-8 6a34 34 0 0 0 16 16l6-8 15 4v11c0 3-3 6-6 5C32 54 10 32 8 14c0-3 2-6 5-6Z" fill="#fff" transform="scale(.92) translate(2,2)"/>'],
+file:['#ffe97a','#f2b705','#96690a','<path d="M16 6h24l12 13v39H16Z" fill="#fff"/><path d="M40 6v13h12" fill="#f2b705"/><path d="M23 30h20M23 39h20M23 48h13" stroke="#b32626" stroke-width="4" stroke-linecap="round"/>'],
+dict:['#ffb37a','#f2762e','#8f3d05','<path d="M32 14C25 8 15 7 8 10v42c7-3 17-2 24 4 7-6 17-7 24-4V10c-7-3-17-2-24 4Z" fill="#fff"/><path d="M32 14v42" stroke="#f2762e" stroke-width="3.4"/><path d="M14 19c5-1 9 0 13 2M14 28c5-1 9 0 13 2M37 21c4-2 8-3 13-2M37 30c4-2 8-3 13-2" stroke="#8f3d05" stroke-width="2.8" fill="none"/>'],
+quran:['#7ae6c3','#0d9b76','#04523d','<path d="M14 56V30a18 18 0 0 1 36 0v26Z" fill="#fff"/><path d="M32 8v8M28 12h8" stroke="#ffd94d" stroke-width="4" stroke-linecap="round"/><path d="M24 56V38a8 8 0 0 1 16 0v18Z" fill="#0d9b76"/><path d="M8 56h48" stroke="#ffd94d" stroke-width="5" stroke-linecap="round"/>'],
+assist:['#a8c8ff','#3b7bff','#173f8f','<rect x="12" y="18" width="40" height="32" rx="10" fill="#fff"/><circle cx="24" cy="33" r="4.4" fill="#173f8f"/><circle cx="40" cy="33" r="4.4" fill="#173f8f"/><path d="M25 43h14" stroke="#173f8f" stroke-width="3.6" stroke-linecap="round"/><path d="M32 18V9M26 9h12" stroke="#ffd94d" stroke-width="4.4" stroke-linecap="round"/>'],
+learn:['#f7c6ff','#c44dd6','#6d1478','<path d="M32 14 60 26 32 38 4 26Z" fill="#2b1650"/><path d="M18 32v13c0 6 28 6 28 0V32L32 38Z" fill="#ffd94d"/><path d="M56 28v16" stroke="#ffd94d" stroke-width="4" stroke-linecap="round"/>'],
+hist:['#fff3a0','#f2c705','#8a6400','<path d="M32 7l7.6 16.4L57 25.6l-12.6 12 3 17.8L32 46.8l-15.4 8.6 3-17.8L7 25.6l17.4-2.2Z" fill="#fff"/>'],
+set:['#cfd8ea','#7d8fb3','#33415e','<circle cx="32" cy="32" r="10" fill="#fff"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7" stroke="#fff" stroke-width="7" stroke-linecap="round"/>']};
+function icon8(k){const i=IC8[k]||IC8.tr;return '<span class="ic8" style="--g1:'+i[0]+';--g2:'+i[1]+';--g3:'+i[2]+'"><svg viewBox="0 0 64 64" aria-hidden="true">'+i[3]+'</svg></span>';}
 const TILES=[['tr','🌐','الترجمة الفورية','نص + أدوات ذكية'],['voice','🎙️','ترجمة صوتية','استماع مستمر جملة جملة'],['movie','🎬','أفلام وتطبيقات','شريط ترجمة عائم'],['call','📞','ترجمة مكالمات','بالسماعة الخارجية'],['file','📄','ترجمة ملفات','PDF وWord فقرة فقرة'],['dict','📖','القاموس الذكي','٦ لغات + عبارات دون إنترنت'],['quran','🕌','قرآن وتفسير','تفسير ميسّر آية آية'],['assist','🤖','المساعد اللغوي','لهجات ونصائح'],['learn','🎓','تعلّم يومي','بطاقات واختبار'],['hist','⭐','المفضلة والسجل','ترجماتك المحفوظة'],['set','⚙️','الإعدادات','ليلي وخط ونطق']];
-$('tiles').innerHTML=TILES.map(t=>'<button class="tile" data-go="'+t[0]+'"><div class="ic">'+t[1]+'</div><div class="t">'+t[2]+'</div><div class="d">'+t[3]+'</div></button>').join('');
+$('tiles').innerHTML=TILES.map(t=>'<button class="tile" data-go="'+t[0]+'"><div class="ic">'+icon8(t[0])+'</div><div class="t">'+t[2]+'</div><div class="d">'+t[3]+'</div></button>').join('');
 const NAV=[['home','🏠','الرئيسية'],['tr','🌐','ترجمة'],['voice','🎙️','صوت'],['movie','🎬','أفلام'],['call','📞','مكالمة'],['file','📄','ترجمة ملفات','PDF وWord فقرة فقرة'],['dict','📖','قاموس'],['learn','🎓','تعلّم'],['set','⚙️','إعدادات']];
-$('nav').innerHTML=NAV.map(n=>'<button data-go="'+n[0]+'"><span class="ic">'+n[1]+'</span>'+n[2]+'</button>').join('');
+$('nav').innerHTML=NAV.map(n=>'<button data-go="'+n[0]+'"><span class="ic">'+icon8(n[0])+'</span>'+n[2]+'</button>').join('');
 function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));const el=$('v-'+v);if(el)el.classList.add('on');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0);if(v==='hist')renderHist();if(v==='learn')renderFlash();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
 function applySettings(){document.body.classList.toggle('dark',!!S.dark);document.documentElement.style.setProperty('--fs',(S.font||17)+'px');$('setDark').checked=!!S.dark;$('setFont').value=S.font||17;$('setCallTts').checked=!!S.callTts;$('setVoiceTts').checked=S.voiceTts!==false;$('cSpeak').checked=!!S.callTts;$('vSpeak').checked=S.voiceTts!==false;}
@@ -809,36 +850,56 @@ function saveBytes(name,mime,bytes){
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('💾 نُزّل: '+name);
 }
 let fileParas=[],fileTranslated=[],fileBase='translated';
-$('fChoose').onclick=()=>$('fPick').click();
-$('fPick').addEventListener('change',async e=>{
-  const file=e.target.files&&e.target.files[0];if(!file)return;
-  fileBase=file.name.replace(/\.[^.]+$/,'')||'translated';
-  $('fName').textContent='الملف: '+file.name+' ('+Math.round(file.size/1024)+' KB)';
+function recentFiles(){try{return JSON.parse(localStorage.getItem('iqSTrecentFiles')||'[]');}catch(e){return[];}}
+function renderRecent(){const r=recentFiles();$('fRecent').innerHTML=r.length?'<h3>🕘 ملفات مترجمة مؤخرًا</h3>'+r.map(x=>'<div class="r"><b>'+esc(x.name)+'</b><span>'+x.paras+' فقرة • '+esc(x.when)+'</span></div>').join(''):'';}
+renderRecent();
+async function handleFileData(name,buf,size){
+  fileBase=name.replace(/\.[^.]+$/,'')||'translated';
+  $('fInfo').style.display='block';
+  $('fName').textContent='📄 '+name;
+  $('fMeta').textContent='الحجم: '+Math.max(1,Math.round(size/1024))+' KB — جارٍ استخراج النص…';
   $('fOut').textContent='';$('fOrig').textContent='';$('fBar').style.width='0';
   $('fProg').innerHTML='<span class="spin"></span> جارٍ استخراج النص…';
   try{
-    const buf=new Uint8Array(await file.arrayBuffer());
-    const ext=(file.name.split('.').pop()||'').toLowerCase();
+    const ext=(name.split('.').pop()||'').toLowerCase();
     if(ext==='docx')fileParas=await extractDocx(buf);
     else if(ext==='pdf')fileParas=await extractPdf(buf);
-    else if(ext==='txt')fileParas=new TextDecoder('utf-8').decode(buf).split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    else if(ext==='txt')fileParas=new TextDecoder('utf-8').decode(buf).split(/\n+/).map(x=>x.trim()).filter(Boolean);
     else throw new Error('الصيغة غير مدعومة — اختر PDF أو Word ‏(.docx) أو نصًا');
     if(!fileParas.length)throw new Error('لم أجد نصًا قابلًا للاستخراج — إن كان PDF ممسوحًا ضوئيًا (صور) فلا نص فيه');
+    $('fMeta').textContent='الحجم: '+Math.max(1,Math.round(size/1024))+' KB • عدد الفقرات: '+fileParas.length;
     $('fOrig').textContent=fileParas.join('\n\n');
     const src=$('fSrc').value,tgt=$('fTgt').value;
     fileTranslated=[];
     for(let i=0;i<fileParas.length;i++){
-      $('fProg').textContent='جارٍ ترجمة الفقرة '+(i+1)+' من '+fileParas.length+'…';
-      $('fBar').style.width=Math.round(i/fileParas.length*100)+'%';
+      const pct=Math.round(i/fileParas.length*100);
+      $('fProg').textContent='جارٍ ترجمة الفقرة '+(i+1)+' من '+fileParas.length+' ('+pct+'٪)…';
+      $('fBar').style.width=pct+'%';
       try{fileTranslated.push((await translate(fileParas[i],src,tgt)).text);}
       catch(err){fileTranslated.push(fileParas[i]);}
       $('fOut').textContent=fileTranslated.join('\n\n');
     }
     $('fBar').style.width='100%';
-    $('fProg').textContent='✅ اكتملت ترجمة '+fileParas.length+' فقرة — احفظها Word أو PDF أو نصًا.';
+    $('fProg').textContent='✅ اكتملت ترجمة '+fileParas.length+' فقرة (100٪) — احفظها Word أو PDF أو نصًا.';
     $('fOut').dataset.lang=tgt;
-    addHist(src,tgt,file.name,fileTranslated[0]||'');
+    addHist(src,tgt,name,fileTranslated[0]||'');
+    try{const r=recentFiles().filter(x=>x.name!==name);r.unshift({name:name,paras:fileParas.length,when:new Date().toLocaleDateString('ar')});localStorage.setItem('iqSTrecentFiles',JSON.stringify(r.slice(0,8)));}catch(e){}
+    renderRecent();
   }catch(err){$('fProg').textContent='⚠️ '+err.message;}
+}
+window.__onPickedFile=function(name,mime,b64,size){
+  try{const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);handleFileData(name,buf,size||buf.length);}
+  catch(e){$('fProg').textContent='⚠️ تعذّرت قراءة الملف: '+e.message;}
+};
+window.__onPickedFileError=function(m){if(m!=='cancel')$('fProg').textContent='⚠️ تعذّر فتح الملف: '+m;};
+$('fChoose').onclick=()=>{
+  if(Native&&Native.pickFile){try{Native.pickFile();return;}catch(e){}}
+  $('fPick').click();
+};
+$('fPick').addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  const buf=new Uint8Array(await file.arrayBuffer());
+  await handleFileData(file.name,buf,file.size);
   e.target.value='';
 });
 $('fSaveDocx').onclick=()=>{
@@ -859,7 +920,7 @@ $('fSavePdf').onclick=()=>{
   else toast('اسمح بالنوافذ المنبثقة لحفظ PDF');
 };
 
-window.__ST={translate:translate,PHRASES:PHRASES,go:go,aiTool:aiTool,assist:assist,extractDocx:extractDocx,extractPdf:extractPdf,makeDocx:makeDocx,version:'1.0'};
+window.__ST={icon8:icon8,handleFileData:handleFileData,translate:translate,PHRASES:PHRASES,go:go,aiTool:aiTool,assist:assist,extractDocx:extractDocx,extractPdf:extractPdf,makeDocx:makeDocx,version:'1.1'};
 
 </script>
 </body>
