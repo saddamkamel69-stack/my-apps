@@ -110,6 +110,7 @@ th[data-mcol]{cursor:pointer}
   <div class="t">تقرير كشف التغيرات الشهرية</div>
   <div class="sub">البطاقة التموينية الإلكترونية — قارن قائمتي الشهر السابق والحالي واحصل على التقرير الرسمي بالتصميم المعتمد</div>
   <div style="color:#d8b4fe;font-weight:900;font-size:17px;margin-top:4px;text-shadow:0 1px 3px rgba(0,0,0,.5)">البرنامج للأجر فقط</div>
+  <div id="designerCredit" style="margin-top:8px;display:inline-block;padding:7px 18px;border-radius:999px;font-weight:900;font-size:17px;color:#3a2a00;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);border:1px solid #a8861c;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -6px 10px rgba(120,80,0,.35),0 4px 0 #8a6d14,0 10px 18px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.6)">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
 </header>
 
 <main>
@@ -142,6 +143,8 @@ th[data-mcol]{cursor:pointer}
       </div>
       <div class="meta" id="convSelInfo" style="margin-top:6px"></div>
     </div>
+    <div class="movebar"><button class="btn" id="btnConvUp">⬆️ تحريك المحدد إلى الأعلى</button><button class="btn" id="btnConvDown">⬇️ تحريك المحدد إلى الأسفل</button><input type="number" id="moveSeqConv" min="1" placeholder="التسلسل" style="width:96px"><button class="btn" id="btnMoveSeqConv">↕️ نقل المحدد إلى التسلسل</button><button class="btn ghost" data-clear-sel="conv">إلغاء التحديد</button><span class="meta" id="convSelCount">المحدد: 0</span><button class="btn ghost btnColorize" id="btnColorizeConv" aria-pressed="false">🎨 تلوين تلقائي: إيقاف</button><button class="btn ghost" id="btnColorRowsConv">🎨 تلوين الصفوف المحددة</button><select id="colorColConv" style="min-width:150px"><option value="0">التسلسل</option><option value="1">رقم البطاقة القديمة</option><option value="2">رقم البطاقة الجديدة</option><option value="3">اسم رب الأسرة</option><option value="4">مجموع الأفراد</option><option value="5">المستحقون</option><option value="6">المحجوبون</option></select><button class="btn ghost" id="btnColorColConv">🎨 تلوين هذا العمود</button></div>
+    <div class="meta">حدّد اسمًا واحدًا أو أكثر بمربع التحديد ثم حرّكه ⬆️/⬇️ أو اكتب رقم التسلسل المطلوب واضغط «نقل المحدد إلى التسلسل». والتلوين اختياري بيدك: اضغط 🎨 بجانب الاسم أو عنوان العمود أو اختر من القائمة أعلاه ثم اختر اللون بنفسك — يظهر في الشاشة والطباعة وExcel المحوّل.</div>
     <div id="convPreview" style="overflow-x:auto;margin-top:8px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
       <button class="btn gold" id="btnConvExcel" style="flex:1">⬇️ تحويل إلى Excel</button>
@@ -305,7 +308,7 @@ th[data-mcol]{cursor:pointer}
     <div id="reportPreview" style="overflow-x:auto"></div>
   </div>
 
-  <div class="card" id="regCard" data-sec="1" style="display:none">
+  <div class="card" id="regCard" data-sec="2" style="display:none">
     <h3>📖 سجل العوائل الأبجدي — 8 أعمدة ملوّنة</h3>
     <div class="row2">
       <div><label>مصدر السجل</label>
@@ -389,7 +392,7 @@ th[data-mcol]{cursor:pointer}
     <div class="meta" style="margin-top:8px">يُحفظ اللون على الجهاز ويظهر في الشاشة والطباعة وExcel. لون نوع التغيير على اسم العائلة يبقى كما هو ويتقدّم على التلوين اليدوي.</div>
   </div>
 </div>
-  <div class="foot"><div class="dua3d">نسألكم الدعاء لي ولوالديّ</div><span>برمجة وتصميم: صدام كامل كودي — 07830819695 — الإصدار 1.20</span><br><button class="btn green" id="btnWhats" style="margin-top:8px">💬 تواصل واستفسار — واتساب</button></div>
+  <div class="foot"><div class="dua3d">نسألكم الدعاء لي ولوالديّ</div><span>برمجة وتصميم: صدام كامل كودي — 07830819695 — الإصدار 1.21</span><br><button class="btn green" id="btnWhats" style="margin-top:8px">💬 تواصل واستفسار — واتساب</button></div>
 <style>.dua3d{font-size:22px;font-weight:900;text-align:center;margin:6px 0;background:linear-gradient(180deg,#fdfdfd,#c0c6ce 45%,#7d8791 55%,#e8ecf0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}</style>
 </main>
 <div id="printArea"></div>
@@ -1108,7 +1111,7 @@ function renderChanges(){
   $("chgCount").textContent=list.length;
   $("chgBody").innerHTML=list.map((c,i)=>{
     const t=TYPE_LABEL[c.type];
-    const col=colorizeOn(); const bg=j=>col? " style='background:"+pastelBg(j,i)+"'" : "";
+    const bg=j=>"";
     return "<tr><td"+bg(0)+">"+(i+1)+"</td><td style='background:"+(NAME_BG[c.type]||"transparent")+";font-weight:bold'>"+t[0]+"</td><td class='name'"+bg(2)+">"+esc(c.name)+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td><td"+bg(3)+">"+esc(c.newCard||"—")+"</td><td"+bg(4)+">"+(c.before==null?"—":c.before)+"</td><td"+bg(5)+">"+(c.after==null?"—":c.after)+"</td><td"+bg(6)+">"+(c.totBefore==null?"—":c.totBefore)+" ← "+(c.totAfter==null?"—":c.totAfter)+"</td><td"+bg(7)+">"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
   }).join("");
   $("chgEmpty").style.display=list.length?"none":"";
@@ -1131,7 +1134,7 @@ function moveBlock(arr,sel,dir){ const a=arr.slice(); let moved=false;
   if(dir<0){ for(let i=1;i<a.length;i++){ if(sel.has(a[i]._k)&&!sel.has(a[i-1]._k)){ const t=a[i-1]; a[i-1]=a[i]; a[i]=t; moved=true; } } }
   else { for(let i=a.length-2;i>=0;i--){ if(sel.has(a[i]._k)&&!sel.has(a[i+1]._k)){ const t=a[i+1]; a[i+1]=a[i]; a[i]=t; moved=true; } } }
   return moved? a : null; }
-const SEL={ list:new Set(), dist:new Set(), reg:new Set() };
+const SEL={ list:new Set(), dist:new Set(), reg:new Set(), conv:new Set() };
 function sortRecords(list, mode){
   const arr=list.slice();
   const numCmp=(a,b)=>{ const x=a===""?Infinity:+a, y=b===""?Infinity:+b; return x-y; };
@@ -1316,12 +1319,10 @@ const SAVE_TYPES=["up","down","block","move","add"];
 const TYPE_ORDER=["up","down","block","move","add","del"];
 function savedChanges(){ return (state.changes||[]).filter(c=>SAVE_TYPES.includes(c.type)).slice().sort((a,b)=> TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type)); }
 function changesRows(){
-  const col=colorizeOn();
   const head=["ت","النوع","اسم رب الأسرة","رقم البطاقة الجديدة","المستحقون قبل","المستحقون بعد","مجموع الأفراد قبل","مجموع الأفراد بعد","الفرق","ملاحظات"];
-  const rows=[["كشف المتغيرات"],[],{cells: col? head.map((h,j)=>[h,xlPastelHdr(j)]) : head, s:9}];
+  const rows=[["كشف المتغيرات"],[],{cells: head, s:9}];
   savedChanges().forEach((c,i)=>{
     let cells=[i+1, [TYPE_LABEL[c.type][0], TYPE_STYLE[c.type]||1], c.name, c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.totBefore==null?"":c.totBefore, c.totAfter==null?"":c.totAfter, c.diff==null?"":c.diff, c.note||""];
-    if(col) cells=cells.map((v,j)=>Array.isArray(v)? v : [v===""?" ":v, xlPastel(j,i)]);
     rows.push({cells, s:(i%2? 10:1)});
   });
   rows.push([], {cells:["برمجة وتصميم: صدام كامل كودي — 07830819695"], s:8});
@@ -1359,7 +1360,7 @@ const PRINT_BG={ up:"#BDD7EE", down:"#FFE699", block:"#F8CBAD", add:"#A9DFBF", m
 function printReport(){
   setPage(false);
   const s=state.summary;
-  const col=colorizeOn();
+  const col=false;
   let h="<style>#printArea table{font-size:"+(((state.settings||{}).kashfFs||13)-1)+"px;font-family:"+(((state.settings||{}).kashfFont)||"inherit")+"}</style>";
   let sum="<h2>خلاصة المتغيرات للشهرين — كشف التغيرات الشهرية</h2>";
   sum+="<table><thead><tr>"+["البند","القيمة","البند","القيمة"].map((x,j)=>"<th"+(col?" style='background:"+PASTEL_HDR[j%8]+"'":"")+">"+x+"</th>").join("")+"</tr></thead><tbody>";
@@ -1394,10 +1395,11 @@ $("fileConv").addEventListener("change", async ()=>{
     convBuildTable();
   }catch(e){ convList=null; $("convInfo").textContent="تعذّرت قراءة الملف"; msg("تعذّرت قراءة «"+f.name+"»"); }
 });
-$("btnConvClear").addEventListener("click",()=>{ convList=null; convFileName=""; convTable=null; $("convInfo").textContent="لم يُختر ملف بعد"; $("convSel").style.display="none"; $("convPreview").innerHTML=""; });
+$("btnConvClear").addEventListener("click",()=>{ if(typeof SEL!=="undefined") SEL.conv.clear(); convList=null; convFileName=""; convTable=null; $("convInfo").textContent="لم يُختر ملف بعد"; $("convSel").style.display="none"; $("convPreview").innerHTML=""; });
 let convTable=null, convSelCols=[];
 function convBuildTable(){
   if(!convList){ convTable=null; return; }
+  ensureKeys(convList);
   convTable=[LIST_HEADER.slice()].concat(convList.map((r,i)=>listRowCells(r,i,false)));
   initConvSel(); renderConvPreview();
 }
@@ -1409,8 +1411,10 @@ function renderConvPreview(){
   const {from,to}=convRange();
   const W=[6,13,13,44,8,8,8];
   const col=colorizeOn();
-  let h="<table class='pv2'><colgroup>"+keep.map(j=>"<col style='width:"+W[j]+"%'>").join("")+"</colgroup><tr>"+keep.map((j,p)=>"<th style='background:"+(col?PASTEL_HDR[p%8]:"#174a7c")+";color:"+(col?"inherit":"#fff")+"'>"+esc(convTable[0][j])+"</th>").join("")+"</tr>";
-  convTable.slice(from,to+1).slice(0,12).forEach((r,k)=>{ const i=from-1+k; h+="<tr>"+keep.map((j,p)=>"<td"+(j===3?" class='name'":"")+" style='"+(j===3?"text-align:right;white-space:nowrap;":"")+(col?"background:"+pastelBg(p,i):"")+"'>"+esc(r[j])+"</td>").join("")+"</tr>"; });
+  let h="<table class='pv2'><tr><th>☑️</th>"+keep.map((j,p)=>{ const m=mcCol("conv",j); return "<th data-mcol='conv:"+j+"' title='اضغط لتلوين هذا العمود 🎨' style='background:"+(m||(col?PASTEL_HDR[p%8]:"#174a7c"))+";color:"+((m||col)?"inherit":"#fff")+"'>"+esc(convTable[0][j])+" 🎨</th>"; }).join("")+"</tr>";
+  convTable.slice(from,to+1).slice(0,12).forEach((r,k)=>{ const i=from-1+k; const rec=convList? convList[i] : null; const rk=rec? "conv|"+rec._k : "";
+    h+="<tr><td"+(mcRow(rk)?" style='background:"+mcRow(rk)+"'":"")+">"+(rec? "<input type='checkbox' class='rowSel' data-view='conv' data-k='"+esc(rec._k)+"'"+(SEL.conv.has(rec._k)?" checked":"")+"><button type='button' class='rowColorBtn' data-view='conv' data-k='"+esc(rk)+"' data-name='"+esc(rec.name)+"' title='تلوين هذا الصف 🎨'>🎨</button>" : "")+"</td>"
+    +keep.map((j,p)=>{ const m=mcCell("conv",j,rk); return "<td"+(j===3?" class='name'":"")+" style='"+(j===3?"text-align:right;white-space:nowrap;":"")+((m||col)?"background:"+(m||pastelBg(p,i)):"")+"'>"+esc(r[j])+"</td>"; }).join("")+"</tr>"; });
   const n=Math.max(0,to-from+1);
   $("convPreview").innerHTML=h+"</table>"+(n>12? "<div class='meta'>… و"+(n-12)+" صفوف أخرى ضمن الاختيار — الجدول المختار كاملًا في الطباعة وExcel</div>" : "");
 }
@@ -1438,10 +1442,10 @@ function convStylesXml(){
   const al='<alignment horizontal="center" vertical="center" wrapText="1"/>';
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
   +'<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="16"/><name val="Traditional Arabic"/></font><font><b/><sz val="16"/><color rgb="FFB8860B"/><name val="Traditional Arabic"/></font><font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Traditional Arabic"/></font></fonts>'
-  +'<fills count="'+(5+pf.length)+'"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFFDEBD0")+fillSolid("FF174A7C")+fillSolid("FFF2F7FB")+fillSolid("FFF2F2F2")+pf.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+'</fills>'
+  +'<fills count="'+(5+pf.length+mcAllColors().length)+'"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFFDEBD0")+fillSolid("FF174A7C")+fillSolid("FFF2F7FB")+fillSolid("FFF2F2F2")+pf.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+mcAllColors().map(c=>fillSolid("FF"+c.slice(1))).join("")+'</fills>'
   +'<borders count="3"><border/><border>'+border+'</border><border>'+goldBorder+'</border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-  +'<cellXfs count="36"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
+  +'<cellXfs count="'+(36+mcAllColors().length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1">'+al+'</xf>'
   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1">'+al+'</xf>'
   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1">'+al+'</xf>'
@@ -1454,6 +1458,7 @@ function convStylesXml(){
   +'<xf numFmtId="0" fontId="1" fillId="3" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
   +'<xf numFmtId="0" fontId="1" fillId="4" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
   +pf.map((c,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(5+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>').join("")
+  +mcAllColors().map((c,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(5+pf.length+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>').join("")
   +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 }
 function convRowsM(){
@@ -1474,7 +1479,7 @@ $("btnConvExcel").addEventListener("click",()=>{
     return row.filter((c,ci)=>!isData||keep.includes(ci));
   };
   const rows=all.map((row,ri)=> pickRow(row, ri>=3 && ri<4+convList.length)).filter((row,ri)=> ri<4 || ri>=all.length-2 || (ri-4+1)>=from && (ri-4+1)<=to || ri>=4+convList.length);
-  if(colorizeOn()) rows.forEach((row,ri)=>{ if(ri>=3&&row&&row.cells) row.cells=row.cells.map((v,ci)=>[v===""?" ":v, ri===3? xlPastelHdr(ci) : xlPastel(ci,ri-4)]); });
+  rows.forEach((row,ri)=>{ if(ri>=3&&row&&row.cells) row.cells=row.cells.map((v,ci)=>{ const oj=keep[ci]; const m=ri===3? mcCol("conv",oj) : mcCell("conv",oj,"conv|"+((convList[from-1+(ri-4)]||{})._k||"")); if(m) return [v===""?" ":v, xlManualStyle(m)]; if(colorizeOn()) return [v===""?" ":v, ri===3? xlPastelHdr(ci) : xlPastel(ci,ri-4)]; return v; }); });
   const widths=COLW_LIST_M.filter((w,i)=>keep.includes(i));
   const lastCol=String.fromCharCode(64+keep.length);
   saveFile("قائمة-محولة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"القائمة", rows, widths, a4:true, land:true, filter:"A4:"+lastCol+(4+(to-from+1))}], convStylesXml));
@@ -1486,9 +1491,9 @@ $("btnConvPdf").addEventListener("click",()=>{
   const {from,to}=convRange(); if(to<from) return msg("نطاق الصفوف غير صحيح");
   const sel=convList.slice(from-1,to);
   const col=colorizeOn();
-  const head="<thead>"+clicheRow("قائمة محوّلة — "+convFileName+" ("+sel.length+" عائلة)",keep.length)+"<tr>"+keep.map((j,p)=>"<th"+(j===3?" class='nm'":"")+" style='"+(j===3?"width:44%;":"")+(col?"background:"+PASTEL_HDR[p%8]:"")+"'>"+LIST_HEADER[j]+"</th>").join("")+"</tr></thead>";
+  const head="<thead>"+clicheRow("قائمة محوّلة — "+convFileName+" ("+sel.length+" عائلة)",keep.length)+"<tr>"+keep.map((j,p)=>{ const m=mcCol("conv",j); return "<th"+(j===3?" class='nm'":"")+" style='"+(j===3?"width:44%;":"")+((m||col)?"background:"+(m||PASTEL_HDR[p%8])+";-webkit-print-color-adjust:exact;print-color-adjust:exact":"")+"'>"+LIST_HEADER[j]+"</th>"; }).join("")+"</tr></thead>";
   const rows=sel.map((r,k)=>{ const i=from-1+k; const cells=[i+1, r.oldCard||"—", r.newCard||"—", r.name, totalOf(r), r.members==null?"—":r.members, r.blocked==null?"—":r.blocked];
-    return "<tr"+(!col&&(r.blocked||0)>0?" style='background:#fdebd0'":"")+">"+keep.map((j,p)=>"<td"+(j===3?" class='nm'":"")+" style='"+(j===3?"white-space:nowrap;":"")+(col?"background:"+((r.blocked||0)>0&&j===6? "#fdebd0" : pastelBg(p,i))+";-webkit-print-color-adjust:exact;print-color-adjust:exact":"")+"'>"+esc(cells[j])+"</td>").join("")+"</tr>"; });
+    return "<tr"+(!col&&!mcRow("conv|"+r._k)&&(r.blocked||0)>0?" style='background:#fdebd0'":"")+">"+keep.map((j,p)=>{ const m=mcCell("conv",j,"conv|"+r._k); const bg=m||(col? ((r.blocked||0)>0&&j===6? "#fdebd0" : pastelBg(p,i)) : ""); return "<td"+(j===3?" class='nm'":"")+" style='"+(j===3?"white-space:nowrap;":"")+(bg?"background:"+bg+";-webkit-print-color-adjust:exact;print-color-adjust:exact":"")+"'>"+esc(cells[j])+"</td>"; }).join("")+"</tr>"; });
   const foot="<div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>عدد السجلات: "+sel.length+"</div></div>";
   $("printArea").innerHTML=pagedHTML({head:head,rows:rows,rpp:30,foot:foot});
   if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
@@ -1642,7 +1647,7 @@ function reportHTML(){
     h+="<div style='background:"+sec.bg+";border:1px solid "+LINE+";border-radius:10px;padding:8px 12px;margin:18px 0 8px;font-weight:800;color:"+sec.color+";font-size:16px'>"+sec.icon+" "+sec.title+" <span style='font-size:13px'>("+sec.rows.length+")</span></div>";
     h+="<table style='width:100%;border-collapse:collapse;font-size:13.5px'><tr>"
       +["التسلسل","رقم البطاقة","القديم","اسم رب الأسرة","المستحقين","المحجوبون"].map((x,i)=>"<th style='"+thS+";background:"+NAVY+(i===3?";text-align:right;padding-right:10px":"")+"'>"+x+"</th>").join("")+"</tr>";
-    const col=colorizeOn();
+    const col=false;
     sec.rows.forEach((r,i)=>{
       const vals=[i+1, r.newCard||"—", r.oldCard||"—", r.name, r.ent===""?"—":r.ent, r.blk===""?"—":r.blk];
       h+="<tr>"+vals.map((v,j)=>{
@@ -1682,7 +1687,7 @@ function exportMonthlyExcel(){
   const sheets=[{name:"ملخص التقرير", rows:sum, a4:true}];
   m.sections.forEach(sec=>{
     if(!sec.rows.length) return;
-    const col=colorizeOn();
+    const col=false;
     const mhead=["التسلسل","رقم البطاقة","القديم","اسم رب الأسرة","المستحقين","المحجوبون"];
     const rows=[[sec.title],[], col? mhead.map((h,j)=>[h,xlPastelHdr(j)]) : mhead];
     sec.rows.forEach((r,i)=>{ let cells=[i+1, r.newCard, r.oldCard, [r.name, TYPE_STYLE[sec.type]||1], r.ent, r.blk]; if(col) cells=cells.map((v,j)=>Array.isArray(v)? v : [v===""?" ":v, xlPastel(j,i)]); rows.push(cells); });
@@ -1924,7 +1929,7 @@ $("btnDistExcel").addEventListener("click",()=>{
 
 /* ---------- تحديد الصفوف وتحريكها + تلوين الأعمدة والصفوف ---------- */
 function updateSelCounts(){
-  [["list","listSelCount"],["dist","distSelCount"],["reg","regSelCount"]].forEach(([v,id])=>{ const el=$(id); if(el) el.textContent="المحدد: "+SEL[v].size; });
+  [["list","listSelCount"],["dist","distSelCount"],["reg","regSelCount"],["conv","convSelCount"]].forEach(([v,id])=>{ const el=$(id); if(el) el.textContent="المحدد: "+SEL[v].size; });
 }
 function refreshViews(){
   renderList();
@@ -2041,7 +2046,7 @@ function applyManualColor(color){
   $("mcClearAll").addEventListener("click",()=>{ state.manualColors={rows:{},cols:{}}; persist(); closeColorPanel(); refreshViews(); msg("🚫 مُسح كل التلوين اليدوي", true); });
   $("mcOverlay").addEventListener("click",e=>{ if(e.target===$("mcOverlay")) closeColorPanel(); });
 })();
-const MC_COL_LABELS={ list:LIST_HEADER, reg:REG_HEAD, dist:DIST_HEAD };
+const MC_COL_LABELS={ list:LIST_HEADER, reg:REG_HEAD, dist:DIST_HEAD, conv:LIST_HEADER };
 document.addEventListener("click",e=>{
   const rb=e.target.closest? e.target.closest(".rowColorBtn") : null;
   if(rb){ openColorPanel({kind:"rows", view:rb.dataset.view, keys:[rb.dataset.k], label:"صف «"+(rb.dataset.name||"الاسم")+"»"}); return; }
@@ -2050,13 +2055,13 @@ document.addEventListener("click",e=>{
     const lab=(MC_COL_LABELS[view]&&MC_COL_LABELS[view][+key])||key.replace(/^custom:/,"");
     openColorPanel({kind:"col", view:view, key:key, label:"عمود «"+lab+"»"}); }
 });
-[["btnColorRowsList","list"],["btnColorRowsDist","dist"],["btnColorRowsReg","reg"]].forEach(([id,view])=>{
+[["btnColorRowsList","list"],["btnColorRowsDist","dist"],["btnColorRowsReg","reg"],["btnColorRowsConv","conv"]].forEach(([id,view])=>{
   const b=$(id); if(b) b.addEventListener("click",()=>{
     if(!SEL[view].size) return msg("حدّد اسمًا واحدًا على الأقل بمربع التحديد أولًا، أو اضغط 🎨 بجانب الاسم");
-    openColorPanel({kind:"rows", view:view, keys:[...SEL[view]], label:"الصفوف المحددة ("+SEL[view].size+")"});
+    openColorPanel({kind:"rows", view:view, keys:[...SEL[view]].map(k=>view==="conv"? "conv|"+k : k), label:"الصفوف المحددة ("+SEL[view].size+")"});
   });
 });
-[["btnColorColList","colorColList","list"],["btnColorColSort","colorColSort","list"],["btnColorColDist","colorColDist","dist"],["btnColorColReg","colorColReg","reg"]].forEach(([id,selId,view])=>{
+[["btnColorColList","colorColList","list"],["btnColorColSort","colorColSort","list"],["btnColorColDist","colorColDist","dist"],["btnColorColReg","colorColReg","reg"],["btnColorColConv","colorColConv","conv"]].forEach(([id,selId,view])=>{
   const b=$(id); if(b) b.addEventListener("click",()=>{
     const sel=$(selId); const lab=sel.options[sel.selectedIndex].textContent;
     openColorPanel({kind:"col", view:view, key:sel.value, label:"عمود «"+lab+"»"});
@@ -2068,6 +2073,36 @@ document.addEventListener("click",e=>{
 [["moveSeqList","list"],["moveSeqDist","dist"],["moveSeqReg","reg"]].forEach(([id,view])=>{
   const inp=$(id); if(inp) inp.addEventListener("keydown",e=>{ if(e.key==="Enter") doMoveToSeq(view); });
 });
+/* تحريك أسماء قائمة التحويل (القائمة الثالثة فقط) */
+function convAfterMove(note){
+  convTable=[LIST_HEADER.slice()].concat(convList.map((r,i)=>listRowCells(r,i,false)));
+  renderConvPreview(); updateSelCounts();
+  msg(note, true);
+}
+function doConvMove(dir){
+  if(!convList||!convList.length) return msg("اختر ملفًا للتحويل أولًا");
+  if(!SEL.conv.size) return msg("حدّد اسمًا واحدًا على الأقل بمربع التحديد أولًا");
+  ensureKeys(convList);
+  const next=moveBlock(convList,SEL.conv,dir);
+  if(!next) return msg(dir<0? "الاسم المحدد في الأعلى أصلًا" : "الاسم المحدد في الأسفل أصلًا");
+  convList=next;
+  convAfterMove("تم تحريك "+SEL.conv.size+" اسم إلى "+(dir<0?"الأعلى ⬆️":"الأسفل ⬇️")+" في قائمة التحويل");
+}
+function doConvMoveToSeq(){
+  if(!convList||!convList.length) return msg("اختر ملفًا للتحويل أولًا");
+  if(!SEL.conv.size) return msg("حدّد اسمًا واحدًا على الأقل بمربع التحديد أولًا");
+  const target=parseInt(normDig($("moveSeqConv").value),10);
+  if(!target||target<1) return msg("اكتب رقم التسلسل المطلوب أولًا (مثال: 5)");
+  ensureKeys(convList);
+  const next=moveToSeqBlock(convList,SEL.conv,target);
+  if(!next) return msg("حدّد اسمًا واحدًا على الأقل بمربع التحديد أولًا");
+  convList=next;
+  convAfterMove("↕️ نُقل "+SEL.conv.size+" اسم إلى التسلسل "+Math.min(target,convList.length)+" وتزحزحت بقية الأسماء في قائمة التحويل");
+}
+$("btnConvUp").addEventListener("click",()=>doConvMove(-1));
+$("btnConvDown").addEventListener("click",()=>doConvMove(1));
+$("btnMoveSeqConv").addEventListener("click",doConvMoveToSeq);
+$("moveSeqConv").addEventListener("keydown",e=>{ if(e.key==="Enter") doConvMoveToSeq(); });
 
 bindFile("btnOld","fileOld","oldInfo","boxOld","old");
 bindFile("btnNew","fileNew","newInfo","boxNew","new");
@@ -2085,10 +2120,11 @@ renderResults();
  f.addEventListener("change",upd); z.addEventListener("input",upd); b.addEventListener("change",upd); })();
 
 (function(){
-  var main=document.querySelector('main'), conv=document.getElementById('convCard'), sort=document.getElementById('sortCard'), list=document.getElementById('listCard'), dist=document.getElementById('distCard');
+  var main=document.querySelector('main'), conv=document.getElementById('convCard'), sort=document.getElementById('sortCard'), list=document.getElementById('listCard'), dist=document.getElementById('distCard'), reg=document.getElementById('regCard');
   if(main&&sort&&list) main.insertBefore(list, sort.nextSibling);
   if(main&&list&&dist) main.insertBefore(dist, list.nextSibling);
-  if(main&&conv&&dist) main.insertBefore(conv, dist.nextSibling);
+  if(main&&dist&&reg) main.insertBefore(reg, dist.nextSibling);
+  if(main&&conv&&reg) main.insertBefore(conv, reg.nextSibling);
   function showSec(n){ window.__curSec=n;
     document.querySelectorAll('[data-sec]').forEach(function(el){
       if(el.dataset.wasHidden==null) el.dataset.wasHidden=(el.style.display==='none')?'1':'0';

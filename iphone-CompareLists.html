@@ -84,6 +84,7 @@
   .manualbox{border:2px dashed var(--gold);border-radius:12px;padding:12px;margin:12px 0;background:#fffdf4}
   .manualbox h4{margin:0 0 6px;font-size:15px;color:#123c66}
   th[data-colkey]{cursor:pointer}
+  .designer{margin-top:8px;display:inline-block;padding:5px 16px;border-radius:999px;font-size:14px;font-weight:800;color:#231a00;background:linear-gradient(180deg,#ffe97a,#c9a227 60%,#a8861c);border:1px solid #8a6d14;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(120,80,0,.25),0 4px 0 #8a6d14,0 8px 14px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.5)}
 </style>
 <style id="dynPage"></style>
 </head>
@@ -91,6 +92,7 @@
 <header class="appbar">
   <div class="t">مقارنة القوائم — كشف المتغيرات</div>
   <div class="sub">استيراد ملفي الشهرين (Excel أو PDF مهما كان اسم الملف) ومقارنة الزيادة والنقصان والنقل والحجب والعوائل الجديدة</div>
+  <div class="designer">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
 </header>
 
 <main>
@@ -115,8 +117,8 @@
       <div><label>حجم الخط</label>
         <select id="fSize"><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="18">18</option><option value="20">20</option></select></div>
     </div>
-    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;font-size:15px;color:var(--ink)"><input type="checkbox" id="colorCols" style="width:22px;height:22px"> 🎨 تلوين تلقائي للأعمدة والصفوف (ألوان هادئة وفاتحة — اختياري، في الشاشة والطباعة وExcel)</label>
-    <div class="meta" style="margin-top:6px">ألوان المتغيرات ثابتة: الزيادة بنفسجي، النقصان وردي، النقل برتقالي، العوائل الجديدة ذهبي، الحجب أحمر — في الشاشة والتصدير والطباعة. والتلوين اليدوي (أنت تحدد الصف أو العمود وتختار اللون) موجود في تبويب «ترتيب القوائم»، ولا يغيّر كشف المتغيرات والمقارنة أبدًا.</div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;font-size:15px;color:var(--ink)"><input type="checkbox" id="colorCols" style="width:22px;height:22px"> 🎨 تلوين تلقائي للأعمدة والصفوف (ألوان هادئة وفاتحة — اختياري، لترتيب القوائم وسجل الوكالة وتحويل الملف فقط، في الشاشة والطباعة وExcel)</label>
+    <div class="meta" style="margin-top:6px">ألوان المتغيرات ثابتة: الزيادة بنفسجي، النقصان وردي، النقل برتقالي، العوائل الجديدة ذهبي، الحجب أحمر — في الشاشة والتصدير والطباعة. والتلوين اليدوي وتحريك الأسماء (أعلى/أسفل/إلى تسلسل) موجودة في تبويب «ترتيب القوائم» فقط — أما قائمة الكشف والمقارنة فبلا أي تلوين يدوي أو تلقائي وبلا تحريك أسماء، وتبقى على ألوان أنواع التغيير كما هي تمامًا.</div>
   </div>
 
   <div class="tabs">
@@ -322,9 +324,9 @@
   </section>
 
   <div class="foot"><span>برمجة وتصميم: صدام كامل كودي — 07830819695</span></div>
-  <div class="dua">التطبيق مجاني — لا تنسونا من صالح دعائكم، الدعاء لي ولوالديّ بالرحمة والمغفرة وحسن الخاتمة</div>
+  <div class="dua">التطبيق مجاني — نسألكم الدعاء لي ولوالديّ بالرحمة والمغفرة وحسن الخاتمة</div>
   <button class="wa-btn" id="btnWhats">💬 تواصل واستفسار — واتساب</button>
-  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.15</div>
+  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.16</div>
 </main>
 <div id="printArea"></div>
 <script>
@@ -365,7 +367,7 @@ function totalOf(r){ return r.totalMembers!=null? r.totalMembers : ((r.members||
 function fixName(n){ let x=String(n||"").replace(/ـ/g,"").replace(/\s+/g," ").trim(); x=x.replace(/عبد\s+ال\s*/g,"عبدال").replace(/عبد\s+/g,"عبد"); return x; }
 function normName(s){ return String(s||"").normalize("NFKC").replace(/ـ/g,"").replace(/\s+/g," ").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[إأآ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim(); }
 function nameKey(s){ return normName(s).replace(/\s+/g,""); }
-/* ---------- تلوين اختياري + تشابه الأب والجد + ترقيم الصفحات ---------- */
+/* ---------- تلوين اختياري (ترتيب القوائم والسجل والتحويل فقط — لا الكشف ولا المقارنة) + تشابه الأب والجد + ترقيم الصفحات ---------- */
 const PASTEL=[["#fdf0f0","#f9dede"],["#eef6fd","#d9ebfa"],["#fff8e6","#fdeec4"],["#eefaf1","#d8f2e0"],["#f6f0fb","#e9dcf7"],["#fdf3ea","#fbe3cf"],["#eafaf8","#cff2ec"],["#fdf0f6","#fadcea"],["#f2f7e8","#e2efc9"],["#eef0fd","#d9def9"],["#fbf6ea","#f5e8c8"],["#f0f4f7","#dde6ec"]];
 function colorOn(){ return !!(state.settings&&state.settings.colorCols); }
 function pastelBg(col,row){ return PASTEL[col%PASTEL.length][row%2]; }
@@ -1071,8 +1073,7 @@ function renderChanges(){
   $("chgCount").textContent=list.length;
   $("chgBody").innerHTML=list.map((c,i)=>{
     const t=TYPE_LABEL[c.type];
-    const pb=j=>colorOn()?" style='background:"+pastelBg(j,i)+"'":"";
-    return "<tr class='"+(ROW_CLASS[c.type]||"")+"'><td"+pb(0)+">"+(i+1)+"</td><td"+pb(1)+"><span class='tag "+t[1]+"'>"+t[0]+"</span></td><td class='name' style='background:"+(NAME_BG[c.type]||(colorOn()?pastelBg(2,i):"transparent"))+"'>"+esc(c.name)+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td><td"+pb(3)+">"+esc(c.newCard||"—")+"</td><td"+pb(4)+">"+(c.before==null?"—":c.before)+"</td><td"+pb(5)+">"+(c.after==null?"—":c.after)+"</td><td"+pb(6)+">"+(c.totBefore==null?"—":c.totBefore)+" ← "+(c.totAfter==null?"—":c.totAfter)+"</td><td"+pb(7)+">"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
+    return "<tr class='"+(ROW_CLASS[c.type]||"")+"'><td>"+(i+1)+"</td><td><span class='tag "+t[1]+"'>"+t[0]+"</span></td><td class='name' style='background:"+(NAME_BG[c.type]||"transparent")+"'>"+esc(c.name)+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td><td>"+esc(c.newCard||"—")+"</td><td>"+(c.before==null?"—":c.before)+"</td><td>"+(c.after==null?"—":c.after)+"</td><td>"+(c.totBefore==null?"—":c.totBefore)+" ← "+(c.totAfter==null?"—":c.totAfter)+"</td><td>"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
   }).join("");
   $("chgEmpty").style.display=list.length?"none":"";
 }
@@ -1105,7 +1106,7 @@ function exportChangesExcel(){
   rows.push([[agentLine(), 11]]);
   rows.push([]);
   rows.push(CHG_HEAD.map(h=>[h, 9]));
-  list.forEach((c,i)=>{ const s=TYPE_STYLE[c.type]||1; rows.push(chgCells(c,i).map((v,j)=>[v===""? " " : v, j===2&&NAME_STYLE[c.type]? NAME_STYLE[c.type] : (colorOn()? pastelStyle(j,i) : s)])); });
+  list.forEach((c,i)=>{ const s=TYPE_STYLE[c.type]||1; rows.push(chgCells(c,i).map((v,j)=>[v===""? " " : v, j===2&&NAME_STYLE[c.type]? NAME_STYLE[c.type] : s])); });
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", 12]]);
   saveFile("كشف-المتغيرات.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"المتغيرات", rows, widths:COLW_CHG, a4:true, land:true, filter:"A4:L"+(rows.length-2)}]));
@@ -1123,7 +1124,7 @@ function printChanges(){
   const pages=[];
   if(!list.length) pages.push(pHead+"</table>");
   for(let pg=0; pg<list.length; pg+=25){ let ph=pHead;
-  list.slice(pg,pg+25).forEach((c,j)=>{ const i=pg+j; const bg=PRINT_BG[c.type]||"#fff"; ph+="<tr style='background:"+bg+"'>"+chgCells(c,i).map((v,k)=>"<td"+(k===2?" class='nm'":"")+" style='background:"+(k===2&&NAME_BG[c.type]? NAME_BG[c.type] : (colorOn()? pastelBg(k,i) : bg))+"'>"+esc(v===""?"—":v)+"</td>").join("")+"</tr>"; });
+  list.slice(pg,pg+25).forEach((c,j)=>{ const i=pg+j; const bg=PRINT_BG[c.type]||"#fff"; ph+="<tr style='background:"+bg+"'>"+chgCells(c,i).map((v,k)=>"<td"+(k===2?" class='nm'":"")+" style='background:"+(k===2&&NAME_BG[c.type]? NAME_BG[c.type] : bg)+"'>"+esc(v===""?"—":v)+"</td>").join("")+"</tr>"; });
   pages.push(ph+"</table>"); }
   pages[pages.length-1]+="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>العوائل الجديدة "+s.add+" — حجب أفراد "+s.block+" — زيادة أفراد +"+s.upSum+" — نقصان أفراد -"+s.downSum+" — نقل العوائل "+s.move+"</span></div>";
   h+=printPages(pages)+"</div>";
@@ -1601,7 +1602,7 @@ document.querySelectorAll(".tabbtn").forEach(b=>b.addEventListener("click",()=>{
   $(id).addEventListener("change",()=>{ state.settings[k]=$(id).value.trim? $(id).value.trim() : $(id).value; persist(); renderRegister(); });
 });
 $("impSortNames").addEventListener("change",()=>{ state.settings.sortNamesOnImport=$("impSortNames").checked; persist(); });
-$("colorCols").addEventListener("change",()=>{ state.settings.colorCols=$("colorCols").checked; persist(); renderList(); renderRegister(); renderChanges(); });
+$("colorCols").addEventListener("change",()=>{ state.settings.colorCols=$("colorCols").checked; persist(); renderList(); renderRegister(); });
 $("btnWhats").addEventListener("click",()=>{
   const url="https://wa.me/9647830819695";
   if(window.Android&&typeof Android.openExternal==="function") Android.openExternal(url);

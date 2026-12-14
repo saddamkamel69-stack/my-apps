@@ -91,7 +91,8 @@
 <body>
 <header class="appbar">
   <div class="t">مقارنة القوائم بالألوان</div>
-  <div class="sub">استيراد قطعي الشهرين (Excel أو PDF مهما كان اسم الملف) — تقرير رسمي واحد بالملخص العام وبطاقات الزيادة والنقصان والنقل والحجب والعوائل الجديدة والمختفية ومعادلة التحقق، ثم كشوفات مفصلة لكل نوع وسجل أبجدي — الإصدار 1.6</div>
+  <div class="designer" style="display:inline-block;margin-top:6px;padding:5px 16px;border-radius:999px;font-weight:900;font-size:15px;color:#2e2102;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -6px 10px rgba(90,67,6,.45),0 4px 0 #8a6d14,0 8px 16px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.6)">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+  <div class="sub">استيراد قطعي الشهرين (Excel أو PDF مهما كان اسم الملف) — تقرير رسمي واحد بالملخص العام وبطاقات الزيادة والنقصان والنقل والحجب والعوائل الجديدة والمختفية ومعادلة التحقق، ثم كشوفات مفصلة لكل نوع وسجل أبجدي — الإصدار 1.7</div>
 </header>
 
 <main>
@@ -120,8 +121,7 @@
       <div><label>حجم الخط</label>
         <select id="fSize"><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="18">18</option><option value="20">20</option></select></div>
     </div>
-    <div class="movebar"><button class="btn ghost colorCRBtn" type="button" data-view="chg">🎨 تلوين الأعمدة والصفوف</button></div>
-    <div class="meta" style="margin-top:6px">التلوين اختياري ويدوي: حدّد الصف (بمربع الاختيار أو برقم تسلسله) أو العمود، واختر اللون بنفسك — يمكن تلوين عدة صفوف وأعمدة بألوان مختلفة وإزالة أي لون، ويُحفظ في الشاشة والطباعة وExcel. ألوان المتغيرات ثابتة: النقل أحمر، إضافة عائلة أزرق فاتح، نقصان الأفراد أصفر، زيادة الأفراد أخضر، الحجب بنفسجي فاتح — في الشاشة والتصدير والطباعة، وكل نوع مرتّب حسب التسلسل.</div>
+    <div class="meta" style="margin-top:6px">ألوان المتغيرات ثابتة في المقارنة وكشف المتغيرات والتقرير: النقل أحمر، إضافة عائلة أزرق فاتح، نقصان الأفراد أصفر، زيادة الأفراد أخضر، الحجب بنفسجي فاتح — في الشاشة والتصدير والطباعة، وكل نوع مرتّب حسب التسلسل. التلوين اليدوي وتحريك الأسماء متاحان فقط في «الملف الكامل» و«سجل الوكالة».</div>
   </div>
 
   <div class="tabs">
@@ -139,7 +139,6 @@
     <div class="actions" style="margin-top:10px">
       <button class="btn" id="btnRepPrint" style="flex:1">🖨️ طباعة التقرير / PDF</button>
       <button class="btn green" id="btnRepExcel" style="flex:1">📊 تصدير التقرير Excel</button>
-      <button class="btn ghost colorCRBtn" type="button" data-view="chg">🎨 تلوين الأعمدة والصفوف</button>
     </div>
     <div id="reportView" style="margin-top:14px"></div>
   </div>
@@ -207,15 +206,9 @@
     </div>
     <div class="movebar">
       <button class="btn ghost" id="btnChgFather" type="button">👨‍👦 الترتيب حسب تشابه اسم الأب والجد</button>
-      <button class="btn ghost" id="btnChgUp" type="button">⬆️ تحريك المحدد للأعلى</button>
-      <button class="btn ghost" id="btnChgDown" type="button">⬇️ تحريك المحدد للأسفل</button>
-      <input id="chgSeqIn" class="seqin" type="number" min="1" inputmode="numeric" placeholder="التسلسل">
-      <button class="btn ghost" id="btnChgTo" type="button">↕️ نقل المحدد إلى التسلسل</button>
-      <button class="btn ghost colorCRBtn" type="button" data-view="chg">🎨 تلوين الأعمدة والصفوف</button>
-      <span class="meta">حدّد اسمًا أو أكثر بمربع الاختيار ثم حرّكه بالأسهم، أو اكتب التسلسل المطلوب واضغط «نقل المحدد إلى التسلسل» فينتقل إليه — يُحفظ الترتيب في الطباعة وExcel والتقرير.</span>
     </div>
     <div class="tblwrap">
-      <table><thead><tr><th>تحديد</th><th>ت</th><th>رقم البطاقة الجديدة</th><th>رقم البطاقة القديمة</th><th class="name">اسم رب الأسرة</th><th>العدد السابق</th><th>العدد الحالي</th><th>الفرق</th><th>النوع</th></tr></thead><tbody id="chgBody"></tbody></table>
+      <table><thead><tr><th>ت</th><th>رقم البطاقة الجديدة</th><th>رقم البطاقة القديمة</th><th class="name">اسم رب الأسرة</th><th>العدد السابق</th><th>العدد الحالي</th><th>الفرق</th><th>النوع</th></tr></thead><tbody id="chgBody"></tbody></table>
     </div>
     <div class="meta" id="chgEmpty" style="margin-top:8px">لا توجد متغيرات ضمن هذا التصنيف.</div>
   </div>
@@ -306,10 +299,9 @@
 <div id="paintPanel">
   <div class="pbox">
     <h3>🎨 تلوين الأعمدة والصفوف — اختياري</h3>
-    <div class="meta">أنت تحدّد الصف أو العمود وتختار اللون. يمكن تلوين عدة صفوف وأعمدة بألوان مختلفة، وإزالة أي لون من القائمة أسفل. يُحفظ التلوين على الجهاز ويظهر في الشاشة والطباعة وExcel وWord، وكشف المتغيرات والمقارنة وألوان أنواع التغيّر تبقى كما هي — فإذا لوّنت صفًّا أو عمودًا فيه لون تغيّر امتزج اللونان وبقي لون التغيّر ظاهرًا.</div>
+    <div class="meta">أنت تحدّد الصف أو العمود وتختار اللون في «الملف الكامل» و«سجل الوكالة» فقط. يمكن تلوين عدة صفوف وأعمدة بألوان مختلفة، وإزالة أي لون من القائمة أسفل. يُحفظ التلوين على الجهاز ويظهر في الشاشة والطباعة وExcel وWord، ولا يظهر في المقارنة وكشف المتغيرات والتقرير — ألوان أنواع التغيّر فيها ثابتة كما هي.</div>
     <label>الجدول</label>
     <select id="paintView">
-      <option value="chg">كشف المتغيرات (ويظهر في أقسام التقرير)</option>
       <option value="list">الملف الكامل</option>
       <option value="reg">سجل الوكالة</option>
     </select>
@@ -335,7 +327,7 @@
         <input id="paintRowNo" class="seqin" type="number" min="1" inputmode="numeric" placeholder="رقم الصف">
         <button class="btn" id="btnPaintRowNo" type="button" style="flex:1">🎨 تلوين هذا الصف</button>
       </div>
-      <div class="meta" style="margin-top:6px">لون الصف يرتبط بالعائلة نفسها، فيظهر معها في كشف المتغيرات والملف الكامل والسجل والتقرير حتى لو تحرّك اسمها.</div>
+      <div class="meta" style="margin-top:6px">لون الصف يرتبط بالعائلة نفسها، فيظهر معها في الملف الكامل والسجل حتى لو تحرّك اسمها، ولا يظهر في المقارنة وكشف المتغيرات والتقرير.</div>
     </div>
     <div id="paintColBox" style="display:none">
       <label>العمود</label>
@@ -359,7 +351,10 @@ state.settings = Object.assign({font:"Traditional Arabic",size:14,agentName:"",a
 state.paint = (state.paint && typeof state.paint==="object") ? state.paint : {};
 if(!state.paint.rows || typeof state.paint.rows!=="object") state.paint.rows={};
 if(!state.paint.cols || typeof state.paint.cols!=="object") state.paint.cols={};
-["chg","list","reg"].forEach(v=>{ if(!state.paint.cols[v] || typeof state.paint.cols[v]!=="object") state.paint.cols[v]={}; });
+["list","reg"].forEach(v=>{ if(!state.paint.cols[v] || typeof state.paint.cols[v]!=="object") state.paint.cols[v]={}; });
+delete state.paint.cols.chg; /* v1.7: لا تلوين يدوي في المقارنة/الكشف */
+if(state.order) delete state.order.changes;
+if(state.settings.chgSort==="manual") state.settings.chgSort="type";
 let chgFilter = "all";
 
 function loadState(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s) { if(!s.settings) s.settings={}; return s; } }catch(e){} return { oldList:null, newList:null, oldName:"", newName:"", changes:null, summary:null, settings:{} }; }
@@ -736,8 +731,9 @@ function typeGrey(base,grey){ return grey? blendHex(base||"#ffffff",grey,0.55) :
    عند اجتماع لون صف وعمود يغلب لون الصف. وكشف المتغيرات والمقارنة وألوان أنواع التغيّر كما هي:
    إذا كانت الخلية ملوّنة بلون نوع تغيّر (typed) امتزج اللون اليدوي معه مناصفة فبقي لون التغيّر ظاهرًا،
    وإلا ظهر اللون اليدوي كما اختاره المستخدم تمامًا. */
-function paintData(){ if(!state.paint) state.paint={rows:{},cols:{chg:{},list:{},reg:{}}}; if(!state.paint.rows)state.paint.rows={}; if(!state.paint.cols)state.paint.cols={}; ["chg","list","reg"].forEach(v=>{ if(!state.paint.cols[v])state.paint.cols[v]={}; }); return state.paint; }
+function paintData(){ if(!state.paint) state.paint={rows:{},cols:{list:{},reg:{}}}; if(!state.paint.rows)state.paint.rows={}; if(!state.paint.cols)state.paint.cols={}; ["list","reg"].forEach(v=>{ if(!state.paint.cols[v])state.paint.cols[v]={}; }); delete state.paint.cols.chg; return state.paint; }
 function manualColor(view,col,key){
+  if(view==="chg") return ""; /* v1.7: المقارنة/الكشف/التقرير بألوان أنواع التغيّر فقط */
   const p=paintData();
   if(key && p.rows[key] && p.rows[key].c) return p.rows[key].c;
   if(view && col!=null && col>=0 && p.cols[view] && p.cols[view][col]) return p.cols[view][col];
@@ -755,7 +751,7 @@ function crXl(view,col,baseHex,origStyle,bold,key,typed){
   if(!manualColor(view,col,key)) return origStyle;
   return crBg(view,col,baseHex,key,typed)+(bold?":b":"");
 }
-function paintCount(){ const p=paintData(); return Object.keys(p.rows).length+["chg","list","reg"].reduce((a,v)=>a+Object.keys(p.cols[v]).length,0); }
+function paintCount(){ const p=paintData(); return Object.keys(p.rows).length+["list","reg"].reduce((a,v)=>a+Object.keys(p.cols[v]).length,0); }
 function nameParts(nm){ return normName(nm).split(" ").filter(Boolean); }
 function fatherGrandKey(nm){ const p=nameParts(nm); return (p[1]||"")+"|"+(p[2]||""); }
 function fatherCmp(a,b){
@@ -799,7 +795,7 @@ function moveToVisible(fullKeys,visibleKeys,selected,target){
   return fullKeys.map(k=>visSet.has(k)? vis[vi++] : k);
 }
 function seqInput(id){ const v=parseInt(digits($(id).value),10); return (isFinite(v)&&v>=1)? v : null; }
-const selList=new Set(), selChg=new Set(), selReg=new Set();
+const selList=new Set(), selReg=new Set();
 function syncColorBtns(){ const n=paintCount(); document.querySelectorAll(".colorCRBtn").forEach(b=>{ b.textContent="🎨 تلوين الأعمدة والصفوف"+(n? " ("+n+")" : ""); b.classList.toggle("gold",n>0); }); }
 
 function sortRecords(list, mode, ordKey){
@@ -901,13 +897,11 @@ const TYPE_RANK={ add:0, move:1, up:2, down:3, block:4, del:5 };
 function bySeq(list){ return list.slice().sort((a,b)=>(+a.seq||0)-(+b.seq||0)); }
 function sortChangesAll(list){
   const mode=(state.settings&&state.settings.chgSort)||"type";
-  if(mode==="manual"&&orderOf("changes")) return applyOrder(list, chgKey, orderOf("changes"));
   if(mode==="father") return list.slice().sort((a,b)=>((TYPE_RANK[a.type]==null?9:TYPE_RANK[a.type])-(TYPE_RANK[b.type]==null?9:TYPE_RANK[b.type]))||fatherCmp(a,b));
   return list.slice().sort((a,b)=>((TYPE_RANK[a.type]==null?9:TYPE_RANK[a.type])-(TYPE_RANK[b.type]==null?9:TYPE_RANK[b.type]))||((+a.seq||0)-(+b.seq||0)));
 }
-function orderedSection(list){ /* قسم التقرير: يتبع ترتيب كشف المتغيرات (يدوي/أب وجد/تسلسل) */
+function orderedSection(list){ /* قسم التقرير: يتبع ترتيب كشف المتغيرات (أب وجد/تسلسل) */
   const mode=(state.settings&&state.settings.chgSort)||"type";
-  if(mode==="manual"&&orderOf("changes")) return applyOrder(list, chgKey, orderOf("changes"));
   if(mode==="father") return sortFather(list);
   return bySeq(list);
 }
@@ -1053,7 +1047,7 @@ function finishImport(slot, rawRecs, fname, infoId, boxId){
   if(state.settings.sortNamesOnImport) recs=sortRecords(recs,"alpha");
   if(slot==="old"){ state.oldList=recs; state.oldName=fname; } else { state.newList=recs; state.newName=fname; }
   state.order=state.order||{}; delete state.order[slot==="old"?"listOld":"listNew"]; delete state.order[slot==="old"?"registerOld":"registerNew"]; delete state.order.changes;
-  selList.clear(); selReg.clear(); selChg.clear();
+  selList.clear(); selReg.clear();
   state.changes=null; state.summary=null;
   persist(); renderFileInfos(); renderResults();
   $(infoId).textContent=fname+" — "+recs.length+" سجل";
@@ -1073,7 +1067,7 @@ $("btnCompare").addEventListener("click",()=>{
   if(!state.oldList||!state.newList) return msg("اختر الملفين أولًا (القديم والجديد)");
   const { changes, summary } = compareLists(state.oldList, state.newList);
   state.changes=changes; state.summary=summary;
-  state.order=state.order||{}; delete state.order.changes; if(state.settings.chgSort==="manual") state.settings.chgSort="type"; selChg.clear();
+  state.order=state.order||{}; delete state.order.changes; if(state.settings.chgSort==="manual") state.settings.chgSort="type";
   persist(); renderResults();
   msg("اكتملت المقارنة: "+changes.length+" متغير", true);
 });
@@ -1117,10 +1111,9 @@ function renderChanges(){
   const grey=(state.settings.chgSort==="father")? greyFlags(list) : list.map(()=>"");
   const bf=$("btnChgFather"); if(bf) bf.textContent=(state.settings.chgSort==="father"?"✔ ":"")+"👨‍👦 الترتيب حسب تشابه اسم الأب والجد";
   $("chgBody").innerHTML=list.map((c,i)=>{
-    const t=TYPE_LABEL[c.type]; const k=chgKey(c); const base=PRINT_BG[c.type]||"";
+    const t=TYPE_LABEL[c.type]; const base=PRINT_BG[c.type]||"";
     const cells=[i+1,c.newCard||"—",c.oldCard||"—",null,c.before==null?"—":c.before,c.after==null?"—":c.after,c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff),null];
-    return "<tr class='"+(ROW_CLASS[c.type]||"")+(selChg.has(k)?" selrow":"")+"'>"
-      +"<td style='"+crStyle('chg',-1,typeGrey(base,grey[i]),recKey(c),true)+"'><input type='checkbox' class='selchk' data-sel='chg' data-key='"+esc(k)+"'"+(selChg.has(k)?" checked":"")+"></td>"
+    return "<tr class='"+(ROW_CLASS[c.type]||"")+"'>"
       +cells.map((v,j)=>{
           if(j===3) return "<td class='name' style='"+crStyle('chg',3,typeGrey(NAME_BG[c.type]||base,grey[i]),recKey(c),true)+"'>"+esc(c.name)+(grey[i]?" <span class='meta'>(أب وجد متشابهان)</span>":"")+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td>";
           if(j===7) return "<td style='"+crStyle('chg',7,base,recKey(c),true)+"'><span class='tag "+t[1]+"'>"+t[0]+"</span></td>";
@@ -1128,27 +1121,6 @@ function renderChanges(){
         }).join("")+"</tr>";
   }).join("");
   $("chgEmpty").style.display=list.length?"none":"";
-}
-function moveChanges(dir){
-  if(!state.changes||!state.changes.length) return msg("قارن الملفين أولًا");
-  if(!selChg.size) return msg("حدّد اسمًا أو أكثر بمربع الاختيار أولًا ثم حرّكه");
-  const full=sortChangesAll(state.changes).map(chgKey);
-  const vis=sortChangesAll(state.changes.filter(c=>chgFilter==="all"||c.type===chgFilter)).map(chgKey);
-  state.order=state.order||{}; state.order.changes=moveVisible(full,vis,selChg,dir);
-  state.settings.chgSort="manual"; persist(); renderChanges(); renderReport();
-  msg("تم تحريك "+selChg.size+" اسم — الترتيب محفوظ في الطباعة وExcel والتقرير",true);
-}
-function moveChangesTo(){
-  if(!state.changes||!state.changes.length) return msg("قارن الملفين أولًا");
-  if(!selChg.size) return msg("حدّد اسمًا أو أكثر بمربع الاختيار أولًا ثم اكتب التسلسل");
-  const target=seqInput("chgSeqIn");
-  if(!target) return msg("اكتب التسلسل المطلوب (رقم) ثم اضغط «نقل المحدد إلى التسلسل»");
-  const full=sortChangesAll(state.changes).map(chgKey);
-  const vis=sortChangesAll(state.changes.filter(c=>chgFilter==="all"||c.type===chgFilter)).map(chgKey);
-  if(!vis.some(k=>selChg.has(k))) return msg("الأسماء المحددة غير ظاهرة في هذا التصنيف — اعرض «الكل» أو حدّد من الظاهر");
-  state.order=state.order||{}; state.order.changes=moveToVisible(full,vis,selChg,target);
-  state.settings.chgSort="manual"; persist(); renderChanges(); renderReport();
-  msg("تم نقل "+selChg.size+" اسم إلى التسلسل "+Math.min(target,vis.length)+" — الترتيب محفوظ في الطباعة وExcel والتقرير",true);
 }
 $("chgChips").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
   chgFilter=ch.dataset.f;
@@ -1670,15 +1642,14 @@ $("impSortNames").addEventListener("change",()=>{ state.settings.sortNamesOnImpo
 }));
 /* ---------- لوحة التلوين اليدوي ---------- */
 const PAINT_SWATCHES=["#fff2cc","#f8cbcc","#e2efda","#ddebf7","#eadff7","#fdebd0","#d5f5e3","#f9e79f","#aed6f1","#f5b7b1","#d2b4de","#a3d8d2","#f1948a","#82e0aa","#85c1e9","#f0b27a"];
-const PAINT_VIEW_LABEL={chg:"كشف المتغيرات",list:"الملف الكامل",reg:"سجل الوكالة"};
-function paintCols(view){ return view==="chg"? CHG_HEAD : view==="reg"? REG7_HEAD : LIST_HEADER; }
+const PAINT_VIEW_LABEL={list:"الملف الكامل",reg:"سجل الوكالة"};
+function paintCols(view){ return view==="reg"? REG7_HEAD : LIST_HEADER; }
 function paintNameOf(key){
   const all=[].concat(state.newList||[],state.oldList||[],state.changes||[]);
   const hit=all.find(r=>recKey(r)===key);
   return hit? hit.name : key;
 }
 function paintVisibleRows(view){
-  if(view==="chg") return sortChangesAll((state.changes||[]).filter(c=>chgFilter==="all"||c.type===chgFilter)).map(c=>({key:recKey(c),name:c.name}));
   if(view==="reg"){ const d=registerData7(); return d? d.rows.map(r=>({key:r.key,name:r.name})) : []; }
   const src=$("sortSrc").value==="old"? state.oldList : state.newList;
   if(!src||!src.length) return [];
@@ -1688,7 +1659,6 @@ function paintVisibleRows(view){
   return list.map(r=>({key:recKey(r),name:r.name}));
 }
 function paintSelectedRows(view){
-  if(view==="chg") return [...selChg].map(k=>{ const key=k.slice(k.indexOf("|")+1); return {key:key,name:paintNameOf(key)}; });
   const set=view==="reg"? selReg : selList;
   return [...set].map(key=>({key:key,name:paintNameOf(key)}));
 }
@@ -1705,7 +1675,7 @@ function paintRefresh(){
   const p=paintData(); let h="";
   Object.keys(p.rows).forEach(key=>{ const e=p.rows[key];
     h+="<div class='paintitem'><span class='dot' style='background:"+esc(e.c)+"'></span><span>صف: "+esc(e.name||paintNameOf(key))+"</span><button type='button' data-paint-del='row' data-key='"+esc(encodeURIComponent(key))+"'>إزالة</button></div>"; });
-  ["chg","list","reg"].forEach(v=>{ Object.keys(p.cols[v]).forEach(col=>{
+  ["list","reg"].forEach(v=>{ Object.keys(p.cols[v]).forEach(col=>{
     h+="<div class='paintitem'><span class='dot' style='background:"+esc(p.cols[v][col])+"'></span><span>عمود «"+esc(paintCols(v)[+col]||("رقم "+(+col+1)))+"» في "+PAINT_VIEW_LABEL[v]+"</span><button type='button' data-paint-del='col' data-view='"+v+"' data-col='"+col+"'>إزالة</button></div>"; }); });
   $("paintList").innerHTML=h||"<div class='meta'>لا يوجد تلوين يدوي بعد — الجداول بألوانها الأصلية وألوان المتغيرات كما هي.</div>";
 }
@@ -1714,7 +1684,7 @@ function paintChanged(text){
   if(text) msg(text,true);
 }
 function openPaint(view){
-  if(view) $("paintView").value=view;
+  if(view==="list"||view==="reg") $("paintView").value=view;
   $("paintPanel").style.display="flex";
   paintRefresh();
 }
@@ -1722,7 +1692,7 @@ $("paintSwatches").innerHTML=PAINT_SWATCHES.map(c=>"<button type='button' class=
 document.querySelectorAll("#paintSwatches .swatch").forEach(sw=>sw.addEventListener("click",()=>{ $("paintColor").value=sw.dataset.c; paintRefresh(); }));
 $("paintColor").addEventListener("input",paintRefresh);
 ["paintView","paintMode"].forEach(id=>$(id).addEventListener("change",paintRefresh));
-document.querySelectorAll(".colorCRBtn").forEach(b=>b.addEventListener("click",()=>openPaint(b.dataset.view||"chg")));
+document.querySelectorAll(".colorCRBtn").forEach(b=>b.addEventListener("click",()=>openPaint(b.dataset.view||"list")));
 $("btnPaintClose").addEventListener("click",()=>{ $("paintPanel").style.display="none"; });
 $("paintPanel").addEventListener("click",e=>{ if(e.target===$("paintPanel")) $("paintPanel").style.display="none"; });
 $("btnPaintSel").addEventListener("click",()=>{
@@ -1753,7 +1723,7 @@ $("btnPaintCol").addEventListener("click",()=>{
   paintChanged("تم تلوين عمود «"+paintCols(view)[col]+"» في "+PAINT_VIEW_LABEL[view]+" باللون المختار — في الشاشة والطباعة وExcel");
 });
 $("btnPaintClearAll").addEventListener("click",()=>{
-  state.paint={rows:{},cols:{chg:{},list:{},reg:{}}};
+  state.paint={rows:{},cols:{list:{},reg:{}}};
   paintChanged("تم مسح كل التلوين اليدوي — عادت الجداول لألوانها الأصلية وألوان المتغيرات");
 });
 $("paintList").addEventListener("click",e=>{
@@ -1764,15 +1734,11 @@ $("paintList").addEventListener("click",e=>{
   else if(p.cols[b.dataset.view]) delete p.cols[b.dataset.view][b.dataset.col];
   paintChanged("تمت إزالة اللون");
 });
-$("btnChgUp").addEventListener("click",()=>moveChanges(-1));
-$("btnChgDown").addEventListener("click",()=>moveChanges(1));
 $("btnChgFather").addEventListener("click",()=>{
   state.settings.chgSort = state.settings.chgSort==="father"? "type" : "father";
   persist(); renderChanges(); renderReport();
   msg(state.settings.chgSort==="father"? "تم الترتيب حسب تشابه اسم الأب والجد داخل كل نوع، والمجموعات المتشابهة مظللة بالرصاصي الفاتح" : "عاد الترتيب حسب نوع التغيّر والتسلسل", true);
 });
-$("btnChgTo").addEventListener("click",moveChangesTo);
-$("chgSeqIn").addEventListener("keydown",e=>{ if(e.key==="Enter") moveChangesTo(); });
 $("btnListTo").addEventListener("click",moveListTo);
 $("listSeqIn").addEventListener("keydown",e=>{ if(e.key==="Enter") moveListTo(); });
 $("btnRegTo").addEventListener("click",moveRegisterTo);
@@ -1783,7 +1749,7 @@ $("btnRegUp").addEventListener("click",()=>moveRegister(-1));
 $("btnRegDown").addEventListener("click",()=>moveRegister(1));
 document.addEventListener("change",e=>{
   const el=e.target; if(!el||!el.classList||!el.classList.contains("selchk")) return;
-  const set=el.dataset.sel==="chg"? selChg : el.dataset.sel==="reg"? selReg : selList;
+  const set=el.dataset.sel==="reg"? selReg : selList;
   if(el.checked) set.add(el.dataset.key); else set.delete(el.dataset.key);
   const tr=el.closest("tr"); if(tr) tr.classList.toggle("selrow",el.checked);
 });
