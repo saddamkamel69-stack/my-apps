@@ -55,22 +55,24 @@
   .msg.ok{background:#e6f4ea;color:#14532d;display:block}
   .msg.err{background:#fdecea;color:#7a1a14;display:block}
   #printArea{display:none}
-  @page{size:A4;margin:10mm}
+  @page{size:A4;margin:6mm}
   @media print{
     body>*{display:none}
-    body>#printArea{display:block;color:#000}
-    #printArea table{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
-    #printArea th,#printArea td{border:1px solid #999;padding:4px 5px;text-align:center;overflow:hidden}
+    body>#printArea{display:block;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printArea table{width:100%;border-collapse:collapse;font-size:var(--pfs,14px);line-height:1.35;table-layout:fixed}
+    #printArea th,#printArea td{border:1px solid #999;padding:2px 4px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.35;box-sizing:border-box}
+    #printArea th{font-size:calc(var(--pfs,14px)*0.88);line-height:1.25;height:36px;white-space:normal}
     #printArea td.nm,#printArea th.nm{text-align:right;white-space:nowrap;font-weight:600}
-    #printArea h2{text-align:center;margin:4px 0}
-    #printArea h3{margin:14px 0 6px}
-    #printArea .pfoot{margin-top:18px;display:flex;justify-content:space-between;font-size:12px}
+    #printArea tr{page-break-inside:avoid;break-inside:avoid}
+    #printArea h2{text-align:center;margin:2px 0 4px;font-size:17px;line-height:1.3}
+    #printArea h3{margin:10px 0 5px;page-break-after:avoid;break-after:avoid}
+    #printArea .pfoot{margin-top:6px;display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden}
     #printArea .credit{color:#8a6d00;font-weight:800}
-    #printArea .print-page{position:relative;min-height:248mm;page-break-after:always}
-    #printArea .print-page.land{min-height:178mm}
-    #printArea .print-page:last-child{page-break-after:auto}
-    #printArea .pageno{position:absolute;bottom:0;left:0;right:0;text-align:center}
-    #printArea .pageno span{display:inline-block;width:27px;height:27px;line-height:27px;border:1.6px solid #333;border-radius:50%;font-size:14px;font-weight:800;text-align:center;background:#fff}
+    #printArea .print-page{position:relative;height:284mm;box-sizing:border-box;padding-bottom:29px;page-break-after:always;break-after:page;overflow:hidden}
+    #printArea .print-page.land{height:197mm}
+    #printArea .print-page:last-child{page-break-after:auto;break-after:auto}
+    #printArea .pageno{position:absolute;bottom:0;left:0;right:0;height:27px;text-align:center}
+    #printArea .pageno span{display:inline-block;width:27px;height:27px;line-height:27px;border:1.6px solid #333;border-radius:50%;font-size:14px;font-weight:800;text-align:center;background:#fff;box-sizing:border-box}
   }
   .foot{text-align:center;margin:6px 12px 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:14.5px;font-weight:800}
   .foot span{background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -325,16 +327,43 @@ function applySettings(){
   if($("impSortNames")) $("impSortNames").checked=!!st.sortNamesOnImport;
   ["btnColorize","btnColorizeConv"].forEach(id=>{ if($(id)){ $(id).classList.toggle("on",!!st.colorize); $(id).textContent="🎨 تلوين الأعمدة والصفوف: "+(st.colorize?"مفعّل":"متوقف"); } });
 }
-function setPage(land,autoNum){ const d=$("dynPage"); if(d) d.textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:9mm"+(autoNum?";@bottom-center{content:counter(page);border:1.6px solid #333;border-radius:50%;width:27px;height:27px;line-height:27px;text-align:center;font-weight:800}":"")+"}"; }
+function printFontSize(){ const f=+(state.settings&&state.settings.size)||14; return Math.max(12,Math.min(16,f)); }
+function setPage(land,autoNum){
+  document.documentElement.style.setProperty("--pfs",printFontSize()+"px");
+  const d=$("dynPage"); if(d) d.textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:"+(autoNum?"6mm 6mm 10mm":"6mm")+(autoNum?";@bottom-center{content:counter(page);border:1.6px solid #333;border-radius:50%;width:27px;height:27px;line-height:27px;text-align:center;font-weight:800}":"")+"}";
+}
+function doPrint(land){
+  if(window.Android&&typeof Android.printPage==="function"){ try{ Android.printPage(land?1:0); return; }catch(e){} }
+  window.print();
+}
+/* عدد الصفوف الذي يملأ صفحة A4 كاملة: الارتفاع القابل للطباعة ناقص الكليشة
+   (صناديق الوكيل + العنوان) ورأس الجدول ورقم الصفحة الدائري، مقسومًا على
+   ارتفاع الصف الواحد المحسوب من حجم الخط (سطر 1.35 + حشوة 4px + حد 1px). */
+function rowsPerPage(land){
+  const f=printFontSize();
+  const pageHpx=(land?197:284)*96/25.4;          /* ارتفاع .print-page نفسه */
+  const headerPx=70;                              /* كليشة الوكيل ~41px + العنوان ~29px */
+  const theadPx=Math.max(36,Math.ceil(f*0.88*1.25*2)+5); /* رأس جدول بسطرين كحد أقصى */
+  const pagenoPx=29;                              /* الدائرة 27px + 2px */
+  const rowPx=f*1.35+5;
+  return Math.max(8,Math.floor((pageHpx-headerPx-theadPx-pagenoPx)/rowPx));
+}
 function printPages(headerHTML, tableHead, rows, perPage, footHTML, land){
-  const chunks=[]; for(let i=0;i<rows.length;i+=perPage) chunks.push(rows.slice(i,i+perPage)); if(!chunks.length) chunks.push([]);
+  const chunks=[]; let i=0;
+  const lastCap=footHTML? Math.max(1,perPage-1) : perPage; /* سطر المصمم في آخر صفحة يأخذ مكان صف */
+  while(i<rows.length){
+    const rest=rows.length-i;
+    const take=rest<=lastCap? rest : perPage;
+    chunks.push(rows.slice(i,i+take)); i+=take;
+  }
+  if(!chunks.length) chunks.push([]);
   return chunks.map((chunk,pi)=>"<div class='print-page"+(land?" land":"")+"'>"+headerHTML+"<table>"+tableHead+chunk.join("")+"</table>"+(pi===chunks.length-1?(footHTML||""):"")+"<div class='pageno'><span>"+(pi+1)+"</span></div></div>").join("");
 }
 function agentLine(){ const st=state.settings; return "اسم الوكيل: "+(st.agentName||"—")+" — رقم الوكالة: "+(st.agencyNo||"—")+" — نوع الوكالة: "+(st.agencyType||"—")+" — رقم المركز: "+(st.centerNo||"—"); }
 function agentBoxesHTML(){
   const st=state.settings;
-  const box=(lb,v)=>"<div style='flex:1 1 140px;border:1px solid #cfdce9;border-radius:8px;background:#f7fafc;padding:6px 9px'><div style='font-size:11px;color:#7b8fa3'>"+lb+"</div><div style='font-weight:800'>"+esc(v||"—")+"</div></div>";
-  return "<div style='display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px'>"+box("اسم الوكيل",st.agentName)+box("رقم الوكالة",st.agencyNo)+box("نوع الوكالة",st.agencyType)+box("رقم المركز",st.centerNo)+"</div>";
+  const box=(lb,v)=>"<div style='flex:1 1 120px;border:1px solid #cfdce9;border-radius:8px;background:#f7fafc;padding:4px 8px;white-space:nowrap;overflow:hidden'><div style='font-size:10px;line-height:1.2;color:#7b8fa3'>"+lb+"</div><div style='font-size:13px;line-height:1.25;font-weight:800'>"+esc(v||"—")+"</div></div>";
+  return "<div style='display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:4px'>"+box("اسم الوكيل",st.agentName)+box("رقم الوكالة",st.agencyNo)+box("نوع الوكالة",st.agencyType)+box("رقم المركز",st.centerNo)+"</div>";
 }
 
 /* ---------- محرك القراءة والمقارنة (مجرّب) ---------- */
@@ -1095,13 +1124,13 @@ function printChanges(){
   setPage(true);
   const s=state.summary;
   const list=savedChanges();
-  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>كشف المتغيرات — مقارنة قطع الحصص الغذائية ("+list.length+")</h2>";
+  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>كشف المتغيرات — مقارنة قطع الحصص الغذائية ("+list.length+")</h2></div>";
   const keep=keepCols(CHG_HEAD, list.map((c,i)=>chgCells(c,i)));
   const thead="<tr>"+keep.map(j=>"<th style='background:#dcebfb;text-align:"+(j===2?"right":"center")+(j===1?";width:17%":j===2?";width:25%":"")+"'>"+CHG_HEAD[j]+"</th>").join("")+"</tr>";
   const rows=list.map((c,i)=>{ const bg=PRINT_BG[c.type]||"#fff"; const cells=chgCells(c,i); return "<tr style='background:"+bg+"'>"+keep.map(j=>"<td"+(j===2?" class='nm' style='background:"+(NAME_BG[c.type]||bg)+"'":"")+">"+esc(cells[j]===""?"—":cells[j])+"</td>").join("")+"</tr>"; });
-  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>العوائل الجديدة "+s.add+" — حجب أفراد "+s.block+" — زيادة أفراد +"+s.upSum+" — نقصان أفراد -"+s.downSum+" — نقل العوائل "+s.move+" — شطب "+s.del+"</span></div></div>";
-  $("printArea").innerHTML=printPages(header, thead, rows, 20, foot, true);
-  if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
+  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>العوائل الجديدة "+s.add+" — حجب أفراد "+s.block+" — زيادة أفراد +"+s.upSum+" — نقصان أفراد -"+s.downSum+" — نقل العوائل "+s.move+" — شطب "+s.del+"</span></div>";
+  $("printArea").innerHTML=printPages(header, thead, rows, rowsPerPage(true), foot, true);
+  doPrint(true);
 }
 $("btnChangesExcel").addEventListener("click", exportChangesExcel);
 $("btnChangesPrint").addEventListener("click", printChanges);
@@ -1120,30 +1149,31 @@ function reportData(){
 }
 const REP_SECTIONS=[ ["add","العوائل الجديدة المضافة"], ["move","العوائل المنقولة (تغيّر رقم البطاقة)"], ["up","زيادة في أفراد المستحقة"], ["down","نقصان في أفراد المستحقة"], ["block","حجب أفراد"], ["del","العوائل المشطوبة المختفية"] ];
 function diffSpan(v){ if(v>0)return "<span style='color:#1e9e6a;font-weight:800'>+"+v+"</span>"; if(v<0)return "<span style='color:#c0392b;font-weight:800'>"+v+"</span>"; return "0"; }
-function reportHTML(){
+function reportHTML(compact){
+  const cp=!!compact, rpad=cp?"2px 4px":"7px", hmar=cp?"9px 0 4px":"16px 0 8px";
   const st=state.settings, L1=st.label1||"الشهر السابق", L2=st.label2||"الشهر الحالي";
   const { s, entAdd, entDel, inc, incF, dec, decF, computed, ok }=reportData();
   let _sr=0;
-  const row=(label,a,b)=>{ const ri=_sr++; const bg=j=>ri%2? "#f4f9f9" : "#fff"; return "<tr><td style='text-align:right;font-weight:700;border:1px solid #cfd8dc;padding:7px;background:"+bg(0)+"'>"+label+"</td><td style='text-align:center;border:1px solid #cfd8dc;padding:7px;background:"+bg(1)+"'>"+a+"</td><td style='text-align:center;border:1px solid #cfd8dc;padding:7px;background:"+bg(2)+"'>"+b+"</td><td style='text-align:center;border:1px solid #cfd8dc;padding:7px;background:"+bg(3)+"'>"+diffSpan(b-a)+"</td></tr>"; };
+  const row=(label,a,b)=>{ const ri=_sr++; const bg=j=>ri%2? "#f4f9f9" : "#fff"; return "<tr><td style='text-align:right;font-weight:700;border:1px solid #cfd8dc;padding:"+rpad+";background:"+bg(0)+"'>"+label+"</td><td style='text-align:center;border:1px solid #cfd8dc;padding:"+rpad+";background:"+bg(1)+"'>"+a+"</td><td style='text-align:center;border:1px solid #cfd8dc;padding:"+rpad+";background:"+bg(2)+"'>"+b+"</td><td style='text-align:center;border:1px solid #cfd8dc;padding:"+rpad+";background:"+bg(3)+"'>"+diffSpan(b-a)+"</td></tr>"; };
   let h="<div style='direction:rtl;color:#1d2a38;-webkit-print-color-adjust:exact;print-color-adjust:exact'>";
-  h+="<div style='background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 26px,rgba(255,255,255,0) 26px 52px),linear-gradient(135deg,#0a6b6d,#0f8a8e);border-radius:14px;color:#fff;padding:20px 22px;text-align:center'>"
-    +"<div style='font-size:26px;font-weight:900'>مقارنة قطع الحصص الغذائية</div>"
-    +"<div style='font-size:15px;margin-top:5px;opacity:.95'>"+esc(L1)+" &larr; "+esc(L2)+"</div>"
-    +"<div style='margin-top:11px'>"
+  h+="<div style='background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 26px,rgba(255,255,255,0) 26px 52px),linear-gradient(135deg,#0a6b6d,#0f8a8e);border-radius:14px;color:#fff;padding:"+(cp?"10px 14px":"20px 22px")+";text-align:center'>"
+    +"<div style='font-size:"+(cp?21:26)+"px;line-height:1.3;font-weight:900'>مقارنة قطع الحصص الغذائية</div>"
+    +"<div style='font-size:"+(cp?13:15)+"px;margin-top:"+(cp?2:5)+"px;opacity:.95'>"+esc(L1)+" &larr; "+esc(L2)+"</div>"
+    +"<div style='margin-top:"+(cp?5:11)+"px'>"
     +"<span style='display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px;margin:2px;font-size:13px'>رقم الوكيل: "+esc(st.agencyNo||"—")+"</span>"
     +"<span style='display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px;margin:2px;font-size:13px'>الوكيل: "+esc(st.agentName||"—")+"</span>"
     +"<span style='display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px;margin:2px;font-size:13px'>رقم المركز: "+esc(st.centerNo||"—")+"</span>"
     +"</div></div>";
-  h+="<h3 style='border-right:4px solid #0f8a8e;padding-right:8px;margin:16px 0 8px;color:#0a5563'>الملخص العام</h3>";
-  h+="<table style='width:100%;border-collapse:collapse;font-size:14px'><tr>"
-    +"<th style='background:#0b5563;color:#fff;padding:8px;text-align:right'>البيان</th><th style='background:#0b5563;color:#fff;padding:8px'>"+esc(L1)+"</th><th style='background:#0b5563;color:#fff;padding:8px'>"+esc(L2)+"</th><th style='background:#0b5563;color:#fff;padding:8px'>الفرق</th></tr>"
+  h+="<h3 style='border-right:4px solid #0f8a8e;padding-right:8px;margin:"+hmar+";color:#0a5563'>الملخص العام</h3>";
+  h+="<table style='width:100%;border-collapse:collapse;font-size:"+(cp?printFontSize():14)+"px;line-height:1.35'><tr>"
+    +"<th style='background:#0b5563;color:#fff;padding:"+(cp?"3px 4px":"8px")+";text-align:right'>البيان</th><th style='background:#0b5563;color:#fff;padding:"+(cp?"3px 4px":"8px")+"'>"+esc(L1)+"</th><th style='background:#0b5563;color:#fff;padding:"+(cp?"3px 4px":"8px")+"'>"+esc(L2)+"</th><th style='background:#0b5563;color:#fff;padding:"+(cp?"3px 4px":"8px")+"'>الفرق</th></tr>"
     +row("عدد العوائل",s.totalOld,s.totalNew)
     +row("الأفراد الكلية",s.totalsOld||0,s.totalsNew||0)
     +row("الأفراد المستحقة",s.membersOld,s.membersNew)
     +row("عدد المحجوبين",s.blockedOld||0,s.blockedNew||0)
     +"</table>";
-  const card=(bg,num,label,sub)=>"<div style='flex:1;min-width:128px;background:"+bg+";color:#1d2a38;border:1px solid #cfd8dc;border-radius:12px;padding:13px 8px;text-align:center'><div style='font-size:29px;font-weight:900;line-height:1.1'>"+num+"</div><div style='font-size:13px;margin-top:3px'>"+label+"</div>"+(sub?"<div style='font-size:12px;opacity:.9'>"+sub+"</div>":"")+"</div>";
-  h+="<div style='display:flex;gap:9px;flex-wrap:wrap;margin-top:12px'>"
+  const card=(bg,num,label,sub)=>"<div style='flex:1;min-width:128px;background:"+bg+";color:#1d2a38;border:1px solid #cfd8dc;border-radius:12px;padding:"+(cp?"7px 6px":"13px 8px")+";text-align:center'><div style='font-size:"+(cp?22:29)+"px;font-weight:900;line-height:1.1'>"+num+"</div><div style='font-size:13px;margin-top:3px'>"+label+"</div>"+(sub?"<div style='font-size:12px;opacity:.9'>"+sub+"</div>":"")+"</div>";
+  h+="<div style='display:flex;gap:"+(cp?6:9)+"px;flex-wrap:wrap;margin-top:"+(cp?7:12)+"px'>"
     +card("#c8e6c9",s.add,"عوائل جديدة مضافة","")
     +card("#ffcdd2",s.move,"عائلة منقولة (كاملة الحصة)","")
     +card("#e1bee7",s.del,"عائلة مشطوبة اختفت","")
@@ -1151,22 +1181,22 @@ function reportHTML(){
     +card("#fff59d","-"+dec,"نقصان في أفراد المستحقة","("+decF+" عوائل)")
     +card("#ffcc80",s.block,"حجب أفراد","")
     +"</div>";
-  h+="<div style='background:#eef7f5;border:1px solid #bfe3dd;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px'>التحقق: الأفراد المستحقة في "+esc(L1)+" ("+s.membersOld+") - المستحقة للعوائل المختفية ("+entDel+") + المستحقة للعوائل الجديدة ("+entAdd+") + الزيادة ("+inc+") - النقصان ("+dec+") = <b>"+computed+"</b> "+(ok? "وهو مطابق لـ"+esc(L2)+" ("+s.membersNew+")." : "⚠️ لا يطابق مجموع "+esc(L2)+" الفعلي ("+s.membersNew+") — راجع القوائم.")+"</div>";
+  h+="<div style='background:#eef7f5;border:1px solid #bfe3dd;border-radius:10px;padding:"+(cp?"6px 10px":"10px 14px")+";margin-top:"+(cp?7:12)+"px;font-size:"+(cp?13:14)+"px;line-height:1.4'>التحقق: الأفراد المستحقة في "+esc(L1)+" ("+s.membersOld+") - المستحقة للعوائل المختفية ("+entDel+") + المستحقة للعوائل الجديدة ("+entAdd+") + الزيادة ("+inc+") - النقصان ("+dec+") = <b>"+computed+"</b> "+(ok? "وهو مطابق لـ"+esc(L2)+" ("+s.membersNew+")." : "⚠️ لا يطابق مجموع "+esc(L2)+" الفعلي ("+s.membersNew+") — راجع القوائم.")+"</div>";
   let note;
   if(!s.del&&!s.move) note="جميع عوائل "+L1+" ("+s.totalOld+" عائلة) موجودة في "+L2+"، لذلك لا توجد عوائل منقولة أو محجوبة مختفية هذا الشهر. ";
   else note=(s.del? "اختفت "+s.del+" عائلة من قوائم "+L1+" في "+L2+" (محجوبة). ":"")+(s.move? "ونُقلت "+s.move+" عائلة بتغيّر رقم بطاقتها. ":"");
   note+="تمت مطابقة العوائل بين الشهرين حسب رقم البطاقة الجديدة والقديمة، وتصحيح أخطاء ترميز الأسماء في الملفات الأصلية.";
-  h+="<div style='background:#fdf6ec;border:1px solid #f0dcbb;border-radius:10px;padding:10px 14px;margin-top:9px;font-size:13.5px'>ملاحظة: "+esc(note)+"</div>";
+  h+="<div style='background:#fdf6ec;border:1px solid #f0dcbb;border-radius:10px;padding:"+(cp?"6px 10px":"10px 14px")+";margin-top:"+(cp?6:9)+"px;font-size:"+(cp?12.5:13.5)+"px;line-height:1.4'>ملاحظة: "+esc(note)+"</div>";
   const ch=state.changes||[];
   REP_SECTIONS.forEach(([type,title])=>{
     const list=ch.filter(c=>c.type===type); if(!list.length)return;
-    h+="<h3 style='border-right:4px solid #0f8a8e;padding-right:8px;margin:16px 0 8px;color:#0a5563'>"+title+" ("+list.length+")</h3>";
+    h+="<h3 style='border-right:4px solid #0f8a8e;padding-right:8px;margin:"+hmar+";color:#0a5563'>"+title+" ("+list.length+")</h3>";
     const rhead=["ت","اسم رب الأسرة","البطاقة القديمة","البطاقة الجديدة","مستحقة "+L1,"مستحقة "+L2].concat(type==="block"?["المحجوبون"]:[]).concat(["الفرق"]);
     const rvals=list.map((c,i)=>[i+1,c.name,c.oldCard||"—",c.newCard||"—",c.before==null?"—":c.before,c.after==null?"—":c.after].concat(type==="block"?[(c.blockedBefore==null?"—":c.blockedBefore)+" ← "+(c.blockedAfter==null?"—":c.blockedAfter)]:[]).concat([c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff)]));
     const keep=keepCols(rhead, rvals);
-    h+="<table style='width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed'><tr>"
-      +keep.map(j=>"<th style='background:#dcebfb;padding:6px;border:1px solid #b9cfe2"+(j===1?";text-align:right;width:30%":"")+"'>"+esc(rhead[j])+"</th>").join("")+"</tr>";
-    rvals.forEach(vals=>{ h+="<tr style='background:"+(PRINT_BG[type]||"#fff")+"'>"+keep.map(j=>"<td style='text-align:"+(j===1?"right":"center")+";border:1px solid #cfd8dc;padding:5px"+(j===1?";white-space:nowrap;font-weight:600;background:"+(NAME_BG[type]||"#fff"):"")+"'>"+esc(vals[j])+"</td>").join("")+"</tr>"; });
+    h+="<table style='width:100%;border-collapse:collapse;font-size:"+(cp?printFontSize():13)+"px;line-height:1.35;table-layout:fixed'><tr>"
+      +keep.map(j=>"<th style='background:#dcebfb;padding:"+(cp?"3px 4px":"6px")+";border:1px solid #b9cfe2"+(j===1?";text-align:right;width:30%":"")+"'>"+esc(rhead[j])+"</th>").join("")+"</tr>";
+    rvals.forEach(vals=>{ h+="<tr style='background:"+(PRINT_BG[type]||"#fff")+"'>"+keep.map(j=>"<td style='text-align:"+(j===1?"right":"center")+";border:1px solid #cfd8dc;padding:"+(cp?"2px 4px":"5px")+""+(j===1?";white-space:nowrap;font-weight:600;background:"+(NAME_BG[type]||"#fff"):"")+"'>"+esc(vals[j])+"</td>").join("")+"</tr>"; });
     h+="</table>";
   });
   h+="</div>";
@@ -1180,8 +1210,8 @@ function renderReport(){
 function printReport(){
   if(!state.changes||!state.summary) return msg("قارن الملفين أولًا");
   setPage(false,true);
-  $("printArea").innerHTML=reportHTML()+"<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>"+esc(agentLine())+"</span></div>";
-  if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
+  $("printArea").innerHTML=reportHTML(true)+"<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>"+esc(agentLine())+"</span></div>";
+  doPrint(false);
 }
 function exportReportExcel(){
   if(!state.changes||!state.summary) return msg("قارن الملفين أولًا");
@@ -1249,13 +1279,13 @@ $("btnConvExcel").addEventListener("click",()=>{ if(!convList) return msg("اخ�
 $("btnConvPdf").addEventListener("click",()=>{
   if(!convList) return msg("اختر ملفًا للتحويل أولًا");
   setPage(false);
-  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>قائمة محوّلة — "+esc(convFileName)+" ("+convList.length+" عائلة)</h2>";
+  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>قائمة محوّلة — "+esc(convFileName)+" ("+convList.length+" عائلة)</h2></div>";
   const keepC=keepCols(LIST_HEADER, convList.map((r,i)=>[i+1,r.name,r.oldCard||"",r.newCard||"",totalOf(r),r.members==null?"":r.members,r.blocked==null?"":r.blocked]));
   const thead="<tr>"+keepC.map(j=>"<th style='background:#dcebfb;text-align:"+(j===1?"right":"center")+(j===1?";width:38%":"")+"'>"+LIST_HEADER[j]+"</th>").join("")+"</tr>";
   const rows=convList.map((r,i)=>{ const cells=[i+1, r.name, r.oldCard||"—", r.newCard||"—", totalOf(r), r.members==null?"—":r.members, r.blocked==null?"—":r.blocked]; const sem=(r.blocked||0)>0; return "<tr"+(sem?" style='background:#fff3e0'":"")+">"+keepC.map(j=>"<td"+(j===1?" class='nm'":"")+(!sem&&colorizeOn()? " style='background:"+pastelBg(j,i)+"'" : "")+">"+esc(cells[j])+"</td>").join("")+"</tr>"; });
-  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>عدد السجلات: "+convList.length+"</span></div></div>";
-  $("printArea").innerHTML=printPages(header, thead, rows, 22, foot, false);
-  if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
+  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>عدد السجلات: "+convList.length+"</span></div>";
+  $("printArea").innerHTML=printPages(header, thead, rows, rowsPerPage(false), foot, false);
+  doPrint(false);
 });
 
 /* ---------- الترتيب مع تلوين المتغيرات ---------- */
@@ -1330,7 +1360,7 @@ function printSorted(){
   const ctx=sortedContext(); if(!ctx) return;
   setPage(false);
   const cmap=changeMap();
-  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>"+ctx.srcLabel+" — "+ctx.modeLabel+"</h2>";
+  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>"+ctx.srcLabel+" — "+ctx.modeLabel+"</h2></div>";
   const keepL=keepCols(LIST_HEADER, ctx.list.map((r,i)=>[i+1,r.name,r.oldCard||"",r.newCard||"",totalOf(r),r.members==null?"":r.members,r.blocked==null?"":r.blocked]));
   const thead="<tr>"+keepL.map(j=>"<th style='background:"+(manualColors().cols[COL_KEYS_LIST[j]]||"#dcebfb")+";text-align:"+(j===1?"right":"center")+(j===1?";width:38%":"")+"'>"+LIST_HEADER[j]+"</th>").join("")+"</tr>";
   const shades=ctx.mode==="family"? familyShades(ctx.list,r=>r.name) : ctx.list.map(()=>"");
@@ -1349,9 +1379,9 @@ function printSorted(){
       return "<td"+(j===1?" class='nm'":"")+bgStyle(cellBg)+">"+esc(cells[j])+"</td>";
     }).join("")+"</tr>";
   });
-  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>عدد السجلات: "+ctx.list.length+"</span></div></div>";
-  $("printArea").innerHTML=printPages(header, thead, rows, 22, foot, false);
-  if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
+  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>عدد السجلات: "+ctx.list.length+"</span></div>";
+  $("printArea").innerHTML=printPages(header, thead, rows, rowsPerPage(false), foot, false);
+  doPrint(false);
 }
 $("btnSortShow").addEventListener("click",()=>{ if(sortedContext()) renderList(); });
 $("btnSortExcel").addEventListener("click", saveSortedExcel);
@@ -1488,7 +1518,7 @@ function printRegister7(){
   const d=registerData7(); if(!d) return msg("استورد قائمة أولًا لإنشاء السجل");
   const cmap=changeMap();
   setPage(true);
-  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>"+esc(d.title)+" — "+d.srcLabel+"</h2>";
+  const header="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML()+"<h2 style='color:#123c66'>"+esc(d.title)+" — "+d.srcLabel+"</h2></div>";
   const keepR=keepCols(REG7_HEAD, d.rows.map(r=>reg7Values(r)));
   const thead="<tr>"+keepR.map(j=>"<th style='border:1px solid #aebfd0;background:"+(manualColors().cols[COL_KEYS_REG[j]]||(colorizeOn()? "#"+REG7_HDR[j] : "#dcebfb"))+";text-align:"+(j===3?"right":"center")+(j===3?";width:36%":"")+"'>"+REG7_HEAD[j]+"</th>").join("")+"</tr>";
   const rows=d.rows.map(r=>{
@@ -1504,9 +1534,9 @@ function printRegister7(){
   });
   const totValsR=["","","","المجموع — "+d.rows.length+" عائلة",d.sums.tot,d.sums.ent,d.sums.blk];
   rows.push("<tr style='font-weight:800'>"+keepR.map(j=>"<td style='border:1px solid #aebfd0;background:#dcebfb"+(j===3?";text-align:right;white-space:nowrap":"")+"'>"+esc(totValsR[j])+"</td>").join("")+"</tr>");
-  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>توقيع الوكيل: ....................</span></div></div>";
-  $("printArea").innerHTML=printPages(header, thead, rows, 16, foot, true);
-  if(window.Android&&typeof Android.printPage==="function") Android.printPage(); else window.print();
+  const foot="<div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>توقيع الوكيل: ....................</span></div>";
+  $("printArea").innerHTML=printPages(header, thead, rows, rowsPerPage(true), foot, true);
+  doPrint(true);
 }
 $("btnReg7Word").addEventListener("click", exportRegisterWord7);
 $("btnReg7Excel").addEventListener("click", exportRegisterExcel7);
