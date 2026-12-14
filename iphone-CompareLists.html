@@ -8,9 +8,9 @@
   :root{ --main:#174a7c; --main2:#0f3357; --gold:#c9a227; --bg:#f2f6fa; --card:#fff; --ink:#1d2a38; --muted:#5f7285; --line:#d8e4ef; --red:#b3261e; --green:#177245; --soft:#e9f1f9; --tfs:14px; }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .appbar{background:linear-gradient(180deg,#1d5a96,var(--main) 60%,var(--main2));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:6;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-  .appbar .t{font-size:19px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .appbar .sub{font-size:12px;opacity:.88}
+  .appbar{background:linear-gradient(180deg,#1d5a96,var(--main) 60%,var(--main2));color:#fff;padding:6px 12px;position:sticky;top:0;z-index:6;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .appbar .t{font-size:15px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .appbar .sub{font-size:11px;opacity:.88;line-height:1.35}
   main{max-width:920px;margin:0 auto;padding:14px 12px 30px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(18,52,86,.07)}
   .card h3{margin:0 0 10px;font-size:16px;color:#123c66}
@@ -34,7 +34,9 @@
   tr.rup td{background:#dff2fb}
   #chgTable td{padding:2px 6px;line-height:1.25}
   #chgTable th{padding:3px 6px}
-  #chgTable th.name{min-width:320px}
+  #chgTable th.name{min-width:250px}
+  #chgTable th.type,#chgTable td.type{min-width:150px;white-space:nowrap}
+  #chgTable .tag{white-space:nowrap}
   th.name{min-width:300px}
   td.name{white-space:nowrap;font-weight:700}
   tr.rdown td{background:#fff2cc}
@@ -73,10 +75,10 @@
     #printArea .credit{color:#8a6d00;font-weight:800}
     #printArea .pagenum{display:inline-block;min-width:30px;height:30px;line-height:28px;border:2px solid #174a7c;border-radius:50%;text-align:center;font-weight:800;color:#174a7c;padding:0 4px}
   }
-  .foot{text-align:center;margin:6px 12px 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:14.5px;font-weight:800}
+  .foot{text-align:center;margin:4px 12px 4px;padding:3px 8px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:12px;font-weight:800}
   .foot span{background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .gold-dua{margin:10px 0 2px;padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);border:1px solid #c9a227;color:#ffd94d;font-size:16px;font-weight:800;text-align:center;line-height:1.7;box-shadow:inset 0 2px 0 rgba(255,233,122,.5),0 6px 16px rgba(0,0,0,.35)}
-  .gold-dua.foot-dua{margin:8px 12px 10px}
+  .gold-dua{margin:4px 0 0;padding:3px 8px;border-radius:8px;background:linear-gradient(180deg,#5a4306,#2e2102);border:1px solid #c9a227;color:#ffd94d;font-size:12px;font-weight:800;text-align:center;line-height:1.35;box-shadow:inset 0 2px 0 rgba(255,233,122,.5),0 6px 16px rgba(0,0,0,.35)}
+  .gold-dua.foot-dua{margin:4px 12px 6px}
   .dua{text-align:center;font-size:15px;margin:8px 12px 10px;font-weight:800;background:linear-gradient(180deg,#ffffff,#eef2f5 30%,#c3ccd4 50%,#f4f7f9 68%,#8d9aa5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(60,75,90,.45))}
   .wa-btn{display:block;width:fit-content;margin:4px auto 14px;background:linear-gradient(180deg,#3ddc84,#1fa855 60%,#128c4a);color:#fff;border:1px solid #0e7a3e;border-radius:12px;padding:11px 22px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -7px 12px rgba(0,80,40,.3),0 4px 0 #0e7a3e,0 9px 16px rgba(18,140,74,.35)}
   input.rowchk{width:20px;height:20px;cursor:pointer}
@@ -91,7 +93,7 @@
   .manualbox{border:2px dashed var(--gold);border-radius:12px;padding:12px;margin:12px 0;background:#fffdf4}
   .manualbox h4{margin:0 0 6px;font-size:15px;color:#123c66}
   th[data-colkey]{cursor:pointer}
-  .designer{margin-top:8px;display:inline-block;padding:5px 16px;border-radius:999px;font-size:14px;font-weight:800;color:#231a00;background:linear-gradient(180deg,#ffe97a,#c9a227 60%,#a8861c);border:1px solid #8a6d14;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(120,80,0,.25),0 4px 0 #8a6d14,0 8px 14px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+  .designer{margin-top:4px;display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#231a00;background:linear-gradient(180deg,#ffe97a,#c9a227 60%,#a8861c);border:1px solid #8a6d14;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(120,80,0,.25),0 4px 0 #8a6d14,0 8px 14px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.5)}
 </style>
 <style id="dynPage"></style>
 </head>
@@ -198,7 +200,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin:8px 0 2px"><label class="meta" for="kashfFs" style="margin:0">🔠 حجم خط الكشف (شاشة وطباعة):</label><input type="range" id="kashfFs" min="11" max="18" step="1" style="flex:1"><b id="kashfFsVal"></b></div>
     <div class="tblwrap">
-      <table id="chgTable"><thead id="chgHead"><tr><th>ت</th><th>النوع</th><th class="name">اسم رب الأسرة</th><th>البطاقة الجديدة</th><th>المستحقون قبل</th><th>المستحقون بعد</th><th>الأفراد أصلًا (قبل ← بعد)</th><th>الفرق</th></tr></thead><tbody id="chgBody"></tbody></table>
+      <table id="chgTable"><thead id="chgHead"><tr><th>ت</th><th class="type">النوع</th><th class="name">اسم رب الأسرة</th><th>البطاقة الجديدة</th><th>المستحقون قبل</th><th>المستحقون بعد</th><th>الفرق</th></tr></thead><tbody id="chgBody"></tbody></table>
     </div>
     <div class="meta" id="chgEmpty" style="margin-top:8px">لا توجد متغيرات ضمن هذا التصنيف.</div>
   </div>
@@ -335,7 +337,7 @@
   <div class="gold-dua foot-dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
   <div class="meta" style="text-align:center">التطبيق مجاني</div>
   <button class="wa-btn" id="btnWhats">💬 تواصل واستفسار — واتساب</button>
-  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.17</div>
+  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.18</div>
 </main>
 <div id="printArea"></div>
 <script>
@@ -448,7 +450,7 @@ function colGroupHTML(pcts, keep){
   const sum=ks.reduce((a,j)=>a+(pcts[j]||0),0)||100;
   return "<colgroup>"+ks.map(j=>"<col style='width:"+((pcts[j]||0)*100/sum).toFixed(2)+"%'>").join("")+"</colgroup>";
 }
-const PCT_CHG=[3,8,34,10,6,6,6,6,4,5,5,7];
+const PCT_CHG=[3,14,28,12,7,7,5,6,6,12];
 const PCT_LIST=[5,38,15,15,9,9,9];
 const PCT_REG=[6,14,14,38,9,10,9];
 function fatherKey(name){ const t=normName(name).split(" ").filter(Boolean); return ((t[1]||"")+" "+(t[2]||"")).trim(); }
@@ -1111,18 +1113,17 @@ function renderChanges(){
   if(chgFilter==="all") list.sort((a,b)=> TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type));
   const _fs=(state.settings&&state.settings.kashfFs)||13; const _tbl=$("chgTable"); if(_tbl) _tbl.style.fontSize=_fs+"px";
   $("chgCount").textContent=list.length;
-  const CHG_SCR_HEAD=["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الأفراد أصلًا (قبل ← بعد)","الفرق"];
-  const scrVals=(c,i)=>[i+1, TYPE_LABEL[c.type][0], c.name, c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, (c.totBefore==null?"—":c.totBefore)+" ← "+(c.totAfter==null?"—":c.totAfter), c.diff==null?"":c.diff];
+  const CHG_SCR_HEAD=["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الفرق"];
+  const scrVals=(c,i)=>[i+1, TYPE_LABEL[c.type][0], c.name, c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff];
   let keep=dedupeIdx(CHG_SCR_HEAD, list.map(scrVals), [0,1,2]);
-  if(list.length && list.every(c=>String(c.totBefore==null?"":c.totBefore)===String(c.before==null?"":c.before) && String(c.totAfter==null?"":c.totAfter)===String(c.after==null?"":c.after))) keep=keep.filter(j=>j!==6);
   const chgHeadEl=$("chgHead");
-  if(chgHeadEl) chgHeadEl.innerHTML="<tr>"+keep.map(j=>"<th"+(j===2?" class='name'":"")+">"+CHG_SCR_HEAD[j]+"</th>").join("")+"</tr>";
+  if(chgHeadEl) chgHeadEl.innerHTML="<tr>"+keep.map(j=>"<th"+(j===2?" class='name'":j===1?" class='type'":"")+">"+CHG_SCR_HEAD[j]+"</th>").join("")+"</tr>";
   $("chgBody").innerHTML=list.map((c,i)=>{
     const t=TYPE_LABEL[c.type]; const vals=scrVals(c,i);
     return "<tr class='"+(ROW_CLASS[c.type]||"")+"'>"+keep.map(j=>{
-      if(j===1) return "<td><span class='tag "+t[1]+"'>"+t[0]+"</span></td>";
+      if(j===1) return "<td class='type'><span class='tag "+t[1]+"'>"+t[0]+"</span></td>";
       if(j===2) return "<td class='name' style='background:"+(NAME_BG[c.type]||"transparent")+"'>"+esc(c.name)+(c.note?"<div class='meta' style='white-space:normal'>"+esc(c.note)+"</div>":"")+"</td>";
-      const v=vals[j]; return "<td>"+esc(v===""?"—":(j===7&&+v>0?"+"+v:v))+"</td>";
+      const v=vals[j]; return "<td>"+esc(v===""?"—":(j===6&&+v>0?"+"+v:v))+"</td>";
     }).join("")+"</tr>";
   }).join("");
   $("chgEmpty").style.display=list.length?"none":"";
@@ -1142,8 +1143,8 @@ $("btnClearAll").addEventListener("click",()=>{
 });
 
 /* ---------- تصدير المتغيرات فقط ---------- */
-const CHG_HEAD=["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الأفراد أصلًا قبل","الأفراد أصلًا بعد","الفرق","المحجوبون قبل","المحجوبون بعد","ملاحظة"];
-function chgCells(c,i){ return [i+1, TYPE_LABEL[c.type][0], c.name, c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.totBefore==null?"":c.totBefore, c.totAfter==null?"":c.totAfter, c.diff==null?"":c.diff, c.blockedBefore==null?"":c.blockedBefore, c.blockedAfter==null?"":c.blockedAfter, c.note||""]; }
+const CHG_HEAD=["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الفرق","المحجوبون قبل","المحجوبون بعد","ملاحظة"];
+function chgCells(c,i){ return [i+1, TYPE_LABEL[c.type][0], c.name, c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff, c.blockedBefore==null?"":c.blockedBefore, c.blockedAfter==null?"":c.blockedAfter, c.note||""]; }
 const SAVE_TYPES=["up","down","block","move","add","del"];
 const TYPE_ORDER=["up","down","block","move","add","del"];
 function savedChanges(){ return (state.changes||[]).filter(c=>SAVE_TYPES.includes(c.type)).slice().sort((a,b)=> TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type)); }
@@ -1611,7 +1612,7 @@ $("btnReg7Print").addEventListener("click", printRegister7);
 ["regSrc7","regSort7"].forEach(id=>$(id).addEventListener("change", renderRegister));
 
 /* ---------- Excel: الأنماط والبناء ---------- */
-const COLW_CHG=[5,13,56,14,9,9,10,10,7,9,9,24];
+const COLW_CHG=[5,20,49,14,10,10,7,10,10,24];
 const COLW_LIST=[5,54,14,14,10,10,10];
 const COLW_REG=[7,14,14,54,10,11,10];
 function sheetXml(rows, widths, opts){

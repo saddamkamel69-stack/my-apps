@@ -8,7 +8,7 @@
   :root{ --main:#174a7c; --main2:#0f3357; --gold:#c9a227; --bg:#f2f6fa; --card:#fff; --ink:#1d2a38; --muted:#5f7285; --line:#d8e4ef; --red:#b3261e; --green:#177245; --soft:#e9f1f9; }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .appbar{background:var(--main);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .appbar{background:var(--main);color:#fff;padding:8px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   .appbar .t{font-size:19px;font-weight:800}
   .appbar .sub{font-size:12px;opacity:.85}
   main{max-width:920px;margin:0 auto;padding:14px 12px 30px}
@@ -28,10 +28,11 @@
   tr.rblock td{background:#FCE4D6}
   tr.rorg td{background:#FCE4D6}
   tr.rup td{background:#DDEBF7}
-  #chgTable{table-layout:fixed}
+  #chgTable{table-layout:fixed;min-width:640px}
   #chgTable td{padding:2px 3px;line-height:1.25}
   #chgTable th{padding:3px 3px}
-  #chgTable th.name{width:44%}
+  #chgTable th.name{width:36%}
+  #chgTable td.type,#chgTable th.type{white-space:nowrap}
   #listTable th.name{width:42%}
   tr.radd td{background:#E2EFDA}
   tr.rdown td{background:#FFF2CC}
@@ -78,7 +79,7 @@
   .movebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
   .movebar .btn{padding:9px 14px}
   input.rowSel{width:20px;height:20px;cursor:pointer}
-  .foot{text-align:center;margin:6px 12px 18px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:14px;font-weight:800}
+  .foot{text-align:center;margin:4px 12px 12px;padding:6px 8px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:12px;font-weight:800}
   .foot span{background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
   .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
@@ -113,9 +114,9 @@ th[data-mcol]{cursor:pointer}
 <header class="appbar">
   <div class="t">تقرير كشف التغيرات الشهرية</div>
   <div class="sub">البطاقة التموينية الإلكترونية — قارن قائمتي الشهر السابق والحالي واحصل على التقرير الرسمي بالتصميم المعتمد</div>
-  <div style="color:#d8b4fe;font-weight:900;font-size:17px;margin-top:4px;text-shadow:0 1px 3px rgba(0,0,0,.5)">البرنامج للأجر فقط</div>
-  <div id="goldDua" style="margin-top:10px;padding:10px 14px;border-radius:14px;text-align:center;background:linear-gradient(180deg,#3a2c05,#1d1502);border:1px solid #a8861c;box-shadow:inset 0 2px 0 rgba(255,233,122,.55),inset 0 -10px 18px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.4)"><span style="font-size:19px;font-weight:900;line-height:1.7;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</span></div>
-  <div id="designerCredit" style="margin-top:8px;display:inline-block;padding:7px 18px;border-radius:999px;font-weight:900;font-size:17px;color:#3a2a00;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);border:1px solid #a8861c;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -6px 10px rgba(120,80,0,.35),0 4px 0 #8a6d14,0 10px 18px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.6)">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+  <div style="color:#d8b4fe;font-weight:900;font-size:13px;margin-top:2px;text-shadow:0 1px 3px rgba(0,0,0,.5)">البرنامج للأجر فقط</div>
+  <div id="goldDua" style="margin-top:5px;padding:4px 8px;border-radius:8px;text-align:center;background:linear-gradient(180deg,#3a2c05,#1d1502);border:1px solid #a8861c;box-shadow:inset 0 2px 0 rgba(255,233,122,.55),inset 0 -10px 18px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.4)"><span style="font-size:12px;font-weight:900;line-height:1.4;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</span></div>
+  <div id="designerCredit" style="margin-top:5px;display:inline-block;padding:3px 10px;border-radius:999px;font-weight:900;font-size:12px;color:#3a2a00;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);border:1px solid #a8861c;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -6px 10px rgba(120,80,0,.35),0 4px 0 #8a6d14,0 10px 18px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.6)">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
 </header>
 
 <main>
@@ -344,7 +345,7 @@ th[data-mcol]{cursor:pointer}
     <div class="meta">ألوان كشف المتغيرات والمقارنة ثابتة فاتحة (زيادة سمائي، نقص أصفر، حجب برتقالي، جديدة أخضر، نقل أحمر، شطب بنفسجي) واسم رب الأسرة بدرجة أعمق من لون نوعه، ولا يشملها التلوين اليدوي.</div><div style="display:flex;align-items:center;gap:8px;margin:8px 0 2px"><label class="meta" for="kashfFs" style="margin:0">🔠 حجم خط الكشف (شاشة وطباعة):</label><input type="range" id="kashfFs" min="11" max="18" step="1" style="flex:1"><b id="kashfFsVal"></b></div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 2px"><label class="meta" for="kashfFont" style="margin:0">🔤 نوع خط الكشف:</label><select id="kashfFont" style="flex:1"><option>Traditional Arabic</option><option>Segoe UI</option><option>Tahoma</option><option>Arial</option><option>Times New Roman</option><option>Calibri</option><option>Amiri</option></select></div>
     <div style="overflow-x:auto">
-      <table id="chgTable"><thead><tr><th style="width:4%">ت</th><th style="width:12%">النوع</th><th class="name" style="width:44%">اسم رب الأسرة</th><th style="width:13%">البطاقة الجديدة</th><th style="width:8%">المستحقون قبل</th><th style="width:8%">المستحقون بعد</th><th style="width:8%">الأفراد أصلًا (قبل ← بعد)</th><th style="width:3%">الفرق</th></tr></thead><tbody id="chgBody"></tbody></table>
+      <table id="chgTable"><thead><tr><th style="width:4%">ت</th><th class="type" style="width:19%">النوع</th><th class="name" style="width:36%">اسم رب الأسرة</th><th style="width:15%">البطاقة الجديدة</th><th style="width:9%">المستحقون قبل</th><th style="width:9%">المستحقون بعد</th><th style="width:8%">الفرق</th></tr></thead><tbody id="chgBody"></tbody></table>
     </div>
     <div class="meta" id="chgEmpty" style="margin-top:8px">لا توجد متغيرات ضمن هذا التصنيف.</div>
   </div>
@@ -397,8 +398,8 @@ th[data-mcol]{cursor:pointer}
     <div class="meta" style="margin-top:8px">يُحفظ اللون على الجهاز ويظهر في الشاشة والطباعة وExcel. لون نوع التغيير على اسم العائلة يبقى كما هو ويتقدّم على التلوين اليدوي.</div>
   </div>
 </div>
-  <div class="foot"><div class="dua3d">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div><span>برمجة وتصميم: صدام كامل كودي — 07830819695 — الإصدار 1.22</span><br><button class="btn green" id="btnWhats" style="margin-top:8px">💬 تواصل واستفسار — واتساب</button></div>
-<style>.dua3d{font-size:20px;font-weight:900;text-align:center;margin:6px 0;line-height:1.7;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}</style>
+  <div class="foot"><div class="dua3d">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div><span>برمجة وتصميم: صدام كامل كودي — 07830819695 — الإصدار 1.23</span><br><button class="btn green" id="btnWhats" style="margin-top:5px">💬 تواصل واستفسار — واتساب</button></div>
+<style>.dua3d{font-size:12px;font-weight:900;text-align:center;margin:2px 0;line-height:1.4;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}</style>
 </main>
 <div id="printArea"></div>
 <script>
@@ -1125,7 +1126,7 @@ function renderChanges(){
   $("chgBody").innerHTML=list.map((c,i)=>{
     const t=TYPE_LABEL[c.type];
     const bg=j=>"";
-    return "<tr><td"+bg(0)+">"+(i+1)+"</td><td style='background:"+(TYPE_BG[c.type]||"transparent")+";font-weight:bold'>"+t[0]+"</td><td class='name' style='background:"+(NAME_BG[c.type]||"transparent")+";font-weight:bold'>"+esc(c.name)+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td><td"+bg(3)+">"+esc(c.newCard||"—")+"</td><td"+bg(4)+">"+(c.before==null?"—":c.before)+"</td><td"+bg(5)+">"+(c.after==null?"—":c.after)+"</td><td"+bg(6)+">"+(c.totBefore==null?"—":c.totBefore)+" ← "+(c.totAfter==null?"—":c.totAfter)+"</td><td"+bg(7)+">"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
+    return "<tr><td"+bg(0)+">"+(i+1)+"</td><td class='type' style='background:"+(TYPE_BG[c.type]||"transparent")+";font-weight:bold;white-space:nowrap'>"+t[0]+"</td><td class='name' style='background:"+(NAME_BG[c.type]||"transparent")+";font-weight:bold'>"+esc(c.name)+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td><td"+bg(3)+">"+esc(c.newCard||"—")+"</td><td"+bg(4)+">"+(c.before==null?"—":c.before)+"</td><td"+bg(5)+">"+(c.after==null?"—":c.after)+"</td><td"+bg(6)+">"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
   }).join("");
   $("chgEmpty").style.display=list.length?"none":"";
 }
@@ -1240,7 +1241,7 @@ function zipStore(files){
   return out;
 }
 function cellRef(c,r){ let s=""; c++; while(c>0){ const m=(c-1)%26; s=String.fromCharCode(65+m)+s; c=(c-1-m)/26; } return s+r; }
-const COLW_CHG_M=[4,14,72,13,9,9,10,10,7,18];
+const COLW_CHG_M=[4,20,54,14,11,11,8,18];
 const COLW_LIST_M=[5,12,12,66,8,8,8];
 const COLW_REG_M=[5,12,12,66,8,9,8,16];
 const COLW_SEC_M=[5,12,12,66,8,8,8];
@@ -1332,10 +1333,10 @@ const SAVE_TYPES=["up","down","block","move","add","del"];
 const TYPE_ORDER=["up","down","block","move","add","del"];
 function savedChanges(){ return (state.changes||[]).filter(c=>SAVE_TYPES.includes(c.type)).slice().sort((a,b)=> TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type)); }
 function changesRows(){
-  const head=["ت","النوع","اسم رب الأسرة","رقم البطاقة الجديدة","المستحقون قبل","المستحقون بعد","مجموع الأفراد قبل","مجموع الأفراد بعد","الفرق","ملاحظات"];
+  const head=["ت","النوع","اسم رب الأسرة","رقم البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الفرق","ملاحظات"];
   const rows=[["كشف المتغيرات"],[],{cells: head, s:9}];
   savedChanges().forEach((c,i)=>{
-    let cells=[i+1, [TYPE_LABEL[c.type][0], typeLightStyle(c.type)], [c.name, TYPE_STYLE[c.type]||1], c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.totBefore==null?"":c.totBefore, c.totAfter==null?"":c.totAfter, c.diff==null?"":c.diff, c.note||""];
+    let cells=[i+1, [TYPE_LABEL[c.type][0], typeLightStyle(c.type)], [c.name, TYPE_STYLE[c.type]||1], c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff, c.note||""];
     rows.push({cells, s:(i%2? 10:1)});
   });
   rows.push([], {cells:["برمجة وتصميم: صدام كامل كودي — 07830819695"], s:8});
@@ -1343,13 +1344,13 @@ function changesRows(){
 }
 $("btnExport").addEventListener("click",()=>{
   if(!state.changes||!state.summary) return msg("قارن الملفين أولًا");
-  const cr=changesRows(); const sheets=[{name:"الخلاصة",rows:summaryRows(),widths:[42,20],a4:true},{name:"كشف المتغيرات",rows:cr,widths:COLW_CHG_M,a4:true,land:true,filter:"A3:J"+(cr.length-2)}];
+  const cr=changesRows(); const sheets=[{name:"الخلاصة",rows:summaryRows(),widths:[42,20],a4:true},{name:"كشف المتغيرات",rows:cr,widths:COLW_CHG_M,a4:true,land:true,filter:"A3:H"+(cr.length-2)}];
   saveFile("كشف-المتغيرات.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook(sheets));
 });
 $("btnSummaryExport").addEventListener("click",()=>{
   if(!state.changes||!state.summary) return msg("قارن الملفين أولًا");
   if($("sumFormat").value==="xlsx"){
-    const cr=changesRows(); const sheets=[{name:"الخلاصة",rows:summaryRows(),widths:[42,20],a4:true},{name:"كشف المتغيرات",rows:cr,widths:COLW_CHG_M,a4:true,land:true,filter:"A3:J"+(cr.length-2)}];
+    const cr=changesRows(); const sheets=[{name:"الخلاصة",rows:summaryRows(),widths:[42,20],a4:true},{name:"كشف المتغيرات",rows:cr,widths:COLW_CHG_M,a4:true,land:true,filter:"A3:H"+(cr.length-2)}];
     saveFile("خلاصة-المقارنة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook(sheets));
   } else {
     printReport();
@@ -1382,10 +1383,10 @@ function printReport(){
   sum+="</tbody></table>";
   h+="<div class='ppage'>"+sum+pgCircle(1)+"</div>";
   const svList=savedChanges();
-  const KHEAD="<thead>"+clicheRow("كشف المتغيرات للشهرين",8)+"<tr>"+["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الأفراد أصلًا (قبل ← بعد)","الفرق"].map((x,j)=>"<th"+(j===2?" class='nm'":"")+" style='"+(j===2?"width:48%;":"")+(col?"background:"+PASTEL_HDR[j%8]:"")+"'>"+x+"</th>").join("")+"</tr></thead>";
+  const KW=[4,19,36,15,9,9,8]; const KHEAD="<thead>"+clicheRow("كشف المتغيرات للشهرين",7)+"<tr>"+["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الفرق"].map((x,j)=>"<th"+(j===2?" class='nm'":"")+" style='width:"+KW[j]+"%;"+(j===1?"white-space:nowrap;":"")+(col?"background:"+PASTEL_HDR[j%8]:"")+"'>"+x+"</th>").join("")+"</tr></thead>";
   const rows=svList.map((c,i)=>{
     const bg=j=>col? " style='background:"+pastelBg(j,i)+";-webkit-print-color-adjust:exact;print-color-adjust:exact'" : "";
-    return "<tr><td"+bg(0)+">"+(i+1)+"</td><td style='background:"+(PRINT_BG[c.type]||"#fff")+";font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact'>"+TYPE_LABEL[c.type][0]+"</td><td class='nm' style='background:"+(NAME_BG[c.type]||"#fff")+";font-weight:bold;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact'>"+esc(c.name)+"</td><td"+bg(3)+">"+esc(c.newCard||"—")+"</td><td"+bg(4)+">"+(c.before==null?"—":c.before)+"</td><td"+bg(5)+">"+(c.after==null?"—":c.after)+"</td><td"+bg(6)+">"+(c.totBefore==null?"—":c.totBefore)+" ← "+(c.totAfter==null?"—":c.totAfter)+"</td><td"+bg(7)+">"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
+    return "<tr><td"+bg(0)+">"+(i+1)+"</td><td style='background:"+(PRINT_BG[c.type]||"#fff")+";font-weight:bold;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact'>"+TYPE_LABEL[c.type][0]+"</td><td class='nm' style='background:"+(NAME_BG[c.type]||"#fff")+";font-weight:bold;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact'>"+esc(c.name)+"</td><td"+bg(3)+">"+esc(c.newCard||"—")+"</td><td"+bg(4)+">"+(c.before==null?"—":c.before)+"</td><td"+bg(5)+">"+(c.after==null?"—":c.after)+"</td><td"+bg(6)+">"+(c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff))+"</td></tr>";
   });
   const foot="<div class='pfoot'><div class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</div><div>التوقيع: ................</div></div>";
   h+=pagedHTML({head:KHEAD,rows:rows,rpp:25,start:2,foot:foot,prefix:"<h3>كشف المتغيرات ("+svList.length+") — بالترتيب: زيادة الأفراد، نقص الأفراد، حجب أفراد، نقل العوائل، العوائل الجديدة، شطب عائلة</h3>"});

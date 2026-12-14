@@ -8,8 +8,8 @@
   :root{ --main:#174a7c; --main2:#0f3357; --gold:#c9a227; --bg:#f2f6fa; --card:#fff; --ink:#1d2a38; --muted:#5f7285; --line:#d8e4ef; --red:#b3261e; --green:#177245; --soft:#e9f1f9; --tfs:14px; }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .appbar{background:linear-gradient(180deg,#1d5a96,var(--main) 60%,var(--main2));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:6;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-  .appbar .t{font-size:19px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .appbar{background:linear-gradient(180deg,#1d5a96,var(--main) 60%,var(--main2));color:#fff;padding:8px 12px;position:sticky;top:0;z-index:6;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .appbar .t{font-size:17px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4)}
   .appbar .sub{font-size:12px;opacity:.88}
   main{max-width:920px;margin:0 auto;padding:14px 12px 30px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(18,52,86,.07)}
@@ -29,7 +29,8 @@
   table{width:100%;border-collapse:collapse;font-size:var(--tfs)}
   th,td{border:1px solid #c3d3e4;padding:7px 8px;text-align:center}
   thead th{background:linear-gradient(180deg,#2f6da8,#174a7c 70%,#123c66);color:#fff;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-  td.name,th.name{text-align:right;width:38%;min-width:230px;white-space:nowrap}
+  td.name,th.name{text-align:right;width:30%;min-width:190px;white-space:nowrap}
+  td.type,th.type{width:16%;min-width:135px}
   th:not(.name),td:not(.name){white-space:nowrap}
   tr.rblock td{background:#fdebd0}
   tr.rup td{background:#d9f0fd}
@@ -60,7 +61,7 @@
     body>#printArea{display:block;color:#000}
     #printArea table{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
     #printArea td{overflow-wrap:break-word}
-    #printArea td.nm,#printArea th.nm{width:38%}
+    #printArea td.nm,#printArea th.nm{width:30%}
     #printArea th,#printArea td{border:1px solid #999;padding:5px 6px;text-align:center}
     #printArea td.nm,#printArea th.nm{text-align:right}
     #printArea h2{text-align:center;margin:4px 0}
@@ -71,10 +72,10 @@
     #printArea td.nm{white-space:nowrap}
     #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
-  .foot{text-align:center;margin:6px 12px 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:14.5px;font-weight:800}
+  .foot{text-align:center;margin:6px 12px 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 8px 18px rgba(90,67,6,.4);font-size:12px;font-weight:800}
   .foot span{background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .dua{text-align:center;color:#7a5d00;font-size:13.5px;margin:0 12px 18px;font-weight:700}
-  .golddua{text-align:center;margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);border:1px solid #c9a227;box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35);font-size:15.5px;font-weight:900;line-height:1.7}
+  .golddua{text-align:center;margin:6px 0 2px;padding:5px 10px;border-radius:12px;background:linear-gradient(180deg,#5a4306,#2e2102);border:1px solid #c9a227;box-shadow:inset 0 2px 0 rgba(255,233,122,.5),inset 0 -10px 18px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35);font-size:12px;font-weight:900;line-height:1.5}
   .golddua span{background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#e6c34a 70%,#f6e27a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .tblwrap td.name{white-space:nowrap}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -96,9 +97,9 @@
 <body>
 <header class="appbar">
   <div class="t">مقارنة القوائم بالألوان</div>
-  <div class="designer" style="display:inline-block;margin-top:6px;padding:5px 16px;border-radius:999px;font-weight:900;font-size:15px;color:#2e2102;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -6px 10px rgba(90,67,6,.45),0 4px 0 #8a6d14,0 8px 16px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.6)">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+  <div class="designer" style="display:inline-block;margin-top:4px;padding:3px 12px;border-radius:999px;font-weight:900;font-size:12px;color:#2e2102;background:linear-gradient(180deg,#fff3b0,#ffd94d 45%,#c9a227 70%,#f6e27a);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -6px 10px rgba(90,67,6,.45),0 4px 0 #8a6d14,0 8px 16px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.6)">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
   <div class="golddua"><span>🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</span></div>
-  <div class="sub">استيراد قطعي الشهرين (Excel أو PDF مهما كان اسم الملف) — تقرير رسمي واحد بالملخص العام وبطاقات الزيادة والنقصان والنقل والحجب والعوائل الجديدة والمختفية ومعادلة التحقق، ثم كشوفات مفصلة لكل نوع وسجل أبجدي — الإصدار 1.8</div>
+  <div class="sub">استيراد قطعي الشهرين (Excel أو PDF مهما كان اسم الملف) — تقرير رسمي واحد بالملخص العام وبطاقات الزيادة والنقصان والنقل والحجب والعوائل الجديدة والمختفية ومعادلة التحقق، ثم كشوفات مفصلة لكل نوع وسجل أبجدي — الإصدار 1.9</div>
 </header>
 
 <main>
@@ -214,7 +215,7 @@
       <button class="btn ghost" id="btnChgFather" type="button">👨‍👦 الترتيب حسب تشابه اسم الأب والجد</button>
     </div>
     <div class="tblwrap">
-      <table><thead><tr><th>ت</th><th>رقم البطاقة الجديدة</th><th>رقم البطاقة القديمة</th><th class="name">اسم رب الأسرة</th><th>العدد السابق</th><th>العدد الحالي</th><th>الفرق</th><th>النوع</th></tr></thead><tbody id="chgBody"></tbody></table>
+      <table><thead><tr><th>ت</th><th>رقم البطاقة الجديدة</th><th>رقم البطاقة القديمة</th><th class="name">اسم رب الأسرة</th><th>العدد السابق</th><th>العدد الحالي</th><th>الفرق</th><th class="type">النوع</th></tr></thead><tbody id="chgBody"></tbody></table>
     </div>
     <div class="meta" id="chgEmpty" style="margin-top:8px">لا توجد متغيرات ضمن هذا التصنيف.</div>
   </div>
@@ -1144,7 +1145,7 @@ function renderChanges(){
   const _ch=["ت","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","العدد السابق","العدد الحالي","الفرق","النوع"];
   const _dropC=dupColIdx(_ch,list.map((c,i)=>[i+1,c.newCard||"",c.oldCard||"",c.name,c.before==null?"":c.before,c.after==null?"":c.after,c.diff==null?"":c.diff,TYPE_LABEL[c.type][0]]),3);
   const _th=$("chgBody").closest("table").querySelector("thead tr");
-  if(_th) _th.innerHTML=_ch.map((x,j)=>_dropC.has(j)?"":"<th"+(j===3?" class='name'":"")+">"+x+"</th>").join("");
+  if(_th) _th.innerHTML=_ch.map((x,j)=>_dropC.has(j)?"":"<th"+(j===3?" class='name'":j===7?" class='type'":"")+">"+x+"</th>").join("");
   $("chgBody").innerHTML=list.map((c,i)=>{
     const t=TYPE_LABEL[c.type]; const base=PRINT_BG[c.type]||"";
     const cells=[i+1,c.newCard||"—",c.oldCard||"—",null,c.before==null?"—":c.before,c.after==null?"—":c.after,c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff),null];
@@ -1152,7 +1153,7 @@ function renderChanges(){
       +cells.map((v,j)=>{
           if(_dropC.has(j)) return "";
           if(j===3) return "<td class='name' style='"+crStyle('chg',3,typeGrey(NAME_BG[c.type]||base,grey[i]),recKey(c),true)+"'>"+esc(c.name)+(grey[i]?" <span class='meta'>(أب وجد متشابهان)</span>":"")+(c.note?"<div class='meta'>"+esc(c.note)+"</div>":"")+"</td>";
-          if(j===7) return "<td style='"+crStyle('chg',7,base,recKey(c),true)+"'><span class='tag "+t[1]+"'>"+t[0]+"</span></td>";
+          if(j===7) return "<td class='type' style='"+crStyle('chg',7,base,recKey(c),true)+"'><span class='tag "+t[1]+"'>"+t[0]+"</span></td>";
           return "<td style='"+crStyle('chg',j,typeGrey(base,grey[i]),recKey(c),true)+"'>"+esc(v)+"</td>";
         }).join("")+"</tr>";
   }).join("");
@@ -1172,8 +1173,8 @@ $("btnClearAll").addEventListener("click",()=>{
 });
 
 /* ---------- تصدير المتغيرات فقط ---------- */
-const CHG_HEAD=["ت","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","العدد السابق","العدد الحالي","الفرق","النوع","ملاحظة"];
-function chgCells(c,i){ return [i+1, c.newCard||"", c.oldCard||"", c.name, c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff, TYPE_LABEL[c.type][0], c.note||""]; }
+const CHG_HEAD=["ت","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","العدد السابق","العدد الحالي","الفرق","النوع"]; /* v1.9: حُذف عمود «ملاحظة» المكرر — قبل/بعد/الفرق والنوع تكفي */
+function chgCells(c,i){ return [i+1, c.newCard||"", c.oldCard||"", c.name, c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff, TYPE_LABEL[c.type][0]]; }
 const SAVE_TYPES=["up","down","block","add","move"];
 function savedChanges(){ return sortChangesAll((state.changes||[]).filter(c=>SAVE_TYPES.includes(c.type))); }
 function exportChangesExcel(){
@@ -1199,7 +1200,7 @@ function printChanges(){
   let h="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML();
   h+="<h2 style='color:#123c66'>كشف المتغيرات — "+reportTitle()+" ("+list.length+")</h2>";
   const dropP=dupColIdx(CHG_HEAD,list.map((c,i)=>chgCells(c,i)),3);
-  h+="<table><tr>"+CHG_HEAD.map((x,j)=>dropP.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"text-align:"+(j===3?"right":"center")+(j===3?";width:38%":"")+"'>"+x+"</th>").join("")+"</tr>";
+  h+="<table><tr>"+CHG_HEAD.map((x,j)=>dropP.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"text-align:"+(j===3?"right":"center")+(j===3?";width:30%":j===7?";width:16%":"")+"'>"+x+"</th>").join("")+"</tr>";
   const greyP=(state.settings.chgSort==="father")? greyFlags(list) : list.map(()=>"");
   list.forEach((c,i)=>{ const bg=PRINT_BG[c.type]||"#fff"; h+="<tr style='background:"+bg+"'>"+chgCells(c,i).map((v,j)=>dropP.has(j)?"":"<td"+(j===3?" class='nm'":"")+" style='"+crStyle('chg',j, j===3? typeGrey(NAME_BG[c.type]||bg,greyP[i]) : typeGrey(bg,greyP[i]), recKey(c), true)+"'>"+esc(v===""?"—":v)+"</td>").join("")+"</tr>"; });
   h+="</table>"+pageFootGold()+"<div class='pfoot'><span>العوائل الجديدة "+s.add+" — حجب أفراد "+s.block+" — زيادة أفراد +"+s.upSum+" — نقصان أفراد -"+s.downSum+" — نقل العوائل "+s.move+"</span></div></div>";
@@ -1264,11 +1265,11 @@ function reportHTML(){
     const list=orderedSection(ch.filter(c=>c.type===type)); if(!list.length)return;
     const greyR=(state.settings.chgSort==="father")? greyFlags(list) : list.map(()=>"");
     h+="<h3 style='border-right:4px solid #0f8a8e;padding-right:8px;margin:16px 0 8px;color:#0a5563'>"+title+" ("+list.length+")</h3>";
-    const _hh=["ت","البطاقة الجديدة","البطاقة القديمة","اسم رب الأسرة","العدد السابق","العدد الحالي","الفرق"].concat(type==="block"?["المحجوبون"]:[]);
-    const _vals=list.map((c,i)=>[i+1,c.newCard||"",c.oldCard||"",c.name,c.before==null?"":c.before,c.after==null?"":c.after,c.diff==null?"":c.diff].concat(type==="block"?[(c.blockedBefore==null?"":c.blockedBefore)+" ← "+(c.blockedAfter==null?"":c.blockedAfter)]:[]));
+    const _hh=["ت","البطاقة الجديدة","البطاقة القديمة","اسم رب الأسرة","العدد السابق","العدد الحالي","الفرق"]; /* v1.9: حُذف عمود «المحجوبون — ← N» المكرر */
+    const _vals=list.map((c,i)=>[i+1,c.newCard||"",c.oldCard||"",c.name,c.before==null?"":c.before,c.after==null?"":c.after,c.diff==null?"":c.diff]);
     const dropR=dupColIdx(_hh,_vals,3);
-    h+="<table style='width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed'><tr>"+_hh.map((x,j)=>dropR.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"padding:6px;border:1px solid #b9cfe2"+(j===3?";text-align:right;width:38%":"")+"'>"+x+"</th>").join("")+"</tr>";
-    list.forEach((c,i)=>{ const bg=PRINT_BG[type]||"#fff"; const vals=[i+1,c.newCard||"—",c.oldCard||"—",c.name,c.before==null?"—":c.before,c.after==null?"—":c.after,c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff)].concat(type==="block"?[(c.blockedBefore==null?"—":c.blockedBefore)+" ← "+(c.blockedAfter==null?"—":c.blockedAfter)]:[]);
+    h+="<table style='width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed'><tr>"+_hh.map((x,j)=>dropR.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"padding:6px;border:1px solid #b9cfe2"+(j===3?";text-align:right;width:30%":"")+"'>"+x+"</th>").join("")+"</tr>";
+    list.forEach((c,i)=>{ const bg=PRINT_BG[type]||"#fff"; const vals=[i+1,c.newCard||"—",c.oldCard||"—",c.name,c.before==null?"—":c.before,c.after==null?"—":c.after,c.diff==null?"—":(c.diff>0?"+"+c.diff:c.diff)];
       h+="<tr style='background:"+bg+"'>"+vals.map((v,j)=>dropR.has(j)?"":"<td style='"+crStyle('chg',j, j===3? typeGrey(NAME_BG[type]||bg,greyR[i]) : typeGrey(bg,greyR[i]), recKey(c), true)+"text-align:"+(j===3?"right":"center")+";border:1px solid #cfd8dc;padding:5px"+(j===3?";white-space:nowrap":"")+"'>"+esc(v)+"</td>").join("")+"</tr>"; });
     h+="</table>";
   });
@@ -1317,7 +1318,7 @@ function exportReportExcel(){
     const sty=TYPE_STYLE[type]||1; list.forEach((c,i)=>{ const vals=[i+1,c.newCard||"",c.oldCard||"",c.name,c.before==null?"":c.before,c.after==null?"":c.after,c.diff==null?"":c.diff];
       r2.push(vals.map((v,j)=>[v, crXl('chg',j, j===3? typeGrey(NAME_BG[type]||PRINT_BG[type],greyE[i]) : typeGrey(PRINT_BG[type],greyE[i]), j===3? (NAME_STYLE[type]||sty) : sty, false, recKey(c), true)])); });
     const dropE=dupColIdx(["ت","البطاقة الجديدة","البطاقة القديمة","اسم رب الأسرة","العدد السابق","العدد الحالي","الفرق"],list.map((c,i)=>[i+1,c.newCard||"",c.oldCard||"",c.name,c.before==null?"":c.before,c.after==null?"":c.after,c.diff==null?"":c.diff]),3);
-    sheets.push({name:title.slice(0,28), rows:filterXlRows(r2,dropE), widths:keepCols([6,14,14,52,11,11,9],dropE), filterRef:"A4:"+cellRef(6-dropE.size,4)});
+    sheets.push({name:title.slice(0,28), rows:filterXlRows(r2,dropE), widths:keepCols([6,14,14,38,11,11,9],dropE), filterRef:"A4:"+cellRef(6-dropE.size,4)});
   });
   saveFile("تقرير-مقارنة-القطع.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook(sheets, (dyn)=>stylesXmlBig(dyn)));
 }
@@ -1359,7 +1360,7 @@ $("btnConvPdf").addEventListener("click",()=>{
   let h="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML();
   h+="<h2 style='color:#123c66'>قائمة محوّلة — "+esc(convFileName)+" ("+convList.length+" عائلة)</h2>";
   const dropV2=dupColIdx(LIST_HEADER,convList.map((r,i)=>[i+1,r.name,r.oldCard||"",r.newCard||"",totalOf(r),r.members==null?"":r.members,r.blocked==null?"":r.blocked]),1,[4]);
-  h+="<table><tr>"+LIST_HEADER.map((x,j)=>dropV2.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"text-align:"+(j===1?"right":"center")+(j===1?";width:38%":"")+"'>"+x+"</th>").join("")+"</tr>";
+  h+="<table><tr>"+LIST_HEADER.map((x,j)=>dropV2.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"text-align:"+(j===1?"right":"center")+(j===1?";width:30%":"")+"'>"+x+"</th>").join("")+"</tr>";
   convList.forEach((r,i)=>{ const cells=[i+1, r.name, r.oldCard||"—", r.newCard||"—", totalOf(r), r.members==null?"—":r.members, r.blocked==null?"—":r.blocked]; const bb=(r.blocked||0)>0?"#fff1e0":""; h+="<tr>"+cells.map((v,j)=>dropV2.has(j)?"":"<td"+(j===1?" class='nm'":"")+" style='"+crStyle('list',j,bb,recKey(r),false)+"'>"+esc(v)+"</td>").join("")+"</tr>"; });
   h+="</table><div class='pfoot'><span class='credit'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span>عدد السجلات: "+convList.length+"</span></div></div>";
   $("printArea").innerHTML=h;
@@ -1454,7 +1455,7 @@ function printSorted(){
   let h="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML();
   h+="<h2 style='color:#123c66'>"+ctx.srcLabel+" — "+ctx.modeLabel+"</h2>";
   const dropPS=dupColIdx(LIST_HEADER,ctx.list.map((r,i)=>[i+1,r.name,r.oldCard||"",r.newCard||"",totalOf(r),r.members==null?"":r.members,r.blocked==null?"":r.blocked]),1,[4]);
-  h+="<table><tr>"+LIST_HEADER.map((x,j)=>dropPS.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"text-align:"+(j===1?"right":"center")+(j===1?";width:38%":"")+"'>"+x+"</th>").join("")+"</tr>";
+  h+="<table><tr>"+LIST_HEADER.map((x,j)=>dropPS.has(j)?"":"<th style='"+crStyle(null,j,"#dcebfb")+"text-align:"+(j===1?"right":"center")+(j===1?";width:30%":"")+"'>"+x+"</th>").join("")+"</tr>";
   const greyPS=(ctx.mode==="father")? greyFlags(ctx.list) : ctx.list.map(()=>"");
   ctx.list.forEach((r,i)=>{
     const t=rowChangeType(r, cmap);
@@ -1561,7 +1562,7 @@ function exportRegisterExcel7(){
 function buildRegisterDocx7(d){
   const enc=new TextEncoder();
   const st=state.settings||{};
-  const widthsAll=[700,1400,1400,5600,1000,1300,1000]; const dropW=dupColIdx(REG7_HEAD,d.rows.map(reg7Values),3,[4]); const widths=keepCols(widthsAll,dropW);
+  const widthsAll=[800,1600,1600,4600,1200,1500,1200]; const dropW=dupColIdx(REG7_HEAD,d.rows.map(reg7Values),3,[4]); const widths=keepCols(widthsAll,dropW);
   const F=st.font||"Traditional Arabic";
   let body="";
   body+=wPara(wRun(d.title,{b:1,sz:34,color:"174A7C",font:F}),{jc:"center",after:60});
@@ -1606,7 +1607,7 @@ function printRegister7(){
   let h="<div style='direction:rtl;color:#1d2a38'>"+agentBoxesHTML();
   h+="<h2 style='color:#123c66'>"+esc(d.title)+" — "+d.srcLabel+"</h2>";
   const dropGP=dupColIdx(REG7_HEAD,d.rows.map(reg7Values),3,[4]);
-  h+="<table><tr>"+REG7_HEAD.map((x,j)=>dropGP.has(j)?"":"<th style='border:1px solid #aebfd0;"+crStyle(null,j,"#"+REG7_HDR[j])+"text-align:"+(j===3?"right":"center")+(j===3?";width:38%":"")+"'>"+x+"</th>").join("")+"</tr>";
+  h+="<table><tr>"+REG7_HEAD.map((x,j)=>dropGP.has(j)?"":"<th style='border:1px solid #aebfd0;"+crStyle(null,j,"#"+REG7_HDR[j])+"text-align:"+(j===3?"right":"center")+(j===3?";width:30%":"")+"'>"+x+"</th>").join("")+"</tr>";
   const greyPR=(d.mode==="father")? greyFlags(d.rows) : d.rows.map(()=>"");
   d.rows.forEach((r,i)=>{
     const cc=cmap.get(r.newCard); const tint=cc? NAME_BG[cc.type] : "";
@@ -1623,9 +1624,9 @@ $("btnReg7Print").addEventListener("click", printRegister7);
 ["regSrc7","regSort7"].forEach(id=>$(id).addEventListener("change", renderRegister));
 
 /* ---------- Excel: الأنماط والبناء ---------- */
-const COLW_CHG=[5,14,14,52,10,10,8,13,24];
-const COLW_LIST=[5,52,14,14,10,10,10];
-const COLW_REG=[7,14,14,52,10,11,10];
+const COLW_CHG=[5,14,14,38,11,11,8,20];
+const COLW_LIST=[5,38,14,14,11,11,11];
+const COLW_REG=[7,14,14,38,11,12,11];
 function stylesXmlBig(dyn){
   const st=state.settings||{font:"Traditional Arabic",size:14};
   let x=stylesXml(dyn);
