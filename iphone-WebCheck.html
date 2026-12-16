@@ -73,7 +73,7 @@ nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inse
   <h1>🔍 فحص المواقع</h1>
   <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
   <span class="badge">تصميم وبرمجة: صدام كامل كودي — 07830819695</span>
-  <div class="free">45 فحصًا في 7 أقسام — مجانًا بالكامل، بلا اشتراك · البرنامج للأجر فقط</div>
+  <div class="free">45 فحص موقع + فحص تطبيقات APK سريع وآمن على جهازك — مجانًا بالكامل · البرنامج للأجر فقط</div>
 </header>
 <main>
   <section class="view on" id="v-home">
@@ -87,6 +87,11 @@ nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inse
         <button class="btn ghost" id="demoBtn">تجربة: منصة تطبيقاتي</button>
         <button class="btn ghost" data-go="compare">⚖️ مقارنة موقعين</button>
       </div>
+    </div>
+    <div class="card">
+      <b style="font-size:18px">📱 فحص التطبيقات APK</b>
+      <p class="note">اختر ملف تطبيق أندرويد (.apk) لفحص صلاحياته وتوقيعه ومخاطره — <b>سريع وآمن: التحليل كله على جهازك، لا يُرفع الملف ولا يُشغَّل أبدًا.</b></p>
+      <button class="btn gold" id="apkGoBtn">📱 افحص تطبيقًا الآن</button>
     </div>
     <div class="card">
       <b style="font-size:17px">أقسام الفحص السبعة</b>
@@ -131,11 +136,29 @@ nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inse
     <div class="card" id="cmpOut" style="display:none"></div>
   </section>
 
+  <section class="view" id="v-apk">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>📱 فحص التطبيقات APK</h2></div>
+    <div class="card">
+      <b style="font-size:18px">اختر ملف التطبيق (.apk)</b>
+      <p class="note">🔒 <b>آمن:</b> يُحلَّل الملف على جهازك فقط — لا يُرفع إلى أي خادم ولا يُثبَّت ولا يُشغَّل. ⚡ <b>سريع:</b> نقرأ فهرس الملف وبياناته الأساسية دون فكّه كاملًا.</p>
+      <input type="file" id="apkFile" accept=".apk,application/vnd.android.package-archive" style="display:none">
+      <button class="btn" id="apkPickBtn">📂 اختيار ملف APK</button>
+      <div id="apkProgWrap" style="display:none;margin-top:10px"><div class="bar"><i id="apkProgBar"></i></div><div id="apkProgTxt" class="note" style="text-align:center"></div></div>
+      <p class="note" id="apkFileInfo"></p>
+    </div>
+    <div id="apkOut"></div>
+    <div class="card" id="apkHistCard">
+      <b style="font-size:17px">🕘 سجل فحص التطبيقات</b>
+      <div id="apkHistList"><p class="note">لا فحوصات تطبيقات بعد.</p></div>
+      <button class="btn ghost" id="apkClearHist">🗑️ مسح سجل التطبيقات</button>
+    </div>
+  </section>
+
   <section class="view" id="v-about">
     <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>⚙️ الإعدادات وحول التطبيق</h2></div>
     <div class="card">
       <div class="switch"><span>🔊 المؤثرات الصوتية</span><input type="checkbox" id="sfxTgl" checked></div>
-      <p class="note">فحص المواقع v1.0 — 45 فحصًا مجانيًا بالكامل دون اشتراك أو دفع. الفحوصات تجري من جهازك عبر خدمات عامة (DNS وRDAP وسجلات الشهادات وPageSpeed). بعض الفحوصات (ترويسات HTTP والكوكيز) قد تمنعها حماية المتصفح CORS فيظهر «تعذّر من المتصفح» بصراحة بدل نتيجة مختلقة.</p>
+      <p class="note">فحص المواقع v1.1 — 45 فحص موقع + فحص تطبيقات APK محلي سريع وآمن (لا يُرفع الملف ولا يُشغَّل)، و مجانيًا بالكامل دون اشتراك أو دفع. الفحوصات تجري من جهازك عبر خدمات عامة (DNS وRDAP وسجلات الشهادات وPageSpeed). بعض الفحوصات (ترويسات HTTP والكوكيز) قد تمنعها حماية المتصفح CORS فيظهر «تعذّر من المتصفح» بصراحة بدل نتيجة مختلقة.</p>
       <button class="wa" id="waBtn">💬 تواصل واستفسار — واتساب</button>
     </div>
   </section>
@@ -255,7 +278,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);}
   const chk=e.target.closest('.chk');if(chk)chk.classList.toggle('open');
 });
-const NAV=[['home','الرئيسية','home','#ffd166','#e08a00'],['report','التقرير','chart','#7fd4ff','#1c6dd9'],['compare','مقارنة','scale','#c39bff','#7d3ff2'],['about','الإعدادات','gear','#a8e063','#4c9a2a']];
+const NAV=[['home','الرئيسية','home','#ffd166','#e08a00'],['report','التقرير','chart','#7fd4ff','#1c6dd9'],['compare','مقارنة','scale','#c39bff','#7d3ff2'],['apk','التطبيقات','shield','#ffb3c7','#e5487c'],['about','الإعدادات','gear','#a8e063','#4c9a2a']];
 $('nav').innerHTML=NAV.map(n=>'<button data-go="'+n[0]+'">'+icon8(n[2],n[3],n[4])+'<div>'+n[1]+'</div></button>').join('');
 $('catTiles').innerHTML=CATS.map(c=>'<div class="tile" data-cat="'+c.id+'">'+icon8(c.icon,c.c[0],c.c[1])+'<b>'+c.name+'</b><span>'+CHECKS.filter(x=>x[1]===c.id).length+' فحوصات</span></div>').join('');
 document.querySelectorAll('#catTiles .tile').forEach(t=>t.onclick=()=>showCatInfo(t.dataset.cat));
@@ -591,6 +614,314 @@ $('waBtn').onclick=()=>{const u='https://wa.me/9647830819695';
 $('sfxTgl').checked=S.sfx!==false;
 $('sfxTgl').onchange=e=>{S.sfx=e.target.checked;save();toast(S.sfx?'المؤثرات مفعّلة 🔊':'المؤثرات صامتة 🔇');};
 renderHistory();go('home',false);
+
+/* ===== APK checker: 100% local, fast (central directory + small extracts only) ===== */
+const PERM_INFO={
+ INTERNET:['الإنترنت','يتصل بالشبكة ويرسل/يستقبل البيانات',1],
+ ACCESS_NETWORK_STATE:['حالة الشبكة','يعرف حالة الاتصال',0],
+ ACCESS_WIFI_STATE:['حالة الواي فاي','يعرف شبكة الواي فاي المتصلة',1],
+ READ_EXTERNAL_STORAGE:['قراءة الملفات','يقرأ ملفات ووسائط الجهاز',2],
+ WRITE_EXTERNAL_STORAGE:['كتابة الملفات','يكتب ويعدّل ملفات الجهاز',2],
+ MANAGE_EXTERNAL_STORAGE:['إدارة كل الملفات','وصول واسع لكل ملفات الجهاز',4],
+ READ_MEDIA_IMAGES:['قراءة الصور','يصل إلى صور الجهاز',2],
+ READ_MEDIA_VIDEO:['قراءة الفيديو','يصل إلى فيديوهات الجهاز',2],
+ READ_MEDIA_AUDIO:['قراءة الصوت','يصل إلى ملفات الصوت',2],
+ CAMERA:['الكاميرا','يستخدم الكاميرا للتصوير',3],
+ RECORD_AUDIO:['الميكروفون','يسجّل الصوت من الميكروفون',4],
+ ACCESS_FINE_LOCATION:['الموقع الدقيق','يعرف موقعك بدقة GPS',4],
+ ACCESS_COARSE_LOCATION:['الموقع التقريبي','يعرف موقعك التقريبي',3],
+ ACCESS_BACKGROUND_LOCATION:['الموقع بالخلفية','يتتبع موقعك حتى والتطبيق مغلق',5],
+ READ_CONTACTS:['قراءة جهات الاتصال','يقرأ أسماء وأرقام جهات اتصالك',4],
+ WRITE_CONTACTS:['تعديل جهات الاتصال','يضيف ويعدّل جهات الاتصال',3],
+ READ_SMS:['قراءة الرسائل SMS','يقرأ رسائلك النصية ومنها أكواد التحقق',5],
+ SEND_SMS:['إرسال SMS','يرسل رسائل نصية قد تكلّفك مالًا',5],
+ RECEIVE_SMS:['استقبال SMS','يقرأ الرسائل الواردة لحظة وصولها',5],
+ READ_CALL_LOG:['سجل المكالمات','يقرأ سجل مكالماتك',4],
+ CALL_PHONE:['إجراء مكالمات','يتصل مباشرة دون تأكيدك',4],
+ READ_PHONE_STATE:['حالة الهاتف','يقرأ رقم الهاتف ومعرّفات الجهاز',3],
+ READ_PHONE_NUMBERS:['رقم الهاتف','يقرأ رقم هاتفك',3],
+ GET_ACCOUNTS:['الحسابات','يعرف حساباتك المسجلة على الجهاز',3],
+ POST_NOTIFICATIONS:['الإشعارات','يرسل إشعارات إلى هاتفك',1],
+ FOREGROUND_SERVICE:['خدمة أمامية','يعمل بالخلفية باستمرار',2],
+ RECEIVE_BOOT_COMPLETED:['التشغيل مع الإقلاع','يبدأ تلقائيًا عند تشغيل الهاتف',2],
+ REQUEST_INSTALL_PACKAGES:['تثبيت تطبيقات','يثبّت تطبيقات أخرى على جهازك',5],
+ SYSTEM_ALERT_WINDOW:['الظهور فوق التطبيقات','يرسم فوق التطبيقات الأخرى (خطر التصيّد)',5],
+ BIND_ACCESSIBILITY_SERVICE:['خدمة إمكانية الوصول','يقرأ الشاشة ويتحكم بالجهاز — أخطر صلاحية',5],
+ BIND_DEVICE_ADMIN:['مسؤول الجهاز','صلاحيات إدارية قد تمنع حذف التطبيق',5],
+ QUERY_ALL_PACKAGES:['رؤية كل التطبيقات','يرى قائمة تطبيقاتك المثبتة',3],
+ USE_BIOMETRIC:['البصمة','يطلب بصمتك للمصادقة',1],
+ VIBRATE:['الاهتزاز','يهزّ الهاتف',0],
+ WAKE_LOCK:['منع النوم','يبقي المعالج مستيقظًا',1],
+ SCHEDULE_EXACT_ALARM:['منبهات دقيقة','يجدول تنبيهات دقيقة',1],
+ BLUETOOTH_CONNECT:['بلوتوث','يتصل بأجهزة بلوتوث',2],
+ NFC:['NFC','يقرأ بطاقات NFC القريبة',2],
+ BODY_SENSORS:['حساسات الجسم','يقرأ نبض القلب وحساسات صحية',3],
+ ACTIVITY_RECOGNITION:['النشاط البدني','يتعرف على حركتك ومشيك',2],
+ READ_CALENDAR:['قراءة التقويم','يقرأ مواعيدك',3],
+ WRITE_CALENDAR:['تعديل التقويم','يضيف ويعدّل مواعيدك',2],
+ DISABLE_KEYGUARD:['تعطيل القفل','يعطّل شاشة قفل الهاتف',4],
+ REQUEST_IGNORE_BATTERY_OPTIMIZATIONS:['تجاوز توفير البطارية','يعمل بالخلفية دون قيود البطارية',2],
+ ACCESS_NOTIFICATION_POLICY:['سياسة الإشعارات','يتحكم بوضع عدم الإزعاج',2],
+ PACKAGE_USAGE_STATS:['إحصاءات الاستخدام','يرى استخدامك للتطبيقات الأخرى',4]
+};
+const TRACKERS=[['Google Analytics','google-analytics'],['Google Ads','googleadservices'],['Firebase Analytics','firebase'],['Meta/Facebook','facebook'],['AppsFlyer','appsflyer'],['Adjust','adjust'],['OneSignal','onesignal'],['Amplitude','amplitude'],['Mixpanel','mixpanel'],['Crashlytics','crashlytics'],['Sentry','sentry'],['TikTok','tiktok'],['Snapchat','snapchat'],['Yandex Metrica','yandex'],['Umeng','umeng'],['Baidu','baidu'],['Unity Ads','unityads'],['AppLovin','applovin'],['ironSource','ironsource'],['Vungle','vungle'],['AdMob','admob'],['MoPub','mopub'],['Branch','branch.io'],['Kochava','kochava'],['Singular','singular'],['Flurry','flurry'],['Hotjar','hotjar'],['FullStory','fullstory'],['Intercom','intercom'],['Zendesk','zendesk']];
+function u16le(b,o){return b[o]|(b[o+1]<<8);}
+function u32le(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
+function zipEntries(buf){
+  const b=new Uint8Array(buf);let eocd=-1;
+  for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(u32le(b,i)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('الملف ليس APK/ZIP صالحًا');
+  const count=u16le(b,eocd+10),cdOff=u32le(b,eocd+16);const entries=[];let p=cdOff;
+  for(let n=0;n<count&&p+46<=b.length;n++){
+    if(u32le(b,p)!==0x02014b50)break;
+    const method=u16le(b,p+10),comp=u32le(b,p+20),uncomp=u32le(b,p+24),nl=u16le(b,p+28),el=u16le(b,p+30),cl=u16le(b,p+32),lo=u32le(b,p+42);
+    const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));
+    entries.push({name,method,comp,uncomp,local:lo});
+    p+=46+nl+el+cl;
+  }
+  return {entries,cdOff,bytes:b};
+}
+async function zipExtract(zip,e,cap){
+  const b=zip.bytes;if(u32le(b,e.local)!==0x04034b50)throw new Error('مدخل تالف');
+  const nl=u16le(b,e.local+26),el=u16le(b,e.local+28),start=e.local+30+nl+el;
+  const data=b.subarray(start,start+e.comp);
+  if(e.method===0)return data.subarray(0,cap||data.length);
+  if(e.method!==8||typeof DecompressionStream==='undefined')throw new Error('ضغط غير مدعوم');
+  const ds=new DecompressionStream('deflate-raw');
+  const stream=new Blob([data]).stream().pipeThrough(ds);
+  const reader=stream.getReader();const chunks=[];let total=0;const limit=cap||Infinity;
+  while(true){const {done,value}=await reader.read();if(done)break;
+    chunks.push(value);total+=value.length;
+    if(total>=limit){try{await reader.cancel();}catch(x){}break;}}
+  const out=new Uint8Array(Math.min(total,limit));let p=0;
+  for(const c of chunks){const take=Math.min(c.length,out.length-p);out.set(c.subarray(0,take),p);p+=take;if(p>=out.length)break;}
+  return out;
+}
+function axmlStrings(b,off){
+  const count=u32le(b,off+8),flags=u32le(b,off+16),start=u32le(b,off+20),utf8=!!(flags&0x100);
+  const strs=[];
+  for(let i=0;i<count;i++){let p=off+start+u32le(b,off+28+i*4);
+    if(utf8){let l=b[p];p+=(l&0x80)?2:1;let bl=b[p];if(bl&0x80){bl=((bl&0x7f)<<8)|b[p+1];p+=2;}else p+=1;
+      strs.push(new TextDecoder().decode(b.subarray(p,p+bl)));}
+    else{let l=u16le(b,p);p+=2;if(l&0x8000){l=((l&0x7fff)<<16)|u16le(b,p);p+=2;}
+      let s='';for(let j=0;j<l;j++)s+=String.fromCharCode(u16le(b,p+j*2));strs.push(s);}}
+  return strs;
+}
+function parseManifest(b){
+  const out={permissions:[],components:0,exported:0,features:[]};
+  if(u16le(b,0)!==0x0003)throw new Error('AndroidManifest غير صالح');
+  let strs=[],p=8;const stack=[];
+  while(p+8<=b.length){
+    const type=u16le(b,p),size=u32le(b,p+4);if(size<8)break;
+    if(type===0x0001)strs=axmlStrings(b,p);
+    else if(type===0x0102){
+      const name=strs[u32le(b,p+20)]||'';
+      const attrCount=u16le(b,p+28);const attrs={};
+      for(let i=0;i<attrCount;i++){const a=p+36+i*20;
+        const an=strs[u32le(b,a+4)]||'';const raw=u32le(b,a+8);
+        const dt=b[a+15],data=u32le(b,a+16);
+        let v=null;
+        if(raw!==0xFFFFFFFF)v=strs[raw];
+        else if(dt===0x03)v=strs[data];
+        else if(dt===0x12)v=data!==0;
+        else if(dt===0x10||dt===0x11)v=data;
+        else if(dt===0x01)v='@'+data.toString(16);
+        attrs[an]=v;}
+      const comp=['activity','activity-alias','service','receiver','provider'].includes(name);
+      stack.push({name,attrs,comp,hasFilter:false});
+      if(name==='manifest'){out.package=attrs.package;out.versionCode=attrs.versionCode;out.versionName=attrs.versionName;}
+      else if(name==='uses-sdk'){out.minSdk=attrs.minSdkVersion;out.targetSdk=attrs.targetSdkVersion;}
+      else if(name==='uses-permission'||name==='uses-permission-sdk-23'){if(attrs.name)out.permissions.push(attrs.name);}
+      else if(name==='uses-feature'){if(attrs.name)out.features.push(attrs.name);}
+      else if(name==='application'){out.label=typeof attrs.label==='string'?attrs.label:null;
+        out.icon=attrs.icon!=null;out.debuggable=attrs.debuggable===true;
+        out.allowBackup=attrs.allowBackup;out.cleartext=attrs.usesCleartextTraffic===true;}
+      else if(name==='intent-filter'&&stack.length>1)stack[stack.length-2].hasFilter=true;
+    }
+    else if(type===0x0103){const el=stack.pop();
+      if(el&&el.comp){out.components++;
+        if(el.attrs.exported===true||(el.attrs.exported==null&&el.hasFilter))out.exported++;}}
+    p+=size;
+  }
+  out.permissions=[...new Set(out.permissions)];
+  return out;
+}
+function signingInfo(zip){
+  const b=zip.bytes,info={v1:[],v2:false,v3:false};
+  const magic='APK Sig Block 42';
+  if(zip.cdOff>=32){let ok=true;
+    for(let i=0;i<16;i++)if(b[zip.cdOff-16+i]!==magic.charCodeAt(i))ok=false;
+    if(ok){const sizeLo=u32le(b,zip.cdOff-24);let p=zip.cdOff-sizeLo;const end=zip.cdOff-24;
+      while(p+12<=end){const len=u32le(b,p),id=u32le(b,p+8);
+        if(id===0x7109871a)info.v2=true;if(id===0xf05368c0||id===0x1b93ad61)info.v3=true;
+        if(len<4)break;p+=8+len;}}}
+  info.v1=zip.entries.filter(e=>/^META-INF\/[^/]+\.(RSA|DSA|EC)$/i.test(e.name)).map(e=>e.name);
+  return info;
+}
+async function sha256hex(bytes){
+  try{const h=await crypto.subtle.digest('SHA-256',bytes);
+    return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+  catch(e){let h=0x811c9dc5;for(let i=0;i<bytes.length;i++){h^=bytes[i];h=Math.imul(h,0x01000193)>>>0;}
+    return 'fnv-'+h.toString(16);}
+}
+function latin1(b){let s='';const ch=0x8000;for(let i=0;i<b.length;i+=ch)s+=String.fromCharCode.apply(null,b.subarray(i,i+ch));return s;}
+async function scanApk(buf,fileName,onProg){
+  const t0=performance.now();const prog=(pct,txt)=>{if(onProg)onProg(pct,txt);};
+  prog(10,'قراءة فهرس الملف…');
+  const zip=zipEntries(buf);const names=zip.entries.map(e=>e.name);
+  const manE=zip.entries.find(e=>e.name==='AndroidManifest.xml');
+  if(!manE)throw new Error('لا يوجد AndroidManifest — ليس تطبيق أندرويد');
+  prog(30,'تحليل بيانات التطبيق والصلاحيات…');
+  const man=parseManifest(await zipExtract(zip,manE,4*1024*1024));
+  const sign=signingInfo(zip);
+  let signerName='',signerHash='';
+  if(sign.v1.length){try{const cert=await zipExtract(zip,zip.entries.find(e=>e.name===sign.v1[0]),512*1024);
+    signerHash=await sha256hex(cert);
+    const strs=[];for(let i=0;i<cert.length-2;i++){if((cert[i]===0x0c||cert[i]===0x13||cert[i]===0x16)){const l=cert[i+1];if(l>=3&&l<80&&i+2+l<=cert.length){const t=new TextDecoder().decode(cert.subarray(i+2,i+2+l));if(/^[\x20-\x7e]+$/.test(t)&&/[A-Za-z]{3}/.test(t))strs.push(t);}}}
+    signerName=strs.filter(t=>t.includes(' ')).sort((a,b)=>b.length-a.length)[0]||strs[0]||'';}catch(e){}}
+  prog(55,'فحص المكوّنات والمكتبات…');
+  const dex=zip.entries.filter(e=>/^classes\d*\.dex$/.test(e.name));
+  const so=zip.entries.filter(e=>/^lib\/[^/]+\/[^/]+\.so$/.test(e.name));
+  const abis=[...new Set(so.map(e=>e.name.split('/')[1]))];
+  prog(70,'البحث عن الروابط والمتعقّبات (عيّنة سريعة)…');
+  let sample='';
+  try{const d=dex[0];if(d)sample+=latin1(await zipExtract(zip,d,6*1024*1024));}catch(e){}
+  try{const r=zip.entries.find(e=>e.name==='resources.arsc');
+    if(r)sample+=latin1(await zipExtract(zip,r,2*1024*1024));}catch(e){}
+  const lower=sample.toLowerCase();
+  const urls=[...new Set((sample.match(/https?:\/\/[a-zA-Z0-9._~:\/?#\[\]@!$&'()*+,;=%-]{4,120}/g)||[])
+    .map(u=>u.replace(/["'<>\\].*$/,'')))].slice(0,60);
+  const domains=[...new Set(urls.map(u=>{try{return new URL(u).hostname;}catch(e){return null;}}).filter(Boolean))];
+  const trackers=TRACKERS.filter(t=>lower.includes(t[1])).map(t=>t[0]);
+  prog(88,'حساب درجة الأمان…');
+  const perms=man.permissions.map(p=>{const short=p.replace(/^android\.permission\./,'');
+    const inf=PERM_INFO[short];return {full:p,short,name:inf?inf[0]:short,why:inf?inf[1]:'صلاحية غير قياسية أو خاصة بالتطبيق',risk:inf?inf[2]:1};});
+  const has=s=>perms.some(p=>p.short===s);
+  let score=100;const findings=[],recs=[];
+  perms.forEach(p=>{score-=[0,0,2,4,7,11][p.risk]||0;});
+  const combo=(cond,txt,pts)=>{if(cond){findings.push({st:'fail',txt});score-=pts;}};
+  combo(has('READ_SMS')&&has('INTERNET'),'⚠️ يقرأ رسائل SMS ويتصل بالإنترنت — قد يسرّب أكواد التحقق',12);
+  combo(has('BIND_ACCESSIBILITY_SERVICE'),'⚠️ يطلب خدمة إمكانية الوصول — يستطيع قراءة الشاشة والتحكم بالجهاز',15);
+  combo(has('BIND_DEVICE_ADMIN'),'⚠️ يطلب مسؤول الجهاز — قد يصعب حذفه',10);
+  combo(has('SYSTEM_ALERT_WINDOW')&&has('INTERNET'),'⚠️ يظهر فوق التطبيقات مع إنترنت — خطر نوافذ تصيّد',10);
+  combo(has('REQUEST_INSTALL_PACKAGES'),'⚠️ يستطيع تثبيت تطبيقات أخرى',10);
+  combo(has('READ_CONTACTS')&&has('INTERNET'),'⚠️ يقرأ جهات الاتصال ويتصل بالإنترنت — قد يرفع أرقامك',8);
+  combo(has('RECORD_AUDIO')&&has('INTERNET'),'⚠️ ميكروفون + إنترنت — احتمال تسجيل وإرسال',8);
+  combo(has('ACCESS_BACKGROUND_LOCATION'),'⚠️ يتتبع موقعك بالخلفية باستمرار',8);
+  combo(has('SEND_SMS'),'⚠️ يرسل SMS — قد يكلّفك مالًا',8);
+  if(man.debuggable){findings.push({st:'fail',txt:'⚠️ التطبيق قابل للتصحيح (debuggable) — نسخة تطوير غير آمنة للنشر'});score-=15;}
+  if(man.cleartext){findings.push({st:'warn',txt:'يسمح باتصالات HTTP غير مشفرة'});score-=6;}
+  if(man.allowBackup===true){findings.push({st:'warn',txt:'يسمح بالنسخ الاحتياطي لبياناته (allowBackup)'});score-=3;}
+  if(!sign.v2&&!sign.v3&&!sign.v1.length){findings.push({st:'fail',txt:'⚠️ لا توقيع رقمي — ملف غير موقّع أو معدّل'});score-=20;}
+  else if(!sign.v2&&!sign.v3){findings.push({st:'warn',txt:'توقيع قديم v1 فقط دون v2/v3'});score-=5;}
+  if(man.targetSdk&&man.targetSdk<26){findings.push({st:'warn',txt:'يستهدف أندرويد قديمًا (SDK '+man.targetSdk+') — حمايات حديثة مفقودة'});score-=6;}
+  if(trackers.length>=5){findings.push({st:'warn',txt:'متعقّبات كثيرة ('+trackers.length+')'});score-=4;}
+  if(man.exported>20){findings.push({st:'warn',txt:'مكوّنات مكشوفة كثيرة ('+man.exported+') — سطح هجوم واسع'});score-=4;}
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  if(perms.some(p=>p.risk>=4))recs.push('راجع الصلاحيات الخطرة أعلاه: هل يحتاجها التطبيق فعلًا لعمله؟');
+  if(!sign.v2&&!sign.v3)recs.push('فضّل النسخ الموقعة حديثًا (v2/v3) من مصدر رسمي.');
+  if(man.debuggable)recs.push('لا تثبّت نسخة debuggable على هاتفك الرئيسي.');
+  recs.push('ثبّت فقط من مصدر تثق به، وامنح الصلاحيات عند الحاجة فقط من إعدادات الهاتف.');
+  const verdict=score>=85?'آمن بدرجة عالية ✅':score>=65?'مقبول مع ملاحظات 👍':score>=45?'حذر — صلاحيات/ملاحظات مهمة ⚠️':'خطر — فكّر جيدًا قبل التثبيت ❌';
+  prog(100,'اكتمل الفحص');
+  return {fileName,size:buf.byteLength,entries:zip.entries.length,when:Date.now(),
+    ms:Math.round(performance.now()-t0),man,perms,sign,signerName,signerHash,
+    dexCount:dex.length,dexSize:dex.reduce((a,e)=>a+e.uncomp,0),soCount:so.length,abis,
+    urls,domains,trackers,findings,recs,score,verdict,
+    hasArsc:names.includes('resources.arsc')};
+}
+function apkReportText(r){
+  let s='تقرير فحص تطبيق — فحص المواقع والتطبيقات\nالملف: '+r.fileName+'\nالحزمة: '+(r.man.package||'؟')+
+   '\nالإصدار: '+(r.man.versionName||'؟')+' ('+(r.man.versionCode||'؟')+')\nالحجم: '+(r.size/1048576).toFixed(2)+' MB'+
+   '\nدرجة الأمان: '+r.score+'/100 — '+r.verdict+'\nزمن الفحص: '+r.ms+' مللي ثانية (محلي بالكامل)\n';
+  s+='\nالتوقيع: v1='+(r.sign.v1.length?'نعم':'لا')+' v2='+(r.sign.v2?'نعم':'لا')+' v3='+(r.sign.v3?'نعم':'لا')+
+     (r.signerName?'\nالموقّع: '+r.signerName:'')+(r.signerHash?'\nبصمة الشهادة: '+r.signerHash:'')+'\n';
+  s+='\n== الصلاحيات ('+r.perms.length+') ==\n';
+  r.perms.forEach(p=>s+='- '+p.name+' ['+p.short+'] خطورة '+p.risk+'/5 — '+p.why+'\n');
+  if(r.findings.length){s+='\n== ملاحظات خطرة ==\n';r.findings.forEach(f=>s+='- '+f.txt+'\n');}
+  if(r.trackers.length)s+='\nالمتعقّبات: '+r.trackers.join('، ')+'\n';
+  if(r.domains.length)s+='\nنطاقات داخل التطبيق: '+r.domains.join('، ')+'\n';
+  s+='\n== توصيات ==\n';r.recs.forEach(x=>s+='- '+x+'\n');
+  s+='\nتصميم وبرمجة: صدام كامل كودي — 07830819695 · البرنامج للأجر فقط 🤲\n';
+  return s;
+}
+let lastApk=null;
+function renderApk(r){
+  lastApk=r;window.__lastApk=r;
+  const prev=(S.apkHist||[]).find(h=>h.pkg===r.man.package&&h.when!==r.when);
+  const riskBadge=p=>['🟢 آمنة','🟢 خفيفة','🟡 متوسطة','🟠 عالية','🔴 خطرة','🔴 شديدة الخطورة'][p.risk];
+  let h='<div class="card gauge"><div class="scoreNum" style="color:'+(r.score>=65?'#2ecc71':r.score>=45?'#f5b041':'#ec7063')+'">'+r.score+'</div>'+
+    '<div class="grade">'+esc(r.verdict)+'</div><p class="note">درجة الأمان من 100 · فُحص محليًا في '+r.ms+' مللي ثانية · لم يُرفع الملف ولم يُشغَّل</p></div>';
+  h+='<div class="card"><b style="font-size:17px">📦 بيانات التطبيق</b><p class="note" style="line-height:2">'+
+    'الملف: <b>'+esc(r.fileName)+'</b> ('+(r.size/1048576).toFixed(2)+' MB)<br>'+
+    'الحزمة: <b dir="ltr">'+esc(r.man.package||'؟')+'</b><br>'+
+    'الإصدار: <b>'+esc(String(r.man.versionName||'؟'))+'</b> (رمز '+esc(String(r.man.versionCode||'؟'))+')<br>'+
+    'أندرويد: من SDK '+esc(String(r.man.minSdk||'؟'))+' إلى SDK '+esc(String(r.man.targetSdk||'؟'))+'<br>'+
+    'الاسم/الأيقونة: '+(r.man.label?esc(r.man.label):'من الموارد')+' / '+(r.man.icon?'موجودة ✅':'غير ظاهرة')+'<br>'+
+    'ملفات داخلية: '+r.entries+' · كود dex: '+r.dexCount+' ('+(r.dexSize/1048576).toFixed(1)+' MB) · مكتبات أصلية: '+r.soCount+(r.abis.length?' ('+r.abis.join('، ')+')':'')+'<br>'+
+    'مكوّنات: '+r.man.components+' (مكشوفة للخارج: '+r.man.exported+')<br>'+
+    'قابل للتصحيح: '+(r.man.debuggable?'نعم ⚠️':'لا ✅')+' · HTTP غير مشفر: '+(r.man.cleartext?'مسموح ⚠️':'ممنوع ✅')+' · نسخ احتياطي: '+(r.man.allowBackup===true?'مسموح':r.man.allowBackup===false?'ممنوع ✅':'افتراضي')+
+    '</p></div>';
+  h+='<div class="card"><b style="font-size:17px">✍️ التوقيع الرقمي</b><p class="note" style="line-height:2">'+
+    'v1 (META-INF): '+(r.sign.v1.length?'✅ '+esc(r.sign.v1.join('، ')):'❌')+'<br>'+
+    'v2: '+(r.sign.v2?'✅':'❌')+' · v3: '+(r.sign.v3?'✅':'❌')+
+    (r.signerName?'<br>الموقّع: <b>'+esc(r.signerName)+'</b>':'')+
+    (r.signerHash?'<br>بصمة الشهادة'+(r.signerHash.startsWith('fnv-')?' (سريعة)':' SHA-256')+':<br><span dir="ltr" style="word-break:break-all;font-size:11px">'+esc(r.signerHash)+'</span>':'')+
+    '</p></div>';
+  if(r.findings.length)h+='<div class="card"><b style="font-size:17px">🚨 ملاحظات مهمة</b>'+r.findings.map(f=>'<p class="note" style="color:'+(f.st==='fail'?'#ff9d94':'#ffd166')+'">'+esc(f.txt)+'</p>').join('')+'</div>';
+  h+='<div class="card"><b style="font-size:17px">🔐 الصلاحيات ('+r.perms.length+')</b>'+
+    (r.perms.length?r.perms.slice().sort((a,b)=>b.risk-a.risk).map(p=>'<div class="chk"><div class="chkhead"><b>'+esc(p.name)+'</b><span>'+riskBadge(p)+' '+p.risk+'/5</span></div><p class="note" dir="ltr" style="text-align:left;font-size:11px">'+esc(p.full)+'</p><p class="note">'+esc(p.why)+'</p></div>').join(''):'<p class="note">لا صلاحيات معلنة ✅</p>')+'</div>';
+  h+='<div class="card"><b style="font-size:17px">👁️ المتعقّبات والروابط</b><p class="note" style="line-height:1.9">'+
+    'متعقّبات معروفة: '+(r.trackers.length?esc(r.trackers.join('، ')):'لا شيء معروف ✅')+'<br>'+
+    'نطاقات يتصل بها ('+r.domains.length+'): '+(r.domains.length?'<span dir="ltr">'+esc(r.domains.slice(0,25).join(', '))+'</span>':'—')+
+    '</p></div>';
+  if(prev)h+='<div class="card"><b style="font-size:17px">⚖️ مقارنة بفحصك السابق لنفس التطبيق</b><p class="note">السابق: إصدار '+esc(String(prev.ver||'؟'))+' · درجة '+prev.score+'/100 · صلاحيات '+prev.perms+'<br>الحالي: إصدار '+esc(String(r.man.versionName||'؟'))+' · درجة '+r.score+'/100 · صلاحيات '+r.perms.length+
+    (r.signerHash&&prev.hash?(r.signerHash===prev.hash?'<br>✅ نفس شهادة التوقيع — تحديث من نفس المطوّر':'<br>⚠️ شهادة التوقيع مختلفة عن السابق — قد يكون معدّلًا أو من مصدر آخر'):'')+'</p></div>';
+  h+='<div class="card"><b style="font-size:17px">💡 توصيات</b>'+r.recs.map(x=>'<p class="note">• '+esc(x)+'</p>').join('')+
+    '<div class="row"><button class="btn gold" id="apkPdf">🖨️ PDF / طباعة</button><button class="btn gold" id="apkWord">💾 Word</button></div>'+
+    '<div class="row"><button class="btn ghost" id="apkTxt">📄 نص</button><button class="btn ghost" id="apkShare">📤 مشاركة</button></div></div>';
+  $('apkOut').innerHTML=h;
+  if(window.__animIn)__animIn('#apkOut .card');
+  $('apkTxt').onclick=()=>dlBytes('apk-check-'+(r.man.package||'app')+'.txt','text/plain;charset=utf-8',new TextEncoder().encode(apkReportText(r)));
+  $('apkWord').onclick=()=>{const paras=apkReportText(r).split('\n').map(l=>'<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">'+esc(l)+'</w:t></w:r></w:p>').join('');
+    const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paras+'</w:body></w:document>';
+    const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+    const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+    dlBytes('apk-check-'+(r.man.package||'app')+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'word/document.xml',data:doc}]));};
+  $('apkPdf').onclick=()=>{if(Native&&Native.printPage)Native.printPage();else window.print();};
+  $('apkShare').onclick=async()=>{const txt=apkReportText(r);
+    if(Native&&Native.shareText){Native.shareText(txt);return;}
+    if(navigator.share){try{await navigator.share({title:'فحص تطبيق',text:txt});return;}catch(e){}}
+    try{await navigator.clipboard.writeText(txt);toast('نُسخ التقرير');}catch(e){toast('تعذّرت المشاركة');}};
+}
+function renderApkHist(){
+  const list=S.apkHist||[];
+  $('apkHistList').innerHTML=list.length?list.slice(0,15).map(h=>'<div class="hist"><b>'+esc(h.pkg||h.file)+'</b> <span class="note">إصدار '+esc(String(h.ver||'؟'))+' · '+h.score+'/100 · '+new Date(h.when).toLocaleDateString('ar-IQ')+'</span></div>').join(''):'<p class="note">لا فحوصات تطبيقات بعد.</p>';
+}
+async function handleApkFile(file){
+  if(!file)return;
+  $('apkFileInfo').textContent='الملف: '+file.name+' ('+(file.size/1048576).toFixed(2)+' MB) — يُفحص على جهازك فقط 🔒';
+  $('apkProgWrap').style.display='block';
+  try{
+    const buf=await file.arrayBuffer();
+    const r=await scanApk(buf,file.name,(pct,txt)=>{$('apkProgBar').style.width=pct+'%';$('apkProgTxt').textContent=txt+' '+pct+'%';});
+    renderApk(r);
+    S.apkHist=S.apkHist||[];
+    S.apkHist.unshift({pkg:r.man.package,file:r.fileName,ver:r.man.versionName,score:r.score,perms:r.perms.length,hash:r.signerHash,when:r.when});
+    S.apkHist=S.apkHist.slice(0,30);save();renderApkHist();
+    if(window.playSfx)playSfx('success');
+    toast('اكتمل فحص التطبيق في '+r.ms+' مللي ثانية ⚡');
+  }catch(e){if(window.playSfx)playSfx('error');toast('تعذّر الفحص: '+e.message);}
+  setTimeout(()=>$('apkProgWrap').style.display='none',600);
+}
+$('apkGoBtn').onclick=()=>go('apk');
+$('apkPickBtn').onclick=()=>$('apkFile').click();
+$('apkFile').onchange=e=>{handleApkFile(e.target.files[0]);e.target.value='';};
+$('apkClearHist').onclick=()=>{S.apkHist=[];save();renderApkHist();toast('مُسح سجل التطبيقات');};
+renderApkHist();
+window.__apkScan=scanApk;window.__apkText=apkReportText;
+
 </script>
 <script>
 /* ===== SFX Kit (CC0, wyzowl/sfx-kit) sound effects ===== */
