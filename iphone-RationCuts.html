@@ -373,6 +373,16 @@ function toInt(s){ const d = digits(s); return d==="" ? null : parseInt(d,10); }
 function totalOf(r){ return r.totalMembers!=null? r.totalMembers : ((r.members||0)+(r.blocked||0)); }
 function normName(s){ return String(s||"").normalize("NFKC").replace(/ـ/g,"").replace(/\s+/g," ").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[إأآ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim(); }
 function nameKey(s){ return normName(s).replace(/\s+/g,""); }
+/* تصحيح أخطاء ترميز الأسماء: كلمات مستقلة فقط، غير الملتبسة فقط (التحويل والقوائم) */
+function fixName(n){
+  let x=String(n||"").replace(/ـ/g,"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/\s+/g," ").trim();
+  x=x.replace(/(^| )خير (الله|اللة|اله)( |$)/g,"$1خيرالله$3");
+  x=x.replace(/(^| )بلا ل( |$)/g,"$1بلال$2");
+  x=x.replace(/(^| )يا سر( |$)/g,"$1ياسر$2");
+  const NF={"علاءا":"علاء","علاى":"علاء","عالء":"علاء","يارس":"ياسر","ياسرر":"ياسر","خيراللة":"خيرالله","خيراله":"خيرالله","خيراللاه":"خيرالله","صبرى":"صبري","صيري":"صبري","لجني":"لجين","لجنين":"لجين","بللا":"بلال","هللا":"هلال","جبيير":"جبير","سلاام":"سلام","سالام":"سلام"};
+  const toks=x.split(" ");
+  return toks.map((t,i)=> (t==="هللا"&&toks[i-1]==="عبد")? t : (NF[t]||t)).join(" ");
+}
 function xmlDec(s){ return String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,"&"); }
 async function inflateStream(data, format){ const ds=new DecompressionStream(format); const buf=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer(); return new Uint8Array(buf); }
 async function unzipXlsx(buf){
@@ -471,7 +481,7 @@ function recordsFromRows(rows, ov){
     if(!nm && !nc && !oc) continue;
     const total = memI>=0? toInt(row[memI]) : null;
     const ent = entI>=0? toInt(row[entI]) : null;
-    out.push({ name:nm, oldCard:oc, newCard:nc, members: ent!=null? ent : total, totalMembers: total, blocked: blkI>=0? toInt(row[blkI]) : null, seq: seqI>=0? String(row[seqI]||"") : String(r+1) });
+    out.push({ name:fixName(nm), oldCard:oc, newCard:nc, members: ent!=null? ent : total, totalMembers: total, blocked: blkI>=0? toInt(row[blkI]) : null, seq: seqI>=0? String(row[seqI]||"") : String(r+1) });
   }
   return out;
 }
@@ -657,7 +667,7 @@ async function parseAgentPdf(pdfBytes){
     });
     name=name.replace(/ـ/g,"").replace(/\s+/g," ").trim();
     const tot=toInt(num("total")), ent=toInt(num("ent")), blk=toInt(num("blk"));
-    rows.push({ name, oldCard:digits(num("old")), newCard:digits(num("new")), members: ent!=null? ent : tot, totalMembers: tot, blocked: blk, seq:digits(num("seq"))||String(+normDig(a.text)) });
+    rows.push({ name:fixName(name), oldCard:digits(num("old")), newCard:digits(num("new")), members: ent!=null? ent : tot, totalMembers: tot, blocked: blk, seq:digits(num("seq"))||String(+normDig(a.text)) });
   }
   rows.sort((a,b)=> (+a.seq||0)-(+b.seq||0));
   return rows;
@@ -848,7 +858,7 @@ function buildWorkbook(sheets, stylesOverride){
   sheets.forEach((s,i)=>{ rels+='<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; });
   rels+='<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
   files.push({name:"xl/_rels/workbook.xml.rels",data:enc.encode(rels)});
-  files.push({name:"xl/styles.xml",data:enc.encode(stylesOverride? stylesOverride() : stylesXml())});
+  files.push({name:"xl/styles.xml",data:enc.encode(rightAlignStyles(stylesOverride? stylesOverride() : stylesXml()))});
   sheets.forEach((s,i)=>files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:enc.encode(sheetXml(s.rows, s.widths))}));
   return zipStore(files);
 }
@@ -961,7 +971,7 @@ function updateMapPreview(){
 const PDF_FIELDS=[["newCard","رقم البطاقة الجديدة"],["oldCard","رقم البطاقة القديمة"],["seq","التسلسل"],["name","اسم رب الأسرة"],["totalMembers","الأفراد الكلية"],["members","الأفراد المستحقة"],["blocked","المحجوبون"]];
 function pdfMapSelection(){ return { newF:$("mapNew").value, nameF:$("mapName").value, entF:$("mapEnt").value }; }
 function applyPdfMap(recs, sel){
-  return (recs||[]).map(r=>({ name:String(r[sel.nameF]==null?"":r[sel.nameF]), oldCard:r.oldCard, newCard:String(r[sel.newF]==null?"":r[sel.newF]), members:(r[sel.entF]==null? null : +r[sel.entF]), totalMembers:r.totalMembers, blocked:r.blocked, seq:r.seq }));
+  return (recs||[]).map(r=>({ name:fixName(String(r[sel.nameF]==null?"":r[sel.nameF])), oldCard:r.oldCard, newCard:String(r[sel.newF]==null?"":r[sel.newF]), members:(r[sel.entF]==null? null : +r[sel.entF]), totalMembers:r.totalMembers, blocked:r.blocked, seq:r.seq }));
 }
 function openPdfMapPanel(slot, recs, fname, infoId, boxId){
   pendingMap={slot:slot, pdf:true, recs:recs, fname:fname, infoId:infoId, boxId:boxId};
@@ -1275,7 +1285,8 @@ function convRows(){
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", 12]]);
   return rows;
 }
-$("btnConvExcel").addEventListener("click",()=>{ if(!convList) return msg("اختر ملفًا للتحويل أولًا"); saveFile("قائمة-محولة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"القائمة", rows:convRows(), widths:COLW_LIST}])); });
+function convOutName(){ const base=String(convFileName||"قائمة-محولة").split(/[\\/]/).pop().replace(/\.[^.]+$/,"").trim()||"قائمة-محولة"; return base+"(م).xlsx"; }
+$("btnConvExcel").addEventListener("click",()=>{ if(!convList) return msg("اختر ملفًا للتحويل أولًا"); saveFile(convOutName(),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"القائمة", rows:convRows(), widths:COLW_LIST}])); });
 $("btnConvPdf").addEventListener("click",()=>{
   if(!convList) return msg("اختر ملفًا للتحويل أولًا");
   setPage(false);
@@ -1333,7 +1344,7 @@ function sortedExcelRows(ctx){
   rows.push([[ctx.srcLabel+" — "+ctx.modeLabel, 10]]);
   rows.push([[agentLine(), 11]]);
   rows.push([]);
-  rows.push(LIST_HEADER.map((h,j)=>[h, manualColors().cols[COL_KEYS_LIST[j]]? manualXlIdx(manualColors().cols[COL_KEYS_LIST[j]],36) : 9]));
+  rows.push(LIST_HEADER.map((h,j)=>[h, manualColors().cols[COL_KEYS_LIST[j]]? manualXlIdx(manualColors().cols[COL_KEYS_LIST[j]],36+manualColorList().length) : 9]));
   const shades=ctx.mode==="family"? familyShades(ctx.list,r=>r.name) : ctx.list.map(()=>"");
   ctx.list.forEach((r,i)=>{
     const t=rowChangeType(r, cmap);
@@ -1425,22 +1436,24 @@ function renderRegister(){
     +"<tr style='font-weight:800'><td style='background:#dcebfb'></td><td colspan='4' class='name' style='background:#dcebfb'>المجموع — "+d.rows.length+" عائلة</td><td style='background:#dcebfb'>"+d.sums.tot+"</td><td style='background:#dcebfb'>"+d.sums.ent+"</td><td style='background:#dcebfb'>"+d.sums.blk+"</td></tr>";
 }
 function stylesForCols(hdrArr, bodyArr){
-  const st=state.settings||{font:"Traditional Arabic",size:14};
+  const st=Object.assign({},state.settings||{},{font:(state.settings&&state.settings.font)||"Traditional Arabic",size:16});
+  const al='<alignment horizontal="center" vertical="center" wrapText="1"/>';
   const border='<left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom>';
   const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
   const n=hdrArr.length;
   const mcList=manualColorList();
   let fills='<fills count="'+(7+2*n+mcList.length)+'"><fill><patternFill patternType="none"/></fill>';
   hdrArr.forEach(f=>fills+=fillSolid("FF"+f)); bodyArr.forEach(f=>fills+=fillSolid("FF"+f)); mcList.forEach(c=>fills+=fillSolid("FF"+c.slice(1).toUpperCase())); ["block","up","down","move","add","del"].forEach(t=>fills+=fillSolid("FF"+NAME_BG[t].slice(1).toUpperCase())); fills+='</fills>';
-  let xfs='<cellXfs count="'+(10+2*n+mcList.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
-  for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+n+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
-  for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="2" fillId="'+(1+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
-  xfs+='<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/>';
-  mcList.forEach((c,k)=>{ xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+2*n+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'; });
-  for(let k=0;k<6;k++) xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+2*n+mcList.length+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
+  let xfs='<cellXfs count="'+(10+2*n+2*mcList.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
+  for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+n+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>';
+  for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="2" fillId="'+(1+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>';
+  xfs+='<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyFont="1" applyAlignment="1">'+al+'</xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1" applyAlignment="1">'+al+'</xf><xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1" applyAlignment="1">'+al+'</xf>';
+  mcList.forEach((c,k)=>{ xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+2*n+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'; });
+  for(let k=0;k<6;k++) xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+2*n+mcList.length+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>';
+  mcList.forEach((c,k)=>{ xfs+='<xf numFmtId="0" fontId="2" fillId="'+(1+2*n+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'; });
   xfs+='</cellXfs>';
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-  +'<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="17"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font></fonts>'
+  +'<fonts count="5"><font><sz val="16"/><name val="Calibri"/></font><font><sz val="16"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font></fonts>'
   +fills+'<borders count="2"><border/><border>'+border+'</border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
   +xfs+'<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
@@ -1453,7 +1466,7 @@ function exportRegisterExcel7(){
     rows.push([[d.title+" — "+d.srcLabel, 10]]);
     rows.push([[agentLine(), 11]]);
     rows.push([]);
-    rows.push(REG7_HEAD.map((h,j)=>[h, manualColors().cols[COL_KEYS_REG[j]]? manualXlIdx(manualColors().cols[COL_KEYS_REG[j]],36) : 9]));
+    rows.push(REG7_HEAD.map((h,j)=>[h, manualColors().cols[COL_KEYS_REG[j]]? manualXlIdx(manualColors().cols[COL_KEYS_REG[j]],36+manualColorList().length) : 9]));
     const cmapX=changeMap();
     d.rows.forEach((r,i)=>rows.push(reg7Values(r).map((v,j)=>{ const cc=j===3? cmapX.get(r.newCard) : null; if(cc&&NAME_STYLE[cc.type]) return [v===""? " " : v, NAME_STYLE[cc.type]]; const mb=manualBg(r.rec,COL_KEYS_REG[j]); return [v===""? " " : v, mb? manualXlIdx(mb,36) : xlStyle(j,i,1,(r.shade&&(j===3||!colorizeOn()))? r.shade : "")]; })));
     rows.push(["","","","المجموع — "+d.rows.length+" عائلة", d.sums.tot, d.sums.ent, d.sums.blk].map(v=>[v===""? " " : v, 9]));
@@ -1468,7 +1481,7 @@ function exportRegisterExcel7(){
   rows.push([[agentLine(), metaS]]);
   rows.push([]);
   const cmapY=changeMap();
-  rows.push(REG7_HEAD.map((h,j)=>[h, manualColors().cols[COL_KEYS_REG[j]]? manualXlIdx(manualColors().cols[COL_KEYS_REG[j]],4+2*n) : 1+n+j]));
+  rows.push(REG7_HEAD.map((h,j)=>[h, manualColors().cols[COL_KEYS_REG[j]]? manualXlIdx(manualColors().cols[COL_KEYS_REG[j]],10+2*n+manualColorList().length) : 1+n+j]));
   d.rows.forEach(r=>rows.push(reg7Values(r).map((v,j)=>{ const cc=j===3? cmapY.get(r.newCard) : null; if(cc) return [v===""? " " : v, 4+2*n+manualColorList().length+["block","up","down","move","add","del"].indexOf(cc.type)]; const mb=manualBg(r.rec,COL_KEYS_REG[j]); return [v===""? " " : v, mb? manualXlIdx(mb,4+2*n) : 1+j]; })));
   rows.push(["","","","المجموع — "+d.rows.length+" عائلة", d.sums.tot, d.sums.ent, d.sums.blk].map((v,j)=>[v===""? " " : v, 1+n+j]));
   rows.push([]);
@@ -1547,51 +1560,131 @@ $("btnReg7Print").addEventListener("click", printRegister7);
 const COLW_CHG=[5,19,40,13,13,10,10,8,10,10,26];
 const COLW_LIST=[5,44,14,14,10,11,10];
 const COLW_REG=[6,14,14,44,10,11,10];
+/* Excel موحّد: خط 16، الأسماء يمينًا، ارتفاع 30/36، حدود، فلتر، تجميد، RTL، عروض مضبوطة على المحتوى */
+let XF_BASE=0;
+function rightAlignStyles(xml){
+  const m=xml.match(/<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/);
+  if(!m){ XF_BASE=0; return xml; }
+  const xfs=m[2].match(/<xf\b[^>]*\/>|<xf\b[^>]*>[\s\S]*?<\/xf>/g)||[];
+  const rights=xfs.map(x=>{
+    if(x.indexOf('horizontal="center"')>=0) return x.replace('horizontal="center"','horizontal="right"');
+    if(/\/>$/.test(x)) return x.slice(0,-2)+' applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>';
+    return x.replace(/<\/xf>$/,'<alignment horizontal="right" vertical="center" wrapText="1"/></xf>');
+  });
+  XF_BASE=xfs.length;
+  return xml.replace(m[0], '<cellXfs count="'+(+m[1]+rights.length)+'">'+m[2]+rights.join("")+'</cellXfs>');
+}
+function xlCellVal(v){ const x=Array.isArray(v)? v[0] : v; return x==null? "" : String(x); }
+function xlHeaderInfo(rows){
+  for(let ri=0;ri<rows.length;ri++){
+    const cells=Array.isArray(rows[ri])? rows[ri] : rows[ri].cells;
+    const filled=cells.filter(v=>xlCellVal(v).trim()!=="").length;
+    if(filled>=3){
+      const nameCols=new Set();
+      cells.forEach((v,j)=>{ if(/اسم رب الأسرة|البيان/.test(xlCellVal(v))) nameCols.add(j); });
+      let end=ri;
+      for(let r=ri+1;r<rows.length;r++){
+        const c2=Array.isArray(rows[r])? rows[r] : rows[r].cells;
+        if(!c2.some(v=>xlCellVal(v).trim()!=="")) break;
+        end=r;
+      }
+      if(end>ri&&nameCols.size){ const last=Array.isArray(rows[end])? rows[end] : rows[end].cells;
+        if([...nameCols].some(j=>/^المجموع/.test(xlCellVal(last[j]).trim()))) end--; }
+      return { headerRow:ri, nameCols, dataEnd:end };
+    }
+  }
+  return { headerRow:-1, nameCols:new Set(), dataEnd:-1 };
+}
+function fitWidths(rows, info){
+  const fitOf=t=>Math.ceil(t.length*(/[\u0600-\u06FF]/.test(t)?1.3:1.15)+2.5);
+  let nCol=0;
+  rows.forEach((row,ri)=>{ if(info.headerRow>=0&&ri<info.headerRow) return;
+    const cells=Array.isArray(row)? row : row.cells;
+    if(cells.filter(v=>xlCellVal(v).trim()!=="").length>=2) nCol=Math.max(nCol,cells.length); });
+  const out=[];
+  for(let ci=0;ci<nCol;ci++){
+    let dataFit=0, headFit=0;
+    rows.forEach((row,ri)=>{
+      if(info.headerRow>=0&&ri<info.headerRow) return;
+      const cells=Array.isArray(row)? row : row.cells;
+      if(cells.filter(v=>xlCellVal(v).trim()!=="").length<2) return;
+      const t=xlCellVal(cells[ci]); if(!t.trim()) return;
+      if(ri===info.headerRow) headFit=Math.max(headFit,fitOf(t));
+      else dataFit=Math.max(dataFit,fitOf(t));
+    });
+    const cap=info.nameCols.has(ci)? 54 : 30;
+    out.push(Math.max(7, Math.min(cap, Math.max(dataFit, Math.min(headFit,16)))));
+  }
+  return out;
+}
 function sheetXml(rows, widths){
+  const info=xlHeaderInfo(rows);
+  widths=fitWidths(rows, info);
+  const nCol=widths.length;
   let cols="";
-  if(widths&&widths.length) cols="<cols>"+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+"</cols>";
-  const totW=(widths||[]).reduce((a,w)=>a+w,0);
-  let out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>'+cols+'<sheetData>';
+  if(nCol) cols="<cols>"+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+"</cols>";
+  const totW=widths.reduce((a,w)=>a+w,0);
+  const freeze=info.headerRow>=0? '<pane ySplit="'+(info.headerRow+1)+'" topLeftCell="A'+(info.headerRow+2)+'" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A'+(info.headerRow+2)+'" sqref="A'+(info.headerRow+2)+'"/>' : "";
+  let out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" rightToLeft="1">'+freeze+'</sheetView></sheetViews><sheetFormatPr defaultRowHeight="30" customHeight="1"/>'+cols+'<sheetData>';
+  const merges=[];
   rows.forEach((row,ri)=>{
     const cells=Array.isArray(row)? row : row.cells;
     const s=Array.isArray(row)? 1 : (row.s||1);
-    out+='<row r="'+(ri+1)+'">';
-    cells.forEach((v,ci)=>{ const val=Array.isArray(v)? v[0] : v; const cs=Array.isArray(v)? v[1] : s; if(val===""||val==null)return; out+='<c r="'+cellRef(ci,ri+1)+'" s="'+cs+'" t="inlineStr"><is><t>'+xesc(String(val))+'</t></is></c>'; });
+    const filled=cells.filter(v=>xlCellVal(v).trim()!=="").length;
+    const isHead=ri===info.headerRow;
+    const ht=filled===0? 12 : (isHead? 36 : 30);
+    out+='<row r="'+(ri+1)+'" ht="'+ht+'" customHeight="1">';
+    const single=filled===1&&nCol>1;
+    if(single) merges.push("A"+(ri+1)+":"+cellRef(nCol-1,ri+1));
+    const n=single? 1 : Math.max(cells.length, (info.headerRow>=0&&ri>=info.headerRow)? nCol : 0);
+    for(let ci=0;ci<n;ci++){
+      const v=cells[ci]; const val=Array.isArray(v)? v[0] : v;
+      let cs=Array.isArray(v)? v[1] : s;
+      if(XF_BASE&&info.nameCols.has(ci)&&ri>=info.headerRow&&filled>=2) cs+=XF_BASE;
+      if(val===""||val==null){ out+='<c r="'+cellRef(ci,ri+1)+'" s="'+cs+'"/>'; continue; }
+      out+='<c r="'+cellRef(ci,ri+1)+'" s="'+cs+'" t="inlineStr"><is><t>'+xesc(String(val))+'</t></is></c>';
+    }
     out+="</row>";
   });
-  return out+'</sheetData><pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="'+(totW>110?"landscape":"portrait")+'" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  out+="</sheetData>";
+  if(info.headerRow>=0&&info.dataEnd>info.headerRow&&nCol)
+    out+='<autoFilter ref="A'+(info.headerRow+1)+':'+cellRef(nCol-1,info.dataEnd+1)+'"/>';
+  if(merges.length) out+='<mergeCells count="'+merges.length+'">'+merges.map(r=>'<mergeCell ref="'+r+'"/>').join("")+'</mergeCells>';
+  return out+'<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="'+(totW>110?"landscape":"portrait")+'" fitToWidth="1" fitToHeight="0"/></worksheet>';
 }
 function stylesXml(){
-  const st=state.settings||{font:"Traditional Arabic",size:14};
+  const st=Object.assign({},state.settings||{},{font:(state.settings&&state.settings.font)||"Traditional Arabic",size:16});
+  const al='<alignment horizontal="center" vertical="center" wrapText="1"/>';
   const border='<left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom>';
   const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-  +'<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFFFFFFF"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font></fonts>'
+  +'<fonts count="6"><font><sz val="16"/><name val="Calibri"/></font><font><sz val="16"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font></fonts>'
   +'<fills count="'+(32+manualColorList().length)+'"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFFFF3E0")+fillSolid("FFE1F5FE")+fillSolid("FFFFF9C4")+fillSolid("FFFFEBEE")+fillSolid("FFE8F5E9")+fillSolid("FFF3E5F5")+fillSolid("FFE3EAF2")+fillSolid("FF174A7C")+fillSolid("FFFFF1E0")+fillSolid("FFFFCC80")+fillSolid("FFB3E5FC")+fillSolid("FFFFF59D")+fillSolid("FFFFCDD2")+fillSolid("FFC8E6C9")+fillSolid("FFE1BEE7")+PASTEL.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+PASTEL2.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+fillSolid("FFF2F2F2")+fillSolid("FFE7E7E7")+manualColorList().map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+'</fills>'
   +'<borders count="2"><border/><border>'+border+'</border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-  +'<cellXfs count="'+(36+manualColorList().length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="1" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="3" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="4" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="5" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="6" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="7" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="3" fillId="8" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="5" fillId="0" borderId="0" applyFont="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/>'
-  +'<xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="9" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="10" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="11" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="12" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="13" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="14" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="15" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +Array.from({length:16},(_,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(16+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>').join("")
-  +manualColorList().map((c,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(32+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>').join("")
+  +'<cellXfs count="'+(36+2*manualColorList().length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
+  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="1" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="3" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="4" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="5" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="6" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="7" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="3" fillId="8" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="5" fillId="0" borderId="0" applyFont="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="9" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="10" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="11" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="12" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="13" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="14" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="15" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>'
+  +Array.from({length:16},(_,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(16+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>').join("")
+  +manualColorList().map((c,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(32+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>').join("")
+  +manualColorList().map((c,k)=>'<xf numFmtId="0" fontId="2" fillId="'+(32+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1" applyAlignment="1">'+al+'</xf>').join("")
   +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 }
 /* ---------- التبويبات والإعدادات ---------- */

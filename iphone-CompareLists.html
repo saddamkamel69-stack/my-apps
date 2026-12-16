@@ -337,7 +337,7 @@
   <div class="gold-dua foot-dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
   <div class="meta" style="text-align:center">التطبيق مجاني</div>
   <button class="wa-btn" id="btnWhats">💬 تواصل واستفسار — واتساب</button>
-  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.20</div>
+  <div class="meta" style="text-align:center;margin-bottom:8px">الإصدار 2.21</div>
 </main>
 <div id="printArea"></div>
 <script>
@@ -375,15 +375,21 @@ function normDig(s){ return String(s==null?"":s).replace(/[\u0660-\u0669]/g,c=>S
 function digits(s){ return normDig(s).replace(/[^0-9]/g,""); }
 function toInt(s){ const d = digits(s); return d==="" ? null : parseInt(d,10); }
 function totalOf(r){ return r.totalMembers!=null? r.totalMembers : ((r.members||0)+(r.blocked||0)); }
-function fixName(n){ let x=String(n||"").replace(/ـ/g,"").replace(/\s+/g," ").trim(); x=x.replace(/عبد\s+ال\s*/g,"عبدال").replace(/عبد\s+/g,"عبد"); return x; }
+function fixName(n){ let x=String(n||"").replace(/ـ/g,"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/\s+/g," ").trim(); x=x.replace(/عبد\s+ال\s*/g,"عبدال").replace(/عبد\s+/g,"عبد");
+  /* تصحيحات أسماء — رموز مستقلة فقط (لا داخل كلمة أطول)، صور خطأ لا لبس فيها */
+  x=x.replace(/(^| )يا سر(?= |$)/g,"$1ياسر").replace(/(^| )خير (?:الله|اللة|اله|اللاه)(?= |$)/g,"$1خيرالله").replace(/(^| )بلا ل(?= |$)/g,"$1بلال").replace(/(^| )هلا ل(?= |$)/g,"$1هلال").replace(/(^| )علا ء(?= |$)/g,"$1علاء");
+  const NF={"علاءا":"علاء","علاى":"علاء","علأ":"علاء","علآء":"علاء","يارس":"ياسر","ياسرر":"ياسر","خيراللة":"خيرالله","خيراله":"خيرالله","خيراللاه":"خيرالله","صبرى":"صبري","صيري":"صبري","صبريي":"صبري","لجني":"لجين","لجنين":"لجين","لجيين":"لجين","بللا":"بلال","بلالل":"بلال","بلاال":"بلال","هللا":"هلال","هلالل":"هلال","هلاال":"هلال","جبيير":"جبير","جبيرر":"جبير","جبيىر":"جبير","سلاام":"سلام","سالام":"سلام","سلامم":"سلام"};
+  x=x.split(" ").map(t=>NF[t]||t).join(" "); return x; }
+/* تصحيح القوائم المحفوظة سابقًا عند التحميل */
+try{ [state.oldList,state.newList].forEach(l=>(l||[]).forEach(r=>{ if(r&&r.name) r.name=fixName(r.name); })); (state.changes||[]).forEach(c=>{ if(c&&c.name) c.name=fixName(c.name); }); }catch(e){}
 function normName(s){ return String(s||"").normalize("NFKC").replace(/ـ/g,"").replace(/\s+/g," ").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[إأآ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim(); }
 function nameKey(s){ return normName(s).replace(/\s+/g,""); }
 /* ---------- تلوين اختياري (ترتيب القوائم والسجل والتحويل فقط — لا الكشف ولا المقارنة) + تشابه الأب والجد + ترقيم الصفحات ---------- */
 const PASTEL=[["#fdf0f0","#f9dede"],["#eef6fd","#d9ebfa"],["#fff8e6","#fdeec4"],["#eefaf1","#d8f2e0"],["#f6f0fb","#e9dcf7"],["#fdf3ea","#fbe3cf"],["#eafaf8","#cff2ec"],["#fdf0f6","#fadcea"],["#f2f7e8","#e2efc9"],["#eef0fd","#d9def9"],["#fbf6ea","#f5e8c8"],["#f0f4f7","#dde6ec"]];
 function colorOn(){ return !!(state.settings&&state.settings.colorCols); }
 function pastelBg(col,row){ return PASTEL[col%PASTEL.length][row%2]; }
-function pastelStyle(col,row){ return 20+(col%PASTEL.length)*2+(row%2); }
-const GREY_STYLE=44, GREY_BG="#f2f2f2";
+function pastelStyle(col,row,isName){ return (isName?47:20)+(col%PASTEL.length)*2+(row%2); }
+const GREY_STYLE=44, GREY_STYLE_R=71, PLAIN_R=45, HEADER_R=46, GREY_BG="#f2f2f2";
 /* ---------- التلوين اليدوي: المستخدم يحدد الصف/العمود ويختار اللون ----------
    يُحفظ لكل قائمة (جديدة/قديمة) على حدة، ويظهر في ترتيب القوائم وسجل الوكالة
    (شاشة وطباعة وExcel وWord) فقط — كشف المتغيرات والمقارنة لا يتأثران أبدًا
@@ -409,11 +415,12 @@ function manualColBg(slot,colKey){
   return normColor(m.cols[colKey]||"");
 }
 let _manualXlColors=[];
-function manualXlStyle(color){
-  color=normColor(color); if(!color) return 1;
+function manualXlStyle(color,kind){ /* kind: 0 بيانات وسط، 1 اسم يمين، 2 عنوان وسط، 3 عنوان اسم يمين */
+  color=normColor(color); if(!color) return kind===1? PLAIN_R : kind===3? HEADER_R : kind===2? 9 : 1;
   let i=_manualXlColors.indexOf(color);
   if(i<0){ _manualXlColors.push(color); i=_manualXlColors.length-1; }
-  return 20+PASTEL.length*2+1+i;
+  i=Math.min(i,31);
+  return (kind===1?105:kind===2?137:kind===3?169:73)+i;
 }
 function paintHeadManual(headId,slot){
   const head=$(headId); if(!head) return;
@@ -1010,7 +1017,7 @@ function updateMapPreview(){
 const PDF_FIELDS=[["newCard","رقم البطاقة الجديدة"],["oldCard","رقم البطاقة القديمة"],["seq","التسلسل"],["name","اسم رب الأسرة"],["totalMembers","الأفراد الكلية"],["members","الأفراد المستحقة"],["blocked","المحجوبون"]];
 function pdfMapSelection(){ return { newF:$("mapNew").value, nameF:$("mapName").value, entF:$("mapEnt").value }; }
 function applyPdfMap(recs, sel){
-  return (recs||[]).map(r=>({ name:String(r[sel.nameF]==null?"":r[sel.nameF]), oldCard:r.oldCard, newCard:String(r[sel.newF]==null?"":r[sel.newF]), members:(r[sel.entF]==null? null : +r[sel.entF]), totalMembers:r.totalMembers, blocked:r.blocked, seq:r.seq }));
+  return (recs||[]).map(r=>({ name:fixName(String(r[sel.nameF]==null?"":r[sel.nameF])), oldCard:r.oldCard, newCard:String(r[sel.newF]==null?"":r[sel.newF]), members:(r[sel.entF]==null? null : +r[sel.entF]), totalMembers:r.totalMembers, blocked:r.blocked, seq:r.seq }));
 }
 function openPdfMapPanel(slot, recs, fname, infoId, boxId){
   pendingMap={slot:slot, pdf:true, recs:recs, fname:fname, infoId:infoId, boxId:boxId};
@@ -1168,7 +1175,7 @@ $("btnClearAll").addEventListener("click",()=>{
 
 /* ---------- تصدير المتغيرات فقط ---------- */
 const CHG_HEAD=["ت","النوع","اسم رب الأسرة","البطاقة الجديدة","المستحقون قبل","المستحقون بعد","الفرق","المحجوبون قبل","المحجوبون بعد","ملاحظة"];
-function chgCells(c,i){ return [i+1, TYPE_LABEL[c.type][0], c.name, c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff, c.blockedBefore==null?"":c.blockedBefore, c.blockedAfter==null?"":c.blockedAfter, c.note||""]; }
+function chgCells(c,i){ return [i+1, TYPE_LABEL[c.type][0], fixName(c.name), c.newCard||"", c.before==null?"":c.before, c.after==null?"":c.after, c.diff==null?"":c.diff, c.blockedBefore==null?"":c.blockedBefore, c.blockedAfter==null?"":c.blockedAfter, c.note||""]; }
 const SAVE_TYPES=["up","down","block","move","add","del"];
 const TYPE_ORDER=["up","down","block","move","add","del"];
 function savedChanges(){ return (state.changes||[]).filter(c=>SAVE_TYPES.includes(c.type)).slice().sort((a,b)=> TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type)); }
@@ -1181,11 +1188,11 @@ function exportChangesExcel(){
   rows.push([[agentLine(), 11]]);
   rows.push([]);
   const keep=dedupeIdx(CHG_HEAD, list.map((c,i)=>chgCells(c,i)), [0,1,2]);
-  rows.push(keep.map(j=>[CHG_HEAD[j], 9]));
+  rows.push(keep.map(j=>[CHG_HEAD[j], j===2? HEADER_R : 9]));
   list.forEach((c,i)=>{ const s=TYPE_STYLE[c.type]||1; const cells=chgCells(c,i); rows.push(keep.map(j=>[cells[j]===""? " " : cells[j], j===2&&NAME_STYLE[c.type]? NAME_STYLE[c.type] : s])); });
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", 12]]);
-  saveFile("كشف-المتغيرات.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"المتغيرات", rows, widths:keep.map(j=>COLW_CHG[j]), a4:true, land:true, filter:"A4:"+cellRef(keep.length-1,4).replace(/[0-9]/g,"")+(rows.length-2)}]));
+  saveFile("كشف-المتغيرات.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"المتغيرات", rows, widths:keep.map(j=>COLW_CHG[j]), a4:true, land:true, freeze:4, filter:"A4:"+cellRef(keep.length-1,4).replace(/[0-9]/g,"")+(rows.length-2)}]));
 }
 function printChanges(){
   if(!state.changes||!state.summary) return msg("قارن الملفين أولًا");
@@ -1227,7 +1234,7 @@ $("fileConv").addEventListener("change", async ()=>{
 });
 $("btnConvClear").addEventListener("click",()=>{ convList=null; convFileName=""; $("convInfo").textContent="لم يُختر ملف بعد"; });
 let _convKeep=null;
-function convCells(r,i){ return [i+1, r.name, r.oldCard||"", r.newCard||"", totalOf(r), r.members==null?"":r.members, r.blocked==null?"":r.blocked]; }
+function convCells(r,i){ return [i+1, fixName(r.name), r.oldCard||"", r.newCard||"", totalOf(r), r.members==null?"":r.members, r.blocked==null?"":r.blocked]; }
 function convRows(){
   _manualXlColors=[];
   const rows=[];
@@ -1236,13 +1243,14 @@ function convRows(){
   rows.push([]);
   const data=convList.map(convCells);
   _convKeep=dedupeIdx(LIST_HEADER, data, [0,1], [4]);
-  rows.push(_convKeep.map(j=>[LIST_HEADER[j], 9]));
-  data.forEach((cells,i)=>{ rows.push(_convKeep.map(j=>[cells[j]===""? " " : cells[j], colorOn()? pastelStyle(j,i) : 1])); });
+  rows.push(_convKeep.map(j=>[LIST_HEADER[j], j===1? HEADER_R : 9]));
+  data.forEach((cells,i)=>{ rows.push(_convKeep.map(j=>[cells[j]===""? " " : cells[j], colorOn()? pastelStyle(j,i,j===1) : (j===1? PLAIN_R : 1)])); });
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", 12]]);
   return rows;
 }
-$("btnConvExcel").addEventListener("click",()=>{ if(!convList) return msg("اختر ملفًا للتحويل أولًا"); saveFile("قائمة-محولة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"القائمة", rows:convRows(), widths:(_convKeep||COLW_LIST.map((_,i)=>i)).map(j=>COLW_LIST[j]), a4:true, land:true}])); });
+function convExcelName(){ const base=String(convFileName||"").split(/[\\/]/).pop().replace(/\.[^.]+$/,"").trim(); return (base||"قائمة-محولة")+"(م).xlsx"; }
+$("btnConvExcel").addEventListener("click",()=>{ if(!convList) return msg("اختر ملفًا للتحويل أولًا"); const rows=convRows(); const keep=_convKeep||COLW_LIST.map((_,i)=>i); saveFile(convExcelName(),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"القائمة", rows, widths:keep.map(j=>COLW_LIST[j]), a4:true, land:true, freeze:4, filter:"A4:"+cellRef(keep.length-1,4).replace(/[0-9]/g,"")+(4+convList.length)}])); });
 $("btnConvPdf").addEventListener("click",()=>{
   if(!convList) return msg("اختر ملفًا للتحويل أولًا");
   setPage(false);
@@ -1410,15 +1418,15 @@ function sortedExcelRows(ctx){
   rows.push([[agentLine(), 11]]);
   rows.push([]);
   ensureUids(ctx.list);
-  const data=ctx.list.map((r,i)=>[i+1, r.name, r.oldCard||"", r.newCard||"", totalOf(r), r.members==null?"":r.members, r.blocked==null?"":r.blocked]);
+  const data=ctx.list.map((r,i)=>[i+1, fixName(r.name), r.oldCard||"", r.newCard||"", totalOf(r), r.members==null?"":r.members, r.blocked==null?"":r.blocked]);
   const keep=dedupeIdx(LIST_HEADER, data, [0,1], [4]); ctx._keep=keep;
-  rows.push(keep.map(j=>{ const mb=manualColBg(ctx.slot,LIST_COLKEYS[j]); return [LIST_HEADER[j], mb? manualXlStyle(mb) : 9]; }));
+  rows.push(keep.map(j=>{ const mb=manualColBg(ctx.slot,LIST_COLKEYS[j]); return [LIST_HEADER[j], mb? manualXlStyle(mb,j===1?3:2) : (j===1? HEADER_R : 9)]; }));
   const shades=ctx.mode==="father"? groupShades(ctx.list) : ctx.list.map(()=>false);
   ctx.list.forEach((r,i)=>{
     const t=rowChangeType(r, cmap);
     const s=t? TYPE_STYLE[t] : ((r.blocked||0)>0? 13 : 1);
     const cells=data[i];
-    rows.push(keep.map(j=>{ const mb=manualBg(ctx.slot,r._uid,LIST_COLKEYS[j]); return [cells[j]===""? " " : cells[j], mb? manualXlStyle(mb) : (j===1&&t&&NAME_STYLE[t])? NAME_STYLE[t] : colorOn()? pastelStyle(j,i) : shades[i]? GREY_STYLE : s]; }));
+    rows.push(keep.map(j=>{ const mb=manualBg(ctx.slot,r._uid,LIST_COLKEYS[j]); return [cells[j]===""? " " : cells[j], mb? manualXlStyle(mb,j===1?1:0) : (j===1&&t&&NAME_STYLE[t])? NAME_STYLE[t] : colorOn()? pastelStyle(j,i,j===1) : shades[i]? (j===1? GREY_STYLE_R : GREY_STYLE) : (j===1? (s===13?13:PLAIN_R) : s)]; }));
   });
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", 12]]);
@@ -1427,7 +1435,8 @@ function sortedExcelRows(ctx){
 function saveSortedExcel(){
   const ctx=sortedContext(); if(!ctx) return;
   const rows=sortedExcelRows(ctx);
-  saveFile(ctx.isOld? "القائمة-القديمة-مرتبة.xlsx" : "القائمة-الجديدة-مرتبة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:ctx.srcLabel, rows, widths:(ctx._keep||COLW_LIST.map((_,i)=>i)).map(j=>COLW_LIST[j]), a4:true, land:true}]));
+  const keepS=ctx._keep||COLW_LIST.map((_,i)=>i);
+  saveFile(ctx.isOld? "القائمة-القديمة-مرتبة.xlsx" : "القائمة-الجديدة-مرتبة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:ctx.srcLabel, rows, widths:keepS.map(j=>COLW_LIST[j]), a4:true, land:true, freeze:4, filter:"A4:"+cellRef(keepS.length-1,4).replace(/[0-9]/g,"")+(4+ctx.list.length)}]));
 }
 function printSorted(){
   const ctx=sortedContext(); if(!ctx) return;
@@ -1505,7 +1514,7 @@ function registerData7(){
   ensureUids(src);
   const sorted=sortRecords(src, $("regSort7").value);
   const shades=$("regSort7").value==="father"? groupShades(sorted) : sorted.map(()=>false);
-  const rows=sorted.map((r,i)=>({ i:i+1, uid:r._uid, newCard:r.newCard||"", oldCard:r.oldCard||"", name:r.name, tot:totalOf(r), ent:r.members==null?"":r.members, blk:r.blocked==null?"":r.blocked, shade:shades[i] }));
+  const rows=sorted.map((r,i)=>({ i:i+1, uid:r._uid, newCard:r.newCard||"", oldCard:r.oldCard||"", name:fixName(r.name), tot:totalOf(r), ent:r.members==null?"":r.members, blk:r.blocked==null?"":r.blocked, shade:shades[i] }));
   const sums={ tot:rows.reduce((a,r)=>a+(+r.tot||0),0), ent:rows.reduce((a,r)=>a+(+r.ent||0),0), blk:rows.reduce((a,r)=>a+(+r.blk||0),0) };
   return { rows, sums, slot:isOld? "old" : "new", srcLabel: isOld? "الشهر السابق" : "الشهر الحالي", title:"سجل وكالة "+(state.settings.agencyType||"غذائية") };
 }
@@ -1524,22 +1533,34 @@ function renderRegister(){
     +"<tr style='font-weight:800'>"+keepR.map(j=>"<td"+(j===3?" class='name'":"")+" style='background:#dcebfb'>"+esc(totValsR[j])+"</td>").join("")+"</tr>";
 }
 function stylesForCols(hdrArr, bodyArr, extraColors){
-  extraColors=(extraColors||[]).map(normColor).filter(Boolean);
+  extraColors=(extraColors||[]).map(normColor).filter(Boolean).slice(0,32);
   const st=state.settings||{font:"Traditional Arabic",size:14};
+  const F=xesc(st.font||"Traditional Arabic");
   const border='<left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom>';
   const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
   const n=hdrArr.length;
+  const AC='<alignment horizontal="center" vertical="center" wrapText="1"/>';
+  const AR='<alignment horizontal="right" vertical="center" wrapText="0"/>';
+  const ARW='<alignment horizontal="right" vertical="center" wrapText="1"/>';
+  /* التعبئات: 0 بلا، 1..n عناوين، n+1..2n بيانات، 2n+1 رمادي، 2n+2.. يدوي */
   let fills='<fills count="'+(2+2*n+extraColors.length)+'"><fill><patternFill patternType="none"/></fill>';
   hdrArr.forEach(f=>fills+=fillSolid("FF"+f)); bodyArr.forEach(f=>fills+=fillSolid("FF"+f)); fills+=fillSolid("FFF2F2F2");
   extraColors.forEach(c=>fills+=fillSolid("FF"+c.slice(1).toUpperCase())); fills+='</fills>';
-  let xfs='<cellXfs count="'+(5+2*n+extraColors.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
-  for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="1" fillId="'+(1+n+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
-  for(let j=0;j<n;j++) xfs+='<xf numFmtId="0" fontId="2" fillId="'+(1+j)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
-  xfs+='<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="'+(1+2*n)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>';
-  extraColors.forEach((c,k)=>{ xfs+='<xf numFmtId="0" fontId="1" fillId="'+(2+2*n+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'; });
-  xfs+='</cellXfs>';
+  const xf=(font,fill,bord,al)=>'<xf numFmtId="0" fontId="'+font+'" fillId="'+fill+'" borderId="'+bord+'" applyFont="1"'+(bord?' applyBorder="1"':"")+(fill?' applyFill="1"':"")+' applyAlignment="1">'+al+'</xf>';
+  const manFill=k=> k<extraColors.length? 2+2*n+k : 0;
+  let xfsArr=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'];
+  for(let j=0;j<n;j++) xfsArr.push(xf(1,1+n+j,1,j===3?AR:AC));            /* 1..n بيانات (الاسم 3 يمين سطر واحد) */
+  for(let j=0;j<n;j++) xfsArr.push(xf(2,1+j,1,j===3?ARW:AC));           /* n+1..2n عناوين عريض 16 */
+  xfsArr.push(xf(3,0,0,AC)); xfsArr.push(xf(1,0,0,AC)); xfsArr.push(xf(4,0,0,AC)); /* عنوان/وكيل/مصمم */
+  xfsArr.push(xf(1,1+2*n,1,AC)); xfsArr.push(xf(1,1+2*n,1,AR));         /* رمادي وسط / رمادي اسم يمين (18/19) */
+  for(let k=0;k<32;k++) xfsArr.push(xf(1,manFill(k),1,AC));             /* 20..51 يدوي بيانات وسط */
+  for(let k=0;k<32;k++) xfsArr.push(xf(1,manFill(k),1,AR));             /* 52..83 يدوي اسم يمين */
+  for(let k=0;k<32;k++) xfsArr.push(xf(2,manFill(k),1,AC));             /* 84..115 يدوي عنوان وسط عريض */
+  for(let k=0;k<32;k++) xfsArr.push(xf(2,manFill(k),1,ARW));            /* 116..147 يدوي عنوان اسم يمين عريض */
+  xfsArr.push(xf(2,1+3,1,AR));                                          /* 148 مجموع: اسم عريض يمين سطر واحد */
+  const xfs='<cellXfs count="'+xfsArr.length+'">'+xfsArr.join("")+'</cellXfs>';
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-  +'<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="17"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font></fonts>'
+  +'<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="16"/><name val="'+F+'"/></font><font><b/><sz val="16"/><name val="'+F+'"/></font><font><b/><sz val="16"/><name val="'+F+'"/></font><font><b/><sz val="16"/><color rgb="FFB8860B"/><name val="'+F+'"/></font></fonts>'
   +fills+'<borders count="2"><border/><border>'+border+'</border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
   +xfs+'<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
@@ -1551,15 +1572,15 @@ function exportRegisterExcel7(){
   rows.push([[d.title+" — "+d.srcLabel, titleS]]);
   rows.push([[agentLine(), metaS]]);
   rows.push([]);
-  const extra=[]; const regManualStyle=c=>{ c=normColor(c); let k=extra.indexOf(c); if(k<0){ extra.push(c); k=extra.length-1; } return 5+2*n+k; };
+  const extra=[]; const regManualStyle=(c,kind)=>{ c=normColor(c); let k=extra.indexOf(c); if(k<0){ extra.push(c); k=extra.length-1; } k=Math.min(k,31); return (kind===1?52:kind===2?84:kind===3?116:20)+k; };
   const keep=dedupeIdx(REG7_HEAD, d.rows.map(reg7Values), [0,3], [4]);
-  rows.push(keep.map(j=>{ const mb=manualColBg(d.slot,REG_COLKEYS[j]); return [REG7_HEAD[j], mb? regManualStyle(mb) : 1+n+j]; }));
-  d.rows.forEach(r=>{ const vals=reg7Values(r); rows.push(keep.map(j=>{ const mb=manualBg(d.slot,r.uid,REG_COLKEYS[j]); return [vals[j]===""? " " : vals[j], mb? regManualStyle(mb) : (!colorOn()&&r.shade)? 4+2*n : 1+j]; })); });
+  rows.push(keep.map(j=>{ const mb=manualColBg(d.slot,REG_COLKEYS[j]); return [REG7_HEAD[j], mb? regManualStyle(mb,j===3?3:2) : 1+n+j]; }));
+  d.rows.forEach(r=>{ const vals=reg7Values(r); rows.push(keep.map(j=>{ const mb=manualBg(d.slot,r.uid,REG_COLKEYS[j]); return [vals[j]===""? " " : vals[j], mb? regManualStyle(mb,j===3?1:0) : (!colorOn()&&r.shade)? (j===3?19:18) : 1+j]; })); });
   const totValsE=["","","","المجموع — "+d.rows.length+" عائلة", d.sums.tot, d.sums.ent, d.sums.blk];
-  rows.push(keep.map(j=>[totValsE[j]===""? " " : totValsE[j], 1+n+j]));
+  rows.push(keep.map(j=>[totValsE[j]===""? " " : totValsE[j], j===3?148:1+n+j]));
   rows.push([]);
   rows.push([["برمجة وتصميم: صدام كامل كودي — 07830819695", creditS]]);
-  saveFile("سجل-الوكالة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"سجل الوكالة", rows, widths:keep.map(j=>COLW_REG[j]), a4:true, land:true}], ()=> colorOn()? stylesForCols(REG7_HDR, REG7_BODY, extra) : stylesForCols(REG7_HDR.map(()=>"DCEBFB"), REG7_BODY.map(()=>"FFFFFF"), extra)));
+  saveFile("سجل-الوكالة.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook([{name:"سجل الوكالة", rows, widths:keep.map(j=>COLW_REG[j]), a4:true, land:true, freeze:4, filter:"A4:"+cellRef(keep.length-1,4).replace(/[0-9]/g,"")+(4+d.rows.length)}], ()=> colorOn()? stylesForCols(REG7_HDR, REG7_BODY, extra) : stylesForCols(REG7_HDR.map(()=>"DCEBFB"), REG7_BODY.map(()=>"FFFFFF"), extra)));
 }
 function buildRegisterDocx7(d){
   const enc=new TextEncoder();
@@ -1634,16 +1655,57 @@ $("btnReg7Print").addEventListener("click", printRegister7);
 const COLW_CHG=[5,20,49,14,10,10,7,10,10,24];
 const COLW_LIST=[5,54,14,14,10,10,10];
 const COLW_REG=[7,14,14,54,10,11,10];
+function xlDispW(v,bold){ let w=0; for(const ch of String(v==null?"":v)){ if(ch===" ") w+=0.55; else if(/[0-9]/.test(ch)) w+=1.28; else if(/[\u0600-\u06FF]/.test(ch)) w+=bold?1.72:1.65; else if(/[A-Za-z]/.test(ch)) w+=1.1; else w+=0.7; } return w; }
+/* عروض ضيقة على قدر أطول محتوى (مع سقف) — الاسم سطر واحد، والعنوان يلتف على سطرين كحد أقصى */
+function fitWidths(rows){
+  const headI=rows.findIndex(r=>Array.isArray(r)&&r.length>=3);
+  if(headI<0) return null;
+  const head=rows[headI].map(c=>String(Array.isArray(c)?c[0]:c));
+  const data=[];
+  for(let i=headI+1;i<rows.length;i++){ const r=rows[i]; if(!Array.isArray(r)||!r.length) break; data.push(r); }
+  return head.map((h,ci)=>{
+    const isName=/اسم/.test(h), isNote=/ملاحظة/.test(h);
+    let need=0;
+    data.forEach(r=>{ const v=Array.isArray(r[ci])?r[ci][0]:r[ci]; if(v==null||String(v).trim()==="") return; need=Math.max(need, xlDispW(v,false)); });
+    const words=h.split(" "); const longestWord=Math.max(...words.map(w=>xlDispW(w,true)),0);
+    need=Math.max(need, Math.min(xlDispW(h,true)/2, Math.max(longestWord, xlDispW(h,true)/2)));
+    need=Math.max(need, longestWord);
+    const cap=isName?68:isNote?38:32;
+    return Math.round(Math.min(cap, Math.max(7, need+(isName?4:3)))*10)/10;
+  });
+}
 function sheetXml(rows, widths, opts){
   opts=opts||{};
+  const fitted=fitWidths(rows);
+  const useW=(fitted&&fitted.length)? fitted : widths;
   let cols="";
-  if(widths&&widths.length) cols="<cols>"+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+"</cols>";
-  let out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>'+cols+'<sheetData>';
+  if(useW&&useW.length) cols="<cols>"+useW.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+"</cols>";
+  const headI=rows.findIndex(r=>Array.isArray(r)&&r.length>=3);
+  const nameCols=new Set();
+  if(headI>=0) rows[headI].forEach((c,ci)=>{ if(/اسم/.test(String(Array.isArray(c)?c[0]:c))) nameCols.add(ci); });
+  let view='<sheetViews><sheetView workbookViewId="0" rightToLeft="1">';
+  if(opts.freeze) view+='<pane ySplit="'+opts.freeze+'" topLeftCell="A'+(opts.freeze+1)+'" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A'+(opts.freeze+1)+'" sqref="A'+(opts.freeze+1)+'"/>';
+  view+='</sheetView></sheetViews>';
+  let out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+view+cols+'<sheetData>';
   if(opts.a4) out=out.replace("<sheetViews>", '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews>');
   rows.forEach((row,ri)=>{
     const cells=Array.isArray(row)? row : row.cells;
     const s=Array.isArray(row)? 1 : (row.s||1);
-    out+='<row r="'+(ri+1)+'">';
+    let ht;
+    if(!cells.length) ht=15;
+    else if(ri===headI){
+      let lines=1;
+      cells.forEach((v,ci)=>{ const val=Array.isArray(v)?v[0]:v; const w=(useW&&useW[ci])||14; lines=Math.max(lines, Math.ceil((xlDispW(val,true)+1)/Math.max(6,w-1))); });
+      ht=lines<=1?36:lines===2?44:60;
+    }
+    else if(ri<headI) ht=36;
+    else if(cells.length===1) ht=30;
+    else{
+      let lines=1;
+      cells.forEach((v,ci)=>{ if(nameCols.has(ci)) return; const val=Array.isArray(v)?v[0]:v; if(val==null||String(val).trim()==="") return; const w=(useW&&useW[ci])||14; lines=Math.max(lines, Math.ceil((xlDispW(val,false)+1)/Math.max(6,w-1))); });
+      ht=lines<=1?30:Math.min(84, 30+(lines-1)*24);
+    }
+    out+='<row r="'+(ri+1)+'" ht="'+ht+'" customHeight="1">';
     cells.forEach((v,ci)=>{ const val=Array.isArray(v)? v[0] : v; const cs=Array.isArray(v)? v[1] : s; if(val===""||val==null)return; out+='<c r="'+cellRef(ci,ri+1)+'" s="'+cs+'" t="inlineStr"><is><t>'+xesc(String(val))+'</t></is></c>'; });
     out+="</row>";
   });
@@ -1654,37 +1716,42 @@ function sheetXml(rows, widths, opts){
 }
 function stylesXml(){
   const st=state.settings||{font:"Traditional Arabic",size:14};
+  const F=xesc(st.font||"Traditional Arabic");
   const border='<left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom>';
   const fillSolid=rgb=>'<fill><patternFill patternType="solid"><fgColor rgb="'+rgb+'"/><bgColor rgb="'+rgb+'"/></patternFill></fill>';
+  const AC='<alignment horizontal="center" vertical="center" wrapText="1"/>';
+  const AR='<alignment horizontal="right" vertical="center" wrapText="0"/>';
+  const ARW='<alignment horizontal="right" vertical="center" wrapText="1"/>';
+  const man=_manualXlColors.slice(0,32);
+  const manFill=k=> k<man.length? 41+k : 0;
+  /* التعبئات: 0 بلا، 1..15 أنواع/أسماء، 16..39 باستيل، 40 رمادي، 41.. يدوي */
+  const fills='<fills count="'+(41+man.length)+'"><fill><patternFill patternType="none"/></fill>'
+    +["FFFDEBD0","FFDFF2FB","FFFFF2CC","FFFDECEA","FFE6F4EA","FFEFE7FA","FFE3EAF2","FF174A7C","FFFFF1E0","FFF5CBA7","FFAED6F1","FFF9E79F","FFF5B7B1","FFABEBC6","FFD2B4DE"].map(fillSolid).join("")
+    +PASTEL.map(pr=>fillSolid("FF"+pr[0].slice(1).toUpperCase())+fillSolid("FF"+pr[1].slice(1).toUpperCase())).join("")
+    +fillSolid("FFF2F2F2")+man.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+'</fills>';
+  const xf=(font,fill,bord,al)=>'<xf numFmtId="0" fontId="'+font+'" fillId="'+fill+'" borderId="'+bord+'" applyFont="1"'+(bord?' applyBorder="1"':"")+(fill?' applyFill="1"':"")+' applyAlignment="1">'+al+'</xf>';
+  const X=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'];      /* 0 */
+  X.push(xf(1,0,1,AC));                                                  /* 1 بيانات وسط */
+  for(let k=1;k<=7;k++) X.push(xf(1,k,1,AC));                            /* 2..8 أنواع التغيير وسط */
+  X.push(xf(3,8,1,AC));                                                  /* 9 عنوان وسط عريض 16 أبيض */
+  X.push(xf(5,0,0,AC)); X.push(xf(1,0,0,AC)); X.push(xf(4,0,0,AC));      /* 10 عنوان، 11 وكيل، 12 مصمم */
+  for(let k=9;k<=15;k++) X.push(xf(1,k,1,AR));                           /* 13..19 أسماء المتغيرات يمين */
+  for(let k=0;k<24;k++) X.push(xf(1,16+k,1,AC));                         /* 20..43 باستيل وسط */
+  X.push(xf(1,40,1,AC));                                                 /* 44 رمادي وسط */
+  X.push(xf(1,0,1,AR));                                                  /* 45 اسم يمين بلا تعبئة */
+  X.push(xf(3,8,1,ARW));                                                 /* 46 عنوان اسم يمين عريض */
+  for(let k=0;k<24;k++) X.push(xf(1,16+k,1,AR));                         /* 47..70 باستيل اسم يمين */
+  X.push(xf(1,40,1,AR));                                                 /* 71 رمادي اسم يمين */
+  X.push(xf(1,0,1,AC));                                                  /* 72 احتياط */
+  for(let k=0;k<32;k++) X.push(xf(1,manFill(k),1,AC));                   /* 73..104 يدوي بيانات وسط */
+  for(let k=0;k<32;k++) X.push(xf(1,manFill(k),1,AR));                   /* 105..136 يدوي اسم يمين */
+  for(let k=0;k<32;k++) X.push(xf(2,manFill(k),1,AC));                   /* 137..168 يدوي عنوان وسط عريض */
+  for(let k=0;k<32;k++) X.push(xf(2,manFill(k),1,ARW));                  /* 169..200 يدوي عنوان اسم يمين عريض */
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-  +'<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFFFFFFF"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="'+st.size+'"/><color rgb="FFB8860B"/><name val="'+xesc(st.font)+'"/></font><font><b/><sz val="16"/><name val="'+xesc(st.font)+'"/></font></fonts>'
-  +'<fills count="'+(16+PASTEL.length*2+1+_manualXlColors.length)+'"><fill><patternFill patternType="none"/></fill>'+fillSolid("FFFDEBD0")+fillSolid("FFDFF2FB")+fillSolid("FFFFF2CC")+fillSolid("FFFDECEA")+fillSolid("FFE6F4EA")+fillSolid("FFEFE7FA")+fillSolid("FFE3EAF2")+fillSolid("FF174A7C")+fillSolid("FFFFF1E0")+fillSolid("FFF5CBA7")+fillSolid("FFAED6F1")+fillSolid("FFF9E79F")+fillSolid("FFF5B7B1")+fillSolid("FFABEBC6")+fillSolid("FFD2B4DE")+PASTEL.map(pr=>fillSolid("FF"+pr[0].slice(1).toUpperCase())+fillSolid("FF"+pr[1].slice(1).toUpperCase())).join("")+fillSolid("FFF2F2F2")+_manualXlColors.map(c=>fillSolid("FF"+c.slice(1).toUpperCase())).join("")+'</fills>'
-  +'<borders count="2"><border/><border>'+border+'</border></borders>'
+  +'<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><sz val="16"/><name val="'+F+'"/></font><font><b/><sz val="16"/><name val="'+F+'"/></font><font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="'+F+'"/></font><font><b/><sz val="16"/><color rgb="FFB8860B"/><name val="'+F+'"/></font><font><b/><sz val="16"/><name val="'+F+'"/></font></fonts>'
+  +fills+'<borders count="2"><border/><border>'+border+'</border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-  +'<cellXfs count="'+(20+PASTEL.length*2+1+_manualXlColors.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="1" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="3" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="4" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="5" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="6" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="7" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="3" fillId="8" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="5" fillId="0" borderId="0" applyFont="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/>'
-  +'<xf numFmtId="0" fontId="4" fillId="0" borderId="0" applyFont="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="9" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="10" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="11" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="12" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="13" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="14" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="15" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +PASTEL.map((pr,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(16+k*2)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/><xf numFmtId="0" fontId="1" fillId="'+(17+k*2)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>').join("")
-  +'<xf numFmtId="0" fontId="1" fillId="'+(16+PASTEL.length*2)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>'
-  +_manualXlColors.map((c,k)=>'<xf numFmtId="0" fontId="1" fillId="'+(17+PASTEL.length*2+k)+'" borderId="1" applyFont="1" applyBorder="1" applyFill="1"/>').join("")
-  +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  +'<cellXfs count="'+X.length+'">'+X.join("")+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 }
 /* ---------- التبويبات والإعدادات ---------- */
 document.querySelectorAll(".tabbtn").forEach(b=>b.addEventListener("click",()=>{
