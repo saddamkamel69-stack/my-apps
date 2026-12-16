@@ -58,7 +58,7 @@ th{background:#16265c}
 .hist .d{flex:1;direction:ltr;text-align:left;word-break:break-all}
 .hist .s{font-weight:bold;color:var(--gold2);font-size:19px}
 nav{position:fixed;bottom:0;right:0;left:0;background:linear-gradient(180deg,#12225a,#0a173f);border-top:2px solid var(--gold);display:flex;z-index:50;box-shadow:0 -8px 22px rgba(0,0,0,.5)}
-nav button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:13px;font-weight:bold;padding:7px 2px 9px;cursor:pointer}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:11px;font-weight:bold;padding:7px 2px 9px;cursor:pointer}
 nav button .ic8{width:34px;height:34px}
 nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inset 0 0 0 1px rgba(255,233,122,.5);border-radius:12px}
 .toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%);background:#16265c;border:1px solid var(--gold);color:#fff;padding:11px 20px;border-radius:14px;font-size:15px;display:none;z-index:99;box-shadow:0 10px 24px rgba(0,0,0,.5);max-width:92%}
@@ -73,7 +73,7 @@ nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inse
   <h1>🔍 فحص المواقع</h1>
   <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
   <span class="badge">تصميم وبرمجة: صدام كامل كودي — 07830819695</span>
-  <div class="free">45 فحص موقع + فحص تطبيقات APK سريع وآمن على جهازك — مجانًا بالكامل · البرنامج للأجر فقط</div>
+  <div class="free">45 فحص موقع + فحص تطبيقات وملفات وZIP سريع وآمن على جهازك — مجانًا بالكامل · البرنامج للأجر فقط</div>
 </header>
 <main>
   <section class="view on" id="v-home">
@@ -92,6 +92,16 @@ nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inse
       <b style="font-size:18px">📱 فحص التطبيقات APK</b>
       <p class="note">اختر ملف تطبيق أندرويد (.apk) لفحص صلاحياته وتوقيعه ومخاطره — <b>سريع وآمن: التحليل كله على جهازك، لا يُرفع الملف ولا يُشغَّل أبدًا.</b></p>
       <button class="btn gold" id="apkGoBtn">📱 افحص تطبيقًا الآن</button>
+    </div>
+    <div class="card">
+      <b style="font-size:18px">🗂️ فحص الملفات</b>
+      <p class="note">أي ملف: نوعه الحقيقي، بصمة SHA-256، ماكرو وسكربتات، ملف تنفيذي متنكّر، ودرجة أمان — <b>على جهازك فقط، لا يُرفع ولا يُشغَّل.</b></p>
+      <button class="btn gold" id="fileGoBtn">🗂️ افحص ملفًا الآن</button>
+    </div>
+    <div class="card">
+      <b style="font-size:18px">🗜️ فحص ملف ZIP</b>
+      <p class="note">قائمة المحتويات والأحجام ونسب الضغط، قنابل ZIP، مسارات خطرة ../، ملفات تنفيذية وسكربتات مخفية، أرشيفات متداخلة وكلمات مرور — <b>دون فكّ الضغط على جهازك.</b></p>
+      <button class="btn gold" id="zipGoBtn">🗜️ افحص ZIP الآن</button>
     </div>
     <div class="card">
       <b style="font-size:17px">أقسام الفحص السبعة</b>
@@ -154,11 +164,44 @@ nav button.on{color:var(--gold2);background:rgba(212,160,23,.13);box-shadow:inse
     </div>
   </section>
 
+
+  <section class="view" id="v-files">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🗂️ فحص الملفات</h2></div>
+    <div class="card">
+      <b style="font-size:18px">اختر أي ملف لفحصه</b>
+      <p class="note">🔒 <b>آمن:</b> التحليل 100% على جهازك — لا يُرفع الملف ولا يُفتح ولا يُشغَّل. ⚡ <b>سريع:</b> بصمة SHA-256 وعيّنات ذكية دون قراءة زائدة.</p>
+      <input type="file" id="anyFile" style="display:none">
+      <button class="btn" id="filePickBtn">📂 اختيار ملف</button>
+      <div id="fileProgWrap" style="display:none;margin-top:10px"><div class="bar"><i id="fileProgBar"></i></div><div id="fileProgTxt" class="note" style="text-align:center"></div></div>
+      <p class="note" id="fileInfo"></p>
+    </div>
+    <div id="fileOut"></div>
+    <div class="card"><b style="font-size:17px">🕘 سجل فحص الملفات</b>
+      <div id="fileHistList"><p class="note">لا فحوصات ملفات بعد.</p></div>
+      <button class="btn ghost" id="fileClearHist">🗑️ مسح سجل الملفات</button></div>
+  </section>
+
+  <section class="view" id="v-zip">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🗜️ فحص ملف ZIP</h2></div>
+    <div class="card">
+      <b style="font-size:18px">اختر ملف ZIP لفحص محتوياته</b>
+      <p class="note">🔒 نقرأ فهرس الأرشيف فقط ولا نفكّ ضغطه على جهازك — يكشف قنابل ZIP والمسارات الخطرة والتنفيذيات المخفية قبل أن تفتحه.</p>
+      <input type="file" id="zipFile" accept=".zip,.jar,.apk,.docx,.xlsx,.pptx,application/zip" style="display:none">
+      <button class="btn" id="zipPickBtn">📂 اختيار ملف ZIP</button>
+      <div id="zipProgWrap" style="display:none;margin-top:10px"><div class="bar"><i id="zipProgBar"></i></div><div id="zipProgTxt" class="note" style="text-align:center"></div></div>
+      <p class="note" id="zipInfo"></p>
+    </div>
+    <div id="zipOut"></div>
+    <div class="card"><b style="font-size:17px">🕘 سجل فحص ZIP</b>
+      <div id="zipHistList"><p class="note">لا فحوصات ZIP بعد.</p></div>
+      <button class="btn ghost" id="zipClearHist">🗑️ مسح سجل ZIP</button></div>
+  </section>
+
   <section class="view" id="v-about">
     <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>⚙️ الإعدادات وحول التطبيق</h2></div>
     <div class="card">
       <div class="switch"><span>🔊 المؤثرات الصوتية</span><input type="checkbox" id="sfxTgl" checked></div>
-      <p class="note">فحص المواقع v1.1 — 45 فحص موقع + فحص تطبيقات APK محلي سريع وآمن (لا يُرفع الملف ولا يُشغَّل)، و مجانيًا بالكامل دون اشتراك أو دفع. الفحوصات تجري من جهازك عبر خدمات عامة (DNS وRDAP وسجلات الشهادات وPageSpeed). بعض الفحوصات (ترويسات HTTP والكوكيز) قد تمنعها حماية المتصفح CORS فيظهر «تعذّر من المتصفح» بصراحة بدل نتيجة مختلقة.</p>
+      <p class="note">فحص المواقع v1.2 — 45 فحص موقع + فحص تطبيقات APK وملفات وZIP محلي سريع وآمن (لا يُرفع الملف ولا يُشغَّل)، ومجانيًا بالكامل دون اشتراك أو دفع. فحص الملفات يكشف النوع الحقيقي والماكرو والسكربتات والملفات التنفيذية المخفية وقنابل ZIP والمسارات الخطرة. الفحوصات تجري من جهازك عبر خدمات عامة (DNS وRDAP وسجلات الشهادات وPageSpeed). بعض الفحوصات (ترويسات HTTP والكوكيز) قد تمنعها حماية المتصفح CORS فيظهر «تعذّر من المتصفح» بصراحة بدل نتيجة مختلقة.</p>
       <button class="wa" id="waBtn">💬 تواصل واستفسار — واتساب</button>
     </div>
   </section>
@@ -202,6 +245,8 @@ function icon8(kind,c1,c2){
     home:'<path d="M32 7 L58 30 H49 V55 H38 V41 H26 V55 H15 V30 H6 Z" fill="url(#'+g+')"/>',
     scale:'<path d="M32 8 v40 M16 56 h32 M32 14 L14 18 M32 14 L50 18" stroke="url(#'+g+')" stroke-width="6" stroke-linecap="round"/><path d="M14 18 L6 34 a10 6 0 0 0 16 0 Z" fill="url(#'+g+')"/><path d="M50 18 L42 34 a10 6 0 0 0 16 0 Z" fill="url(#'+g+')"/>',
     hist:'<path d="M14 32 a18 18 0 1 1 5 13" fill="none" stroke="url(#'+g+')" stroke-width="7" stroke-linecap="round"/><path d="M12 48 L19 34 L32 42" fill="url(#'+g+')"/><path d="M32 22 v11 l8 5" stroke="#ffe97a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    file:'<path d="M18 5 h20 l10 11 v43 h-30 Z" fill="url(#'+g+')"/><path d="M38 5 v12 h11" fill="#ffffff99"/><path d="M24 34 h18 M24 43 h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="47" r="11" fill="#12c2b8" stroke="#fff" stroke-width="4"/><path d="M40 47 l4 4 l7 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    zip:'<rect x="16" y="6" width="32" height="52" rx="7" fill="url(#'+g+')"/><rect x="28" y="6" width="8" height="34" fill="#0b1c47"/><g fill="#ffe97a"><rect x="29" y="9" width="6" height="5"/><rect x="29" y="17" width="6" height="5"/><rect x="29" y="25" width="6" height="5"/></g><rect x="27" y="38" width="10" height="13" rx="4" fill="none" stroke="#fff" stroke-width="4"/>',
     gear:'<circle cx="32" cy="32" r="13" fill="url(#'+g+')"/><g fill="url(#'+g+')"><rect x="28" y="4" width="9" height="14" rx="3"/><rect x="28" y="46" width="9" height="14" rx="3"/><rect x="4" y="28" width="14" height="9" rx="3"/><rect x="46" y="28" width="14" height="9" rx="3"/><rect x="28" y="4" width="9" height="14" rx="3" transform="rotate(45 32 32)"/><rect x="28" y="46" width="9" height="14" rx="3" transform="rotate(45 32 32)"/><rect x="4" y="28" width="14" height="9" rx="3" transform="rotate(45 32 32)"/><rect x="46" y="28" width="14" height="9" rx="3" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="6" fill="#0b1c47"/>'
   };
   return '<svg class="ic8" viewBox="0 0 64 64"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset=".55" stop-color="'+c2+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>'+(shapes[kind]||shapes.globe)+'<ellipse cx="24" cy="15" rx="15" ry="7" fill="#ffffff" opacity=".28"/></svg>';
@@ -278,7 +323,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);}
   const chk=e.target.closest('.chk');if(chk)chk.classList.toggle('open');
 });
-const NAV=[['home','الرئيسية','home','#ffd166','#e08a00'],['report','التقرير','chart','#7fd4ff','#1c6dd9'],['compare','مقارنة','scale','#c39bff','#7d3ff2'],['apk','التطبيقات','shield','#ffb3c7','#e5487c'],['about','الإعدادات','gear','#a8e063','#4c9a2a']];
+const NAV=[['home','الرئيسية','home','#ffd166','#e08a00'],['report','التقرير','chart','#7fd4ff','#1c6dd9'],['apk','التطبيقات','shield','#ffb3c7','#e5487c'],['files','الملفات','file','#7fd4ff','#1c6dd9'],['zip','ZIP','zip','#ffd166','#e08a00'],['compare','مقارنة','scale','#c39bff','#7d3ff2'],['about','الإعدادات','gear','#a8e063','#4c9a2a']];
 $('nav').innerHTML=NAV.map(n=>'<button data-go="'+n[0]+'">'+icon8(n[2],n[3],n[4])+'<div>'+n[1]+'</div></button>').join('');
 $('catTiles').innerHTML=CATS.map(c=>'<div class="tile" data-cat="'+c.id+'">'+icon8(c.icon,c.c[0],c.c[1])+'<b>'+c.name+'</b><span>'+CHECKS.filter(x=>x[1]===c.id).length+' فحوصات</span></div>').join('');
 document.querySelectorAll('#catTiles .tile').forEach(t=>t.onclick=()=>showCatInfo(t.dataset.cat));
@@ -670,16 +715,22 @@ function u32le(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
 function zipEntries(buf){
   const b=new Uint8Array(buf);let eocd=-1;
   for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(u32le(b,i)===0x06054b50){eocd=i;break;}}
-  if(eocd<0)throw new Error('الملف ليس APK/ZIP صالحًا');
-  const count=u16le(b,eocd+10),cdOff=u32le(b,eocd+16);const entries=[];let p=cdOff;
-  for(let n=0;n<count&&p+46<=b.length;n++){
-    if(u32le(b,p)!==0x02014b50)break;
-    const method=u16le(b,p+10),comp=u32le(b,p+20),uncomp=u32le(b,p+24),nl=u16le(b,p+28),el=u16le(b,p+30),cl=u16le(b,p+32),lo=u32le(b,p+42);
+  if(eocd<0)throw new Error('الملف ليس ZIP صالحًا أو أنه مقطوع/تالف');
+  const count=u16le(b,eocd+10),cdSize=u32le(b,eocd+12),cdOff=u32le(b,eocd+16);
+  const clen=u16le(b,eocd+20);
+  const comment=clen?new TextDecoder().decode(b.subarray(eocd+22,eocd+22+clen)):'';
+  const entries=[];let p=cdOff,corrupt=[];
+  if(cdOff+cdSize>b.length)corrupt.push('فهرس الأرشيف يتجاوز حجم الملف — مقطوع أو تالف');
+  for(let n=0;n<count;n++){
+    if(p+46>b.length||u32le(b,p)!==0x02014b50){corrupt.push('فهرس الأرشيف ناقص عند المدخل '+(n+1)+' من '+count);break;}
+    const flags=u16le(b,p+8),method=u16le(b,p+10),mtime=u16le(b,p+12),mdate=u16le(b,p+14),
+      crc=u32le(b,p+16),comp=u32le(b,p+20),uncomp=u32le(b,p+24),nl=u16le(b,p+28),el=u16le(b,p+30),cl=u16le(b,p+32),
+      extAttr=u32le(b,p+38),lo=u32le(b,p+42);
     const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));
-    entries.push({name,method,comp,uncomp,local:lo});
+    entries.push({name,method,comp,uncomp,local:lo,flags,crc,mtime,mdate,extAttr,encrypted:!!(flags&1)});
     p+=46+nl+el+cl;
   }
-  return {entries,cdOff,bytes:b};
+  return {entries,cdOff,cdSize,comment,corrupt,declared:count,bytes:b,eocd};
 }
 async function zipExtract(zip,e,cap){
   const b=zip.bytes;if(u32le(b,e.local)!==0x04034b50)throw new Error('مدخل تالف');
@@ -921,6 +972,423 @@ $('apkFile').onchange=e=>{handleApkFile(e.target.files[0]);e.target.value='';};
 $('apkClearHist').onclick=()=>{S.apkHist=[];save();renderApkHist();toast('مُسح سجل التطبيقات');};
 renderApkHist();
 window.__apkScan=scanApk;window.__apkText=apkReportText;
+/* ===== File + ZIP checker: 100% local, fast, never uploaded/executed ===== */
+function fmtSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(2)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+function extOf(name){const m=String(name||'').toLowerCase().match(/\.([a-z0-9]{1,10})$/);return m?m[1]:'';}
+const SHAK=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+async function sha256Chunked(bytes,onProg){
+  if(bytes.length<=64*1048576&&typeof crypto!=='undefined'&&crypto.subtle){
+    if(onProg)onProg(45,'حساب بصمة SHA-256…');
+    try{const h=await crypto.subtle.digest('SHA-256',bytes);
+      if(onProg)onProg(60,'اكتملت البصمة');
+      return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){}
+  }
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n));const W=new Uint32Array(64);
+  const total=((bytes.length+9+63)>>6)<<6;const CH=1048576;
+  for(let off=0;off<total;off+=64){
+    for(let t=0;t<16;t++){let v=0;for(let j=0;j<4;j++){const i=off+t*4+j;let byte=0;
+      if(i<bytes.length)byte=bytes[i];else if(i===bytes.length)byte=0x80;
+      else if(i>=total-8){const bitLen=bytes.length*8;const sh=(total-1-i)*8;byte=sh>=32?0:((bitLen>>>sh)&255);}
+      v=((v<<8)|byte)>>>0;}W[t]=v;}
+    for(let t=16;t<64;t++){const s0=rr(W[t-15],7)^rr(W[t-15],18)^(W[t-15]>>>3);
+      const s1=rr(W[t-2],17)^rr(W[t-2],19)^(W[t-2]>>>10);
+      W[t]=(W[t-16]+s0+W[t-7]+s1)>>>0;}
+    let [a,b,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+SHAK[t]+W[t])>>>0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    H=[(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+    if(onProg&&off%CH===0){onProg(20+Math.round(40*Math.min(1,off/Math.max(1,bytes.length))),'حساب بصمة SHA-256 على أجزاء…');
+      await new Promise(r=>setTimeout(r,0));}
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+function entropyOf(bytes){
+  if(!bytes.length)return 0;const freq=new Float64Array(256);let n=0;
+  const cap=1048576,step=Math.max(1,Math.floor(bytes.length/cap));
+  for(let i=0;i<bytes.length;i+=step){freq[bytes[i]]++;n++;}
+  let e=0;for(let i=0;i<256;i++)if(freq[i]){const p=freq[i]/n;e-=p*Math.log2(p);}
+  return Math.round(e*100)/100;
+}
+function startsWith(b,arr,off){off=off||0;if(b.length<off+arr.length)return false;for(let i=0;i<arr.length;i++)if(b[off+i]!==arr[i])return false;return true;}
+function asciiAt(b,off,len){let s='';for(let i=0;i<len&&off+i<b.length;i++)s+=String.fromCharCode(b[off+i]);return s;}
+function detectType(b,name){
+  const T=(id,label,exts)=>({id,label,exts});
+  if(startsWith(b,[0x4D,0x5A]))return T('pe','برنامج ويندوز تنفيذي PE (EXE/DLL)',['exe','dll','scr','sys','ocx','cpl']);
+  if(startsWith(b,[0x7F,0x45,0x4C,0x46]))return T('elf','برنامج لينكس تنفيذي ELF',['elf','so','bin','']);
+  if(startsWith(b,[0x25,0x50,0x44,0x46]))return T('pdf','مستند PDF',['pdf']);
+  if(startsWith(b,[0x50,0x4B,0x03,0x04])||startsWith(b,[0x50,0x4B,0x05,0x06])||startsWith(b,[0x50,0x4B,0x07,0x08]))
+    return T('zip','أرشيف ZIP (أو APK/Office/JAR)',['zip','apk','jar','docx','xlsx','pptx','odt','ods','odp','epub','aar']);
+  if(startsWith(b,[0x52,0x61,0x72,0x21]))return T('rar','أرشيف RAR',['rar']);
+  if(startsWith(b,[0x37,0x7A,0xBC,0xAF,0x27,0x1C]))return T('7z','أرشيف 7-Zip',['7z']);
+  if(startsWith(b,[0x1F,0x8B]))return T('gzip','أرشيف GZIP',['gz','tgz']);
+  if(startsWith(b,[0xFF,0xD8,0xFF]))return T('jpeg','صورة JPEG',['jpg','jpeg','jfif']);
+  if(startsWith(b,[0x89,0x50,0x4E,0x47]))return T('png','صورة PNG',['png']);
+  if(asciiAt(b,0,6)==='GIF87a'||asciiAt(b,0,6)==='GIF89a')return T('gif','صورة GIF',['gif']);
+  if(asciiAt(b,0,4)==='RIFF'&&asciiAt(b,8,4)==='WEBP')return T('webp','صورة WebP',['webp']);
+  if(asciiAt(b,0,2)==='BM')return T('bmp','صورة BMP',['bmp','dib']);
+  if(asciiAt(b,0,4)==='RIFF'&&asciiAt(b,8,4)==='WAVE')return T('wav','صوت WAV',['wav']);
+  if(asciiAt(b,0,3)==='ID3'||startsWith(b,[0xFF,0xFB]))return T('mp3','صوت MP3',['mp3']);
+  if(asciiAt(b,4,4)==='ftyp')return T('mp4','فيديو MP4/MOV',['mp4','m4v','mov','3gp']);
+  if(startsWith(b,[0x1A,0x45,0xDF,0xA3]))return T('mkv','فيديو MKV/WebM',['mkv','webm']);
+  if(startsWith(b,[0xD0,0xCF,0x11,0xE0]))return T('ole','مستند Office قديم OLE (DOC/XLS/PPT)',['doc','xls','ppt','msi','msg']);
+  if(asciiAt(b,0,15)==='SQLite format 3')return T('sqlite','قاعدة بيانات SQLite',['db','sqlite','sqlite3']);
+  if(startsWith(b,[0xCA,0xFE,0xBA,0xBE]))return T('class','ملف Java Class',['class']);
+  if(asciiAt(b,0,4)==='dex\n')return T('dex','كود أندرويد DEX',['dex']);
+  if(startsWith(b,[0x23,0x21]))return T('script','سكربت (Shebang)',['sh','bash','py','pl','rb','']);
+  const head=latin1(b.subarray(0,Math.min(4096,b.length)));
+  if(/^\s*(<\?xml|<html|<!doctype html)/i.test(head))return T('html','صفحة HTML/XML',['html','htm','xml','svg']);
+  let printable=0;const hn=Math.min(2048,b.length);
+  for(let i=0;i<hn;i++){const c=b[i];if(c===9||c===10||c===13||(c>=32&&c<127)||c>=128)printable++;}
+  if(hn&&printable/hn>0.92)return T('text','ملف نصي',['txt','log','csv','json','md','ini','cfg','bat','cmd','ps1','vbs','js','jse','wsf','hta','reg','py','sh']);
+  return T('unknown','نوع غير معروف من البصمة الأولى',[]);
+}
+function peInfo(b){
+  try{const peOff=u32le(b,0x3c);if(asciiAt(b,peOff,4)!=='PE\0\0')return null;
+    const machine=u16le(b,peOff+4),sections=u16le(b,peOff+6),ts=u32le(b,peOff+8);
+    const optSize=u16le(b,peOff+20),magic=u16le(b,peOff+24);
+    const chars=u16le(b,peOff+22);
+    const mach={0x14c:'x86 (32-بت)',0x8664:'x64 (64-بت)',0xaa64:'ARM64',0x1c0:'ARM'}[machine]||('0x'+machine.toString(16));
+    const secs=[];let sp=peOff+24+optSize;
+    for(let i=0;i<Math.min(sections,20)&&sp+40<=b.length;i++){secs.push(asciiAt(b,sp,8).replace(/\0.*$/,'')||'?');sp+=40;}
+    return {machine:mach,sections,sectionNames:secs,timestamp:ts?new Date(ts*1000).toISOString().slice(0,10):'؟',
+      bits:magic===0x20b?'64-بت':magic===0x10b?'32-بت':'؟',dll:!!(chars&0x2000)};}catch(e){return null;}
+}
+function appendedInfo(b,typeId){
+  const out=[];
+  const findLast=(arr)=>{for(let i=b.length-arr.length;i>=0;i--)if(startsWith(b,arr,i))return i;return -1;};
+  if(typeId==='png'){const i=findLast([0x49,0x45,0x4E,0x44,0xAE,0x42,0x60,0x82]);
+    if(i>=0&&i+8<b.length)out.push('بيانات إضافية بعد نهاية الصورة PNG ('+fmtSize(b.length-i-8)+') — إخفاء محتمل داخل صورة');}
+  if(typeId==='jpeg'){const i=findLast([0xFF,0xD9]);
+    if(i>=0&&i+2<b.length)out.push('بيانات إضافية بعد نهاية الصورة JPEG ('+fmtSize(b.length-i-2)+') — إخفاء محتمل داخل صورة');}
+  if(typeId==='gif'&&b.length&&b[b.length-1]!==0x3B)out.push('لا تنتهي صورة GIF بعلامتها الطبيعية — بيانات مضافة محتملة');
+  if(typeId==='webp'&&b.length>=8){const declared=u32le(b,4)+8;
+    if(b.length>declared+8)out.push('بيانات إضافية بعد نهاية WebP ('+fmtSize(b.length-declared)+')');}
+  if(typeId==='bmp'&&b.length>=6){const declared=u32le(b,2);
+    if(declared&&b.length>declared+8)out.push('بيانات إضافية بعد نهاية BMP ('+fmtSize(b.length-declared)+')');}
+  if(['png','jpeg','gif','webp','bmp','pdf'].includes(typeId)){
+    for(let i=1;i+4<b.length;i++){if(b[i]===0x50&&b[i+1]===0x4B&&b[i+2]===3&&b[i+3]===4){
+      out.push('أرشيف ZIP مخفي داخل الملف عند الموضع '+i+' (ملف مزدوج Polyglot)');break;}}
+    for(let i=1;i+2<b.length;i++){if(b[i]===0x4D&&b[i+1]===0x5A){out.push('توقيع برنامج تنفيذي MZ مخفي داخل الملف عند الموضع '+i);break;}}
+  }
+  return out;
+}
+const EXEC_EXTS=['exe','dll','scr','bat','cmd','ps1','vbs','jse','wsf','hta','msi','com','pif','reg','jar','apk','sh','py'];
+const DOC_EXTS=['pdf','doc','docx','xls','xlsx','ppt','pptx','jpg','jpeg','png','gif','txt','zip','mp3','mp4'];
+async function scanFile(buf,fileName,onProg){
+  const t0=performance.now();const prog=(p,t)=>{if(onProg)onProg(p,t);};
+  const b=new Uint8Array(buf);const ext=extOf(fileName);
+  prog(8,'قراءة بصمة نوع الملف…');
+  const type=detectType(b,fileName);
+  const sha=await sha256Chunked(b,prog);
+  prog(68,'تحليل المحتوى والسكربتات…');
+  const entropy=entropyOf(b);
+  const sampleText=latin1(b.subarray(0,Math.min(b.length,2*1048576)))+
+    (b.length>3*1048576?latin1(b.subarray(b.length-1048576)):'');
+  const urls=[...new Set(sampleText.match(/https?:\/\/[a-zA-Z0-9._~:\/?#\[\]@!$&'()*+,;=%-]{4,140}/g)||[])].slice(0,40);
+  const emails=[...new Set(sampleText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[])].slice(0,20);
+  let score=100;const findings=[],details=[];
+  const add=(st,txt,pts)=>{findings.push({st,txt});score-=pts;};
+  const mismatch=ext&&type.exts.length&&!type.exts.includes(ext);
+  if(mismatch)add('fail','⚠️ النوع الحقيقي «'+type.label+'» لا يطابق الامتداد .'+ext+' — تنكّر محتمل!',28);
+  else if(ext)details.push('النوع الحقيقي يطابق الامتداد .'+ext+' ✅');
+  const parts=String(fileName).toLowerCase().split('.');
+  if(parts.length>=3){const prev=parts[parts.length-2];
+    if(DOC_EXTS.includes(prev)&&EXEC_EXTS.includes(ext))
+      add('fail','⚠️ امتداد مزدوج خادع: يبدو .'+prev+' لكنه في الحقيقة .'+ext+' تنفيذي/سكربت',25);
+    else if(EXEC_EXTS.includes(ext))add('warn','امتداد مزدوج ('+parts.slice(-2).join('.')+') مع نهاية تنفيذية',10);}
+  if(/[\u202A-\u202E\u2066-\u2069]/.test(fileName))add('fail','⚠️ اسم الملف يحوي حرف اتجاه مخفيًا (RTLO) يخدع العين في الامتداد',25);
+  if(/\s{4,}\.[a-z0-9]+$/i.test(fileName))add('warn','مسافات كثيرة قبل الامتداد لإخفائه عن العين',8);
+  if(/invoice|فاتورة|payment|دفع|urgent|عاجل|free.*(money|gift)|هدية/i.test(fileName)&&EXEC_EXTS.includes(ext))
+    add('warn','اسم مغرٍ/مستعجل لملف تنفيذي — أسلوب تصيّد شائع',10);
+  if(EXEC_EXTS.includes(ext))add('warn','ملف تنفيذي/سكربت (.'+ext+') — شغّله فقط إن عرفت مصدره تمامًا',12);
+  if(entropy>=7.6&&!['zip','rar','7z','gzip','jpeg','png','mp4','mp3','pdf'].includes(type.id))
+    add('warn','عشوائية عالية جدًا ('+entropy+'/8) — محتوى مضغوط/مشفر أو محمي (Packed) قد يخفي كودًا',10);
+  details.push('العشوائية Entropy: '+entropy+' من 8'+(entropy>=7.6?' (عالية — مضغوط/مشفر غالبًا)':entropy>=6?' (متوسطة)':' (منخفضة — نص/بيانات عادية)'));
+  /* PDF */
+  if(type.id==='pdf'){
+    const checks=[['/JavaScript','جافاسكربت داخل PDF',18],['/JS','سكربت PDF',12],['/EmbeddedFile','ملف مضمّن داخل PDF',14],
+      ['/Launch','أمر تشغيل برنامج خارجي /Launch',22],['/OpenAction','إجراء تلقائي عند الفتح /OpenAction',10],
+      ['/AA','إجراءات تلقائية /AA',8],['/SubmitForm','إرسال بيانات نموذج لخادم',8],['/URI','روابط خارجية',0]];
+    checks.forEach(c=>{if(sampleText.includes(c[0])){if(c[2])add(c[2]>=14?'fail':'warn','PDF: '+c[1]+' ('+c[0]+')',c[2]);else details.push('PDF: '+c[1]);}});
+    if(!findings.some(f=>f.txt.startsWith('PDF:')))details.push('PDF بلا سكربتات أو ملفات مضمّنة ظاهرة ✅');
+  }
+  /* PE */
+  let pe=null;
+  if(type.id==='pe'){pe=peInfo(b);
+    if(pe)details.push('PE: '+pe.machine+' · '+pe.bits+' · '+pe.sections+' قسمًا ('+pe.sectionNames.join('، ')+') · تاريخ البناء '+pe.timestamp+(pe.dll?' · مكتبة DLL':''));
+    if(/UPX|Themida|VMProtect|ASPack/i.test(sampleText))add('warn','علامات حزم/حماية تنفيذي (UPX/Themida…) — تُستخدم لإخفاء الكود',10);
+  }
+  /* Office / ZIP containers */
+  let zipInfo=null;
+  if(type.id==='zip'){
+    try{const z=zipEntries(buf);const names=z.entries.map(e=>e.name);
+      const isApk=names.includes('AndroidManifest.xml');
+      const isOffice=names.some(n=>/^(word|xl|ppt)\//.test(n));
+      zipInfo={entries:z.entries.length,isApk,isOffice,comment:z.comment};
+      if(isApk)details.push('هذا تطبيق أندرويد APK داخل حاوية ZIP — افحصه من قسم «التطبيقات» لصلاحياته وتوقيعه 📱');
+      if(names.some(n=>/vbaProject\.bin$/i.test(n)))add('fail','⚠️ ماكرو VBA داخل مستند Office — قد ينفّذ كودًا عند الفتح',24);
+      if(names.some(n=>/embeddings\//i.test(n)))add('warn','كائنات OLE مضمّنة داخل المستند (embeddings) — قد تخفي ملفًا تنفيذيًا',14);
+      if(names.some(n=>/\.(exe|dll|scr|bat|ps1|vbs|js|msi)$/i.test(n)))add('fail','⚠️ ملفات تنفيذية/سكربتات داخل الحاوية: '+names.filter(n=>/\.(exe|dll|scr|bat|ps1|vbs|js|msi)$/i.test(n)).slice(0,5).join('، '),18);
+      if(names.some(n=>/\.(zip|rar|7z|apk|jar)$/i.test(n)))add('warn','أرشيف/تطبيق متداخل داخل الملف: '+names.filter(n=>/\.(zip|rar|7z|apk|jar)$/i.test(n)).slice(0,5).join('، '),8);
+      /* external links in rels (small sample) */
+      for(const e of z.entries.filter(e=>/\.rels$/i.test(e.name)&&e.uncomp<262144).slice(0,8)){
+        try{const t=latin1(await zipExtract(z,e,262144));
+          if(/TargetMode\s*=\s*"External"/i.test(t)){add('warn','روابط خارجية في مستند Office (قد تجلب محتوى/قالبًا من الإنترنت عند الفتح)',10);break;}}catch(err){}
+      }
+      if(isOffice&&!findings.length)details.push('مستند Office بلا ماكرو أو كائنات مضمّنة ظاهرة ✅');
+      if(ext==='zip')details.push('أرشيف ZIP فيه '+z.entries.length+' مدخلًا — فحص ZIP المخصص يعرض المحتويات كاملة 🗜️');
+    }catch(e){add('warn','حاوية ZIP تالفة/مقطوعة أو غير مكتملة',12);}
+  }
+  if(type.id==='ole'){
+    if(/VBA|_VBA_PROJECT|Macros/i.test(sampleText))add('fail','⚠️ ماكرو داخل مستند Office قديم',22);
+    else details.push('مستند Office قديم بلا علامات ماكرو ظاهرة في العيّنة');
+  }
+  /* script content */
+  if(['bat','cmd','ps1','vbs','jse','wsf','hta','js','sh','py','reg'].includes(ext)||type.id==='script'||type.id==='text'&&EXEC_EXTS.includes(ext)){
+    const pats=[[/powershell[^\n]*(-enc|-encodedcommand|frombase64string)/i,'أمر PowerShell مشفّر Base64',18],
+      [/invoke-expression|iex\s*\(|downloadstring|invoke-webrequest|curl\s+http|wget\s+http/i,'تنزيل وتنفيذ كود من الإنترنت',18],
+      [/certutil[^\n]*-decode|bitsadmin/i,'إساءة استخدام أدوات ويندوز للتنزيل/فك التشفير',14],
+      [/wscript\.shell|shell\.run|createobject/i,'تشغيل برامج من سكربت',12],
+      [/eval\s*\(|document\.write\(unescape/i,'تنفيذ كود مخفي eval',10],
+      [/reg\s+add[^\n]*\\run/i,'إضافة تشغيل تلقائي مع إقلاع ويندوز',14],
+      [/vssadmin[^\n]*delete|shadowcopy[^\n]*delete/i,'حذف نسخ الظل — سلوك برامج فدية!',22]];
+    pats.forEach(p=>{if(p[0].test(sampleText))add(p[2]>=18?'fail':'warn','سكربت: '+p[1],p[2]);});
+  }
+  appendedInfo(b,type.id).forEach(t=>add('fail','⚠️ '+t,18));
+  if(urls.length)details.push('روابط مضمّنة ('+urls.length+'): '+urls.slice(0,8).join(' · '));
+  if(emails.length)details.push('بريد مضمّن: '+emails.slice(0,8).join('، '));
+  if(b.length===0)add('warn','ملف فارغ تمامًا (0 بايت)',10);
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  const verdict=score>=85?'آمن بدرجة عالية ✅':score>=65?'مقبول مع ملاحظات 👍':score>=45?'حذر — ملاحظات مهمة ⚠️':'خطر — لا تفتحه إلا بعد التأكد ❌';
+  const recs=[];
+  if(mismatch)recs.push('الامتداد كاذب — تعامل مع الملف حسب نوعه الحقيقي لا اسمه، واحذفه إن جاءك من مصدر مجهول.');
+  if(findings.some(f=>/ماكرو/.test(f.txt)))recs.push('لا تفعّل الماكرو/المحتوى (Enable Content) أبدًا لمستند من مصدر غير موثوق.');
+  if(EXEC_EXTS.includes(ext)||type.id==='pe')recs.push('لا تشغّل تنفيذيًا/سكربتًا من رسالة أو رابط مجهول؛ قارن بصمة SHA-256 مع المصدر الرسمي.');
+  recs.push('البصمة SHA-256 تثبت هوية الملف: أي تعديل ولو بايت واحد يغيّرها كاملة.');
+  recs.push('هذا فحص بنيوي سريع على جهازك وليس مضاد فيروسات — عند الشك افحصه أيضًا بمضاد فيروسات محدّث.');
+  prog(100,'اكتمل الفحص');
+  return {kind:'file',fileName,size:b.length,ext,type,sha,entropy,urls,emails,findings,details,recs,score,verdict,pe,zipInfo,
+    ms:Math.round(performance.now()-t0),when:Date.now()};
+}
+function fileReportText(r){
+  let s='تقرير فحص ملف — فحص المواقع والملفات\nالملف: '+r.fileName+'\nالحجم: '+fmtSize(r.size)+
+   '\nالنوع الحقيقي: '+r.type.label+'\nالامتداد: .'+(r.ext||'—')+'\nSHA-256: '+r.sha+
+   '\nالعشوائية: '+r.entropy+'/8\nدرجة الأمان: '+r.score+'/100 — '+r.verdict+'\nزمن الفحص: '+r.ms+' مللي ثانية (محلي بالكامل)\n';
+  if(r.findings.length){s+='\n== ملاحظات ==\n';r.findings.forEach(f=>s+='- '+f.txt+'\n');}
+  if(r.details.length){s+='\n== تفاصيل ==\n';r.details.forEach(d=>s+='- '+d+'\n');}
+  s+='\n== توصيات ==\n';r.recs.forEach(x=>s+='- '+x+'\n');
+  s+='\nتصميم وبرمجة: صدام كامل كودي — 07830819695 · البرنامج للأجر فقط 🤲\n';return s;
+}
+async function scanZip(buf,fileName,onProg){
+  const t0=performance.now();const prog=(p,t)=>{if(onProg)onProg(p,t);};
+  const b=new Uint8Array(buf);
+  prog(10,'قراءة فهرس الأرشيف…');
+  const sha=await sha256Chunked(b,prog);
+  let z;try{z=zipEntries(buf);}catch(e){
+    return {kind:'zip',fileName,size:b.length,sha,corrupt:[e.message],entries:[],findings:[{st:'fail',txt:'⚠️ '+e.message}],
+      details:[],recs:['الأرشيف تالف أو ليس ZIP — لا تحاول فتحه بأدوات تجبر الفك.'],score:10,verdict:'تالف/غير صالح ❌',
+      ms:Math.round(performance.now()-t0),when:Date.now(),totals:{comp:0,uncomp:0,ratio:0}};
+  }
+  prog(70,'تحليل المحتويات والمخاطر…');
+  const findings=[],details=[];let score=100;
+  const add=(st,txt,pts)=>{findings.push({st,txt});score-=pts;};
+  const totComp=z.entries.reduce((a,e)=>a+e.comp,0),totUncomp=z.entries.reduce((a,e)=>a+e.uncomp,0);
+  const ratio=totComp?totUncomp/totComp:0;
+  const traversal=z.entries.filter(e=>/(^|\/)\.\.(\/|$)/.test(e.name)||/^[a-zA-Z]:[\\/]/.test(e.name)||e.name.startsWith('/')||e.name.startsWith('\\'));
+  if(traversal.length)add('fail','⚠️ مسارات هروب خطرة (Path Traversal): '+traversal.slice(0,5).map(e=>e.name).join('، ')+' — قد تكتب خارج مجلد الفك',26);
+  const encrypted=z.entries.filter(e=>e.encrypted);
+  if(encrypted.length)add('warn','مداخل محمية بكلمة مرور/مشفّرة: '+encrypted.length+' — لا يمكن فحص محتواها، والحذر واجب خاصة إن وصلك كلمة المرور مع الملف',12);
+  const execs=z.entries.filter(e=>/\.(exe|dll|scr|bat|cmd|ps1|vbs|jse|wsf|hta|msi|com|pif|reg|sh)$/i.test(e.name));
+  if(execs.length)add('fail','⚠️ ملفات تنفيذية/سكربتات داخل الأرشيف: '+execs.slice(0,8).map(e=>e.name).join('، '),20);
+  const nested=z.entries.filter(e=>/\.(zip|rar|7z|apk|jar|tar|gz)$/i.test(e.name));
+  if(nested.length)add('warn','أرشيفات/تطبيقات متداخلة: '+nested.slice(0,8).map(e=>e.name).join('، ')+' — افحصها واحدًا واحدًا قبل الفتح',8);
+  const seen={},dups=[];
+  z.entries.forEach(e=>{if(seen[e.name])dups.push(e.name);seen[e.name]=1;});
+  if(dups.length)add('warn','أسماء مكررة داخل الأرشيف: '+[...new Set(dups)].slice(0,5).join('، ')+' — قد تخفي ملفًا يستبدل آخر عند الفك',10);
+  const bomb=z.entries.filter(e=>e.comp>0&&e.uncomp/e.comp>100&&e.uncomp>1048576);
+  if(ratio>100&&totUncomp>10485760)add('fail','⚠️ نسبة ضغط كلية '+ratio.toFixed(0)+'× — قنبلة ZIP محتملة تنفجر عند الفك ('+fmtSize(totUncomp)+' من '+fmtSize(b.length)+')',26);
+  else if(bomb.length)add('warn','مداخل بنسبة ضغط مريبة >100×: '+bomb.slice(0,5).map(e=>e.name+' ('+(e.uncomp/Math.max(1,e.comp)).toFixed(0)+'×)').join('، '),14);
+  else details.push('نسبة الضغط الكلية '+ratio.toFixed(1)+'× — طبيعية ✅');
+  if(z.corrupt.length)z.corrupt.forEach(c=>add('fail','⚠️ '+c,18));
+  /* local-header sanity sample + truncated data */
+  let badLocal=0;
+  for(const e of z.entries.slice(0,200)){
+    if(e.local+30>b.length||u32le(b,e.local)!==0x04034b50){badLocal++;continue;}
+    const nl=u16le(b,e.local+26),el=u16le(b,e.local+28);
+    if(e.local+30+nl+el+e.comp>b.length)badLocal++;
+  }
+  if(badLocal)add('fail','⚠️ مداخل مقطوعة/تالفة البيانات: '+badLocal+' (بياناتها تتجاوز حجم الملف أو رأسها مفقود)',16);
+  if(z.comment)details.push('تعليق الأرشيف: '+z.comment.slice(0,300));
+  const isApk=z.entries.some(e=>e.name==='AndroidManifest.xml');
+  if(isApk)details.push('هذا APK (تطبيق أندرويد) — قسم «التطبيقات» يفحص صلاحياته وتوقيعه 📱');
+  if(z.entries.some(e=>/vbaProject\.bin$/i.test(e.name)))add('fail','⚠️ ماكرو VBA داخل مستند Office في الأرشيف',20);
+  /* sample small text entries (capped) for URLs/scripts */
+  prog(86,'عيّنة سريعة من النصوص الداخلية…');
+  const sampleUrls=new Set();let scriptHits=[];
+  const textEntries=z.entries.filter(e=>!e.encrypted&&e.uncomp>0&&e.uncomp<=65536&&
+    /\.(txt|bat|cmd|ps1|vbs|js|jse|wsf|hta|reg|ini|url|lnk|html|htm)$/i.test(e.name)).slice(0,20);
+  for(const e of textEntries){
+    try{const t=latin1(await zipExtract(z,e,65536));
+      (t.match(/https?:\/\/[a-zA-Z0-9._~:\/?#\[\]@!$&'()*+,;=%-]{4,120}/g)||[]).forEach(u=>sampleUrls.add(u));
+      if(/powershell[^\n]*(-enc|frombase64string)|downloadstring|invoke-expression|certutil[^\n]*-decode|vssadmin[^\n]*delete/i.test(t))
+        scriptHits.push(e.name);
+    }catch(err){}
+  }
+  if(scriptHits.length)add('fail','⚠️ سكربتات تنزيل/تنفيذ داخل: '+scriptHits.slice(0,5).join('، '),18);
+  if(sampleUrls.size)details.push('روابط في النصوص الداخلية ('+sampleUrls.size+'): '+[...sampleUrls].slice(0,8).join(' · '));
+  details.push('المحتوى: '+z.entries.length+' مدخلًا · مضغوط '+fmtSize(totComp)+' · بعد الفك '+fmtSize(totUncomp));
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  const verdict=score>=85?'آمن بدرجة عالية ✅':score>=65?'مقبول مع ملاحظات 👍':score>=45?'حذر — ملاحظات مهمة ⚠️':'خطر — لا تفكّ ضغطه إلا بعد التأكد ❌';
+  const recs=[];
+  if(traversal.length)recs.push('لا تفكّ هذا الأرشيف — مساراته تحاول الكتابة خارج المجلد.');
+  if(execs.length)recs.push('لا تشغّل أي تنفيذي/سكربت من داخل الأرشيف قبل فحصه من قسم «الملفات» ومعرفة مصدره.');
+  if(encrypted.length)recs.push('الأرشيف المحمي بكلمة مرور أسلوب شائع لتجاوز مضادات الفيروسات في البريد — تأكد من المرسل بقناة أخرى.');
+  recs.push('افحص كل ملف مهم بعد الفك من قسم «فحص الملفات» قبل فتحه.');
+  prog(100,'اكتمل الفحص');
+  return {kind:'zip',fileName,size:b.length,sha,entries:z.entries,comment:z.comment,corrupt:z.corrupt,
+    totals:{comp:totComp,uncomp:totUncomp,ratio},findings,details,recs,score,verdict,
+    ms:Math.round(performance.now()-t0),when:Date.now()};
+}
+function zipReportText(r){
+  let s='تقرير فحص ZIP — فحص المواقع والملفات\nالملف: '+r.fileName+'\nالحجم: '+fmtSize(r.size)+'\nSHA-256: '+r.sha+
+   '\nدرجة الأمان: '+r.score+'/100 — '+r.verdict+'\nزمن الفحص: '+r.ms+' مللي ثانية (محلي بالكامل، دون فك ضغط)\n';
+  s+='\nالمحتوى: '+r.entries.length+' مدخلًا · مضغوط '+fmtSize(r.totals.comp)+' · بعد الفك '+fmtSize(r.totals.uncomp)+
+     ' · نسبة '+r.totals.ratio.toFixed(1)+'×\n';
+  if(r.findings.length){s+='\n== ملاحظات ==\n';r.findings.forEach(f=>s+='- '+f.txt+'\n');}
+  if(r.details.length){s+='\n== تفاصيل ==\n';r.details.forEach(d=>s+='- '+d+'\n');}
+  s+='\n== المداخل ==\n';
+  r.entries.slice(0,300).forEach(e=>s+='- '+e.name+' · '+fmtSize(e.uncomp)+' (مضغوط '+fmtSize(e.comp)+
+    (e.comp?', '+(e.uncomp/Math.max(1,e.comp)).toFixed(1)+'×':'')+')'+(e.encrypted?' · 🔒 محمي':'')+'\n');
+  if(r.entries.length>300)s+='… و'+(r.entries.length-300)+' مدخلًا آخر\n';
+  s+='\n== توصيات ==\n';r.recs.forEach(x=>s+='- '+x+'\n');
+  s+='\nتصميم وبرمجة: صدام كامل كودي — 07830819695 · البرنامج للأجر فقط 🤲\n';return s;
+}
+function makeDocxText(txt){
+  const paras=txt.split('\n').map(l=>'<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">'+esc(l)+'</w:t></w:r></w:p>').join('');
+  const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paras+'</w:body></w:document>';
+  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  return zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'word/document.xml',data:doc}]);
+}
+function exportButtons(prefix){
+  return '<div class="row"><button class="btn gold" id="'+prefix+'Pdf">🖨️ PDF / طباعة</button><button class="btn gold" id="'+prefix+'Word">💾 Word</button></div>'+
+   '<div class="row"><button class="btn ghost" id="'+prefix+'Txt">📄 نص</button><button class="btn ghost" id="'+prefix+'Share">📤 مشاركة</button></div>';
+}
+function wireExport(prefix,baseName,txt){
+  $(prefix+'Txt').onclick=()=>dlBytes(baseName+'.txt','text/plain;charset=utf-8',new TextEncoder().encode(txt));
+  $(prefix+'Word').onclick=()=>dlBytes(baseName+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',makeDocxText(txt));
+  $(prefix+'Pdf').onclick=()=>{if(Native&&Native.printPage)Native.printPage();else window.print();};
+  $(prefix+'Share').onclick=async()=>{if(Native&&Native.shareText){Native.shareText(txt);return;}
+    if(navigator.share){try{await navigator.share({title:'تقرير فحص',text:txt});return;}catch(e){}}
+    try{await navigator.clipboard.writeText(txt);toast('نُسخ التقرير');}catch(e){toast('تعذّرت المشاركة');}};
+}
+function scoreCard(r,note){
+  return '<div class="card gauge"><div class="scoreNum" style="color:'+(r.score>=65?'#2ecc71':r.score>=45?'#f5b041':'#ec7063')+'">'+r.score+'</div>'+
+   '<div class="grade">'+esc(r.verdict)+'</div><p class="note">درجة الأمان من 100 · فُحص محليًا في '+r.ms+' مللي ثانية · '+note+'</p></div>';
+}
+let lastFile=null,lastZip=null;
+function renderFile(r){
+  lastFile=r;window.__lastFile=r;
+  const prev=(S.fileHist||[]).find(h=>(h.sha===r.sha||h.file===r.fileName)&&h.when!==r.when);
+  let h=scoreCard(r,'لم يُرفع الملف ولم يُشغَّل');
+  h+='<div class="card"><b style="font-size:17px">🗂️ بيانات الملف</b><p class="note" style="line-height:2">'+
+    'الملف: <b>'+esc(r.fileName)+'</b> ('+fmtSize(r.size)+')<br>'+
+    'النوع الحقيقي: <b>'+esc(r.type.label)+'</b> · الامتداد: .'+esc(r.ext||'—')+'<br>'+
+    'العشوائية Entropy: '+r.entropy+'/8<br>'+
+    'بصمة SHA-256:<br><span dir="ltr" style="word-break:break-all;font-size:11px">'+esc(r.sha)+'</span></p></div>';
+  if(r.findings.length)h+='<div class="card"><b style="font-size:17px">🚨 ملاحظات مهمة</b>'+
+    r.findings.map(f=>'<p class="note" style="color:'+(f.st==='fail'?'#ff9d94':'#ffd166')+'">'+esc(f.txt)+'</p>').join('')+'</div>';
+  if(r.details.length)h+='<div class="card"><b style="font-size:17px">🔎 تفاصيل</b>'+
+    r.details.map(d=>'<p class="note" style="word-break:break-word">• '+esc(d)+'</p>').join('')+'</div>';
+  if(prev)h+='<div class="card"><b style="font-size:17px">⚖️ مقارنة بفحصك السابق</b><p class="note">'+
+    'السابق: '+esc(prev.file)+' · درجة '+prev.score+'/100 · '+new Date(prev.when).toLocaleDateString('ar-IQ')+'<br>'+
+    'الحالي: درجة '+r.score+'/100'+
+    (prev.sha===r.sha?'<br>✅ نفس البصمة تمامًا — الملف لم يتغيّر منذ فحصك السابق':'<br>⚠️ البصمة مختلفة عن السابق — الملف تغيّر أو نسخة أخرى')+'</p></div>';
+  h+='<div class="card"><b style="font-size:17px">💡 توصيات</b>'+r.recs.map(x=>'<p class="note">• '+esc(x)+'</p>').join('')+exportButtons('file')+'</div>';
+  $('fileOut').innerHTML=h;if(window.__animIn)__animIn('#fileOut .card');
+  wireExport('file','file-check-'+r.fileName.replace(/[^\w.-]+/g,'_'),fileReportText(r));
+}
+function renderZip(r){
+  lastZip=r;window.__lastZip=r;
+  const prev=(S.zipHist||[]).find(h=>(h.sha===r.sha||h.file===r.fileName)&&h.when!==r.when);
+  let h=scoreCard(r,'لم يُفكّ ضغط الأرشيف ولم يُرفع');
+  h+='<div class="card"><b style="font-size:17px">🗜️ بيانات الأرشيف</b><p class="note" style="line-height:2">'+
+    'الملف: <b>'+esc(r.fileName)+'</b> ('+fmtSize(r.size)+')<br>'+
+    'مداخل: '+r.entries.length+' · مضغوط '+fmtSize(r.totals.comp)+' · بعد الفك '+fmtSize(r.totals.uncomp)+
+    ' · نسبة ضغط '+r.totals.ratio.toFixed(1)+'×<br>'+
+    'بصمة SHA-256:<br><span dir="ltr" style="word-break:break-all;font-size:11px">'+esc(r.sha)+'</span></p></div>';
+  if(r.findings.length)h+='<div class="card"><b style="font-size:17px">🚨 ملاحظات مهمة</b>'+
+    r.findings.map(f=>'<p class="note" style="color:'+(f.st==='fail'?'#ff9d94':'#ffd166')+'">'+esc(f.txt)+'</p>').join('')+'</div>';
+  if(r.details.length)h+='<div class="card"><b style="font-size:17px">🔎 تفاصيل</b>'+
+    r.details.map(d=>'<p class="note" style="word-break:break-word">• '+esc(d)+'</p>').join('')+'</div>';
+  if(r.entries.length){
+    const danger=e=>/\.(exe|dll|scr|bat|cmd|ps1|vbs|jse|wsf|hta|msi|com|pif|reg|sh)$/i.test(e.name)||/(^|\/)\.\.(\/|$)/.test(e.name);
+    h+='<div class="card"><b style="font-size:17px">📋 محتويات الأرشيف ('+r.entries.length+')</b>'+
+      r.entries.slice(0,300).map(e=>'<div class="hist" style="'+(danger(e)?'border-color:#ec7063;background:#3a1420':'')+'">'+
+        '<span class="d" style="direction:ltr;text-align:left">'+(danger(e)?'⚠️ ':'')+esc(e.name)+(e.encrypted?' 🔒':'')+'</span>'+
+        '<span class="note" style="white-space:nowrap">'+fmtSize(e.uncomp)+(e.comp?' · '+(e.uncomp/Math.max(1,e.comp)).toFixed(1)+'×':'')+'</span></div>').join('')+
+      (r.entries.length>300?'<p class="note">… و'+(r.entries.length-300)+' مدخلًا آخر (في التقرير المصدّر)</p>':'')+'</div>';
+  }
+  if(prev)h+='<div class="card"><b style="font-size:17px">⚖️ مقارنة بفحصك السابق</b><p class="note">'+
+    'السابق: '+esc(prev.file)+' · درجة '+prev.score+'/100 · '+new Date(prev.when).toLocaleDateString('ar-IQ')+'<br>'+
+    'الحالي: درجة '+r.score+'/100'+
+    (prev.sha===r.sha?'<br>✅ نفس البصمة تمامًا — الأرشيف لم يتغيّر':'<br>⚠️ البصمة مختلفة عن السابق — الأرشيف تغيّر أو نسخة أخرى')+'</p></div>';
+  h+='<div class="card"><b style="font-size:17px">💡 توصيات</b>'+r.recs.map(x=>'<p class="note">• '+esc(x)+'</p>').join('')+exportButtons('zip')+'</div>';
+  $('zipOut').innerHTML=h;if(window.__animIn)__animIn('#zipOut .card');
+  wireExport('zip','zip-check-'+r.fileName.replace(/[^\w.-]+/g,'_'),zipReportText(r));
+}
+function renderFileHist(){
+  const list=S.fileHist||[];
+  $('fileHistList').innerHTML=list.length?list.slice(0,15).map(h=>'<div class="hist"><span class="d">'+esc(h.file)+'</span><span class="s">'+h.score+'</span><span class="note">'+new Date(h.when).toLocaleDateString('ar-IQ')+'</span></div>').join(''):'<p class="note">لا فحوصات ملفات بعد.</p>';
+}
+function renderZipHist(){
+  const list=S.zipHist||[];
+  $('zipHistList').innerHTML=list.length?list.slice(0,15).map(h=>'<div class="hist"><span class="d">'+esc(h.file)+'</span><span class="s">'+h.score+'</span><span class="note">'+new Date(h.when).toLocaleDateString('ar-IQ')+'</span></div>').join(''):'<p class="note">لا فحوصات ZIP بعد.</p>';
+}
+async function handleFile(file){
+  if(!file)return;
+  $('fileInfo').textContent='الملف: '+file.name+' ('+fmtSize(file.size)+') — يُفحص على جهازك فقط 🔒';
+  $('fileProgWrap').style.display='block';
+  try{const buf=await file.arrayBuffer();
+    const r=await scanFile(buf,file.name,(pct,txt)=>{$('fileProgBar').style.width=pct+'%';$('fileProgTxt').textContent=txt+' '+pct+'%';});
+    renderFile(r);
+    S.fileHist=S.fileHist||[];
+    S.fileHist.unshift({file:r.fileName,sha:r.sha,score:r.score,type:r.type.id,when:r.when});
+    S.fileHist=S.fileHist.slice(0,30);save();renderFileHist();
+    if(window.playSfx)playSfx(r.score>=45?'success':'error');
+    toast('اكتمل فحص الملف في '+r.ms+' مللي ثانية ⚡');
+  }catch(e){if(window.playSfx)playSfx('error');toast('تعذّر الفحص: '+e.message);}
+  setTimeout(()=>$('fileProgWrap').style.display='none',600);
+}
+async function handleZip(file){
+  if(!file)return;
+  $('zipInfo').textContent='الملف: '+file.name+' ('+fmtSize(file.size)+') — يُفحص على جهازك فقط دون فك ضغط 🔒';
+  $('zipProgWrap').style.display='block';
+  try{const buf=await file.arrayBuffer();
+    const r=await scanZip(buf,file.name,(pct,txt)=>{$('zipProgBar').style.width=pct+'%';$('zipProgTxt').textContent=txt+' '+pct+'%';});
+    renderZip(r);
+    S.zipHist=S.zipHist||[];
+    S.zipHist.unshift({file:r.fileName,sha:r.sha,score:r.score,entries:r.entries.length,when:r.when});
+    S.zipHist=S.zipHist.slice(0,30);save();renderZipHist();
+    if(window.playSfx)playSfx(r.score>=45?'success':'error');
+    toast('اكتمل فحص ZIP في '+r.ms+' مللي ثانية ⚡');
+  }catch(e){if(window.playSfx)playSfx('error');toast('تعذّر الفحص: '+e.message);}
+  setTimeout(()=>$('zipProgWrap').style.display='none',600);
+}
+$('fileGoBtn').onclick=()=>go('files');
+$('zipGoBtn').onclick=()=>go('zip');
+$('filePickBtn').onclick=()=>$('anyFile').click();
+$('anyFile').onchange=e=>{handleFile(e.target.files[0]);e.target.value='';};
+$('zipPickBtn').onclick=()=>$('zipFile').click();
+$('zipFile').onchange=e=>{handleZip(e.target.files[0]);e.target.value='';};
+$('fileClearHist').onclick=()=>{S.fileHist=[];save();renderFileHist();toast('مُسح سجل الملفات');};
+$('zipClearHist').onclick=()=>{S.zipHist=[];save();renderZipHist();toast('مُسح سجل ZIP');};
+renderFileHist();renderZipHist();
+window.__fileScan=scanFile;window.__zipScan=scanZip;
+window.__fileText=fileReportText;window.__zipText=zipReportText;
+
 
 </script>
 <script>
