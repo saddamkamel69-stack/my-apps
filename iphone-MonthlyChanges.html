@@ -61,11 +61,12 @@
   #printProbe h2{text-align:center;margin:4px 0}
   #printProbe h3{margin:6px 0 4px;font-size:15px}
   #printProbe .pfoot{margin-top:8px;display:flex;justify-content:space-between;font-size:12px}
-  @page{size:A4;margin:7mm}
+  @page{size:A4;margin:4mm}
   @media print{
     body>*{display:none}
     body>#printArea{display:block;color:#000}
-    #printArea table{width:100%;max-width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
+    #printArea table{width:100%;max-width:none;border-collapse:collapse;font-size:13px;table-layout:fixed}
+    #printArea .reportFull{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}
     #printArea th,#printArea td{border:1px solid #999;padding:3px 3px;text-align:center;line-height:1.3}
     #printArea td.nm,#printArea th.nm{white-space:nowrap}
     #printArea thead{display:table-header-group}
@@ -75,8 +76,8 @@
     #printArea h3{margin:6px 0 4px;font-size:15px}
     #printArea .pfoot{margin-top:8px;display:flex;justify-content:space-between;font-size:12px}
     #printArea .credit{color:#8a6d00;font-weight:800}
-    #printArea .ppage{display:flex;flex-direction:column;min-height:277mm;page-break-after:always}
-    #printArea .ppage.land{min-height:191mm}
+    #printArea .ppage{display:flex;flex-direction:column;min-height:283mm;page-break-after:always}
+    #printArea .ppage.land{min-height:197mm}
     #printArea .ppage.last{page-break-after:auto}
     #printArea .pgnum{margin-top:auto;text-align:center;padding-top:6px}
     #printArea .pgnum span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:2.5px solid #174a7c;border-radius:50%;font-weight:900;font-size:14px;color:#174a7c;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -1322,7 +1323,7 @@ function sheetXml(rows, widths, opts){
   let tail="</sheetData>";
   if(opts.filter) tail+='<autoFilter ref="'+opts.filter+'"/>';
   if(opts.titleRows&&widths&&widths.length>1){ tail+='<mergeCells count="'+opts.titleRows+'">'; for(let t=1;t<=opts.titleRows;t++) tail+='<mergeCell ref="A'+t+':'+cellRef(widths.length-1,t)+'"/>'; tail+='</mergeCells>'; }
-  if(opts.a4) tail+='<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="'+(opts.land? "landscape":"portrait")+'" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C— &amp;P —</oddFooter></headerFooter>';
+  if(opts.a4) tail+='<pageMargins left="0.15" right="0.15" top="0.3" bottom="0.3" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="'+(opts.land? "landscape":"portrait")+'" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C— &amp;P —</oddFooter></headerFooter>';
   return out+tail+"</worksheet>";
 }
 function stylesXml(){
@@ -1419,7 +1420,7 @@ $("btnSummaryExport").addEventListener("click",()=>{
   }
 });
 function clicheRow(title, cols){ const fs=(state.settings&&state.settings.clicheFs)||15; return "<tr class='cliche'><th colspan='"+cols+"' style='background:#fff;border:none;text-align:center;font-size:"+fs+"px;font-weight:900;color:#123c66;padding:4px'>"+esc(title)+"<div style='font-size:"+Math.max(10,fs-3)+"px;font-weight:700;color:#45606f'>"+esc(regInfoLine())+"</div></th></tr>"; }
-function setPage(land){ const d=$("dynPage"); if(d) d.textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:7mm}"; }
+function setPage(land){ const d=$("dynPage"); if(d) d.textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:4mm}"; }
 function pgCircle(n){ return "<div class='pgnum'><span>"+n+"</span></div>"; }
 function doPrint(land){
   if(window.Android&&typeof Android.printPageEx==="function") Android.printPageEx(!!land);
@@ -1431,7 +1432,7 @@ function doPrint(land){
    الأبعاد القابلة للطباعة: A4 بهامش 7mm — طولي 196×283mm، عرضي 283×196mm. */
 function measurePrint(o){
   const MM=96/25.4, fs=o.fs||13, padY=(o.padY==null?3:o.padY);
-  const pageW=Math.round((o.land?283:196)*MM), pageH=Math.round((o.land?196:283)*MM);
+  const pageW=Math.round((o.land?289:202)*MM), pageH=Math.round((o.land?202:289)*MM);
   const cfs=(state.settings&&state.settings.clicheFs)||15;
   let headH=cfs*1.3+Math.max(10,cfs-3)*1.3+8 + fs*1.3*1.6+2*padY+1; /* تقدير احتياطي */
   let rowH=fs*1.3+2*padY+1;
@@ -1704,6 +1705,7 @@ function monthlyModel(){
     const r=recOf(c);
     return { name:c.name, newCard:c.newCard||"", oldCard:c.oldCard||"", bld:(r&&r.seq)||"",
       ent: c.after!=null? c.after : (c.before!=null? c.before : (r&&r.members!=null? r.members : "")),
+      tot: r? totalOf(r) : ((c.after!=null?c.after:(c.before||0))+(c.blockedAfter||0)),
       blk: c.type==="block"? (c.blockedAfter!=null? c.blockedAfter : "") : (r? (r.blocked==null?"":r.blocked) : "") };
   });
   return {
@@ -1734,20 +1736,20 @@ function reportHTML(){
   const band=(ic,t)=>"<div style='background:"+NAVY+";color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:15.5px;margin:10px 0 6px'>"+ic+" "+t+"</div>";
   const thS="border:1px solid "+LINE+";padding:4px 6px;text-align:center;color:#fff";
   const tdS="border:1px solid "+LINE+";padding:3px 6px;text-align:center";
-  let h="<div style='background:#fff;border:1.5px solid "+LINE+";border-top:9px solid "+NAVY+";border-radius:14px;padding:10px 12px;max-width:920px;margin:0 auto;color:"+INK+"'>";
+  let h="<div class='reportFull' style='background:#fff;border:1.5px solid "+LINE+";border-top:9px solid "+NAVY+";border-radius:10px;padding:8px 6px;width:100%;max-width:none;margin:0;box-sizing:border-box;color:"+INK+"'>";
   h+="<div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px'>";
   h+="<div style='font-weight:800;color:#123c66;line-height:2;font-size:14.5px'>جمهورية العراق<br>وزارة التجارة<br>دائرة التخطيط والمتابعة</div>";
   h+="<div style='text-align:center'>"+flag+"<div style='font-size:21px;font-weight:800;color:#123c66;margin-top:7px'>تقرير كشف التغيرات الشهرية</div><div style='font-size:13.5px;color:#5f7285;margin-top:2px'>البطاقة التموينية الإلكترونية</div></div>";
   h+="<div style='font-size:13px;color:#5f7285'>تاريخ التقرير: <b style='color:"+INK+"'>"+esc(st.reportDate||"—")+"</b></div></div>";
   h+="<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px'>"+chip("👤","اسم الوجبة",st.agent)+chip("🎫","رقم الوجبة",st.mealNo)+chip("📍","رقم المركز",st.centerNo)+chip("👥","نوع الوكالة",st.agencyType)+"</div>";
   h+=band("👥","إحصائيات أفراد الوكيل");
-  h+="<table style='width:100%;border-collapse:collapse;font-size:14px'><tr>"
+  h+="<table style='width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed'><tr>"
     +"<th style='"+thS+";background:"+NAVY+";text-align:right;padding-right:10px'>البيان</th>"
     +"<th style='"+thS+";background:#1f9d66'>الشهر السابق</th>"
     +"<th style='"+thS+";background:#2f7fc4'>الشهر الحالي</th>"
     +"<th style='"+thS+";background:#8f7bd8'>الفرق</th></tr>";
   const statRow=(lb,a,b)=>"<tr><td style='"+tdS+";background:#eef3f9;font-weight:800;color:#123c66;text-align:right;padding-right:10px'>"+lb+"</td><td style='"+tdS+";font-weight:700'>"+a+"</td><td style='"+tdS+";font-weight:700'>"+b+"</td><td style='"+tdS+";font-weight:800'>"+fmtDiff(b-a)+"</td></tr>";
-  h+=statRow("إجمالي الأفراد الكلية للوكيل", m.totOld, m.totNew);
+  h+=statRow("عدد الأفراد الكلي", m.totOld, m.totNew);
   h+=statRow("إجمالي الأفراد المستحقة للوكيل", m.entOld, m.entNew);
   h+=statRow("إجمالي المحجوبين من الأفراد", m.blkOld, m.blkNew);
   h+="</table>";
@@ -1760,22 +1762,25 @@ function reportHTML(){
     ["👥","عوائل جديدة", m.add, "#e8f1fb", "#174a7c"],
     ["🚫","المحجوبين", m.blkNew, "#fdecea", "#b3261e"],
     ["↗️","زيادة الأفراد", m.upSum, "#fff3da", "#b26a00"],
-    ["👤","نقص الأفراد", m.downSum, "#e6f4f1", "#0e7490"]
+    ["👤","نقص الأفراد", m.downSum, "#e6f4f1", "#0e7490"],
+    ["👥","عدد الأفراد الكلي", m.totNew, "#fff7cc", "#8a6d00"]
   ];
   h+="<div style='display:flex;gap:9px;flex-wrap:wrap'>"+cards.map(c=>"<div style='flex:1 1 140px;background:"+c[3]+";border:1px solid "+LINE+";border-radius:12px;padding:7px 8px;text-align:center'><div style='font-size:19px'>"+c[0]+"</div><div style='font-size:13px;color:#45606f;margin-top:2px'>"+c[1]+"</div><div style='font-size:23px;font-weight:800;color:"+c[4]+";margin-top:2px'>"+c[2]+"</div></div>").join("")+"</div>";
   m.sections.forEach(sec=>{
     if(!sec.rows.length) return;
-    h+="<div style='background:"+sec.bg+";border:1px solid "+LINE+";border-radius:10px;padding:6px 12px;margin:12px 0 6px;font-weight:800;color:"+sec.color+";font-size:16px'>"+sec.icon+" "+sec.title+" <span style='font-size:13px'>("+sec.rows.length+")</span></div>";
-    h+="<table style='width:100%;border-collapse:collapse;font-size:13.5px'><tr>"
-      +["التسلسل","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","المستحقين","المحجوبون"].map((x,i)=>"<th style='"+thS+";background:"+NAVY+(i===3?";text-align:right;padding-right:10px;width:1%;white-space:nowrap":"")+"'>"+x+"</th>").join("")+"</tr>";
+    const secTot=sec.rows.reduce((a,r)=>a+(+r.tot||0),0), secEnt=sec.rows.reduce((a,r)=>a+(+r.ent||0),0), secBlk=sec.rows.reduce((a,r)=>a+(+r.blk||0),0);
+    h+="<div style='background:"+sec.bg+";border:1px solid "+LINE+";border-radius:10px;padding:6px 12px;margin:12px 0 6px;font-weight:800;color:"+sec.color+";font-size:16px'>"+sec.icon+" "+sec.title+" <span style='font-size:13px'>("+sec.rows.length+" عائلة — عدد الأفراد الكلي: "+secTot+")</span></div>";
+    h+="<table style='width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed'><colgroup>"+[6,16,16,30,10,11,11].map(w=>"<col style='width:"+w+"%'>").join("")+"</colgroup><tr>"
+      +["التسلسل","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","عدد الأفراد الكلي","المستحقين","المحجوبون"].map((x,i)=>"<th style='"+thS+";font-size:12px;background:"+NAVY+(i===3?";text-align:right;padding-right:10px":"")+"'>"+x+"</th>").join("")+"</tr>";
     const col=false;
     sec.rows.forEach((r,i)=>{
-      const vals=[i+1, r.newCard||"—", r.oldCard||"—", r.name, r.ent===""?"—":r.ent, r.blk===""?"—":r.blk];
+      const vals=[i+1, r.newCard||"—", r.oldCard||"—", r.name, r.tot===""?"—":r.tot, r.ent===""?"—":r.ent, r.blk===""?"—":r.blk];
       h+="<tr>"+vals.map((v,j)=>{
         let bgc=j===3? (NAME_BG[sec.type]||"transparent") : (col? pastelBg(j,i) : (i%2? "#f4f8fc" : "#fff"));
         return "<td style='"+tdS+";background:"+bgc+(j===3?";text-align:right;padding-right:10px;white-space:nowrap;font-weight:bold":"")+"'>"+esc(v)+"</td>";
       }).join("")+"</tr>";
     });
+    h+="<tr><td colspan='4' style='"+tdS+";background:#eef3f9;font-weight:800;color:#123c66;text-align:right;padding-right:10px'>المجموع — عدد الأفراد الكلي</td><td style='"+tdS+";background:#fff7cc;font-weight:900'>"+secTot+"</td><td style='"+tdS+";background:#eef3f9;font-weight:800'>"+secEnt+"</td><td style='"+tdS+";background:#eef3f9;font-weight:800'>"+secBlk+"</td></tr>";
     h+="</table>";
   });
   h+="<div style='margin-top:12px;border-top:1px solid #e3e9f0;padding-top:7px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px'><span style='color:#8a6d00;font-weight:800'>برمجة وتصميم: صدام كامل كودي — 07830819695</span><span style='color:#5f7285'>توقيع الوكيل: ....................</span></div>";
@@ -1790,9 +1795,7 @@ function renderReport(){
 function printMonthly(){
   if(!monthlyModel()) return msg("قارن الملفين أولًا لإظهار التقرير");
   setPage(false);
-  const _m=monthlyModel(); const _rows=_m.sections.reduce((a,x)=>a+x.rows.length,0);
-  const _zoom=_rows<=28?1:Math.max(0.42,28/_rows);
-  $("printArea").innerHTML="<div class='ppage last'><div style='zoom:"+_zoom+"'>"+reportHTML()+"</div>"+pgCircle(1)+"</div>";
+  $("printArea").innerHTML="<div style='width:100%'>"+reportHTML()+"</div>";
   doPrint(false);
 }
 function exportMonthlyExcel(){
@@ -1801,21 +1804,22 @@ function exportMonthlyExcel(){
   const rows=[[["تقرير كشف التغيرات الشهرية — البطاقة التموينية الإلكترونية",17]],[[regInfoLine(),18]],[],
     ["اسم الوجبة",st.agent||""],["رقم الوجبة",st.mealNo||""],["رقم المركز",st.centerNo||""],["نوع الوكالة",st.agencyType||""],["تاريخ التقرير",st.reportDate||""],[],
     {cells:["البيان","الشهر السابق","الشهر الحالي","الفرق","",""],s:9},
-    ["إجمالي الأفراد الكلية للوكيل",m.totOld,m.totNew,m.totNew-m.totOld],
+    ["عدد الأفراد الكلي",m.totOld,m.totNew,m.totNew-m.totOld],
     ["إجمالي الأفراد المستحقة للوكيل",m.entOld,m.entNew,m.entNew-m.entOld],
     ["إجمالي المحجوبين من الأفراد",m.blkOld,m.blkNew,m.blkNew-m.blkOld],[],
     ["بطاقات الشهر السابق",m.cardsOld],["بطاقات الشهر الحالي",m.cardsNew],["فارق البطاقات",m.cardsNew-m.cardsOld],
-    ["عوائل جديدة",m.add],["المحجوبون (الشهر الحالي)",m.blkNew],["زيادة الأفراد",m.upSum],["نقص الأفراد",m.downSum],[]];
-  const mhead=["التسلسل","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","المستحقين","المحجوبون"];
+    ["عوائل جديدة",m.add],["المحجوبون (الشهر الحالي)",m.blkNew],["زيادة الأفراد",m.upSum],["نقص الأفراد",m.downSum],["عدد الأفراد الكلي (الشهر الحالي)",m.totNew],[]];
+  const mhead=["التسلسل","رقم البطاقة الجديدة","رقم البطاقة القديمة","اسم رب الأسرة","عدد الأفراد الكلي","المستحقين","المحجوبون"];
   m.sections.forEach(sec=>{ if(!sec.rows.length) return;
-    rows.push([[sec.title+" ("+sec.rows.length+")",17]]);
+    rows.push([[sec.title+" ("+sec.rows.length+" عائلة — عدد الأفراد الكلي: "+sec.rows.reduce((a,r)=>a+(+r.tot||0),0)+")",17]]);
     rows.push({cells:mhead,s:9});
-    sec.rows.forEach((r,i)=>rows.push([i+1,r.newCard,r.oldCard,[r.name,TYPE_STYLE[sec.type]||1],r.ent,r.blk]));
+    sec.rows.forEach((r,i)=>rows.push([i+1,r.newCard,r.oldCard,[r.name,TYPE_STYLE[sec.type]||1],r.tot,r.ent,r.blk]));
+    rows.push(["","","","المجموع — عدد الأفراد الكلي",sec.rows.reduce((a,r)=>a+(+r.tot||0),0),sec.rows.reduce((a,r)=>a+(+r.ent||0),0),sec.rows.reduce((a,r)=>a+(+r.blk||0),0)]);
     rows.push([]);
   });
   rows.push({cells:["برمجة وتصميم: صدام كامل كودي — 07830819695"],s:8});
   const cr=changesRows();
-  const sheets=[{name:"التقرير",rows,widths:[9,16,16,52,12,12],a4:true,land:false,titleRows:2,nameCol:3},
+  const sheets=[{name:"التقرير",rows,widths:[9,17,17,46,14,12,12],a4:true,land:false,titleRows:2,nameCol:3},
     {name:"كشف المتغيرات",rows:cr,widths:COLW_CHG_M,a4:true,land:false,titleRows:1,headerRow:3,freeze:3,filter:"A3:H"+(cr.length-2),nameCol:2}];
   saveFile("تقرير-التغيرات-الشهرية.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buildWorkbook(sheets));
 }
