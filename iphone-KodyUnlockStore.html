@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متجر الكودي لخدمات الفك</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1020;--bg2:#141b36;--card:#1a2347;--card2:#212d5c;--text:#f4f1e6;--muted:#b9c0dd;--gold:#f5c542;--gold2:#ffe97a;--line:#39477f;--accent:#25d366;--danger:#ff7a7a;--shadow:0 14px 34px rgba(0,0,0,.5);--r:22px}
+body.light{--bg:#f3f0e4;--bg2:#fff8e2;--card:#ffffff;--card2:#fff6d8;--text:#1b1f33;--muted:#5a6076;--line:#e3d9b8;--shadow:0 12px 28px rgba(120,90,0,.18)}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#3a2c07 0,transparent 55%),radial-gradient(800px 500px at 0 0,#1d2f6e 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh;padding-bottom:92px}
+body.light{background:radial-gradient(900px 500px at 85% -10%,#ffe9a8 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+header{padding:16px 14px 8px;max-width:1100px;margin:auto}
+.hero{position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:30px;padding:20px 16px;background:linear-gradient(145deg,rgba(245,197,66,.22),rgba(255,255,255,.04) 45%,rgba(37,211,102,.14));box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.35);text-align:center}
+.hero:before{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);animation:shine 4.5s infinite}
+@keyframes shine{0%{transform:translateX(60%)}100%{transform:translateX(-60%)}}
+.logo{font-size:56px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+h1{margin:4px 0;font-size:clamp(26px,6vw,42px);background:linear-gradient(180deg,#fff8d6,#ffe97a 35%,#f5c542 55%,#a87b08 78%,#ffe97a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sub{color:var(--muted);margin:2px 0 10px;font-weight:600}
+.dua{position:relative;color:var(--gold2);font-weight:800;font-size:clamp(15px,3.6vw,19px);line-height:1.9;text-shadow:0 2px 10px rgba(245,197,66,.45);border:1.5px dashed var(--gold);border-radius:18px;padding:10px;background:rgba(0,0,0,.22)}
+body.light .dua{color:#8a6400;background:#fffbe9}
+.credit{margin-top:10px;font-weight:800;color:var(--gold)}
+.toprow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;position:relative}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:16px;padding:12px 18px;font-weight:800;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c9930a);color:#231a00;box-shadow:0 8px 18px rgba(245,197,66,.35),inset 0 2px 0 #fff;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.wa{background:linear-gradient(180deg,#5df08d,#25d366 55%,#128c4b);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.btn.ghost{background:var(--card);color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 12px;border-radius:12px;font-size:14px}
+.chipbal{background:var(--card);border:1.5px solid var(--gold);color:var(--gold);border-radius:16px;padding:11px 16px;font-weight:800}
+main{max-width:1100px;margin:auto;padding:8px 14px}
+.notice{border:2px solid #ff9f43;background:rgba(255,159,67,.14);border-radius:18px;padding:12px 14px;line-height:1.9;font-weight:700;margin:10px 0}
+.view{display:none}.view.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.searchbar{display:flex;gap:8px;margin:12px 0}
+input,select,textarea{width:100%;padding:13px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.cat{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 16px;font-weight:800}
+.cat.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.svc{background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s}
+.svc:hover{transform:translateY(-4px)}
+.svc .ic{font-size:40px}
+.svc h3{margin:8px 0 6px;font-size:18px;line-height:1.5}
+.svc p{color:var(--muted);line-height:1.8;margin:0 0 10px;font-size:14px}
+.tag{display:inline-block;background:rgba(245,197,66,.18);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+body.light .tag{color:#8a6400}
+.price{font-size:21px;font-weight:900;color:var(--gold);margin:8px 0 2px}
+body.light .price{color:#9a6f00}
+.meta{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:12px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin:12px 0;line-height:1.9}
+.backbar{display:flex;align-items:center;gap:10px;margin:10px 0}
+.backbtn{width:46px;height:46px;border-radius:15px;border:1.5px solid var(--gold);background:var(--card);color:var(--gold);font-size:22px;font-weight:900;flex:0 0 auto}
+.backbar h2{margin:0;font-size:22px}
+label{font-weight:800;display:block;margin:12px 0 6px}
+.err{color:var(--danger);font-weight:800;min-height:24px}
+.ok{color:var(--accent);font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:800}
+.switch input{width:26px;height:26px;accent-color:var(--gold)}
+.order,.tx{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:var(--card)}
+details{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--card)}
+summary{font-weight:800;cursor:pointer}
+.bigbal{font-size:34px;font-weight:900;color:var(--gold);text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:2px solid var(--gold);display:flex;overflow-x:auto;z-index:50;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-width:74px;background:none;border:0;color:var(--muted);font-weight:800;padding:7px 2px;border-radius:14px;font-size:13px}
+nav button .ni{display:block;font-size:22px}
+nav button.on{color:var(--gold);background:rgba(245,197,66,.16)}
+.toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%) translateY(20px);background:#111;color:#ffe97a;border:1.5px solid var(--gold);padding:12px 20px;border-radius:16px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);padding:18px;line-height:2}
+a{color:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:34px;font-weight:800}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:12px}.svc h3{font-size:15px}.price{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="logo">🔓🗝️</div>
+    <h1>متجر الكودي لخدمات الفك</h1>
+    <p class="sub">فك شبكة • فك حسابات • أدوات وبرامج • اشتراكات • خدمات سيرفر — اطلب عبر واتساب</p>
+    <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+    <div class="credit">⭐ تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+    <div class="toprow">
+      <button class="btn wa" id="waTop">💬 تواصل واستفسار — واتساب</button>
+      <button class="chipbal" id="balChip" title="المحفظة">💰 الرصيد: 0 د.ع</button>
+      <button class="btn ghost" id="themeBtn">🌙 / ☀️ المظهر</button>
+    </div>
+  </div>
+  <div class="notice">⚠️ تنبيه واضح: هذا التطبيق متجر طلبات فقط — عملية الفك الفعلية ينفّذها المزوّد بعد تأكيد طلبك عبر واتساب والدفع المتفق عليه. لا يوجد سيرفر حقيقي ولا كريدتات حقيقية داخل التطبيق، والمحفظة والحساب تجريبيان ويُحفظان على جهازك فقط.</div>
+</header>
+
+<main>
+  <!-- المتجر -->
+  <section class="view on" id="v-store">
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="🔍 ابحث عن خدمة… مثال: آيفون، سامسونج، iCloud">
+      <select id="sort" style="width:auto;flex:0 0 auto" aria-label="الترتيب">
+        <option value="">الترتيب: الافتراضي</option><option value="lo">السعر: الأقل</option><option value="hi">السعر: الأعلى</option>
+      </select>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">🔍 لا توجد خدمة مطابقة — جرّب كلمة أخرى</div>
+  </section>
+
+  <!-- تفاصيل خدمة + طلب -->
+  <section class="view" id="v-detail">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2 id="dTitle">تفاصيل الخدمة</h2></div>
+    <div class="card" id="dBody"></div>
+    <div class="card">
+      <h3 style="margin-top:0">📝 نموذج الطلب</h3>
+      <label>الاسم الكامل *</label><input id="fName" placeholder="مثال: محمد علي">
+      <label>رقم هاتفك (واتساب) *</label><input id="fPhone" inputmode="tel" placeholder="07xxxxxxxxx">
+      <label>موديل الجهاز *</label><input id="fModel" placeholder="مثال: iPhone 13 Pro Max / Galaxy A54">
+      <label>نوع الرقم التسلسلي *</label>
+      <select id="fIdType"><option value="imei">IMEI (15 رقمًا)</option><option value="serial">رقم تسلسلي Serial</option></select>
+      <label id="fIdLabel">رقم IMEI (15 رقمًا) *</label>
+      <input id="fImei" inputmode="numeric" placeholder="مثال: 356938035643809" maxlength="20">
+      <div class="err" id="imeiMsg"></div>
+      <label>ملاحظات إضافية</label><textarea id="fNotes" rows="2" placeholder="الشبكة المقفل عليها، حالة الجهاز…"></textarea>
+      <div class="switch"><span>💰 خصم السعر من رصيد المحفظة التجريبي (اختياري)</span><input type="checkbox" id="fPayWallet"></div>
+      <p class="meta" id="walletHint"></p>
+      <button class="btn wa" id="submitOrder" style="width:100%;font-size:18px">📲 إرسال الطلب عبر واتساب</button>
+      <p id="orderLinkWrap" style="display:none">رابط الطلب: <a id="orderLink" href="#" target="_blank" rel="noopener">فتح واتساب</a></p>
+    </div>
+  </section>
+
+  <!-- طلباتي -->
+  <section class="view" id="v-orders">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🧾 طلباتي</h2></div>
+    <p class="meta">طلباتك محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي سيرفر.</p>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- المحفظة -->
+  <section class="view" id="v-wallet">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>💰 حسابي والمحفظة</h2></div>
+    <div class="card">
+      <label style="margin-top:0">اسم الحساب المحلي</label>
+      <div class="row"><input id="accName" placeholder="اسمك"><button class="btn" id="saveAcc" style="flex:0 0 auto">حفظ</button></div>
+      <p class="meta" id="accInfo"></p>
+      <div class="bigbal" id="balBig">0 د.ع</div>
+      <p class="notice" style="margin:8px 0">محفظة تجريبية على جهازك فقط: الشحن هنا لا يعني دفعًا حقيقيًا ولا رصيدًا لدى المزوّد — الدفع الحقيقي يُتفق عليه عبر واتساب.</p>
+      <label>مبلغ الشحن التجريبي (د.ع)</label>
+      <div class="row"><input id="topAmount" type="number" min="0" placeholder="مثال: 25000"><button class="btn" id="topUp" style="flex:0 0 auto">➕ شحن</button></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost small" data-top="10000">+10,000</button>
+        <button class="btn ghost small" data-top="25000">+25,000</button>
+        <button class="btn ghost small" data-top="50000">+50,000</button>
+        <button class="btn ghost small" data-top="100000">+100,000</button>
+      </div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">📜 حركات المحفظة</h3><div id="txList"></div></div>
+  </section>
+
+  <!-- الحاسبة -->
+  <section class="view" id="v-calc">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🧮 حاسبة العملات والربح</h2></div>
+    <div class="card">
+      <div class="row">
+        <div><label style="margin-top:0">سعر الدولار مقابل الدينار (د.ع)</label><input id="rateIqd" type="number" value="1480"></div>
+        <div><label style="margin-top:0">سعر الدولار مقابل الجنيه (ج.م)</label><input id="rateEgp" type="number" value="48"></div>
+      </div>
+      <div class="row">
+        <div><label>المبلغ</label><input id="calcAmt" type="number" value="10"></div>
+        <div><label>العملة</label><select id="calcCur"><option value="usd">دولار $</option><option value="iqd">دينار د.ع</option><option value="egp">جنيه ج.م</option></select></div>
+        <div><label>نسبة الربح %</label><input id="calcProfit" type="number" value="20"></div>
+      </div>
+      <button class="btn" id="calcBtn" style="width:100%;margin-top:14px">احسب</button>
+      <div id="calcOut" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- المدونة -->
+  <section class="view" id="v-blog">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>📰 المدونة والنصائح</h2></div>
+    <div id="blogList"></div>
+  </section>
+  <section class="view" id="v-article">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2 id="aTitle">مقال</h2></div>
+    <div class="card" id="aBody"></div>
+  </section>
+
+  <!-- الدعم -->
+  <section class="view" id="v-support">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🛟 الدعم والأسئلة الشائعة</h2></div>
+    <div id="faqList"></div>
+    <div class="card" style="text-align:center">
+      <p>لم تجد جوابك؟ راسلنا مباشرة:</p>
+      <button class="btn wa" id="waSupport">💬 تواصل واستفسار — واتساب 07830819695</button>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section class="view" id="v-settings">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>⚙️ الإعدادات وحول التطبيق</h2></div>
+    <div class="card">
+      <div class="switch"><span>🌙 الوضع الليلي</span><input type="checkbox" id="setDark" checked></div>
+      <div class="switch"><span>🔊 المؤثرات الصوتية</span><input type="checkbox" id="setSfx" checked></div>
+      <div class="switch"><span>✨ المؤثرات الحركية</span><input type="checkbox" id="setFx" checked></div>
+      <label>عملة عرض الأسعار</label>
+      <select id="setCur"><option value="both">دينار + دولار</option><option value="iqd">دينار فقط</option><option value="usd">دولار فقط</option></select>
+      <button class="btn ghost" id="resetData" style="margin-top:16px">🗑️ تصفير بياناتي المحلية (طلبات + محفظة)</button>
+      <p class="meta" id="resetMsg"></p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:44px">🔓🗝️</div>
+      <h3>متجر الكودي لخدمات الفك — الإصدار 1.0</h3>
+      <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+      <p class="credit">⭐ تصميم وبرمجة: صدام كامل كودي — 07830819695</p>
+      <p>تطبيق مجاني بالكامل. الفك الفعلي ينفّذه المزوّد بعد طلب واتساب؛ لا سيرفر ولا كريدتات حقيقية داخل التطبيق.</p>
+      <button class="btn wa" id="waAbout">💬 تواصل واستفسار — واتساب</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="dua" style="max-width:760px;margin:auto">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+  <p>⭐ تصميم وبرمجة: صدام كامل كودي — <a href="tel:07830819695">07830819695</a> • جميع الخدمات تُطلب عبر واتساب</p>
+</footer>
+
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});
+
+</script>
+<script>
+"use strict";
+var WA="9647830819695";
+var CATS=[["all","🛍️ الكل"],["network","📶 فك شبكة"],["account","☁️ فك iCloud/حسابات"],["tools","🧰 أدوات وبرامج"],["subs","⭐ اشتراكات"],["server","🖥️ خدمات سيرفر"]];
+var SERVICES=[
+{id:1,cat:"network",ic:"🍎",name:"فك شبكة آيفون — رسمي دائم",desc:"فك قفل الشبكة رسميًا برقم IMEI لجميع موديلات آيفون، يعمل بعد التحديث والفرمتة.",usd:45,iqd:67000,time:"1–5 أيام عمل",req:"IMEI صحيح + موديل الجهاز + الشبكة المقفل عليها"},
+{id:2,cat:"network",ic:"📱",name:"فك شبكة سامسونج — كود فك",desc:"كود فك شبكة لأجهزة سامسونج جالاكسي المقفلة على شبكة أجنبية.",usd:18,iqd:27000,time:"1–3 أيام عمل",req:"IMEI + موديل الجهاز"},
+{id:3,cat:"network",ic:"📲",name:"فك شبكة شاومي / ريدمي",desc:"فك قفل الشبكة لأجهزة شاومي وريدمي وبوكو عبر السيرفر.",usd:12,iqd:18000,time:"ساعات – يومين",req:"IMEI + موديل الجهاز"},
+{id:4,cat:"network",ic:"🔐",name:"فك قفل FRP سامسونج",desc:"إزالة قفل حساب جوجل FRP بعد الفرمتة لأجهزة سامسونج المدعومة.",usd:10,iqd:15000,time:"نفس اليوم غالبًا",req:"موديل الجهاز + إثبات ملكية"},
+{id:5,cat:"network",ic:"🛡️",name:"فك قفل FRP شاومي",desc:"إزالة قفل حساب Mi / FRP لأجهزة شاومي المدعومة عبر السيرفر.",usd:9,iqd:13500,time:"نفس اليوم غالبًا",req:"موديل الجهاز + الرقم التسلسلي"},
+{id:6,cat:"account",ic:"☁️",name:"مساعدة استرجاع حساب iCloud",desc:"إرشاد ومتابعة طلب إزالة قفل التنشيط عبر القنوات الرسمية مع إثبات الملكية.",usd:60,iqd:89000,time:"3–10 أيام عمل",req:"Serial + فاتورة شراء / إثبات ملكية"},
+{id:7,cat:"account",ic:"🔑",name:"فحص حالة iCloud / FMI",desc:"فحص حالة قفل التنشيط Find My iPhone برقم IMEI أو Serial قبل الشراء.",usd:2,iqd:3000,time:"دقائق",req:"IMEI أو Serial"},
+{id:8,cat:"account",ic:"📧",name:"فحص IMEI شامل",desc:"تقرير شامل: الموديل، البلد، حالة الضمان، القفل، والقائمة السوداء.",usd:3,iqd:4500,time:"دقائق",req:"IMEI"},
+{id:9,cat:"account",ic:"👤",name:"استرجاع حساب جوجل مقفل",desc:"مساعدة في استرجاع حساب جوجل عبر خطوات الاسترداد الرسمية.",usd:8,iqd:12000,time:"1–3 أيام",req:"بيانات الحساب المتوفرة لديك"},
+{id:10,cat:"tools",ic:"🧰",name:"اشتراك أداة UnlockTool",desc:"تفعيل اشتراك أداة الصيانة والفك الشهيرة لمدة 3 أشهر.",usd:25,iqd:37000,time:"تفعيل فوري بعد الدفع",req:"اسم المستخدم في الأداة"},
+{id:11,cat:"tools",ic:"🔧",name:"اشتراك أداة Chimera",desc:"اشتراك Chimera Tool لمدة سنة لأجهزة سامسونج وهواوي وغيرها.",usd:69,iqd:102000,time:"تفعيل فوري بعد الدفع",req:"اسم المستخدم في الأداة"},
+{id:12,cat:"tools",ic:"⚙️",name:"كريدتات Octopus / Z3X",desc:"شحن كريدتات لأدوات الصيانة Octoplus وZ3X حسب الكمية.",usd:15,iqd:22000,time:"ساعات",req:"اسم المستخدم + الكمية"},
+{id:13,cat:"tools",ic:"💻",name:"برامج صيانة وتفليش",desc:"تجهيز برامج تفليش وفورمات أصلية مع شرح التثبيت خطوة بخطوة.",usd:7,iqd:10000,time:"نفس اليوم",req:"موديل الجهاز المطلوب"},
+{id:14,cat:"subs",ic:"⭐",name:"اشتراك تليجرام بريميوم",desc:"تفعيل Telegram Premium لمدة 3 أشهر على حسابك.",usd:14,iqd:21000,time:"ساعات",req:"رقم الهاتف المرتبط بالحساب"},
+{id:15,cat:"subs",ic:"🎬",name:"اشتراك يوتيوب بريميوم",desc:"YouTube Premium شهري بدون إعلانات مع تشغيل بالخلفية.",usd:6,iqd:9000,time:"ساعات",req:"البريد الإلكتروني للحساب"},
+{id:16,cat:"subs",ic:"🤖",name:"اشتراك ChatGPT Plus",desc:"اشتراك شهري في ChatGPT Plus على حسابك الخاص.",usd:22,iqd:33000,time:"ساعات",req:"البريد الإلكتروني للحساب"},
+{id:17,cat:"subs",ic:"🎵",name:"اشتراك سبوتيفاي بريميوم",desc:"Spotify Premium شهري بجودة عالية وبدون إعلانات.",usd:5,iqd:7500,time:"ساعات",req:"البريد الإلكتروني للحساب"},
+{id:18,cat:"server",ic:"🖥️",name:"خدمة فك عبر السيرفر — هواوي",desc:"فك شبكة وقفل هواوي عبر السيرفر بالرقم التسلسلي.",usd:16,iqd:24000,time:"1–3 أيام عمل",req:"Serial + موديل الجهاز"},
+{id:19,cat:"server",ic:"🌐",name:"فحص شبكة وقفل الجهاز",desc:"معرفة الشبكة المقفل عليها الجهاز وحالة القفل بدقة.",usd:2,iqd:3000,time:"دقائق",req:"IMEI"},
+{id:20,cat:"server",ic:"📡",name:"تفعيل eSIM / شريحة إلكترونية",desc:"مساعدة وتجهيز تفعيل الشريحة الإلكترونية للأجهزة الداعمة.",usd:11,iqd:16500,time:"نفس اليوم",req:"موديل الجهاز + IMEI"},
+{id:21,cat:"network",ic:"🔓",name:"فك شبكة آيفون — شريحة فك مؤقتة",desc:"حل مؤقت بشريحة فك Turbo SIM للأجهزة غير المؤهلة للفك الرسمي.",usd:13,iqd:19500,time:"حسب التوفر",req:"موديل الآيفون + إصدار النظام"},
+{id:22,cat:"server",ic:"🏪",name:"رصيد سيرفر للفنيين",desc:"شحن رصيد سيرفر فك للفنيين والمحلات بأسعار جملة.",usd:50,iqd:74000,time:"فوري بعد الدفع",req:"اسم مستخدم السيرفر"}
+];
+var ARTICLES=[
+{t:"🔍 كيف تعرف رقم IMEI لجهازك؟",b:"اطلب الرمز ‎*#06#‎ من لوحة الاتصال وسيظهر رقم IMEI فورًا، أو من الإعدادات ← حول الهاتف. في الآيفون تجده أيضًا على علبة الجهاز وفي الإعدادات ← عام ← حول. تأكد من كتابة 15 رقمًا كاملة دون مسافات عند الطلب، فخطأ برقم واحد يعني فشل الخدمة."},
+{t:"⚖️ الفرق بين فك الشبكة الرسمي والمؤقت",b:"الفك الرسمي دائم ويبقى بعد التحديث والفرمتة لأنه يُسجَّل في سيرفرات الشركة، وهو الخيار الأفضل دائمًا. أما شريحة الفك المؤقتة فتعمل بشرط بقاء الشريحة داخل الجهاز وقد تتوقف مع تحديثات النظام. اختر الرسمي متى كان متاحًا لجهازك."},
+{t:"🛡️ قبل شراء هاتف مستعمل: افحص أولًا",b:"قبل دفع ثمن أي هاتف مستعمل اطلب فحص IMEI شاملًا وفحص حالة iCloud/FMI: ستعرف إن كان مقفلًا على شبكة، أو على حساب مالك سابق، أو مدرجًا في القائمة السوداء. فحص بثمن بسيط يوفّر عليك خسارة ثمن الجهاز كاملًا."},
+{t:"📶 جهازك مقفل على شبكة أجنبية؟ خطواتك",b:"أولًا اعرف الشبكة المقفل عليها بفحص الشبكة، ثم اختر خدمة الفك المناسبة لموديلك، وأرسل IMEI والموديل عبر واتساب. لا تحاول إدخال أكواد عشوائية من الإنترنت؛ فبعض الأجهزة تقفل نهائيًا بعد محاولات خاطئة متكررة."},
+{t:"💰 كيف تسعّر خدمة الفك لزبائنك؟",b:"استخدم حاسبة العملات والربح داخل التطبيق: أدخل سعر الخدمة بالدولار وسعر الصرف الحالي ونسبة ربحك، وستحصل على سعر البيع بالدينار والجنيه فورًا. حدّث سعر الصرف يوميًا حتى لا تأكل تقلبات السوق ربحك."}
+];
+var FAQS=[
+{q:"كيف أطلب خدمة؟",a:"اختر الخدمة من المتجر، املأ نموذج الطلب (الاسم، الهاتف، الموديل، IMEI أو Serial) واضغط «إرسال الطلب عبر واتساب». سيصلنا طلبك جاهزًا ونؤكد لك السعر والمدة قبل أي دفع."},
+{q:"هل الفك يتم داخل التطبيق؟",a:"لا. التطبيق متجر طلبات فقط؛ الفك الفعلي ينفّذه المزوّد بعد تأكيد الطلب والدفع المتفق عليه عبر واتساب. لا يوجد سيرفر أو كريدتات حقيقية داخل التطبيق."},
+{q:"ما هي المحفظة داخل التطبيق؟",a:"محفظة تجريبية محفوظة على جهازك فقط لتنظيم حساباتك. شحنها لا يعني دفعًا حقيقيًا ولا رصيدًا لدى المزوّد."},
+{q:"كم تستغرق الخدمة؟",a:"لكل خدمة مدة مكتوبة في بطاقتها (من دقائق إلى أيام عمل). المدة تقديرية وقد تتأثر بضغط السيرفرات، وسنعلمك بأي تأخير عبر واتساب."},
+{q:"ماذا لو فشلت الخدمة؟",a:"إذا تعذّر تنفيذ الخدمة لسبب من المزوّد يُعاد المبلغ أو يُستبدل بخدمة أخرى بالاتفاق عبر واتساب. تأكد دائمًا من صحة IMEI والموديل قبل الإرسال."},
+{q:"هل بياناتي آمنة؟",a:"طلباتك ومحفظتك محفوظة على جهازك فقط ولا تُرفع لأي سيرفر. ما ترسله عبر واتساب يصلنا مباشرة لتنفيذ طلبك."}
+];
+function $(id){return document.getElementById(id)}
+function ls(k,d){try{var v=localStorage.getItem("kodyUnlock_"+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem("kodyUnlock_"+k,JSON.stringify(v))}catch(e){}}
+var state={cat:"all",q:"",sort:"",svc:null,orders:ls("orders",[]),wallet:ls("wallet",{bal:0,tx:[]}),acc:ls("acc",""),set:ls("set",{dark:true,sfx:true,fx:true,cur:"both"})};
+var stack=["store"];
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+var AC=null;
+function beep(f){if(!state.set.sfx)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;o.type="sine";g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}}
+function fmt(n){return Number(n||0).toLocaleString("en-US")}
+function priceTxt(s){if(state.set.cur==="iqd")return fmt(s.iqd)+" د.ع";if(state.set.cur==="usd")return "$"+s.usd;return fmt(s.iqd)+" د.ع • $"+s.usd}
+function catName(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i][1];return c}
+function show(v,push){
+  document.querySelectorAll(".view").forEach(function(el){el.classList.remove("on")});
+  $("v-"+v).classList.add("on");
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  if(push!==false){if(stack[stack.length-1]!==v)stack.push(v)}
+  window.scrollTo(0,0);beep(520);
+  if(state.set.fx&&window.anime){try{anime({targets:"#v-"+v+" .svc, #v-"+v+" .card",translateY:[16,0],opacity:[0,1],delay:anime.stagger(45),duration:420,easing:"easeOutQuad"})}catch(e){}}
+}
+window.__onBack=function(){if(stack.length>1){stack.pop();show(stack[stack.length-1],false);return 1}return 0};
+document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){window.__onBack()})});
+var NAV=[["store","🛍️","المتجر"],["orders","🧾","طلباتي"],["wallet","💰","المحفظة"],["calc","🧮","الحاسبة"],["blog","📰","المدونة"],["support","🛟","الدعم"],["settings","⚙️","الإعدادات"]];
+$("nav").innerHTML=NAV.map(function(n){return '<button data-v="'+n[0]+'"><span class="ni">'+n[1]+'</span>'+n[2]+'</button>'}).join("");
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){stack=["store"];show(b.dataset.v);if(b.dataset.v==="orders")renderOrders();if(b.dataset.v==="wallet")renderWallet()})});
+function openWA(text){var url="https://wa.me/"+WA+(text?"?text="+encodeURIComponent(text):"");
+  if(window.Android&&Android.openExternal){try{Android.openExternal(url);return url}catch(e){}}
+  window.open(url,"_blank");return url}
+["waTop","waSupport","waAbout"].forEach(function(id){$(id).addEventListener("click",function(){beep(880);openWA("السلام عليكم، أستفسر عن خدمات متجر الكودي لخدمات الفك")})});
+$("balChip").addEventListener("click",function(){stack=["store"];show("wallet");renderWallet()});
+function applyTheme(){document.body.classList.toggle("light",!state.set.dark);$("setDark").checked=!!state.set.dark;$("setSfx").checked=!!state.set.sfx;$("setFx").checked=!!state.set.fx;$("setCur").value=state.set.cur}
+$("themeBtn").addEventListener("click",function(){state.set.dark=!state.set.dark;save("set",state.set);applyTheme();beep(740)});
+$("setDark").addEventListener("change",function(){state.set.dark=this.checked;save("set",state.set);applyTheme()});
+$("setSfx").addEventListener("change",function(){state.set.sfx=this.checked;save("set",state.set);beep(740)});
+$("setFx").addEventListener("change",function(){state.set.fx=this.checked;save("set",state.set)});
+$("setCur").addEventListener("change",function(){state.set.cur=this.value;save("set",state.set);renderGrid()});
+$("resetData").addEventListener("click",function(){state.orders=[];state.wallet={bal:0,tx:[]};save("orders",[]);save("wallet",state.wallet);renderWallet();renderOrders();$("resetMsg").textContent="✅ تم تصفير بياناتك المحلية.";toast("تم التصفير")});
+/* المتجر */
+$("cats").innerHTML=CATS.map(function(c){return '<button class="cat'+(c[0]==="all"?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join("");
+document.querySelectorAll(".cat").forEach(function(b){b.addEventListener("click",function(){state.cat=b.dataset.cat;document.querySelectorAll(".cat").forEach(function(x){x.classList.toggle("on",x===b)});renderGrid();beep(600)})});
+$("q").addEventListener("input",function(){state.q=this.value.trim();renderGrid()});
+$("sort").addEventListener("change",function(){state.sort=this.value;renderGrid()});
+function filtered(){var list=SERVICES.filter(function(s){return (state.cat==="all"||s.cat===state.cat)&&(!state.q||(s.name+" "+s.desc+" "+catName(s.cat)).indexOf(state.q)>-1)});
+  if(state.sort==="lo")list.sort(function(a,b){return a.iqd-b.iqd});if(state.sort==="hi")list.sort(function(a,b){return b.iqd-a.iqd});return list}
+function renderGrid(){var list=filtered();
+  $("grid").innerHTML=list.map(function(s){return '<article class="svc"><div class="ic">'+s.ic+'</div><span class="tag">'+catName(s.cat)+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price">'+priceTxt(s)+'</div><div class="meta">⏱️ مدة التنفيذ: '+s.time+'</div><button class="btn" data-svc="'+s.id+'" style="width:100%">اطلب الآن 📲</button></article>'}).join("");
+  $("empty").style.display=list.length?"none":"block";
+  document.querySelectorAll("[data-svc]").forEach(function(b){b.addEventListener("click",function(){openService(+b.dataset.svc)})});
+}
+function openService(id){var s=null;SERVICES.forEach(function(x){if(x.id===id)s=x});if(!s)return;state.svc=s;
+  $("dTitle").textContent=s.ic+" "+s.name;
+  $("dBody").innerHTML='<span class="tag">'+catName(s.cat)+'</span><p>'+s.desc+'</p><div class="price">'+priceTxt(s)+'</div><p class="meta">⏱️ مدة التنفيذ: '+s.time+'<br>📌 المطلوب: '+s.req+'</p><p class="notice">الفك الفعلي ينفّذه المزوّد بعد تأكيد طلبك عبر واتساب والدفع المتفق عليه — لا تنفيذ تلقائي داخل التطبيق.</p>';
+  $("orderLinkWrap").style.display="none";$("imeiMsg").textContent="";
+  $("walletHint").textContent="رصيد محفظتك التجريبي: "+fmt(state.wallet.bal)+" د.ع — سعر الخدمة: "+fmt(s.iqd)+" د.ع";
+  if(state.acc&&!$("fName").value)$("fName").value=state.acc;
+  show("detail");
+}
+/* IMEI Luhn */
+function luhnValid(imei){var d=String(imei||"").replace(/\D/g,"");if(d.length!==15)return false;var sum=0;
+  for(var i=0;i<15;i++){var n=+d[i];if(i%2===1){n*=2;if(n>9)n-=9}sum+=n}return sum%10===0}
+$("fIdType").addEventListener("change",function(){$("fIdLabel").textContent=this.value==="imei"?"رقم IMEI (15 رقمًا) *":"الرقم التسلسلي Serial *";$("fImei").placeholder=this.value==="imei"?"مثال: 356938035643809":"مثال: F2LX1234ABCD";checkImei()});
+$("fImei").addEventListener("input",checkImei);
+function checkImei(){var v=$("fImei").value.trim(),m=$("imeiMsg");if(!v){m.textContent="";return true}
+  if($("fIdType").value==="imei"){var ok=luhnValid(v);m.textContent=ok?"✅ رقم IMEI صحيح":"❌ IMEI غير صحيح: يجب أن يكون 15 رقمًا ويجتاز فحص Luhn";m.className=ok?"ok":"err";return ok}
+  var ok2=/^[A-Za-z0-9-]{6,20}$/.test(v);m.textContent=ok2?"✅ رقم تسلسلي مقبول":"❌ أدخل رقمًا تسلسليًا صحيحًا (6–20 حرفًا/رقمًا)";m.className=ok2?"ok":"err";return ok2}
+function buildOrderText(s,o){return "طلب جديد — متجر الكودي لخدمات الفك 🔓\nالخدمة: "+s.name+"\nالسعر: "+fmt(s.iqd)+" د.ع ($"+s.usd+")\nمدة التنفيذ: "+s.time+"\nالاسم: "+o.name+"\nالهاتف: "+o.phone+"\nموديل الجهاز: "+o.model+"\n"+(o.idType==="imei"?"IMEI":"Serial")+": "+o.imei+(o.notes?"\nملاحظات: "+o.notes:"")+(o.fromWallet?"\n(خُصم من المحفظة التجريبية داخل التطبيق)":"")}
+$("submitOrder").addEventListener("click",function(){var s=state.svc;if(!s){toast("اختر خدمة أولًا");return}
+  var o={name:$("fName").value.trim(),phone:$("fPhone").value.trim(),model:$("fModel").value.trim(),idType:$("fIdType").value,imei:$("fImei").value.trim(),notes:$("fNotes").value.trim(),fromWallet:$("fPayWallet").checked};
+  if(!o.name||!o.phone||!o.model){toast("⚠️ املأ الاسم والهاتف وموديل الجهاز");beep(220);return}
+  if(o.phone.replace(/\D/g,"").length<10){toast("⚠️ رقم الهاتف قصير — تأكد منه");beep(220);return}
+  if(!checkImei()||!o.imei){toast(o.idType==="imei"?"⚠️ رقم IMEI غير صحيح (15 رقمًا + Luhn)":"⚠️ أدخل الرقم التسلسلي");beep(220);return}
+  if(o.fromWallet){if(state.wallet.bal<s.iqd){toast("⚠️ رصيد المحفظة التجريبي لا يكفي — اشحنه أو ألغِ الخصم");beep(220);return}
+    state.wallet.bal-=s.iqd;state.wallet.tx.unshift({t:Date.now(),amt:-s.iqd,note:"طلب: "+s.name});save("wallet",state.wallet)}
+  o.id=Date.now();o.svc=s.name;o.iqd=s.iqd;o.usd=s.usd;o.status="بانتظار التأكيد عبر واتساب";
+  state.orders.unshift(o);save("orders",state.orders);renderBal();
+  var url=openWA(buildOrderText(s,o));
+  $("orderLink").href=url;$("orderLinkWrap").style.display="block";
+  toast("✅ حُفظ الطلب — أكمل الإرسال في واتساب");beep(980);
+});
+/* الطلبات */
+function renderOrders(){var el=$("ordersList");
+  if(!state.orders.length){el.innerHTML='<div class="empty">🧾 لا توجد طلبات بعد — اطلب خدمة من المتجر</div>';return}
+  el.innerHTML=state.orders.map(function(o,i){return '<div class="order"><b>'+o.svc+'</b><br>💵 '+fmt(o.iqd)+' د.ع ($'+o.usd+') • 📱 '+o.model+'<br>'+(o.idType==="imei"?"IMEI":"Serial")+': <span dir="ltr">'+o.imei+'</span><br>👤 '+o.name+' • '+o.phone+'<br>🗓️ '+new Date(o.id).toLocaleString("ar-IQ")+'<br>📌 '+o.status+'<div class="row" style="margin-top:10px"><button class="btn wa small" data-resend="'+i+'">📲 إعادة الإرسال واتساب</button><button class="btn ghost small" data-del="'+i+'">🗑️ حذف</button></div></div>'}).join("");
+  el.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){state.orders.splice(+b.dataset.del,1);save("orders",state.orders);renderOrders();toast("حُذف الطلب")})});
+  el.querySelectorAll("[data-resend]").forEach(function(b){b.addEventListener("click",function(){var o=state.orders[+b.dataset.resend];openWA("متابعة طلب — متجر الكودي لخدمات الفك 🔓\nالخدمة: "+o.svc+"\nالسعر: "+fmt(o.iqd)+" د.ع\nالاسم: "+o.name+"\nالموديل: "+o.model+"\n"+(o.idType==="imei"?"IMEI":"Serial")+": "+o.imei)})});
+}
+/* المحفظة */
+function renderBal(){$("balChip").textContent="💰 الرصيد: "+fmt(state.wallet.bal)+" د.ع";$("balBig").textContent=fmt(state.wallet.bal)+" د.ع"}
+function renderWallet(){renderBal();$("accName").value=state.acc||"";$("accInfo").textContent=state.acc?("👤 الحساب المحلي: "+state.acc+" — على هذا الجهاز فقط"):"لم تُنشئ حسابًا محليًا بعد — اكتب اسمك واحفظه.";
+  $("txList").innerHTML=state.wallet.tx.length?state.wallet.tx.map(function(t){return '<div class="tx">'+(t.amt>0?"➕":"➖")+' <b>'+fmt(Math.abs(t.amt))+' د.ع</b> — '+t.note+'<br><span class="meta">'+new Date(t.t).toLocaleString("ar-IQ")+'</span></div>'}).join(""):'<div class="empty">لا حركات بعد</div>'}
+$("saveAcc").addEventListener("click",function(){state.acc=$("accName").value.trim();save("acc",state.acc);renderWallet();toast(state.acc?"✅ حُفظ الحساب المحلي":"اكتب اسمك أولًا")});
+function topUp(amt){amt=Math.floor(+amt||0);if(amt<=0){toast("⚠️ أدخل مبلغًا صحيحًا");return}
+  state.wallet.bal+=amt;state.wallet.tx.unshift({t:Date.now(),amt:amt,note:"شحن تجريبي محلي"});save("wallet",state.wallet);renderWallet();toast("✅ أُضيف "+fmt(amt)+" د.ع (تجريبي)");beep(980)}
+$("topUp").addEventListener("click",function(){topUp($("topAmount").value);$("topAmount").value=""});
+document.querySelectorAll("[data-top]").forEach(function(b){b.addEventListener("click",function(){topUp(b.dataset.top)})});
+/* الحاسبة */
+function calc(amt,cur,rateIqd,rateEgp,profit){var usd=cur==="usd"?amt:cur==="iqd"?amt/rateIqd:amt/rateEgp;
+  var sell=usd*(1+profit/100);return{usd:usd,iqd:usd*rateIqd,egp:usd*rateEgp,sellUsd:sell,sellIqd:sell*rateIqd,sellEgp:sell*rateEgp,profitIqd:(sell-usd)*rateIqd}}
+function doCalc(){var r=calc(+$("calcAmt").value||0,$("calcCur").value,+$("rateIqd").value||1480,+$("rateEgp").value||48,+$("calcProfit").value||0);
+  $("calcOut").innerHTML='<div class="order">💵 القيمة: <b>$'+r.usd.toFixed(2)+'</b> = <b>'+fmt(Math.round(r.iqd))+' د.ع</b> = <b>'+fmt(Math.round(r.egp))+' ج.م</b><br>🏷️ سعر البيع مع الربح: <b>$'+r.sellUsd.toFixed(2)+'</b> = <b>'+fmt(Math.round(r.sellIqd))+' د.ع</b> = <b>'+fmt(Math.round(r.sellEgp))+' ج.م</b><br>📈 الربح: <b>'+fmt(Math.round(r.profitIqd))+' د.ع</b></div>';beep(700)}
+$("calcBtn").addEventListener("click",doCalc);
+["calcAmt","calcCur","rateIqd","rateEgp","calcProfit"].forEach(function(id){$(id).addEventListener("input",doCalc)});
+/* المدونة والدعم */
+$("blogList").innerHTML=ARTICLES.map(function(a,i){return '<div class="card"><h3 style="margin:0 0 8px">'+a.t+'</h3><p style="color:var(--muted)">'+a.b.slice(0,110)+'…</p><button class="btn small" data-art="'+i+'">اقرأ المقال</button></div>'}).join("");
+document.querySelectorAll("[data-art]").forEach(function(b){b.addEventListener("click",function(){var a=ARTICLES[+b.dataset.art];$("aTitle").textContent=a.t;$("aBody").innerHTML="<p>"+a.b+"</p>";show("article")})});
+$("faqList").innerHTML=FAQS.map(function(f){return "<details><summary>"+f.q+"</summary><p>"+f.a+"</p></details>"}).join("");
+applyTheme();renderGrid();renderBal();renderOrders();renderWallet();doCalc();
+window.__test={luhnValid:luhnValid,calc:calc,buildOrderText:buildOrderText,SERVICES:SERVICES,filtered:filtered,state:state};
+</script>
+</body>
+</html>

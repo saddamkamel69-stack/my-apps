@@ -475,5 +475,14 @@
   "ver": "1.0",
   "win": "Wassil-Windows.zip",
   "twin": true
+ },
+ {
+  "apk": "KodyUnlockStore.apk",
+  "name": "متجر الكودي لخدمات الفك",
+  "cat": "tools",
+  "desc": "متجر خدمات فك الهواتف: فك شبكة وiCloud وحسابات وأدوات وبرامج واشتراكات وخدمات سيرفر، طلب عبر واتساب مع فحص IMEI ومحفظة تجريبية وحاسبة عملات وربح ومدونة ودعم — مجانًا بالكامل.",
+  "ver": "1.0",
+  "win": "KodyUnlockStore-Windows.zip",
+  "twin": true
  }
 ]
