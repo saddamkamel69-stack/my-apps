@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}
 .btn.wa{background:linear-gradient(180deg,#5df08d,#25d366 55%,#128c4b);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .btn.ghost{background:var(--card);color:var(--text);border:1.5px solid var(--line);box-shadow:none}
 .btn.small{padding:8px 12px;border-radius:12px;font-size:14px}
-.chipbal{background:var(--card);border:1.5px solid var(--gold);color:var(--gold);border-radius:16px;padding:11px 16px;font-weight:800}
+.chipfree{background:var(--card);border:1.5px solid var(--gold);color:var(--gold);border-radius:16px;padding:11px 16px;font-weight:800}
 main{max-width:1100px;margin:auto;padding:8px 14px}
 .notice{border:2px solid #ff9f43;background:rgba(255,159,67,.14);border-radius:18px;padding:12px 14px;line-height:1.9;font-weight:700;margin:10px 0}
 .view{display:none}.view.on{display:block;animation:fade .35s}
@@ -47,8 +47,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}
 .svc p{color:var(--muted);line-height:1.8;margin:0 0 10px;font-size:14px}
 .tag{display:inline-block;background:rgba(245,197,66,.18);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
 body.light .tag{color:#8a6400}
-.price{font-size:21px;font-weight:900;color:var(--gold);margin:8px 0 2px}
-body.light .price{color:#9a6f00}
+.free{font-size:21px;font-weight:900;color:var(--gold);margin:8px 0 2px}
+body.light .free{color:#9a6f00}
 .meta{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:12px}
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin:12px 0;line-height:1.9}
 .backbar{display:flex;align-items:center;gap:10px;margin:10px 0}
@@ -60,10 +60,9 @@ label{font-weight:800;display:block;margin:12px 0 6px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:800}
 .switch input{width:26px;height:26px;accent-color:var(--gold)}
-.order,.tx{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:var(--card)}
+.order{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:var(--card)}
 details{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--card)}
 summary{font-weight:800;cursor:pointer}
-.bigbal{font-size:34px;font-weight:900;color:var(--gold);text-align:center}
 nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:2px solid var(--gold);display:flex;overflow-x:auto;z-index:50;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;min-width:74px;background:none;border:0;color:var(--muted);font-weight:800;padding:7px 2px;border-radius:14px;font-size:13px}
 nav button .ni{display:block;font-size:22px}
@@ -73,7 +72,7 @@ nav button.on{color:var(--gold);background:rgba(245,197,66,.16)}
 footer{text-align:center;color:var(--muted);padding:18px;line-height:2}
 a{color:var(--gold)}
 .empty{text-align:center;color:var(--muted);padding:34px;font-weight:800}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:12px}.svc h3{font-size:15px}.price{font-size:17px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:12px}.svc h3{font-size:15px}.free{font-size:17px}}
 </style>
 </head>
 <body>
@@ -81,16 +80,16 @@ a{color:var(--gold)}
   <div class="hero">
     <div class="logo">🔓🗝️</div>
     <h1>متجر الكودي لخدمات الفك</h1>
-    <p class="sub">فك شبكة • فك حسابات • أدوات وبرامج • اشتراكات • خدمات سيرفر — اطلب عبر واتساب</p>
+    <p class="sub">فك شبكة • فك حسابات • أدوات وبرامج • خدمات مميزة • خدمات سيرفر — كل الخدمات مجانية، اطلب عبر واتساب</p>
     <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
     <div class="credit">⭐ تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
     <div class="toprow">
       <button class="btn wa" id="waTop">💬 تواصل واستفسار — واتساب</button>
-      <button class="chipbal" id="balChip" title="المحفظة">💰 الرصيد: 0 د.ع</button>
+      <span class="chipfree">✅ كل الخدمات مجانية</span>
       <button class="btn ghost" id="themeBtn">🌙 / ☀️ المظهر</button>
     </div>
   </div>
-  <div class="notice">⚠️ تنبيه واضح: هذا التطبيق متجر طلبات فقط — عملية الفك الفعلية ينفّذها المزوّد بعد تأكيد طلبك عبر واتساب والدفع المتفق عليه. لا يوجد سيرفر حقيقي ولا كريدتات حقيقية داخل التطبيق، والمحفظة والحساب تجريبيان ويُحفظان على جهازك فقط.</div>
+  <div class="notice">✅ جميع الخدمات في هذا التطبيق مجانية بالكامل. هذا التطبيق متجر طلبات فقط — عملية الفك الفعلية ينفّذها المزوّد بعد تأكيد طلبك عبر واتساب. لا يوجد تنفيذ تلقائي داخل التطبيق، وطلباتك محفوظة على جهازك فقط.</div>
 </header>
 
 <main>
@@ -98,9 +97,6 @@ a{color:var(--gold)}
   <section class="view on" id="v-store">
     <div class="searchbar">
       <input id="q" type="search" placeholder="🔍 ابحث عن خدمة… مثال: آيفون، سامسونج، iCloud">
-      <select id="sort" style="width:auto;flex:0 0 auto" aria-label="الترتيب">
-        <option value="">الترتيب: الافتراضي</option><option value="lo">السعر: الأقل</option><option value="hi">السعر: الأعلى</option>
-      </select>
     </div>
     <div class="cats" id="cats"></div>
     <div class="grid" id="grid"></div>
@@ -122,8 +118,7 @@ a{color:var(--gold)}
       <input id="fImei" inputmode="numeric" placeholder="مثال: 356938035643809" maxlength="20">
       <div class="err" id="imeiMsg"></div>
       <label>ملاحظات إضافية</label><textarea id="fNotes" rows="2" placeholder="الشبكة المقفل عليها، حالة الجهاز…"></textarea>
-      <div class="switch"><span>💰 خصم السعر من رصيد المحفظة التجريبي (اختياري)</span><input type="checkbox" id="fPayWallet"></div>
-      <p class="meta" id="walletHint"></p>
+      <p class="free" style="text-align:center">✅ هذه الخدمة مجانية</p>
       <button class="btn wa" id="submitOrder" style="width:100%;font-size:18px">📲 إرسال الطلب عبر واتساب</button>
       <p id="orderLinkWrap" style="display:none">رابط الطلب: <a id="orderLink" href="#" target="_blank" rel="noopener">فتح واتساب</a></p>
     </div>
@@ -136,41 +131,30 @@ a{color:var(--gold)}
     <div id="ordersList"></div>
   </section>
 
-  <!-- المحفظة -->
-  <section class="view" id="v-wallet">
-    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>💰 حسابي والمحفظة</h2></div>
+  <!-- حسابي -->
+  <section class="view" id="v-account">
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>👤 حسابي</h2></div>
     <div class="card">
       <label style="margin-top:0">اسم الحساب المحلي</label>
       <div class="row"><input id="accName" placeholder="اسمك"><button class="btn" id="saveAcc" style="flex:0 0 auto">حفظ</button></div>
       <p class="meta" id="accInfo"></p>
-      <div class="bigbal" id="balBig">0 د.ع</div>
-      <p class="notice" style="margin:8px 0">محفظة تجريبية على جهازك فقط: الشحن هنا لا يعني دفعًا حقيقيًا ولا رصيدًا لدى المزوّد — الدفع الحقيقي يُتفق عليه عبر واتساب.</p>
-      <label>مبلغ الشحن التجريبي (د.ع)</label>
-      <div class="row"><input id="topAmount" type="number" min="0" placeholder="مثال: 25000"><button class="btn" id="topUp" style="flex:0 0 auto">➕ شحن</button></div>
-      <div class="row" style="margin-top:10px">
-        <button class="btn ghost small" data-top="10000">+10,000</button>
-        <button class="btn ghost small" data-top="25000">+25,000</button>
-        <button class="btn ghost small" data-top="50000">+50,000</button>
-        <button class="btn ghost small" data-top="100000">+100,000</button>
-      </div>
+      <p class="notice" style="margin:8px 0">✅ كل خدمات المتجر مجانية، وحسابك وطلباتك محفوظة على جهازك فقط.</p>
     </div>
-    <div class="card"><h3 style="margin-top:0">📜 حركات المحفظة</h3><div id="txList"></div></div>
   </section>
 
-  <!-- الحاسبة -->
+  <!-- محوّل العملات -->
   <section class="view" id="v-calc">
-    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🧮 حاسبة العملات والربح</h2></div>
+    <div class="backbar"><button class="backbtn" data-back title="رجوع">➜</button><h2>🧮 محوّل العملات المجاني</h2></div>
     <div class="card">
       <div class="row">
-        <div><label style="margin-top:0">سعر الدولار مقابل الدينار (د.ع)</label><input id="rateIqd" type="number" value="1480"></div>
-        <div><label style="margin-top:0">سعر الدولار مقابل الجنيه (ج.م)</label><input id="rateEgp" type="number" value="48"></div>
+        <div><label style="margin-top:0">قيمة الدولار مقابل الدينار</label><input id="rateIqd" type="number" value="1480"></div>
+        <div><label style="margin-top:0">قيمة الدولار مقابل الجنيه</label><input id="rateEgp" type="number" value="48"></div>
       </div>
       <div class="row">
-        <div><label>المبلغ</label><input id="calcAmt" type="number" value="10"></div>
-        <div><label>العملة</label><select id="calcCur"><option value="usd">دولار $</option><option value="iqd">دينار د.ع</option><option value="egp">جنيه ج.م</option></select></div>
-        <div><label>نسبة الربح %</label><input id="calcProfit" type="number" value="20"></div>
+        <div><label>القيمة المراد تحويلها</label><input id="calcAmt" type="number" value="10"></div>
+        <div><label>العملة</label><select id="calcCur"><option value="usd">دولار</option><option value="iqd">دينار</option><option value="egp">جنيه</option></select></div>
       </div>
-      <button class="btn" id="calcBtn" style="width:100%;margin-top:14px">احسب</button>
+      <button class="btn" id="calcBtn" style="width:100%;margin-top:14px">حوّل</button>
       <div id="calcOut" style="margin-top:12px"></div>
     </div>
   </section>
@@ -202,17 +186,15 @@ a{color:var(--gold)}
       <div class="switch"><span>🌙 الوضع الليلي</span><input type="checkbox" id="setDark" checked></div>
       <div class="switch"><span>🔊 المؤثرات الصوتية</span><input type="checkbox" id="setSfx" checked></div>
       <div class="switch"><span>✨ المؤثرات الحركية</span><input type="checkbox" id="setFx" checked></div>
-      <label>عملة عرض الأسعار</label>
-      <select id="setCur"><option value="both">دينار + دولار</option><option value="iqd">دينار فقط</option><option value="usd">دولار فقط</option></select>
-      <button class="btn ghost" id="resetData" style="margin-top:16px">🗑️ تصفير بياناتي المحلية (طلبات + محفظة)</button>
+      <button class="btn ghost" id="resetData" style="margin-top:16px">🗑️ تصفير بياناتي المحلية (الطلبات)</button>
       <p class="meta" id="resetMsg"></p>
     </div>
     <div class="card" style="text-align:center">
       <div style="font-size:44px">🔓🗝️</div>
-      <h3>متجر الكودي لخدمات الفك — الإصدار 1.0</h3>
+      <h3>متجر الكودي لخدمات الفك — الإصدار 1.1</h3>
       <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
       <p class="credit">⭐ تصميم وبرمجة: صدام كامل كودي — 07830819695</p>
-      <p>تطبيق مجاني بالكامل. الفك الفعلي ينفّذه المزوّد بعد طلب واتساب؛ لا سيرفر ولا كريدتات حقيقية داخل التطبيق.</p>
+      <p>تطبيق مجاني بالكامل وجميع خدماته مجانية. الفك الفعلي ينفّذه المزوّد بعد طلب واتساب؛ لا تنفيذ تلقائي داخل التطبيق.</p>
       <button class="btn wa" id="waAbout">💬 تواصل واستفسار — واتساب</button>
     </div>
   </section>
@@ -240,56 +222,55 @@ a{color:var(--gold)}
 <script>
 "use strict";
 var WA="9647830819695";
-var CATS=[["all","🛍️ الكل"],["network","📶 فك شبكة"],["account","☁️ فك iCloud/حسابات"],["tools","🧰 أدوات وبرامج"],["subs","⭐ اشتراكات"],["server","🖥️ خدمات سيرفر"]];
+var CATS=[["all","🛍️ الكل"],["network","📶 فك شبكة"],["account","☁️ فك iCloud/حسابات"],["tools","🧰 أدوات وبرامج"],["extra","⭐ خدمات مميزة"],["server","🖥️ خدمات سيرفر"]];
 var SERVICES=[
-{id:1,cat:"network",ic:"🍎",name:"فك شبكة آيفون — رسمي دائم",desc:"فك قفل الشبكة رسميًا برقم IMEI لجميع موديلات آيفون، يعمل بعد التحديث والفرمتة.",usd:45,iqd:67000,time:"1–5 أيام عمل",req:"IMEI صحيح + موديل الجهاز + الشبكة المقفل عليها"},
-{id:2,cat:"network",ic:"📱",name:"فك شبكة سامسونج — كود فك",desc:"كود فك شبكة لأجهزة سامسونج جالاكسي المقفلة على شبكة أجنبية.",usd:18,iqd:27000,time:"1–3 أيام عمل",req:"IMEI + موديل الجهاز"},
-{id:3,cat:"network",ic:"📲",name:"فك شبكة شاومي / ريدمي",desc:"فك قفل الشبكة لأجهزة شاومي وريدمي وبوكو عبر السيرفر.",usd:12,iqd:18000,time:"ساعات – يومين",req:"IMEI + موديل الجهاز"},
-{id:4,cat:"network",ic:"🔐",name:"فك قفل FRP سامسونج",desc:"إزالة قفل حساب جوجل FRP بعد الفرمتة لأجهزة سامسونج المدعومة.",usd:10,iqd:15000,time:"نفس اليوم غالبًا",req:"موديل الجهاز + إثبات ملكية"},
-{id:5,cat:"network",ic:"🛡️",name:"فك قفل FRP شاومي",desc:"إزالة قفل حساب Mi / FRP لأجهزة شاومي المدعومة عبر السيرفر.",usd:9,iqd:13500,time:"نفس اليوم غالبًا",req:"موديل الجهاز + الرقم التسلسلي"},
-{id:6,cat:"account",ic:"☁️",name:"مساعدة استرجاع حساب iCloud",desc:"إرشاد ومتابعة طلب إزالة قفل التنشيط عبر القنوات الرسمية مع إثبات الملكية.",usd:60,iqd:89000,time:"3–10 أيام عمل",req:"Serial + فاتورة شراء / إثبات ملكية"},
-{id:7,cat:"account",ic:"🔑",name:"فحص حالة iCloud / FMI",desc:"فحص حالة قفل التنشيط Find My iPhone برقم IMEI أو Serial قبل الشراء.",usd:2,iqd:3000,time:"دقائق",req:"IMEI أو Serial"},
-{id:8,cat:"account",ic:"📧",name:"فحص IMEI شامل",desc:"تقرير شامل: الموديل، البلد، حالة الضمان، القفل، والقائمة السوداء.",usd:3,iqd:4500,time:"دقائق",req:"IMEI"},
-{id:9,cat:"account",ic:"👤",name:"استرجاع حساب جوجل مقفل",desc:"مساعدة في استرجاع حساب جوجل عبر خطوات الاسترداد الرسمية.",usd:8,iqd:12000,time:"1–3 أيام",req:"بيانات الحساب المتوفرة لديك"},
-{id:10,cat:"tools",ic:"🧰",name:"اشتراك أداة UnlockTool",desc:"تفعيل اشتراك أداة الصيانة والفك الشهيرة لمدة 3 أشهر.",usd:25,iqd:37000,time:"تفعيل فوري بعد الدفع",req:"اسم المستخدم في الأداة"},
-{id:11,cat:"tools",ic:"🔧",name:"اشتراك أداة Chimera",desc:"اشتراك Chimera Tool لمدة سنة لأجهزة سامسونج وهواوي وغيرها.",usd:69,iqd:102000,time:"تفعيل فوري بعد الدفع",req:"اسم المستخدم في الأداة"},
-{id:12,cat:"tools",ic:"⚙️",name:"كريدتات Octopus / Z3X",desc:"شحن كريدتات لأدوات الصيانة Octoplus وZ3X حسب الكمية.",usd:15,iqd:22000,time:"ساعات",req:"اسم المستخدم + الكمية"},
-{id:13,cat:"tools",ic:"💻",name:"برامج صيانة وتفليش",desc:"تجهيز برامج تفليش وفورمات أصلية مع شرح التثبيت خطوة بخطوة.",usd:7,iqd:10000,time:"نفس اليوم",req:"موديل الجهاز المطلوب"},
-{id:14,cat:"subs",ic:"⭐",name:"اشتراك تليجرام بريميوم",desc:"تفعيل Telegram Premium لمدة 3 أشهر على حسابك.",usd:14,iqd:21000,time:"ساعات",req:"رقم الهاتف المرتبط بالحساب"},
-{id:15,cat:"subs",ic:"🎬",name:"اشتراك يوتيوب بريميوم",desc:"YouTube Premium شهري بدون إعلانات مع تشغيل بالخلفية.",usd:6,iqd:9000,time:"ساعات",req:"البريد الإلكتروني للحساب"},
-{id:16,cat:"subs",ic:"🤖",name:"اشتراك ChatGPT Plus",desc:"اشتراك شهري في ChatGPT Plus على حسابك الخاص.",usd:22,iqd:33000,time:"ساعات",req:"البريد الإلكتروني للحساب"},
-{id:17,cat:"subs",ic:"🎵",name:"اشتراك سبوتيفاي بريميوم",desc:"Spotify Premium شهري بجودة عالية وبدون إعلانات.",usd:5,iqd:7500,time:"ساعات",req:"البريد الإلكتروني للحساب"},
-{id:18,cat:"server",ic:"🖥️",name:"خدمة فك عبر السيرفر — هواوي",desc:"فك شبكة وقفل هواوي عبر السيرفر بالرقم التسلسلي.",usd:16,iqd:24000,time:"1–3 أيام عمل",req:"Serial + موديل الجهاز"},
-{id:19,cat:"server",ic:"🌐",name:"فحص شبكة وقفل الجهاز",desc:"معرفة الشبكة المقفل عليها الجهاز وحالة القفل بدقة.",usd:2,iqd:3000,time:"دقائق",req:"IMEI"},
-{id:20,cat:"server",ic:"📡",name:"تفعيل eSIM / شريحة إلكترونية",desc:"مساعدة وتجهيز تفعيل الشريحة الإلكترونية للأجهزة الداعمة.",usd:11,iqd:16500,time:"نفس اليوم",req:"موديل الجهاز + IMEI"},
-{id:21,cat:"network",ic:"🔓",name:"فك شبكة آيفون — شريحة فك مؤقتة",desc:"حل مؤقت بشريحة فك Turbo SIM للأجهزة غير المؤهلة للفك الرسمي.",usd:13,iqd:19500,time:"حسب التوفر",req:"موديل الآيفون + إصدار النظام"},
-{id:22,cat:"server",ic:"🏪",name:"رصيد سيرفر للفنيين",desc:"شحن رصيد سيرفر فك للفنيين والمحلات بأسعار جملة.",usd:50,iqd:74000,time:"فوري بعد الدفع",req:"اسم مستخدم السيرفر"}
+{id:1,cat:"network",ic:"🍎",name:"فك شبكة آيفون — رسمي دائم",desc:"فك قفل الشبكة رسميًا برقم IMEI لجميع موديلات آيفون، يعمل بعد التحديث والفرمتة.",time:"1–5 أيام عمل",req:"IMEI صحيح + موديل الجهاز + الشبكة المقفل عليها"},
+{id:2,cat:"network",ic:"📱",name:"فك شبكة سامسونج — كود فك",desc:"كود فك شبكة لأجهزة سامسونج جالاكسي المقفلة على شبكة أجنبية.",time:"1–3 أيام عمل",req:"IMEI + موديل الجهاز"},
+{id:3,cat:"network",ic:"📲",name:"فك شبكة شاومي / ريدمي",desc:"فك قفل الشبكة لأجهزة شاومي وريدمي وبوكو عبر السيرفر.",time:"ساعات – يومين",req:"IMEI + موديل الجهاز"},
+{id:4,cat:"network",ic:"🔐",name:"فك قفل FRP سامسونج",desc:"إزالة قفل حساب جوجل FRP بعد الفرمتة لأجهزة سامسونج المدعومة.",time:"نفس اليوم غالبًا",req:"موديل الجهاز + إثبات ملكية"},
+{id:5,cat:"network",ic:"🛡️",name:"فك قفل FRP شاومي",desc:"إزالة قفل حساب Mi / FRP لأجهزة شاومي المدعومة عبر السيرفر.",time:"نفس اليوم غالبًا",req:"موديل الجهاز + الرقم التسلسلي"},
+{id:6,cat:"account",ic:"☁️",name:"مساعدة استرجاع حساب iCloud",desc:"إرشاد ومتابعة طلب إزالة قفل التنشيط عبر القنوات الرسمية مع إثبات الملكية.",time:"3–10 أيام عمل",req:"Serial + إثبات ملكية"},
+{id:7,cat:"account",ic:"🔑",name:"فحص حالة iCloud / FMI",desc:"فحص حالة قفل التنشيط Find My iPhone برقم IMEI أو Serial قبل الاقتناء.",time:"دقائق",req:"IMEI أو Serial"},
+{id:8,cat:"account",ic:"📧",name:"فحص IMEI شامل",desc:"تقرير شامل: الموديل، البلد، حالة الضمان، القفل، والقائمة السوداء.",time:"دقائق",req:"IMEI"},
+{id:9,cat:"account",ic:"👤",name:"استرجاع حساب جوجل مقفل",desc:"مساعدة في استرجاع حساب جوجل عبر خطوات الاسترداد الرسمية.",time:"1–3 أيام",req:"بيانات الحساب المتوفرة لديك"},
+{id:10,cat:"tools",ic:"🧰",name:"تفعيل أداة UnlockTool",desc:"تفعيل أداة الصيانة والفك الشهيرة لمدة 3 أشهر مجانًا.",time:"تفعيل فوري",req:"اسم المستخدم في الأداة"},
+{id:11,cat:"tools",ic:"🔧",name:"تفعيل أداة Chimera",desc:"تفعيل Chimera Tool لمدة سنة لأجهزة سامسونج وهواوي وغيرها مجانًا.",time:"تفعيل فوري",req:"اسم المستخدم في الأداة"},
+{id:12,cat:"tools",ic:"⚙️",name:"خدمات Octopus / Z3X",desc:"تجهيز خدمات أدوات الصيانة Octoplus وZ3X مجانًا.",time:"ساعات",req:"اسم المستخدم"},
+{id:13,cat:"tools",ic:"💻",name:"برامج صيانة وتفليش",desc:"تجهيز برامج تفليش وفورمات أصلية مع شرح التثبيت خطوة بخطوة.",time:"نفس اليوم",req:"موديل الجهاز المطلوب"},
+{id:14,cat:"extra",ic:"⭐",name:"تفعيل تليجرام بريميوم",desc:"تفعيل Telegram Premium لمدة 3 أشهر على حسابك مجانًا.",time:"ساعات",req:"رقم الهاتف المرتبط بالحساب"},
+{id:15,cat:"extra",ic:"🎬",name:"تفعيل يوتيوب بريميوم",desc:"YouTube Premium شهري بدون إعلانات مع تشغيل بالخلفية مجانًا.",time:"ساعات",req:"البريد الإلكتروني للحساب"},
+{id:16,cat:"extra",ic:"🤖",name:"تفعيل ChatGPT Plus",desc:"تفعيل شهري في ChatGPT Plus على حسابك الخاص مجانًا.",time:"ساعات",req:"البريد الإلكتروني للحساب"},
+{id:17,cat:"extra",ic:"🎵",name:"تفعيل سبوتيفاي بريميوم",desc:"Spotify Premium شهري بجودة عالية وبدون إعلانات مجانًا.",time:"ساعات",req:"البريد الإلكتروني للحساب"},
+{id:18,cat:"server",ic:"🖥️",name:"خدمة فك عبر السيرفر — هواوي",desc:"فك شبكة وقفل هواوي عبر السيرفر بالرقم التسلسلي.",time:"1–3 أيام عمل",req:"Serial + موديل الجهاز"},
+{id:19,cat:"server",ic:"🌐",name:"فحص شبكة وقفل الجهاز",desc:"معرفة الشبكة المقفل عليها الجهاز وحالة القفل بدقة.",time:"دقائق",req:"IMEI"},
+{id:20,cat:"server",ic:"📡",name:"تفعيل eSIM / شريحة إلكترونية",desc:"مساعدة وتجهيز تفعيل الشريحة الإلكترونية للأجهزة الداعمة.",time:"نفس اليوم",req:"موديل الجهاز + IMEI"},
+{id:21,cat:"network",ic:"🔓",name:"فك شبكة آيفون — شريحة فك مؤقتة",desc:"حل مؤقت بشريحة فك Turbo SIM للأجهزة غير المؤهلة للفك الرسمي.",time:"حسب التوفر",req:"موديل الآيفون + إصدار النظام"},
+{id:22,cat:"server",ic:"🏪",name:"خدمة سيرفر للفنيين",desc:"خدمة سيرفر فك للفنيين والمحلات مجانًا.",time:"فوري",req:"اسم مستخدم السيرفر"}
 ];
 var ARTICLES=[
 {t:"🔍 كيف تعرف رقم IMEI لجهازك؟",b:"اطلب الرمز ‎*#06#‎ من لوحة الاتصال وسيظهر رقم IMEI فورًا، أو من الإعدادات ← حول الهاتف. في الآيفون تجده أيضًا على علبة الجهاز وفي الإعدادات ← عام ← حول. تأكد من كتابة 15 رقمًا كاملة دون مسافات عند الطلب، فخطأ برقم واحد يعني فشل الخدمة."},
 {t:"⚖️ الفرق بين فك الشبكة الرسمي والمؤقت",b:"الفك الرسمي دائم ويبقى بعد التحديث والفرمتة لأنه يُسجَّل في سيرفرات الشركة، وهو الخيار الأفضل دائمًا. أما شريحة الفك المؤقتة فتعمل بشرط بقاء الشريحة داخل الجهاز وقد تتوقف مع تحديثات النظام. اختر الرسمي متى كان متاحًا لجهازك."},
-{t:"🛡️ قبل شراء هاتف مستعمل: افحص أولًا",b:"قبل دفع ثمن أي هاتف مستعمل اطلب فحص IMEI شاملًا وفحص حالة iCloud/FMI: ستعرف إن كان مقفلًا على شبكة، أو على حساب مالك سابق، أو مدرجًا في القائمة السوداء. فحص بثمن بسيط يوفّر عليك خسارة ثمن الجهاز كاملًا."},
+{t:"🛡️ قبل اقتناء هاتف مستعمل: افحص أولًا",b:"قبل اقتناء أي هاتف مستعمل اطلب فحص IMEI شاملًا وفحص حالة iCloud/FMI: ستعرف إن كان مقفلًا على شبكة، أو على حساب مالك سابق، أو مدرجًا في القائمة السوداء. الفحص المجاني يوفّر عليك مشاكل الجهاز المقفل."},
 {t:"📶 جهازك مقفل على شبكة أجنبية؟ خطواتك",b:"أولًا اعرف الشبكة المقفل عليها بفحص الشبكة، ثم اختر خدمة الفك المناسبة لموديلك، وأرسل IMEI والموديل عبر واتساب. لا تحاول إدخال أكواد عشوائية من الإنترنت؛ فبعض الأجهزة تقفل نهائيًا بعد محاولات خاطئة متكررة."},
-{t:"💰 كيف تسعّر خدمة الفك لزبائنك؟",b:"استخدم حاسبة العملات والربح داخل التطبيق: أدخل سعر الخدمة بالدولار وسعر الصرف الحالي ونسبة ربحك، وستحصل على سعر البيع بالدينار والجنيه فورًا. حدّث سعر الصرف يوميًا حتى لا تأكل تقلبات السوق ربحك."}
+{t:"✅ كل الخدمات مجانية — كيف تطلب؟",b:"جميع خدمات المتجر مجانية بالكامل. اختر الخدمة المناسبة، املأ نموذج الطلب بالاسم والهاتف والموديل ورقم IMEI أو Serial، ثم أرسل الطلب عبر واتساب وسيصلك التأكيد ومدة التنفيذ."}
 ];
 var FAQS=[
-{q:"كيف أطلب خدمة؟",a:"اختر الخدمة من المتجر، املأ نموذج الطلب (الاسم، الهاتف، الموديل، IMEI أو Serial) واضغط «إرسال الطلب عبر واتساب». سيصلنا طلبك جاهزًا ونؤكد لك السعر والمدة قبل أي دفع."},
-{q:"هل الفك يتم داخل التطبيق؟",a:"لا. التطبيق متجر طلبات فقط؛ الفك الفعلي ينفّذه المزوّد بعد تأكيد الطلب والدفع المتفق عليه عبر واتساب. لا يوجد سيرفر أو كريدتات حقيقية داخل التطبيق."},
-{q:"ما هي المحفظة داخل التطبيق؟",a:"محفظة تجريبية محفوظة على جهازك فقط لتنظيم حساباتك. شحنها لا يعني دفعًا حقيقيًا ولا رصيدًا لدى المزوّد."},
+{q:"كيف أطلب خدمة؟",a:"اختر الخدمة من المتجر، املأ نموذج الطلب (الاسم، الهاتف، الموديل، IMEI أو Serial) واضغط «إرسال الطلب عبر واتساب». سيصلنا طلبك جاهزًا ونؤكد لك مدة التنفيذ."},
+{q:"هل الخدمات مجانية فعلًا؟",a:"نعم، جميع الخدمات في المتجر مجانية بالكامل، وكل خدمة مكتوب عليها «مجاني»."},
+{q:"هل الفك يتم داخل التطبيق؟",a:"لا. التطبيق متجر طلبات فقط؛ الفك الفعلي ينفّذه المزوّد بعد تأكيد الطلب عبر واتساب. لا يوجد تنفيذ تلقائي داخل التطبيق."},
 {q:"كم تستغرق الخدمة؟",a:"لكل خدمة مدة مكتوبة في بطاقتها (من دقائق إلى أيام عمل). المدة تقديرية وقد تتأثر بضغط السيرفرات، وسنعلمك بأي تأخير عبر واتساب."},
-{q:"ماذا لو فشلت الخدمة؟",a:"إذا تعذّر تنفيذ الخدمة لسبب من المزوّد يُعاد المبلغ أو يُستبدل بخدمة أخرى بالاتفاق عبر واتساب. تأكد دائمًا من صحة IMEI والموديل قبل الإرسال."},
-{q:"هل بياناتي آمنة؟",a:"طلباتك ومحفظتك محفوظة على جهازك فقط ولا تُرفع لأي سيرفر. ما ترسله عبر واتساب يصلنا مباشرة لتنفيذ طلبك."}
+{q:"ماذا لو فشلت الخدمة؟",a:"إذا تعذّر تنفيذ الخدمة لسبب من المزوّد نبحث لك عن بديل مناسب بالاتفاق عبر واتساب. تأكد دائمًا من صحة IMEI والموديل قبل الإرسال."},
+{q:"هل بياناتي آمنة؟",a:"طلباتك محفوظة على جهازك فقط ولا تُرفع لأي سيرفر. ما ترسله عبر واتساب يصلنا مباشرة لتنفيذ طلبك."}
 ];
 function $(id){return document.getElementById(id)}
 function ls(k,d){try{var v=localStorage.getItem("kodyUnlock_"+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem("kodyUnlock_"+k,JSON.stringify(v))}catch(e){}}
-var state={cat:"all",q:"",sort:"",svc:null,orders:ls("orders",[]),wallet:ls("wallet",{bal:0,tx:[]}),acc:ls("acc",""),set:ls("set",{dark:true,sfx:true,fx:true,cur:"both"})};
+var state={cat:"all",q:"",svc:null,orders:ls("orders",[]),acc:ls("acc",""),set:ls("set",{dark:true,sfx:true,fx:true})};
 var stack=["store"];
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
 var AC=null;
 function beep(f){if(!state.set.sfx)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;o.type="sine";g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}}
 function fmt(n){return Number(n||0).toLocaleString("en-US")}
-function priceTxt(s){if(state.set.cur==="iqd")return fmt(s.iqd)+" د.ع";if(state.set.cur==="usd")return "$"+s.usd;return fmt(s.iqd)+" د.ع • $"+s.usd}
 function catName(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i][1];return c}
 function show(v,push){
   document.querySelectorAll(".view").forEach(function(el){el.classList.remove("on")});
@@ -301,38 +282,33 @@ function show(v,push){
 }
 window.__onBack=function(){if(stack.length>1){stack.pop();show(stack[stack.length-1],false);return 1}return 0};
 document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){window.__onBack()})});
-var NAV=[["store","🛍️","المتجر"],["orders","🧾","طلباتي"],["wallet","💰","المحفظة"],["calc","🧮","الحاسبة"],["blog","📰","المدونة"],["support","🛟","الدعم"],["settings","⚙️","الإعدادات"]];
+var NAV=[["store","🛍️","المتجر"],["orders","🧾","طلباتي"],["account","👤","حسابي"],["calc","🧮","الحاسبة"],["blog","📰","المدونة"],["support","🛟","الدعم"],["settings","⚙️","الإعدادات"]];
 $("nav").innerHTML=NAV.map(function(n){return '<button data-v="'+n[0]+'"><span class="ni">'+n[1]+'</span>'+n[2]+'</button>'}).join("");
-document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){stack=["store"];show(b.dataset.v);if(b.dataset.v==="orders")renderOrders();if(b.dataset.v==="wallet")renderWallet()})});
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){stack=["store"];show(b.dataset.v);if(b.dataset.v==="orders")renderOrders();if(b.dataset.v==="account")renderAccount()})});
 function openWA(text){var url="https://wa.me/"+WA+(text?"?text="+encodeURIComponent(text):"");
   if(window.Android&&Android.openExternal){try{Android.openExternal(url);return url}catch(e){}}
   window.open(url,"_blank");return url}
 ["waTop","waSupport","waAbout"].forEach(function(id){$(id).addEventListener("click",function(){beep(880);openWA("السلام عليكم، أستفسر عن خدمات متجر الكودي لخدمات الفك")})});
-$("balChip").addEventListener("click",function(){stack=["store"];show("wallet");renderWallet()});
-function applyTheme(){document.body.classList.toggle("light",!state.set.dark);$("setDark").checked=!!state.set.dark;$("setSfx").checked=!!state.set.sfx;$("setFx").checked=!!state.set.fx;$("setCur").value=state.set.cur}
+function applyTheme(){document.body.classList.toggle("light",!state.set.dark);$("setDark").checked=!!state.set.dark;$("setSfx").checked=!!state.set.sfx;$("setFx").checked=!!state.set.fx}
 $("themeBtn").addEventListener("click",function(){state.set.dark=!state.set.dark;save("set",state.set);applyTheme();beep(740)});
 $("setDark").addEventListener("change",function(){state.set.dark=this.checked;save("set",state.set);applyTheme()});
 $("setSfx").addEventListener("change",function(){state.set.sfx=this.checked;save("set",state.set);beep(740)});
 $("setFx").addEventListener("change",function(){state.set.fx=this.checked;save("set",state.set)});
-$("setCur").addEventListener("change",function(){state.set.cur=this.value;save("set",state.set);renderGrid()});
-$("resetData").addEventListener("click",function(){state.orders=[];state.wallet={bal:0,tx:[]};save("orders",[]);save("wallet",state.wallet);renderWallet();renderOrders();$("resetMsg").textContent="✅ تم تصفير بياناتك المحلية.";toast("تم التصفير")});
+$("resetData").addEventListener("click",function(){state.orders=[];save("orders",[]);renderOrders();$("resetMsg").textContent="✅ تم تصفير بياناتك المحلية.";toast("تم التصفير")});
 /* المتجر */
 $("cats").innerHTML=CATS.map(function(c){return '<button class="cat'+(c[0]==="all"?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join("");
 document.querySelectorAll(".cat").forEach(function(b){b.addEventListener("click",function(){state.cat=b.dataset.cat;document.querySelectorAll(".cat").forEach(function(x){x.classList.toggle("on",x===b)});renderGrid();beep(600)})});
 $("q").addEventListener("input",function(){state.q=this.value.trim();renderGrid()});
-$("sort").addEventListener("change",function(){state.sort=this.value;renderGrid()});
-function filtered(){var list=SERVICES.filter(function(s){return (state.cat==="all"||s.cat===state.cat)&&(!state.q||(s.name+" "+s.desc+" "+catName(s.cat)).indexOf(state.q)>-1)});
-  if(state.sort==="lo")list.sort(function(a,b){return a.iqd-b.iqd});if(state.sort==="hi")list.sort(function(a,b){return b.iqd-a.iqd});return list}
+function filtered(){return SERVICES.filter(function(s){return (state.cat==="all"||s.cat===state.cat)&&(!state.q||(s.name+" "+s.desc+" "+catName(s.cat)).indexOf(state.q)>-1)})}
 function renderGrid(){var list=filtered();
-  $("grid").innerHTML=list.map(function(s){return '<article class="svc"><div class="ic">'+s.ic+'</div><span class="tag">'+catName(s.cat)+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price">'+priceTxt(s)+'</div><div class="meta">⏱️ مدة التنفيذ: '+s.time+'</div><button class="btn" data-svc="'+s.id+'" style="width:100%">اطلب الآن 📲</button></article>'}).join("");
+  $("grid").innerHTML=list.map(function(s){return '<article class="svc"><div class="ic">'+s.ic+'</div><span class="tag">'+catName(s.cat)+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="free">✅ مجاني</div><div class="meta">⏱️ مدة التنفيذ: '+s.time+'</div><button class="btn" data-svc="'+s.id+'" style="width:100%">اطلب الآن 📲</button></article>'}).join("");
   $("empty").style.display=list.length?"none":"block";
   document.querySelectorAll("[data-svc]").forEach(function(b){b.addEventListener("click",function(){openService(+b.dataset.svc)})});
 }
 function openService(id){var s=null;SERVICES.forEach(function(x){if(x.id===id)s=x});if(!s)return;state.svc=s;
   $("dTitle").textContent=s.ic+" "+s.name;
-  $("dBody").innerHTML='<span class="tag">'+catName(s.cat)+'</span><p>'+s.desc+'</p><div class="price">'+priceTxt(s)+'</div><p class="meta">⏱️ مدة التنفيذ: '+s.time+'<br>📌 المطلوب: '+s.req+'</p><p class="notice">الفك الفعلي ينفّذه المزوّد بعد تأكيد طلبك عبر واتساب والدفع المتفق عليه — لا تنفيذ تلقائي داخل التطبيق.</p>';
+  $("dBody").innerHTML='<span class="tag">'+catName(s.cat)+'</span><p>'+s.desc+'</p><div class="free">✅ مجاني</div><p class="meta">⏱️ مدة التنفيذ: '+s.time+'<br>📌 المطلوب: '+s.req+'</p><p class="notice">هذه الخدمة مجانية. الفك الفعلي ينفّذه المزوّد بعد تأكيد طلبك عبر واتساب — لا تنفيذ تلقائي داخل التطبيق.</p>';
   $("orderLinkWrap").style.display="none";$("imeiMsg").textContent="";
-  $("walletHint").textContent="رصيد محفظتك التجريبي: "+fmt(state.wallet.bal)+" د.ع — سعر الخدمة: "+fmt(s.iqd)+" د.ع";
   if(state.acc&&!$("fName").value)$("fName").value=state.acc;
   show("detail");
 }
@@ -344,16 +320,14 @@ $("fImei").addEventListener("input",checkImei);
 function checkImei(){var v=$("fImei").value.trim(),m=$("imeiMsg");if(!v){m.textContent="";return true}
   if($("fIdType").value==="imei"){var ok=luhnValid(v);m.textContent=ok?"✅ رقم IMEI صحيح":"❌ IMEI غير صحيح: يجب أن يكون 15 رقمًا ويجتاز فحص Luhn";m.className=ok?"ok":"err";return ok}
   var ok2=/^[A-Za-z0-9-]{6,20}$/.test(v);m.textContent=ok2?"✅ رقم تسلسلي مقبول":"❌ أدخل رقمًا تسلسليًا صحيحًا (6–20 حرفًا/رقمًا)";m.className=ok2?"ok":"err";return ok2}
-function buildOrderText(s,o){return "طلب جديد — متجر الكودي لخدمات الفك 🔓\nالخدمة: "+s.name+"\nالسعر: "+fmt(s.iqd)+" د.ع ($"+s.usd+")\nمدة التنفيذ: "+s.time+"\nالاسم: "+o.name+"\nالهاتف: "+o.phone+"\nموديل الجهاز: "+o.model+"\n"+(o.idType==="imei"?"IMEI":"Serial")+": "+o.imei+(o.notes?"\nملاحظات: "+o.notes:"")+(o.fromWallet?"\n(خُصم من المحفظة التجريبية داخل التطبيق)":"")}
+function buildOrderText(s,o){return "طلب جديد — متجر الكودي لخدمات الفك 🔓\nالخدمة: "+s.name+"\nالحالة: مجاني ✅\nمدة التنفيذ: "+s.time+"\nالاسم: "+o.name+"\nالهاتف: "+o.phone+"\nموديل الجهاز: "+o.model+"\n"+(o.idType==="imei"?"IMEI":"Serial")+": "+o.imei+(o.notes?"\nملاحظات: "+o.notes:"")}
 $("submitOrder").addEventListener("click",function(){var s=state.svc;if(!s){toast("اختر خدمة أولًا");return}
-  var o={name:$("fName").value.trim(),phone:$("fPhone").value.trim(),model:$("fModel").value.trim(),idType:$("fIdType").value,imei:$("fImei").value.trim(),notes:$("fNotes").value.trim(),fromWallet:$("fPayWallet").checked};
+  var o={name:$("fName").value.trim(),phone:$("fPhone").value.trim(),model:$("fModel").value.trim(),idType:$("fIdType").value,imei:$("fImei").value.trim(),notes:$("fNotes").value.trim()};
   if(!o.name||!o.phone||!o.model){toast("⚠️ املأ الاسم والهاتف وموديل الجهاز");beep(220);return}
   if(o.phone.replace(/\D/g,"").length<10){toast("⚠️ رقم الهاتف قصير — تأكد منه");beep(220);return}
   if(!checkImei()||!o.imei){toast(o.idType==="imei"?"⚠️ رقم IMEI غير صحيح (15 رقمًا + Luhn)":"⚠️ أدخل الرقم التسلسلي");beep(220);return}
-  if(o.fromWallet){if(state.wallet.bal<s.iqd){toast("⚠️ رصيد المحفظة التجريبي لا يكفي — اشحنه أو ألغِ الخصم");beep(220);return}
-    state.wallet.bal-=s.iqd;state.wallet.tx.unshift({t:Date.now(),amt:-s.iqd,note:"طلب: "+s.name});save("wallet",state.wallet)}
-  o.id=Date.now();o.svc=s.name;o.iqd=s.iqd;o.usd=s.usd;o.status="بانتظار التأكيد عبر واتساب";
-  state.orders.unshift(o);save("orders",state.orders);renderBal();
+  o.id=Date.now();o.svc=s.name;o.free=true;o.status="بانتظار التأكيد عبر واتساب";
+  state.orders.unshift(o);save("orders",state.orders);
   var url=openWA(buildOrderText(s,o));
   $("orderLink").href=url;$("orderLinkWrap").style.display="block";
   toast("✅ حُفظ الطلب — أكمل الإرسال في واتساب");beep(980);
@@ -361,31 +335,25 @@ $("submitOrder").addEventListener("click",function(){var s=state.svc;if(!s){toas
 /* الطلبات */
 function renderOrders(){var el=$("ordersList");
   if(!state.orders.length){el.innerHTML='<div class="empty">🧾 لا توجد طلبات بعد — اطلب خدمة من المتجر</div>';return}
-  el.innerHTML=state.orders.map(function(o,i){return '<div class="order"><b>'+o.svc+'</b><br>💵 '+fmt(o.iqd)+' د.ع ($'+o.usd+') • 📱 '+o.model+'<br>'+(o.idType==="imei"?"IMEI":"Serial")+': <span dir="ltr">'+o.imei+'</span><br>👤 '+o.name+' • '+o.phone+'<br>🗓️ '+new Date(o.id).toLocaleString("ar-IQ")+'<br>📌 '+o.status+'<div class="row" style="margin-top:10px"><button class="btn wa small" data-resend="'+i+'">📲 إعادة الإرسال واتساب</button><button class="btn ghost small" data-del="'+i+'">🗑️ حذف</button></div></div>'}).join("");
+  el.innerHTML=state.orders.map(function(o,i){return '<div class="order"><b>'+o.svc+'</b><br>✅ مجاني • 📱 '+o.model+'<br>'+(o.idType==="imei"?"IMEI":"Serial")+': <span dir="ltr">'+o.imei+'</span><br>👤 '+o.name+' • '+o.phone+'<br>🗓️ '+new Date(o.id).toLocaleString("ar-IQ")+'<br>📌 '+o.status+'<div class="row" style="margin-top:10px"><button class="btn wa small" data-resend="'+i+'">📲 إعادة الإرسال واتساب</button><button class="btn ghost small" data-del="'+i+'">🗑️ حذف</button></div></div>'}).join("");
   el.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){state.orders.splice(+b.dataset.del,1);save("orders",state.orders);renderOrders();toast("حُذف الطلب")})});
-  el.querySelectorAll("[data-resend]").forEach(function(b){b.addEventListener("click",function(){var o=state.orders[+b.dataset.resend];openWA("متابعة طلب — متجر الكودي لخدمات الفك 🔓\nالخدمة: "+o.svc+"\nالسعر: "+fmt(o.iqd)+" د.ع\nالاسم: "+o.name+"\nالموديل: "+o.model+"\n"+(o.idType==="imei"?"IMEI":"Serial")+": "+o.imei)})});
+  el.querySelectorAll("[data-resend]").forEach(function(b){b.addEventListener("click",function(){var o=state.orders[+b.dataset.resend];openWA("متابعة طلب — متجر الكودي لخدمات الفك 🔓\nالخدمة: "+o.svc+"\nالحالة: مجاني ✅\nالاسم: "+o.name+"\nالموديل: "+o.model+"\n"+(o.idType==="imei"?"IMEI":"Serial")+": "+o.imei)})});
 }
-/* المحفظة */
-function renderBal(){$("balChip").textContent="💰 الرصيد: "+fmt(state.wallet.bal)+" د.ع";$("balBig").textContent=fmt(state.wallet.bal)+" د.ع"}
-function renderWallet(){renderBal();$("accName").value=state.acc||"";$("accInfo").textContent=state.acc?("👤 الحساب المحلي: "+state.acc+" — على هذا الجهاز فقط"):"لم تُنشئ حسابًا محليًا بعد — اكتب اسمك واحفظه.";
-  $("txList").innerHTML=state.wallet.tx.length?state.wallet.tx.map(function(t){return '<div class="tx">'+(t.amt>0?"➕":"➖")+' <b>'+fmt(Math.abs(t.amt))+' د.ع</b> — '+t.note+'<br><span class="meta">'+new Date(t.t).toLocaleString("ar-IQ")+'</span></div>'}).join(""):'<div class="empty">لا حركات بعد</div>'}
-$("saveAcc").addEventListener("click",function(){state.acc=$("accName").value.trim();save("acc",state.acc);renderWallet();toast(state.acc?"✅ حُفظ الحساب المحلي":"اكتب اسمك أولًا")});
-function topUp(amt){amt=Math.floor(+amt||0);if(amt<=0){toast("⚠️ أدخل مبلغًا صحيحًا");return}
-  state.wallet.bal+=amt;state.wallet.tx.unshift({t:Date.now(),amt:amt,note:"شحن تجريبي محلي"});save("wallet",state.wallet);renderWallet();toast("✅ أُضيف "+fmt(amt)+" د.ع (تجريبي)");beep(980)}
-$("topUp").addEventListener("click",function(){topUp($("topAmount").value);$("topAmount").value=""});
-document.querySelectorAll("[data-top]").forEach(function(b){b.addEventListener("click",function(){topUp(b.dataset.top)})});
-/* الحاسبة */
-function calc(amt,cur,rateIqd,rateEgp,profit){var usd=cur==="usd"?amt:cur==="iqd"?amt/rateIqd:amt/rateEgp;
-  var sell=usd*(1+profit/100);return{usd:usd,iqd:usd*rateIqd,egp:usd*rateEgp,sellUsd:sell,sellIqd:sell*rateIqd,sellEgp:sell*rateEgp,profitIqd:(sell-usd)*rateIqd}}
-function doCalc(){var r=calc(+$("calcAmt").value||0,$("calcCur").value,+$("rateIqd").value||1480,+$("rateEgp").value||48,+$("calcProfit").value||0);
-  $("calcOut").innerHTML='<div class="order">💵 القيمة: <b>$'+r.usd.toFixed(2)+'</b> = <b>'+fmt(Math.round(r.iqd))+' د.ع</b> = <b>'+fmt(Math.round(r.egp))+' ج.م</b><br>🏷️ سعر البيع مع الربح: <b>$'+r.sellUsd.toFixed(2)+'</b> = <b>'+fmt(Math.round(r.sellIqd))+' د.ع</b> = <b>'+fmt(Math.round(r.sellEgp))+' ج.م</b><br>📈 الربح: <b>'+fmt(Math.round(r.profitIqd))+' د.ع</b></div>';beep(700)}
+/* حسابي */
+function renderAccount(){$("accName").value=state.acc||"";$("accInfo").textContent=state.acc?("👤 الحساب المحلي: "+state.acc+" — على هذا الجهاز فقط"):"لم تُنشئ حسابًا محليًا بعد — اكتب اسمك واحفظه."}
+$("saveAcc").addEventListener("click",function(){state.acc=$("accName").value.trim();save("acc",state.acc);renderAccount();toast(state.acc?"✅ حُفظ الحساب المحلي":"اكتب اسمك أولًا")});
+/* محوّل العملات */
+function calc(amt,cur,rateIqd,rateEgp){var usd=cur==="usd"?amt:cur==="iqd"?amt/rateIqd:amt/rateEgp;
+  return{usd:usd,iqd:usd*rateIqd,egp:usd*rateEgp}}
+function doCalc(){var r=calc(+$("calcAmt").value||0,$("calcCur").value,+$("rateIqd").value||1480,+$("rateEgp").value||48);
+  $("calcOut").innerHTML='<div class="order">💱 القيمة: <b>'+r.usd.toFixed(2)+' دولار</b> = <b>'+fmt(Math.round(r.iqd))+' دينار</b> = <b>'+fmt(Math.round(r.egp))+' جنيه</b></div>';beep(700)}
 $("calcBtn").addEventListener("click",doCalc);
-["calcAmt","calcCur","rateIqd","rateEgp","calcProfit"].forEach(function(id){$(id).addEventListener("input",doCalc)});
+["calcAmt","calcCur","rateIqd","rateEgp"].forEach(function(id){$(id).addEventListener("input",doCalc)});
 /* المدونة والدعم */
 $("blogList").innerHTML=ARTICLES.map(function(a,i){return '<div class="card"><h3 style="margin:0 0 8px">'+a.t+'</h3><p style="color:var(--muted)">'+a.b.slice(0,110)+'…</p><button class="btn small" data-art="'+i+'">اقرأ المقال</button></div>'}).join("");
 document.querySelectorAll("[data-art]").forEach(function(b){b.addEventListener("click",function(){var a=ARTICLES[+b.dataset.art];$("aTitle").textContent=a.t;$("aBody").innerHTML="<p>"+a.b+"</p>";show("article")})});
 $("faqList").innerHTML=FAQS.map(function(f){return "<details><summary>"+f.q+"</summary><p>"+f.a+"</p></details>"}).join("");
-applyTheme();renderGrid();renderBal();renderOrders();renderWallet();doCalc();
+applyTheme();renderGrid();renderOrders();renderAccount();doCalc();
 window.__test={luhnValid:luhnValid,calc:calc,buildOrderText:buildOrderText,SERVICES:SERVICES,filtered:filtered,state:state};
 </script>
 </body>
