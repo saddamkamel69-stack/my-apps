@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل العراق — الكودي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a1626;--bg2:#0e1e36;--card:#13273f;--card2:#18304e;--line:#22405f;--txt:#eef4fb;--mut:#93a9c2;--gold:#f5c542;--gold2:#ffdf8a;--green:#25d366;--red:#ff5a5a;--blue:#3ea6ff}
+body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1b3a5f 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--txt);min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;width:100%;background:#0c1c31;border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 14px;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{font-size:14px;color:var(--mut);display:block;margin:14px 2px 6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 96px}
+header{position:sticky;top:0;z-index:30;background:rgba(10,22,38,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.logo{font-size:20px;font-weight:900;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.citybtn{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700}
+.bell{position:relative;font-size:24px;padding:6px}
+.bell .dot{position:absolute;top:4px;inset-inline-end:4px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+.dua{text-align:center;color:var(--gold);font-weight:800;font-size:15px;line-height:1.9;padding:10px 14px 2px;text-shadow:0 0 18px rgba(245,197,66,.35)}
+.credit{text-align:center;color:var(--gold2);font-size:13px;padding:2px 0 8px}
+#updBanner{display:none;margin:12px 0 0;background:linear-gradient(135deg,#14532d,#166534);border:1px solid var(--gold);border-radius:16px;padding:14px;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#updBanner.on{display:flex}
+#updBanner .grow{flex:1;font-weight:800}
+#updBtn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00;font-weight:900;border-radius:12px;padding:11px 18px;font-size:16px}
+#updClose{font-size:18px;color:#cfe8d4;padding:6px}
+.topcats{display:flex;justify-content:space-between;gap:4px;margin:16px 0 6px}
+.topcat{flex:1;text-align:center;padding:8px 2px;border-radius:16px}
+.topcat .ic{font-size:27px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.topcat .nm{font-size:14px;font-weight:700;margin-top:5px;display:block}
+.topcat:active,.circle:active{transform:scale(.95)}
+.circles{display:flex;justify-content:space-between;gap:4px;margin:14px 0}
+.circle{flex:1;text-align:center}
+.circle .disc{width:64px;height:64px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:radial-gradient(circle at 32% 28%,#33567e,#16293f 70%);border:1px solid var(--line);box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.25)}
+.circle .nm{font-size:14px;font-weight:700;margin-top:7px;display:block}
+.searchbox{position:relative;margin:10px 0 4px}
+.searchbox input{padding-inline-start:46px;border-radius:16px;background:var(--card)}
+.searchbox .sic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);font-size:19px}
+.note{background:rgba(245,197,66,.09);border:1px dashed rgba(245,197,66,.55);color:#ffe9ad;border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.8;margin:14px 0}
+.secttl{font-size:19px;font-weight:900;margin:20px 2px 10px;display:flex;align-items:center;gap:8px}
+.secttl .more{margin-inline-start:auto;font-size:14px;color:var(--blue);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px 14px;display:flex;align-items:center;gap:12px;text-align:start;box-shadow:0 8px 20px rgba(0,0,0,.35);width:100%}
+.subcard .ic{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#3d6491,#1a3049 72%);display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--line)}
+.subcard .nm{font-weight:800;font-size:16px;line-height:1.5}
+.subcard .ct{color:var(--mut);font-size:13px}
+.listing{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 12px 28px rgba(0,0,0,.4);width:100%;text-align:start;padding:0;display:block}
+.ph{height:150px;position:relative;display:flex;align-items:center;justify-content:center;font-size:72px}
+.ph .vf{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.88);color:#14532d;font-weight:900;font-size:13px;border-radius:999px;padding:5px 12px}
+.ph .sample{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(0,0,0,.55);color:#ffe9ad;font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px}
+.heart{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);font-size:21px;display:flex;align-items:center;justify-content:center;z-index:2}
+.heart.on{color:var(--red)}
+.lbody{padding:14px 16px 16px}
+.lname{font-size:19px;font-weight:900}
+.lsub{color:var(--mut);font-size:15px;margin-top:3px}
+.lmeta{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:14px;color:#c7d7ea}
+.price{color:var(--gold);font-weight:900}
+.stars{color:var(--gold);letter-spacing:1px}
+.backrow{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.backbtn{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:21px;color:var(--gold);display:flex;align-items:center;justify-content:center}
+.ptitle{font-size:22px;font-weight:900}
+.btn{display:block;width:100%;text-align:center;border-radius:16px;padding:15px;font-size:17px;font-weight:900;margin:12px 0}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00;box-shadow:0 10px 24px rgba(245,197,66,.25)}
+.btn.green{background:linear-gradient(135deg,#2ee06f,#1da851);color:#04240f}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;line-height:1.9}
+.menuitem{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;font-size:17px;font-weight:800}
+.menuitem .ic{font-size:24px}
+.menuitem .arr{margin-inline-start:auto;color:var(--mut)}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(7,15,27,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+nav.bottom .in{max-width:760px;margin:0 auto;display:flex}
+nav.bottom button{flex:1;padding:9px 0 11px;text-align:center;color:var(--mut);font-size:13px;font-weight:700;position:relative}
+nav.bottom button .ic{display:block;font-size:23px;margin-bottom:2px}
+nav.bottom button.on{color:var(--blue)}
+nav.bottom .bdg{position:absolute;top:5px;inset-inline-start:calc(50% + 6px);background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:760px;max-height:82dvh;overflow:auto;padding:18px}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 17px;margin:5px;font-size:15px;font-weight:700}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00;border-color:var(--gold)}
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(20px);background:#10263f;border:1px solid var(--gold);color:var(--txt);border-radius:14px;padding:13px 20px;font-weight:800;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.msg{max-width:82%;padding:12px 15px;border-radius:18px;margin:9px 0;line-height:1.8;font-size:16px}
+.msg.me{background:linear-gradient(135deg,#1d4d2e,#14532d);margin-inline-start:auto;border-end-end-radius:5px}
+.msg.them{background:var(--card2);border:1px solid var(--line);border-end-start-radius:5px}
+.msg .tm{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.chatbar{display:flex;gap:9px;margin-top:14px}
+.chatbar input{flex:1}
+.chatbar button{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00;font-weight:900;border-radius:14px;padding:0 22px;font-size:16px}
+table.rates{width:100%;border-collapse:collapse}
+table.rates td,table.rates th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:start;font-size:16px}
+table.rates input{padding:8px 10px;font-size:15px}
+.empty{text-align:center;color:var(--mut);padding:44px 16px;font-size:17px;line-height:2}
+.ratebtn{font-size:30px;color:#42597a;padding:2px}
+.ratebtn.on{color:var(--gold)}
+.wa-float{display:block;text-align:center;background:linear-gradient(135deg,#2ee06f,#1da851);color:#04240f;font-weight:900;border-radius:16px;padding:15px;margin:18px 0 6px;font-size:17px}
+@media(max-width:420px){.circle .disc{width:56px;height:56px;font-size:26px}.grid2{gap:9px}.subcard{padding:13px 10px}.subcard .nm{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<button class="bell" id="bellBtn" aria-label="الإشعارات">🔔<span class="dot" id="bellDot"></span></button>
+<div class="logo">📍 دليل العراق</div>
+<div style="flex:1"></div>
+<button class="citybtn" id="cityBtn">🏙️ <span id="cityName">عدة مدن</span> ⌄</button>
+</div></header>
+<div class="wrap">
+<div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+<div class="credit">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+<div id="updBanner" role="alert"><div class="grow" id="updText">🔔 يوجد تحديث جديد</div><button id="updBtn">حدّث الآن</button><button id="updClose" aria-label="إغلاق">✕</button></div>
+<main id="app"></main>
+<button class="wa-float" id="waBtn">💬 تواصل واستفسار — واتساب</button>
+</div>
+<nav class="bottom"><div class="in">
+<button data-nav="home"><span class="ic">🏠</span>الرئيسية</button>
+<button data-nav="cats"><span class="ic">🗂️</span>الفئات</button>
+<button data-nav="messages"><span class="ic">💬</span>الرسائل<span class="bdg" id="msgBdg" style="display:none">1</span></button>
+<button data-nav="menu"><span class="ic">☰</span>القائمة</button>
+</div></nav>
+<div class="modal" id="cityModal"><div class="sheet">
+<div class="ptitle">🏙️ اختر المدينة</div>
+<div id="cityChips" style="margin-top:14px"></div>
+<button class="btn ghost" id="cityClose">إغلاق</button>
+</div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const APP_VER='1.0';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toAr=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function openExt(u){ if(window.Android&&Android.openExternal){Android.openExternal(u);} else {window.open(u,'_blank');} }
+let _tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),3200);}
+function clickSfx(){try{const C=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());const o=C.createOscillator(),g=C.createGain();o.frequency.value=660;g.gain.setValueAtTime(.06,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.09);o.connect(g);g.connect(C.destination);o.start();o.stop(C.currentTime+.1);}catch(e){}}
+
+const CITIES=['عدة مدن','بغداد','البصرة','نينوى','أربيل','النجف','كربلاء','بابل','ديالى','الأنبار','ذي قار','واسط','ميسان','القادسية','المثنى','صلاح الدين','كركوك','دهوك','السليمانية','حلبجة'];
+const CATS=[
+{id:'jobs',n:'الوظائف',ic:'💼',subs:['وظائف حكومية','وظائف أهلية','تدريس','هندسة','طب وتمريض','محاسبة وإدارة','مبيعات وتسويق','حرف ومهن','عمل عن بُعد','تدريب وتطوير']},
+{id:'buysell',n:'بيع وشراء',ic:'🛒',subs:['سيارات','عقارات','هواتف','أثاث منزلي','أجهزة كهربائية','ملابس','دراجات','أراضٍ','معدات وآلات','أخرى']},
+{id:'offers',n:'العروض',ic:'🏷️',subs:['عروض المطاعم','عروض الملابس','عروض الإلكترونيات','عروض الصيدليات','عروض السفر','تخفيضات عامة']},
+{id:'services',n:'الخدمات',ic:'🛠️',subs:['صيانة وتصليح','تنظيف','نقل وشحن','تصوير وطباعة','حلاقة وتجميل','كهرباء وسباكة','حدادة ونجارة','خدمات إلكترونية','توصيل طلبات','أخرى']},
+{id:'bourse',n:'البورصة',ic:'📈',subs:['أسعار العملات','أسعار الذهب','مكاتب صيرفة']},
+{id:'doctors',n:'الأطباء',ic:'🩺',subs:['اطباء الأسنان','النسائية والتوليد والعقم','اطباء الامراض الجلدية','جراحة تجميلية وترميمية','الانف والاذن والحنجرة','اطباء العيون','الطب الباطني','اختصاص الكلى والمسالك البولية','اطباء الاطفال','جراحة الاطفال','الجراحة العامة والمنظارية','جراحة العظام والكسور','امراض نفسية وعصبية','طب الجملة العصبية','اختصاص امراض القلب','المفاصل والروماتيزم','الأشعة والسونار','المختبرات الطبية','الصيدليات','المستشفيات والعيادات']},
+{id:'teachers',n:'المدرسين',ic:'🎓',subs:['رياضيات','فيزياء','كيمياء','أحياء','لغة عربية','لغة إنكليزية','اجتماعيات','حاسوب','دروس خصوصية','معاهد ودورات']},
+{id:'lawyers',n:'المحامين',ic:'⚖️',subs:['قضايا مدنية','قضايا جنائية','أحوال شخصية','عقارات وتسجيل','شركات وتجارة','استشارات قانونية','كاتب عدل']},
+{id:'restaurants',n:'المطاعم',ic:'🍽️',subs:['مطاعم عراقية','مشويات','بيتزا ووجبات سريعة','حلويات ومعجنات','مقاهي وكافيهات','مأكولات بحرية','توصيل طعام']},
+{id:'companies',n:'الشركات',ic:'🏢',subs:['شركات مقاولات','شركات نقل','مكاتب عقارية','مكاتب سفر وسياحة','شركات تقنية','مصانع ومعامل','مخازن وجملة']},
+{id:'more',n:'المزيد',ic:'⊞',subs:['صيدليات','فنادق','قاعات مناسبات','مدارس وجامعات','رياضة ونوادٍ','سيارات أجرة','محطات وقود','مكتبات وقرطاسية']}
+];
+const catById=id=>CATS.find(c=>c.id===id);
+const GRADS=['linear-gradient(135deg,#274b73,#13273f)','linear-gradient(135deg,#5b3a6e,#241a38)','linear-gradient(135deg,#14532d,#0c2b1a)','linear-gradient(135deg,#7a4a12,#3a2408)','linear-gradient(135deg,#6e2a3a,#33121c)','linear-gradient(135deg,#175e63,#0b2e31)'];
+/* إعلانات نموذجية للعرض فقط — ليست أشخاصًا أو جهات حقيقية */
+const SEED=[
+{id:'s1',cat:'doctors',sub:'الطب الباطني',name:'عيادة الطب الباطني — نموذج',city:'بغداد',area:'الكرادة',phone:'07800000001',desc:'نموذج تجريبي لعرض شكل إعلان الطبيب في الدليل: اختصاص باطنية، فحص وتشخيص ومتابعة. استبدله بإعلانك الحقيقي من زر «أضف إعلانك».',views:945,rating:4.8,reviews:37,verified:true,hours:'السبت – الخميس: ٤ – ٩ مساءً',ic:'🩺'},
+{id:'s2',cat:'doctors',sub:'اطباء الأسنان',name:'مجمع طب الأسنان — نموذج',city:'البصرة',area:'الجزائر',phone:'07800000002',desc:'نموذج تجريبي: زراعة وتقويم وتجميل الأسنان بأحدث الأجهزة.',views:612,rating:4.6,reviews:21,verified:true,hours:'يوميًا: ٩ صباحًا – ٩ مساءً',ic:'🦷'},
+{id:'s3',cat:'doctors',sub:'اطباء العيون',name:'مركز طب العيون — نموذج',city:'نينوى',area:'الموصل — الزهور',phone:'07800000003',desc:'نموذج تجريبي: فحص نظر وعمليات ليزر وتصحيح بصر.',views:430,rating:4.7,reviews:18,verified:false,hours:'السبت – الخميس: ١٠ صباحًا – ٨ مساءً',ic:'👁️'},
+{id:'s4',cat:'doctors',sub:'النسائية والتوليد والعقم',name:'عيادة النسائية والتوليد — نموذج',city:'أربيل',area:'شارع ١٠٠ متر',phone:'07800000004',desc:'نموذج تجريبي: متابعة حمل وولادة وعلاج عقم.',views:388,rating:4.9,reviews:44,verified:true,hours:'يوميًا عدا الجمعة: ٣ – ٨ مساءً',ic:'🤰'},
+{id:'s5',cat:'teachers',sub:'رياضيات',name:'مدرس رياضيات سادس علمي — نموذج',city:'بغداد',area:'المنصور',phone:'07800000005',desc:'نموذج تجريبي: شرح مبسط وملازم ومراجعات مركزة قبل الامتحانات الوزارية.',views:820,rating:4.9,reviews:63,verified:true,hours:'دروس مسائية',ic:'📐'},
+{id:'s6',cat:'teachers',sub:'لغة إنكليزية',name:'معهد اللغة الإنكليزية — نموذج',city:'النجف',area:'شارع الروان',phone:'07800000006',desc:'نموذج تجريبي: دورات محادثة وقواعد لجميع المراحل.',views:355,rating:4.5,reviews:14,verified:false,hours:'٩ صباحًا – ٨ مساءً',ic:'🇬🇧'},
+{id:'s7',cat:'lawyers',sub:'أحوال شخصية',name:'مكتب المحاماة والاستشارات — نموذج',city:'كربلاء',area:'باب بغداد',phone:'07800000007',desc:'نموذج تجريبي: قضايا أحوال شخصية وعقارات واستشارات قانونية.',views:502,rating:4.7,reviews:29,verified:true,hours:'الأحد – الخميس: ٩ – ٣',ic:'⚖️'},
+{id:'s8',cat:'lawyers',sub:'عقارات وتسجيل',name:'محامي تسجيل عقارات — نموذج',city:'بابل',area:'الحلة — باب الحسين',phone:'07800000008',desc:'نموذج تجريبي: نقل ملكية وتدقيق سندات ومعاملات طابو.',views:274,rating:4.4,reviews:9,verified:false,hours:'٩ صباحًا – ٢ ظهرًا',ic:'🏠'},
+{id:'s9',cat:'restaurants',sub:'مشويات',name:'مطعم المشويات العراقية — نموذج',city:'بغداد',area:'شارع فلسطين',phone:'07800000009',desc:'نموذج تجريبي: كباب وتكة ودجاج على الفحم مع توصيل داخل المنطقة.',views:1104,rating:4.8,reviews:88,verified:true,hours:'١١ صباحًا – ١٢ ليلًا',ic:'🍢'},
+{id:'s10',cat:'restaurants',sub:'حلويات ومعجنات',name:'حلويات ومعجنات — نموذج',city:'ذي قار',area:'الناصرية — الحبوبي',phone:'07800000010',desc:'نموذج تجريبي: كنافة وبقلاوة وكيك مناسبات بالطلب.',views:466,rating:4.6,reviews:31,verified:true,hours:'٨ صباحًا – ١١ مساءً',ic:'🍰'},
+{id:'s11',cat:'jobs',sub:'وظائف أهلية',name:'مطلوب موظف مبيعات — نموذج',city:'بغداد',area:'الكرادة',phone:'07800000011',desc:'نموذج تجريبي لإعلان وظيفة: خبرة سنة، راتب + عمولات. أرسل سيرتك واتساب.',views:731,rating:4.2,reviews:6,verified:true,hours:'دوام كامل',ic:'💼',price:'الراتب عند المقابلة'},
+{id:'s12',cat:'jobs',sub:'تدريس',name:'مطلوب مدرس فيزياء — نموذج',city:'واسط',area:'الكوت',phone:'07800000012',desc:'نموذج تجريبي: مدرسة أهلية تطلب مدرس فيزياء للمرحلة الإعدادية.',views:298,rating:4.3,reviews:4,verified:false,hours:'دوام صباحي',ic:'🧲',price:'حسب الخبرة'},
+{id:'s13',cat:'buysell',sub:'سيارات',name:'سيارة للبيع — نموذج',city:'البصرة',area:'المعقل',phone:'07800000013',desc:'نموذج تجريبي لإعلان بيع: موديل حديث، فحص كامل، أوراق جاهزة للنقل.',views:1520,rating:4.5,reviews:12,verified:true,hours:'اتصال بأي وقت',ic:'🚗',price:'السعر عند الاتصال'},
+{id:'s14',cat:'buysell',sub:'هواتف',name:'محل هواتف وإكسسوارات — نموذج',city:'ديالى',area:'بعقوبة — التحرير',phone:'07800000014',desc:'نموذج تجريبي: هواتف جديدة ومستعملة مع ضمان وصيانة فورية.',views:689,rating:4.6,reviews:40,verified:true,hours:'٩ صباحًا – ١٠ مساءً',ic:'📱'},
+{id:'s15',cat:'buysell',sub:'عقارات',name:'دار للبيع — نموذج',city:'الأنبار',area:'الرمادي',phone:'07800000015',desc:'نموذج تجريبي: دار طابقين في حي سكني هادئ، قريبة من الخدمات.',views:943,rating:4.4,reviews:8,verified:false,hours:'معاينة بالاتفاق',ic:'🏡',price:'السعر عند الاتصال'},
+{id:'s16',cat:'offers',sub:'عروض المطاعم',name:'عرض عائلي — نموذج',city:'بغداد',area:'زيونة',phone:'07800000016',desc:'نموذج تجريبي لعرض: خصم على الوجبات العائلية أيام الأسبوع.',views:577,rating:4.7,reviews:25,verified:true,hours:'طوال الأسبوع',ic:'🏷️',price:'خصم ٢٥٪'},
+{id:'s17',cat:'offers',sub:'عروض الإلكترونيات',name:'تخفيضات إلكترونيات — نموذج',city:'أربيل',area:'القلعة',phone:'07800000017',desc:'نموذج تجريبي: تخفيضات على الشاشات والأجهزة المنزلية لفترة محدودة.',views:812,rating:4.5,reviews:19,verified:true,hours:'١٠ صباحًا – ١٠ مساءً',ic:'📺',price:'حتى ٤٠٪'},
+{id:'s18',cat:'services',sub:'صيانة وتصليح',name:'صيانة سبالت وثلاجات — نموذج',city:'ميسان',area:'العمارة',phone:'07800000018',desc:'نموذج تجريبي: نصب وصيانة وشحن غاز مع ضمان على العمل.',views:441,rating:4.8,reviews:52,verified:true,hours:'خدمة منزلية يومية',ic:'❄️'},
+{id:'s19',cat:'services',sub:'نقل وشحن',name:'نقل أثاث بين المحافظات — نموذج',city:'بغداد',area:'باب الشرجي',phone:'07800000019',desc:'نموذج تجريبي: سيارات مغلقة وعمال تحميل وتغليف آمن.',views:366,rating:4.6,reviews:17,verified:false,hours:'٢٤ ساعة',ic:'🚚'},
+{id:'s20',cat:'services',sub:'حلاقة وتجميل',name:'صالون حلاقة رجالي — نموذج',city:'كركوك',area:'طريق بغداد',phone:'07800000020',desc:'نموذج تجريبي: قصات حديثة وعناية بالبشرة وحجز مسبق.',views:289,rating:4.7,reviews:33,verified:true,hours:'١٠ صباحًا – ١١ مساءً',ic:'💈'},
+{id:'s21',cat:'companies',sub:'مكاتب عقارية',name:'مكتب عقاري — نموذج',city:'النجف',area:'حي الأمير',phone:'07800000021',desc:'نموذج تجريبي: بيع وشراء وإيجار الدور والأراضي.',views:518,rating:4.5,reviews:15,verified:true,hours:'٩ صباحًا – ٩ مساءً',ic:'🏢'},
+{id:'s22',cat:'companies',sub:'مكاتب سفر وسياحة',name:'مكتب سفر وسياحة — نموذج',city:'بغداد',area:'السعدون',phone:'07800000022',desc:'نموذج تجريبي: تذاكر طيران وفيز ورحلات سياحية.',views:604,rating:4.6,reviews:27,verified:true,hours:'٩ صباحًا – ٨ مساءً',ic:'✈️'},
+{id:'s23',cat:'bourse',sub:'مكاتب صيرفة',name:'مكتب صيرفة — نموذج',city:'بغداد',area:'الحارثية',phone:'07800000023',desc:'نموذج تجريبي: بيع وشراء العملات وتحويلات داخلية وخارجية.',views:733,rating:4.7,reviews:41,verified:true,hours:'٨ صباحًا – ٩ مساءً',ic:'💱'},
+{id:'s24',cat:'doctors',sub:'الصيدليات',name:'صيدلية — نموذج',city:'القادسية',area:'الديوانية — العروبة',phone:'07800000024',desc:'نموذج تجريبي: أدوية ومستلزمات طبية وتوصيل داخل المدينة.',views:394,rating:4.8,reviews:36,verified:true,hours:'٨ صباحًا – ١٢ ليلًا',ic:'💊'},
+{id:'s25',cat:'teachers',sub:'كيمياء',name:'مدرّسة كيمياء — نموذج',city:'صلاح الدين',area:'تكريت',phone:'07800000025',desc:'نموذج تجريبي: دروس خصوصية للسادس العلمي مع ملازم ملخصة.',views:247,rating:4.9,reviews:22,verified:false,hours:'دروس مسائية',ic:'🧪'},
+{id:'s26',cat:'more',sub:'قاعات مناسبات',name:'قاعة مناسبات — نموذج',city:'المثنى',area:'السماوة',phone:'07800000026',desc:'نموذج تجريبي: قاعة أفراح ومناسبات بسعة كبيرة وخدمات ضيافة.',views:331,rating:4.6,reviews:11,verified:true,hours:'حجز مسبق',ic:'🎉'}
+];
+const DEFAULT_RATES=[
+{n:'الدولار الأمريكي 🇺🇸',buy:'',sell:''},{n:'اليورو 🇪🇺',buy:'',sell:''},{n:'الجنيه الإسترليني 🇬🇧',buy:'',sell:''},
+{n:'الليرة التركية 🇹🇷',buy:'',sell:''},{n:'الريال السعودي 🇸🇦',buy:'',sell:''},{n:'الدرهم الإماراتي 🇦🇪',buy:'',sell:''},
+{n:'مثقال ذهب عيار ٢١ 🥇',buy:'',sell:''},{n:'مثقال ذهب عيار ١٨ 🥇',buy:'',sell:''}];
+let S;
+try{S=JSON.parse(localStorage.getItem('iqDalilIraqV1')||'{}');}catch(e){S={};}
+S.favs=S.favs||[];S.mine=S.mine||[];S.msgs=S.msgs||{};S.city=S.city||'عدة مدن';S.ratings=S.ratings||{};S.viewsX=S.viewsX||{};S.rates=S.rates||null;S.notifSeen=!!S.notifSeen;
+function save(){try{localStorage.setItem('iqDalilIraqV1',JSON.stringify(S));}catch(e){}}
+function allListings(){return S.mine.concat(SEED);}
+function listingById(id){return allListings().find(l=>l.id===id);}
+function isFav(id){return S.favs.indexOf(id)>=0;}
+function viewsOf(l){return (l.views||0)+(S.viewsX[l.id]||0);}
+function stars(r){let h='';for(let i=1;i<=5;i++)h+=i<=Math.round(r)?'★':'☆';return h;}
+let view={name:'home'}, stack=[];
+function go(v,push){ if(push!==false&&view.name!==v.name)stack.push(view); view=v; render(); window.scrollTo(0,0); }
+function goBack(){ const p=stack.pop(); view=p||{name:'home'}; render(); window.scrollTo(0,0); }
+try{history.pushState({app:1},'');window.addEventListener('popstate',()=>{if(stack.length){goBack();history.pushState({app:1},'');}});}catch(e){}
+
+function listingCard(l,i){
+ const fav=isFav(l.id);
+ return '<div class="listing" role="button" tabindex="0" data-open="'+l.id+'">'
+ +'<div class="ph" style="background:'+GRADS[i%GRADS.length]+'"><span>'+(l.ic||'📍')+'</span>'
+ +(l.verified?'<span class="vf">✔ تم التحقق</span>':'')
+ +(l.mine?'<span class="sample">⭐ إعلاني</span>':'<span class="sample">نموذج تجريبي</span>')
+ +'<button class="heart'+(fav?' on':'')+'" data-fav="'+l.id+'" aria-label="مفضلة">'+(fav?'❤️':'🤍')+'</button></div>'
+ +'<div class="lbody"><div class="lname">'+esc(l.name)+'</div>'
+ +'<div class="lsub">'+esc(l.sub)+' — '+esc(catById(l.cat)?catById(l.cat).n:'')+'</div>'
+ +'<div class="lmeta"><span>📍 '+esc(l.city)+(l.area?' — '+esc(l.area):'')+'</span>'
+ +'<span>👁️ '+toAr(viewsOf(l))+' عرض</span>'
+ +'<span class="stars">'+stars(l.rating||0)+'</span><span>'+toAr(l.rating||0)+' ('+toAr(l.reviews||0)+')</span>'
+ +(l.price?'<span class="price">💰 '+esc(l.price)+'</span>':'')
+ +'</div></div></div>';
+}
+function filtered(cat,sub,q){
+ return allListings().filter(l=>{
+  if(cat&&l.cat!==cat)return false;
+  if(sub&&l.sub!==sub)return false;
+  if(S.city!=='عدة مدن'&&l.city!==S.city)return false;
+  if(q){const t=(l.name+' '+l.sub+' '+l.city+' '+(l.area||'')+' '+(l.desc||'')).toLowerCase();if(t.indexOf(q.toLowerCase())<0)return false;}
+  return true;
+ });
+}
+function backRow(title){return '<div class="backrow"><button class="backbtn" data-back="1" aria-label="رجوع">➜</button><div class="ptitle">'+esc(title)+'</div></div>';}
+function searchBox(id,val){return '<div class="searchbox"><span class="sic">🔍</span><input id="'+id+'" type="search" placeholder="بحث…" value="'+esc(val||'')+'"></div>';}
+const SAMPLE_NOTE='<div class="note">ℹ️ الإعلانات المعروضة الآن <b>نماذج تجريبية للعرض</b> لتوضيح شكل الدليل. أضف إعلانك الحقيقي مجانًا من «أضف إعلانك» وسيظهر على جهازك، وأرسله واتساب للنشر.</div>';
+const SERVER_NOTE='<div class="card">🌐 <b>ملاحظة صريحة:</b> ظهور الإعلانات والرسائل لجميع المستخدمين مباشرة يحتاج سيرفرًا مدفوعًا. في هذه النسخة المجانية: إعلاناتك ورسائلك تُحفظ على جهازك، وترسل إعلانك عبر واتساب إلى الإدارة لنشره.</div>';
+
+function vHome(){
+ const top=['jobs','buysell','offers','services','bourse'], circ=['doctors','teachers','lawyers','restaurants','more'];
+ let h='<div class="topcats">'+top.map(id=>{const c=catById(id);return '<button class="topcat" data-cat="'+id+'"><span class="ic">'+c.ic+'</span><span class="nm">'+c.n+'</span></button>';}).join('')+'</div>';
+ h+='<div class="circles">'+circ.map(id=>{const c=catById(id);return '<button class="circle" data-cat="'+id+'"><span class="disc">'+c.ic+'</span><span class="nm">'+c.n+'</span></button>';}).join('')+'</div>';
+ h+=searchBox('homeSearch',view.q||'');
+ h+=SAMPLE_NOTE;
+ h+='<button class="btn gold" data-go="add">➕ أضف إعلانك مجانًا</button>';
+ const q=(view.q||'').trim();
+ const list=filtered(null,null,q).slice().sort((a,b)=>viewsOf(b)-viewsOf(a));
+ h+='<div class="secttl">🔥 '+(q?'نتائج البحث':'الأكثر مشاهدة')+(S.city!=='عدة مدن'?' في '+esc(S.city):'')+'<span class="more">'+toAr(list.length)+' إعلان</span></div>';
+ h+=list.length?list.slice(0,20).map(listingCard).join(''):'<div class="empty">لا توجد نتائج مطابقة 🔍<br>جرّب كلمة أخرى أو غيّر المدينة من الأعلى.</div>';
+ return h;
+}
+function vCats(){
+ let h=backRow('الفئات');
+ h+='<div class="grid2">'+CATS.map(c=>{
+   const n=allListings().filter(l=>l.cat===c.id).length;
+   return '<button class="subcard" data-cat="'+c.id+'"><span class="ic">'+c.ic+'</span><span><span class="nm">'+c.n+'</span><br><span class="ct">'+toAr(n)+' إعلان — '+toAr(c.subs.length)+' قسم</span></span></button>';
+ }).join('')+'</div>';
+ return h;
+}
+function vSub(catId){
+ const c=catById(catId); if(!c)return vHome();
+ let h=backRow(c.n);
+ h+=searchBox('subSearch',view.q||'');
+ if(catId==='bourse')h+='<button class="btn gold" data-go="rates">📈 أسعار العملات والذهب</button>';
+ h+='<div class="grid2" style="margin-top:14px">'+c.subs.map(s=>{
+   const n=allListings().filter(l=>l.cat===catId&&l.sub===s).length;
+   return '<button class="subcard" data-sub="'+esc(s)+'" data-cat2="'+catId+'"><span class="ic">'+c.ic+'</span><span><span class="nm">'+esc(s)+'</span>'+(n?'<br><span class="ct">'+toAr(n)+' إعلان</span>':'')+'</span></button>';
+ }).join('')+'</div>';
+ const q=(view.q||'').trim();
+ if(q){const list=filtered(catId,null,q);h+='<div class="secttl">🔍 نتائج البحث<span class="more">'+toAr(list.length)+'</span></div>'+(list.length?list.map(listingCard).join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>');}
+ else{const list=filtered(catId,null,'');if(list.length)h+='<div class="secttl">'+c.ic+' كل إعلانات '+c.n+'<span class="more">'+toAr(list.length)+'</span></div>'+list.map(listingCard).join('');}
+ return h;
+}
+function vList(catId,sub){
+ const c=catById(catId);
+ let h=backRow(sub);
+ h+=searchBox('listSearch',view.q||'');
+ const list=filtered(catId,sub,(view.q||'').trim());
+ h+='<div class="secttl">'+(c?c.ic:'')+' '+esc(sub)+(S.city!=='عدة مدن'?' — '+esc(S.city):'')+'<span class="more">'+toAr(list.length)+' إعلان</span></div>';
+ h+=list.length?list.map(listingCard).join(''):'<div class="empty">لا توجد إعلانات هنا بعد 📭<br>كن أول من يضيف إعلانًا مجانًا.<br><button class="btn gold" data-go="add" style="max-width:320px;margin:16px auto">➕ أضف إعلانك</button></div>';
+ return h;
+}
+function vDetail(id){
+ const l=listingById(id); if(!l)return vHome();
+ const fav=isFav(id), myRate=S.ratings[id]||0;
+ let h=backRow('تفاصيل الإعلان');
+ h+='<div class="listing" style="cursor:default"><div class="ph" style="height:190px;font-size:92px;background:'+GRADS[0]+'"><span>'+(l.ic||'📍')+'</span>'
+ +(l.verified?'<span class="vf">✔ تم التحقق</span>':'')
+ +(l.mine?'<span class="sample">⭐ إعلاني</span>':'<span class="sample">نموذج تجريبي</span>')
+ +'<button class="heart'+(fav?' on':'')+'" data-fav="'+l.id+'">'+(fav?'❤️':'🤍')+'</button></div>'
+ +'<div class="lbody"><div class="lname" style="font-size:22px">'+esc(l.name)+'</div>'
+ +'<div class="lsub">'+esc(l.sub)+' — '+esc(catById(l.cat)?catById(l.cat).n:'')+'</div>'
+ +'<div class="lmeta"><span>📍 '+esc(l.city)+(l.area?' — '+esc(l.area):'')+'</span><span>👁️ '+toAr(viewsOf(l))+' عرض</span>'
+ +'<span class="stars">'+stars(l.rating||0)+'</span><span>'+toAr(l.rating||0)+' ('+toAr(l.reviews||0)+' تقييم)</span>'
+ +(l.price?'<span class="price">💰 '+esc(l.price)+'</span>':'')+'</div></div></div>';
+ h+='<div class="card"><b>📝 الوصف</b><br>'+esc(l.desc||'—')
+ +(l.hours?'<br><br><b>🕐 أوقات العمل:</b> '+esc(l.hours):'')
+ +'<br><b>📞 الهاتف:</b> <span dir="ltr">'+esc(l.phone||'')+'</span></div>';
+ h+='<div class="btnrow"><button class="btn gold" data-call="'+esc(l.phone||'')+'">📞 اتصال</button>'
+ +'<button class="btn green" data-wa-listing="'+l.id+'">💬 واتساب</button></div>';
+ h+='<div class="btnrow"><button class="btn ghost" data-chat="'+l.id+'">✉️ مراسلة داخل التطبيق</button>'
+ +'<button class="btn ghost" data-share="'+l.id+'">🔗 مشاركة الإعلان</button></div>';
+ h+='<div class="card" style="text-align:center"><b>⭐ قيّم هذا الإعلان</b><br>'
+ +[1,2,3,4,5].map(i=>'<button class="ratebtn'+(i<=myRate?' on':'')+'" data-rate="'+i+'" data-rate-id="'+l.id+'">★</button>').join('')
+ +(myRate?'<div style="color:var(--mut)">تقييمك: '+toAr(myRate)+' من ٥ — شكرًا لك</div>':'')+'</div>';
+ if(l.mine)h+='<button class="btn ghost" data-del-mine="'+l.id+'" style="color:var(--red)">🗑️ حذف إعلاني</button>';
+ const rel=allListings().filter(x=>x.cat===l.cat&&x.id!==l.id).slice(0,4);
+ if(rel.length)h+='<div class="secttl">📌 إعلانات مشابهة</div>'+rel.map(listingCard).join('');
+ return h;
+}
+function vFavs(){
+ let h=backRow('المفضلة ❤️');
+ const list=allListings().filter(l=>isFav(l.id));
+ h+=list.length?list.map(listingCard).join(''):'<div class="empty">لا توجد إعلانات مفضلة بعد 🤍<br>اضغط القلب على أي إعلان لحفظه هنا.</div>';
+ return h;
+}
+function vMine(){
+ let h=backRow('إعلاناتي ⭐');
+ h+=S.mine.length?S.mine.map(listingCard).join(''):'<div class="empty">لم تضف إعلانًا بعد 📭</div>';
+ h+='<button class="btn gold" data-go="add">➕ أضف إعلانًا جديدًا</button>';
+ return h;
+}
+function vAdd(){
+ const f=view.form||{};
+ let h=backRow('أضف إعلانك مجانًا ➕');
+ h+='<div class="note">يُحفظ إعلانك على جهازك ويظهر فورًا في الدليل، ويمكنك إرساله واتساب إلى الإدارة لنشره للجميع.</div>';
+ h+='<label>اسم الإعلان / الاسم التجاري *</label><input id="fName" placeholder="مثال: عيادة الدكتور فلان" value="'+esc(f.name||'')+'">';
+ h+='<label>الفئة *</label><select id="fCat">'+CATS.filter(c=>c.id!=='more').map(c=>'<option value="'+c.id+'"'+(f.cat===c.id?' selected':'')+'>'+c.ic+' '+c.n+'</option>').join('')+'</select>';
+ const cat=catById(f.cat||'doctors');
+ h+='<label>القسم الفرعي *</label><select id="fSub">'+cat.subs.map(s=>'<option'+(f.sub===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select>';
+ h+='<label>المدينة *</label><select id="fCity">'+CITIES.slice(1).map(c=>'<option'+(f.city===c?' selected':'')+'>'+c+'</option>').join('')+'</select>';
+ h+='<label>المنطقة / العنوان</label><input id="fArea" placeholder="مثال: الكرادة — شارع ٦٢" value="'+esc(f.area||'')+'">';
+ h+='<label>رقم الهاتف (واتساب) *</label><input id="fPhone" type="tel" dir="ltr" placeholder="07xxxxxxxxx" value="'+esc(f.phone||'')+'">';
+ h+='<label>السعر (اختياري — للبيع والعروض)</label><input id="fPrice" placeholder="مثال: ٥٠٠ ألف دينار" value="'+esc(f.price||'')+'">';
+ h+='<label>أوقات العمل</label><input id="fHours" placeholder="مثال: يوميًا ٩ صباحًا – ٩ مساءً" value="'+esc(f.hours||'')+'">';
+ h+='<label>وصف الإعلان *</label><textarea id="fDesc" rows="4" placeholder="اكتب تفاصيل خدمتك أو منتجك…">'+esc(f.desc||'')+'</textarea>';
+ h+='<button class="btn gold" id="addSave">💾 حفظ الإعلان على الجهاز</button>';
+ h+='<button class="btn green" id="addSend">💬 حفظ وإرسال واتساب للنشر</button>';
+ return h;
+}
+function vMessages(){
+ let h=backRow('الرسائل 💬');
+ const threads=Object.keys(S.msgs).filter(id=>S.msgs[id].length);
+ h+='<div class="card">👋 <b>إدارة دليل العراق — الكودي</b><br>أهلًا بك في الدليل! تصفّح الأطباء والمدرسين والمحامين والمطاعم والوظائف والعروض، وأضف إعلانك مجانًا. للاستفسار اضغط زر الواتساب بالأسفل.</div>';
+ if(!threads.length)h+='<div class="empty">لا توجد محادثات بعد 💬<br>افتح أي إعلان واضغط «مراسلة داخل التطبيق».</div>';
+ else h+=threads.map(id=>{const l=listingById(id);const m=S.msgs[id][S.msgs[id].length-1];
+   return '<button class="menuitem" data-chat="'+id+'"><span class="ic">'+(l?l.ic||'📍':'📍')+'</span><span>'+esc(l?l.name:'إعلان')+'<br><small style="color:var(--mut);font-weight:400">'+esc(m.text.slice(0,60))+'</small></span><span class="arr">‹</span></button>';}).join('');
+ h+=SERVER_NOTE;
+ return h;
+}
+function vChat(id){
+ const l=listingById(id); if(!l)return vMessages();
+ let h=backRow(l.name);
+ h+='<div class="note">رسائلك تُحفظ على جهازك في هذه النسخة. للتواصل المباشر الفوري مع صاحب الإعلان استخدم زر الواتساب في صفحة الإعلان.</div>';
+ const msgs=S.msgs[id]||[];
+ h+=msgs.length?msgs.map(m=>'<div class="msg '+(m.me?'me':'them')+'">'+esc(m.text)+'<span class="tm">'+esc(m.time||'')+'</span></div>').join(''):'<div class="empty">ابدأ المحادثة ✉️</div>';
+ h+='<div class="chatbar"><input id="chatInput" placeholder="اكتب رسالتك…"><button id="chatSend">إرسال</button></div>';
+ return h;
+}
+function vNotif(){
+ let h=backRow('الإشعارات 🔔');
+ h+='<div class="card">🎉 <b>أهلًا بك في دليل العراق — الكودي</b><br>دليلك المجاني للأطباء والمدرسين والمحامين والمطاعم والوظائف والبيع والشراء والعروض والخدمات والبورصة في كل محافظات العراق.</div>';
+ h+='<div class="card">➕ <b>أضف إعلانك مجانًا</b><br>إذا كنت طبيبًا أو مدرسًا أو صاحب مهنة أو محل، أضف إعلانك من القائمة وأرسله واتساب للنشر.</div>';
+ h+='<div class="card">🔔 <b>إشعار التحديث</b><br>عند صدور إصدار أحدث سيظهر لك شريط التحديث أعلى الشاشة، وبالضغط عليه يتحدث التطبيق مباشرة.</div>';
+ return h;
+}
+function vRates(){
+ const rates=S.rates||DEFAULT_RATES;
+ let h=backRow('البورصة 📈');
+ h+='<div class="note">الأسعار هنا <b>استرشادية تُدخلها وتحدّثها بنفسك</b> وتُحفظ على جهازك — ليست أسعارًا مباشرة من السوق.</div>';
+ h+='<div class="card"><table class="rates"><tr><th>العملة / الذهب</th><th>شراء (د.ع)</th><th>بيع (د.ع)</th></tr>'
+ +rates.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td><input data-rate-buy="'+i+'" inputmode="numeric" placeholder="—" value="'+esc(r.buy)+'"></td><td><input data-rate-sell="'+i+'" inputmode="numeric" placeholder="—" value="'+esc(r.sell)+'"></td></tr>').join('')
+ +'</table></div>';
+ h+='<button class="btn gold" id="ratesSave">💾 حفظ الأسعار</button>';
+ const list=filtered('bourse',null,'');
+ if(list.length)h+='<div class="secttl">💱 مكاتب صيرفة</div>'+list.map(listingCard).join('');
+ return h;
+}
+function vMenu(){
+ let h=backRow('القائمة ☰');
+ h+='<button class="menuitem" data-go="add"><span class="ic">➕</span>أضف إعلانك مجانًا<span class="arr">‹</span></button>';
+ h+='<button class="menuitem" data-go="mine"><span class="ic">⭐</span>إعلاناتي<span class="arr">'+toAr(S.mine.length)+' ‹</span></button>';
+ h+='<button class="menuitem" data-go="favs"><span class="ic">❤️</span>المفضلة<span class="arr">'+toAr(S.favs.length)+' ‹</span></button>';
+ h+='<button class="menuitem" data-go="messages"><span class="ic">💬</span>الرسائل<span class="arr">‹</span></button>';
+ h+='<button class="menuitem" data-go="notif"><span class="ic">🔔</span>الإشعارات<span class="arr">‹</span></button>';
+ h+='<button class="menuitem" data-go="rates"><span class="ic">📈</span>البورصة — العملات والذهب<span class="arr">‹</span></button>';
+ h+='<button class="menuitem" id="menuUpdate"><span class="ic">🔔</span>التحقق من التحديث الجديد<span class="arr">الإصدار '+toAr(APP_VER)+' ‹</span></button>';
+ h+=SERVER_NOTE;
+ h+='<div class="card" style="text-align:center"><b>📍 دليل العراق — الكودي</b><br>دليل مجاني شامل: أطباء، مدرسين، محامين، مطاعم، وظائف، بيع وشراء، عروض، خدمات وبورصة في كل العراق.<br><span style="color:var(--gold);font-weight:800">تصميم وبرمجة: صدام كامل كودي — 07830819695</span></div>';
+ return h;
+}
+function render(){
+ const a=$('app');
+ if(view.name==='home')a.innerHTML=vHome();
+ else if(view.name==='cats')a.innerHTML=vCats();
+ else if(view.name==='sub')a.innerHTML=vSub(view.cat);
+ else if(view.name==='list')a.innerHTML=vList(view.cat,view.sub);
+ else if(view.name==='detail')a.innerHTML=vDetail(view.id);
+ else if(view.name==='favs')a.innerHTML=vFavs();
+ else if(view.name==='mine')a.innerHTML=vMine();
+ else if(view.name==='add')a.innerHTML=vAdd();
+ else if(view.name==='messages')a.innerHTML=vMessages();
+ else if(view.name==='chat')a.innerHTML=vChat(view.id);
+ else if(view.name==='notif')a.innerHTML=vNotif();
+ else if(view.name==='rates')a.innerHTML=vRates();
+ else if(view.name==='menu')a.innerHTML=vMenu();
+ else a.innerHTML=vHome();
+ document.querySelectorAll('nav.bottom button').forEach(b=>{
+   const n=b.dataset.nav;
+   b.classList.toggle('on',n===view.name||(n==='home'&&['sub','list','detail'].indexOf(view.name)>=0)||(n==='messages'&&view.name==='chat'));
+ });
+ $('cityName').textContent=S.city;
+ $('bellDot').style.display=S.notifSeen?'none':'block';
+ const unread=S.notifSeen?0:1;
+ $('msgBdg').style.display=unread?'block':'none';
+ bindSearch('homeSearch');bindSearch('subSearch');bindSearch('listSearch');
+ const fc=$('fCat'); if(fc)fc.onchange=()=>{view.form=readForm();view.form.cat=fc.value;view.form.sub='';render();};
+ const as=$('addSave'); if(as)as.onclick=()=>saveListing(false);
+ const ad=$('addSend'); if(ad)ad.onclick=()=>saveListing(true);
+ const cs=$('chatSend'); if(cs){cs.onclick=sendChat;const ci=$('chatInput');ci.onkeydown=e=>{if(e.key==='Enter')sendChat();};}
+ const rs=$('ratesSave'); if(rs)rs.onclick=saveRates;
+ const mu=$('menuUpdate'); if(mu)mu.onclick=()=>checkUpdate(true);
+}
+function bindSearch(id){const el=$(id);if(!el)return;el.oninput=()=>{view.q=el.value;const pos=el.selectionStart;render();const n=$(id);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}};}
+function readForm(){const g=id=>{const e=$(id);return e?e.value.trim():'';};
+ return {name:g('fName'),cat:g('fCat')||'doctors',sub:g('fSub'),city:g('fCity'),area:g('fArea'),phone:g('fPhone'),price:g('fPrice'),hours:g('fHours'),desc:g('fDesc')};}
+function saveListing(send){
+ const f=readForm(); view.form=f;
+ if(!f.name||!f.desc){toast('⚠️ اكتب اسم الإعلان ووصفه أولًا');return;}
+ const digits=f.phone.replace(/\D/g,'');
+ if(digits.length<10){toast('⚠️ اكتب رقم هاتف صحيح');return;}
+ const c=catById(f.cat);
+ const l={id:'m'+Date.now(),cat:f.cat,sub:f.sub,name:f.name,city:f.city,area:f.area,phone:digits,desc:f.desc,price:f.price,hours:f.hours,views:0,rating:5,reviews:0,verified:false,mine:true,ic:c?c.ic:'📍'};
+ S.mine.unshift(l);save();
+ toast('✅ حُفظ إعلانك وظهر في الدليل');
+ if(send){
+   const txt='السلام عليكم، أريد نشر إعلاني في تطبيق دليل العراق — الكودي:\n\n📌 '+l.name+'\n🗂️ '+c.n+' — '+l.sub+'\n📍 '+l.city+(l.area?' — '+l.area:'')+'\n📞 '+l.phone+(l.price?'\n💰 '+l.price:'')+(l.hours?'\n🕐 '+l.hours:'')+'\n📝 '+l.desc;
+   openExt('https://wa.me/9647830819695?text='+encodeURIComponent(txt));
+ }
+ view.form=null; go({name:'detail',id:l.id});
+}
+function sendChat(){
+ const ci=$('chatInput');const t=ci.value.trim();if(!t)return;
+ const id=view.id;S.msgs[id]=S.msgs[id]||[];
+ const now=new Date();const tm=now.toLocaleTimeString('ar-IQ',{hour:'numeric',minute:'2-digit'});
+ S.msgs[id].push({me:true,text:t,time:tm});save();render();
+ toast('✉️ حُفظت رسالتك على الجهاز');
+}
+function saveRates(){
+ const rates=(S.rates||DEFAULT_RATES).map(r=>({n:r.n,buy:r.buy,sell:r.sell}));
+ document.querySelectorAll('[data-rate-buy]').forEach(el=>{rates[+el.dataset.rateBuy].buy=el.value.trim();});
+ document.querySelectorAll('[data-rate-sell]').forEach(el=>{rates[+el.dataset.rateSell].sell=el.value.trim();});
+ S.rates=rates;save();toast('✅ حُفظت الأسعار على جهازك');
+}
+
+document.addEventListener('click',e=>{
+ const fav=e.target.closest('[data-fav]');
+ if(fav){e.stopPropagation();clickSfx();const id=fav.dataset.fav;
+   if(isFav(id)){S.favs=S.favs.filter(x=>x!==id);toast('🤍 أُزيل من المفضلة');}
+   else{S.favs.push(id);toast('❤️ أُضيف إلى المفضلة');}
+   save();render();return;}
+ const back=e.target.closest('[data-back]'); if(back){clickSfx();goBack();return;}
+ const nav=e.target.closest('[data-nav]'); if(nav){clickSfx();stack=[];go({name:nav.dataset.nav},false);return;}
+ const g=e.target.closest('[data-go]'); if(g){clickSfx();go({name:g.dataset.go});return;}
+ const cat=e.target.closest('[data-cat]'); if(cat){clickSfx();go({name:'sub',cat:cat.dataset.cat});return;}
+ const sub=e.target.closest('[data-sub]'); if(sub){clickSfx();go({name:'list',cat:sub.dataset.cat2,sub:sub.dataset.sub});return;}
+ const call=e.target.closest('[data-call]'); if(call){openExt('tel:'+call.dataset.call);return;}
+ const wa=e.target.closest('[data-wa-listing]');
+ if(wa){const l=listingById(wa.dataset.waListing);if(l){let p=String(l.phone||'').replace(/\D/g,'');if(p.indexOf('964')!==0)p='964'+p.replace(/^0/,'');
+   openExt('https://wa.me/'+p+'?text='+encodeURIComponent('السلام عليكم، رأيت إعلانكم «'+l.name+'» في تطبيق دليل العراق — الكودي وأريد الاستفسار.'));}return;}
+ const chat=e.target.closest('[data-chat]'); if(chat){clickSfx();go({name:'chat',id:chat.dataset.chat});return;}
+ const share=e.target.closest('[data-share]');
+ if(share){const l=listingById(share.dataset.share);if(l){const txt='📍 '+l.name+'\n'+l.sub+' — '+l.city+(l.area?' — '+l.area:'')+'\n📞 '+l.phone+'\nمن تطبيق دليل العراق — الكودي:\nhttps://saddamkamel69-stack.github.io/my-apps/';
+   if(navigator.share){navigator.share({title:l.name,text:txt}).catch(()=>{});}
+   else openExt('https://wa.me/?text='+encodeURIComponent(txt));}return;}
+ const rate=e.target.closest('[data-rate]');
+ if(rate){S.ratings[rate.dataset.rateId]=+rate.dataset.rate;save();clickSfx();toast('⭐ شكرًا لتقييمك');render();return;}
+ const del=e.target.closest('[data-del-mine]');
+ if(del){S.mine=S.mine.filter(x=>x.id!==del.dataset.delMine);S.favs=S.favs.filter(x=>x!==del.dataset.delMine);save();toast('🗑️ حُذف إعلانك');stack=[];go({name:'mine'},false);return;}
+ const open=e.target.closest('[data-open]');
+ if(open){clickSfx();const id=open.dataset.open;S.viewsX[id]=(S.viewsX[id]||0)+1;save();go({name:'detail',id:id});return;}
+});
+$('bellBtn').onclick=()=>{clickSfx();S.notifSeen=true;save();go({name:'notif'});};
+$('waBtn').onclick=()=>openExt('https://wa.me/9647830819695?text='+encodeURIComponent('السلام عليكم، عندي استفسار عن تطبيق دليل العراق — الكودي'));
+function renderCities(){
+ $('cityChips').innerHTML=CITIES.map(c=>'<button class="chip'+(S.city===c?' on':'')+'" data-city="'+esc(c)+'">'+(c==='عدة مدن'?'🌍 ':'📍 ')+esc(c)+'</button>').join('');
+ document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{S.city=b.dataset.city;save();$('cityModal').classList.remove('on');toast('🏙️ المدينة: '+S.city);render();});
+}
+$('cityBtn').onclick=()=>{clickSfx();renderCities();$('cityModal').classList.add('on');};
+$('cityClose').onclick=()=>$('cityModal').classList.remove('on');
+$('cityModal').addEventListener('click',e=>{if(e.target.id==='cityModal')$('cityModal').classList.remove('on');});
+
+/* ===== زر إشعار التحديث الجديد ===== */
+const UPDATE_JSON='https://saddamkamel69-stack.github.io/my-apps/apps.json';
+const UPDATE_LINKS={
+ android:'https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/DalilIraq.apk',
+ iphone:'https://saddamkamel69-stack.github.io/my-apps/iphone-DalilIraq.html',
+ windows:'https://github.com/saddamkamel69-stack/my-apps/releases/download/win-v1/DalilIraq-Windows.zip'};
+let _updVer='';
+function cmpVer(a,b){const x=String(a).split('.').map(n=>parseInt(n,10)||0),y=String(b).split('.').map(n=>parseInt(n,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);}return 0;}
+function updPlatform(){if(window.Android&&Android.openExternal)return 'android';const ua=navigator.userAgent||'';if(/Electron/i.test(ua))return 'windows';if(/iPhone|iPad|iPod/i.test(ua))return 'iphone';if(/Windows/i.test(ua))return 'windows';return 'iphone';}
+function doUpdate(){const k=updPlatform(),u=UPDATE_LINKS[k];
+ if(k==='android'){Android.openExternal(u);toast('⬇️ جارٍ تنزيل التحديث… ثبّته فوق النسخة الحالية وبياناتك محفوظة');}
+ else if(k==='iphone'){toast('🔄 جارٍ تحديث النسخة…');setTimeout(()=>{location.href=u+'?v='+encodeURIComponent(_updVer||Date.now());},350);}
+ else{window.open(u,'_blank');toast('⬇️ جارٍ تنزيل نسخة ويندوز الجديدة…');}}
+function showUpdBanner(ver){_updVer=ver;const b=$('updBanner');if(!b)return;$('updText').innerHTML='🔔 تحديث جديد متاح: الإصدار '+toAr(ver)+'<br><span style="font-weight:400;font-size:13px">اضغط «حدّث الآن» وسيتحدّث التطبيق مباشرة</span>';b.classList.add('on');}
+async function checkUpdate(manual){
+ try{
+  const r=await fetch(UPDATE_JSON+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('http '+r.status);
+  const d=await r.json();const app=(Array.isArray(d)?d:[]).find(a=>a&&a.apk==='DalilIraq.apk');
+  if(!app||!app.ver)throw new Error('not found');
+  if(cmpVer(app.ver,APP_VER)>0){showUpdBanner(app.ver);return app.ver;}
+  if(manual)toast('✅ أنت على أحدث إصدار '+toAr(APP_VER));
+  return '';
+ }catch(e){if(manual)toast('تعذّر التحقق من التحديث — تحقق من الإنترنت');return null;}
+}
+$('updBtn').onclick=doUpdate;
+$('updClose').onclick=()=>$('updBanner').classList.remove('on');
+setTimeout(()=>checkUpdate(false),2500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false);});
+
+render();
+window.__DI={CATS,SEED,CITIES,allListings,filtered,listingById,checkUpdate,cmpVer,doUpdate,updPlatform,UPDATE_LINKS,showUpdBanner,APP_VER,go,render,get view(){return view;},S};
+</script>
+</body>
+</html>
