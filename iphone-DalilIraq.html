@@ -128,7 +128,7 @@ table.rates input{padding:8px 10px;font-size:15px}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER='1.0';
+const APP_VER='1.1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toAr=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -181,6 +181,102 @@ const SEED=[
 {id:'s25',cat:'teachers',sub:'كيمياء',name:'مدرّسة كيمياء — نموذج',city:'صلاح الدين',area:'تكريت',phone:'07800000025',desc:'نموذج تجريبي: دروس خصوصية للسادس العلمي مع ملازم ملخصة.',views:247,rating:4.9,reviews:22,verified:false,hours:'دروس مسائية',ic:'🧪'},
 {id:'s26',cat:'more',sub:'قاعات مناسبات',name:'قاعة مناسبات — نموذج',city:'المثنى',area:'السماوة',phone:'07800000026',desc:'نموذج تجريبي: قاعة أفراح ومناسبات بسعة كبيرة وخدمات ضيافة.',views:331,rating:4.6,reviews:11,verified:true,hours:'حجز مسبق',ic:'🎉'}
 ];
+
+/* ===== محافظة الأنبار: بيانات منشورة علنًا (دليل أطباء الرمادي، دليلك الطبي الفلوجة، طب نت، وزارة الصحة/صحة الأنبار) — تحقق قبل الزيارة ===== */
+const ANBAR_TOWNS=['الرمادي','الفلوجة','هيت','حديثة','القائم','الرطبة','عانة','راوة','الكرمة','الصقلاوية','الخالدية','الحبانية'];
+let _aid=0;
+function A(type,sub,name,town,area,phone,desc,ic){
+ _aid++;
+ return {id:'an'+_aid,cat:'doctors',sub:sub,name:name,city:'الأنبار',town:town,area:town+(area?' — '+area:''),phone:phone||'',desc:desc,views:0,rating:0,reviews:0,verified:false,hours:'',ic:ic,anbar:true,atype:type,src:'بيانات منشورة علنًا — يُرجى التأكد من الرقم والعنوان قبل الزيارة'};
+}
+const ANBAR=[
+/* أطباء الرمادي — المصدر: دليل أطباء الرمادي */
+A('doctor','جراحة الاطفال','د. اركان هادي اللهيبي','الرمادي','شارع المستودع — مجمع ابن البيطار','07812776575','دكتوراه (بورد عراقي) في جراحة الأطفال وحديثي الولادة والخدج وتشوهات الولادة.','🩺'),
+A('doctor','اطباء الاطفال','د. محمد مصلح حنوش','الرمادي','الشارع العام — عيادات مستشفى الصفوة التخصصي','07806667667','اختصاصي طب الأطفال وحديثي الولادة.','👶'),
+A('doctor','اطباء الاطفال','د. صلاح احمد الكبيسي','الرمادي','الشارع العام — خلف مستشفى الصفوة','07812962913','اختصاص الأطفال وحديثي الولادة.','👶'),
+A('doctor','الطب الباطني','د. عمر علي الجنابي','الرمادي','شارع المستودع — مجمع القمة الطبي','07700522740','أخصائي الربو والحساسية والأمراض الصدرية والمناعة السريرية.','🩺'),
+A('doctor','اطباء الأسنان','د. انس فرحان داوّد','الرمادي','التأميم — مجمع التأميم الطبي مجاور جامع الشافعي','07810058834','تقويم وتجميل الأسنان.','🦷'),
+A('doctor','النسائية والتوليد والعقم','د. مروه عبد المجيد','الرمادي','التأميم — مجمع التأميم الطبي مقابل معمل الزجاج','07853947412','أخصائية الجراحة النسائية والعقم، بورد أمراض النسائية والتوليد، فحص بالسونار.','🤰'),
+A('doctor','الجراحة العامة والمنظارية','د. رؤى احسان البياتي','الرمادي','شارع المستودع — مجمع اليمان الطبي','07843430800','أخصائية الجراحة العامة، دكتوراه البورد العربي: أورام وثدي وغدة درقية وجهاز هضمي ومرارة بالناظور.','🔪'),
+A('doctor','الجراحة العامة والمنظارية','د. ماجد حميد عبد','الرمادي','الشارع العام قرب مجسر الزيوت — مستشفى الصفوة التخصصي','07803317569','اختصاص الجراحة العامة والناظورية: جهاز هضمي، سمنة، كبد، مرارة، غدة درقية، فتوق، بواسير، قدم سكري.','🔪'),
+A('doctor','جراحة العظام والكسور','د. فؤاد حسن علي','الرمادي','شارع المستودع — مجمع اليُسر الطبي','07823399338','اختصاص جراحة العظام والكسور والمفاصل، دكتوراه بورد عربي وعراقي.','🦴'),
+A('doctor','اطباء الاطفال','د. عدنان محمد العزاوي','الرمادي','شارع المستودع — مجمع المنارة الطبي','07842425045','اختصاص طب الأطفال وحديثي الولادة والخدج، أمراض صدرية وحساسية وربو وجهاز هضمي وسكري أطفال.','👶'),
+A('doctor','اختصاص الكلى والمسالك البولية','د. محمود رعد مشعل','الرمادي','شارع المستودع — مجمع عالم الطب','07887719979','أخصائي جراحة الكلى والمسالك البولية والتناسلية والعقم، دكتوراه بورد مصري وعربي.','💧'),
+A('doctor','اطباء الأسنان','د. زياد طارق الراوي','الرمادي','٥ كيلو مجاور جامع الشهداء — مجمع التقوى الطبي','07808817069','طب وجراحة الفم والأسنان، حشوات وعلاج عصب.','🦷'),
+A('doctor','جراحة تجميلية وترميمية','د. ساره صباح','الرمادي','شارع المستودع — مجمع الشرق الأوسط','07806777774','أخصائية الجراحة التجميلية والترميمية (بورد عراقي)، عضوة كلية الجراحين الملكية البريطانية.','✨'),
+A('doctor','اختصاص امراض القلب','د. ميسم يوسف عبد','الرمادي','شارع المستودع','07886703558','اختصاص دقيق بأمراض وتشوهات القلب للأطفال والكبار وعمليات قسطرة القلب والشرايين.','❤️'),
+A('doctor','الطب الباطني','د. مصطفى حميد الزگروط','الرمادي','شارع المستودع — مجمع وصيدلية رفيف الورد','07861067635','اختصاص أمراض الغدد الصم واضطرابات الهرمونات وداء السكري، بورد الطب الباطني.','🩺'),
+A('doctor','النسائية والتوليد والعقم','د. سندس علي داود','الرمادي','شارع المستودع — المركز العراقي الأردني لعلاج العقم','07901630500','دكتوراه علاج العقم والتقنيات المساعدة على الإنجاب، جراحة نسائية وتوليد ورعاية حوامل.','🤰'),
+A('doctor','النسائية والتوليد والعقم','د. رشاد فضه','الرمادي','شارع المستودع — المركز العراقي الأردني لعلاج العقم','07821844400','أخصائي نسائية وتوليد وعقم وأطفال أنابيب وجراحة منظار.','🤰'),
+A('doctor','اطباء الأسنان','د. محمود عمر الراوي','الرمادي','الخمسة كيلو — مجمع الفاروق السكني','07817676007','أخصائي جراحة الفم والوجه والفكين.','🦷'),
+A('doctor','اطباء الأسنان','د. محمد رحيم ال فتيح','الرمادي','شارع المستودع — مركز بتهوفن قرب مكسي مول','07823470894','تقويم وتجميل الأسنان.','🦷'),
+A('doctor','النسائية والتوليد والعقم','د. ساره نجيب القيصر','الرمادي','شارع المحافظة القديم مجاور دائرة صحة الأنبار — مركز داون تاون بافيلون','07871961011','دكتوراه بورد نسائية وتوليد ورعاية حوامل وعقم وعمليات قيصرية.','🤰'),
+A('doctor','النسائية والتوليد والعقم','د. لقاء انور القصير','الحبانية','السيسي — شارع الحي المدني قرب صيدلية ركن الحبانية','07871514725','أخصائية أمراض نسائية وتوليد ورعاية حوامل وسونار.','🤰'),
+/* أطباء الفلوجة — المصدر: دليلك الطبي الفلوجة */
+A('doctor','اطباء الأسنان','د. بان ضري الغريري','الفلوجة','','07810151042','حشوات تجميلية وابتسامة هوليود وتجميل الأسنان.','🦷'),
+A('doctor','النسائية والتوليد والعقم','د. ايمان الحديثي','الفلوجة','مجمع الفلوجة الطبي — خلف المستشفى العام قرب مرطبات فستقة','07822645640','نسائية وتوليد.','🤰'),
+A('doctor','النسائية والتوليد والعقم','د. فداء نجم الشاها','الفلوجة','مجمع الأمانة الطبي — شارع الاستخبارات قرب مستشفى الفلوجة العام','07817429545','نسائية.','🤰'),
+A('doctor','اطباء الاطفال','د. سعد توفيق نجم الحديثي','الفلوجة','مجمع الفلوجة الطبي — شارع الاستخبارات خلف مستشفى الفلوجة','07834926818','طب الأطفال.','👶'),
+A('doctor','الطب الباطني','د. رغدة فاهم عبدالكريم','الفلوجة','مجمع المجد الطبي — مقابل الأطراف الاصطناعية','07884759993','طب الأسرة والتغذية العلاجية.','🩺'),
+A('doctor','الطب الباطني','د. مهند حسين علوان','الفلوجة','مجمع القمة الطبي مقابل الأطراف الصناعية خلف مستشفى الفلوجة العام','07818573434','الطب الباطني — أمراض الجهاز الهضمي والكبد.','🩺'),
+A('doctor','الطب الباطني','د. رامي قيس عبيد','الفلوجة','الشارع العام — مستشفى الملكي الأهلي قسم العيادات','07734167645','طب الأسرة والتغذية العلاجية.','🩺'),
+A('doctor','اطباء الاطفال','د. غسان خضير الالوسي','الفلوجة','حي الضباط — الفرع المقابل لكلية طب الفلوجة، مجمع الأبرار','07810220802','طب الأطفال.','👶'),
+A('doctor','اطباء العيون','د. احمد مصطفى مرشد العاني','الفلوجة','حي الضباط — مجمع الفاو الطبي فوق صيدلية الأماني','07858717999','طب وجراحة العيون.','👁️'),
+A('doctor','الطب الباطني','د. سامر سعيد الحديثي','الفلوجة','مجمع عين الحياة مقابل باب طوارئ المستشفى العام','07732227277','الطب الباطني.','🩺'),
+A('doctor','النسائية والتوليد والعقم','د. شمس فراس ياس المحمدي','الفلوجة','حي الضباط — مجمع عين الحياة مقابل باب الطوارئ','07862177364','أمراض النساء والتوليد.','🤰'),
+/* الصيدليات */
+A('pharmacy','الصيدليات','صيدلية الفيروز الخافرة','الرمادي','٥ كيلو — الشارع الخدمي','07890822777','خافرة ٢٤ ساعة طيلة أيام الأسبوع، أدوية ومواد تجميل، توجد خدمة توصيل.','💊'),
+A('pharmacy','الصيدليات','صيدلية الأثير','الرمادي','شارع المستودع — مقابل تجهيزات المصطفى','07836848360','أدوية ومستحضرات تجميل وعناية بالشعر والبشرة ومكملات غذائية.','💊'),
+A('pharmacy','الصيدليات','صيدلية الأنبار النموذجية','الرمادي','شارع المستودع','07801716693','مفتوحة ٢٤ ساعة كل أيام الأسبوع، أدوية ومستلزمات طبية ومستحضرات تجميل.','💊'),
+A('pharmacy','الصيدليات','صيدلية أمازون','الرمادي','شارع عشرين','07812349558','صيدلية أدوية ومستلزمات طبية.','💊'),
+A('pharmacy','الصيدليات','صيدلية أورنج الخافرة','الرمادي','','','خافرة ٢٤ ساعة.','💊'),
+A('pharmacy','الصيدليات','صيدلية غصن البلوط','الرمادي','حي الضباط — مقابل المركز الصحي','','صيدلية أدوية.','💊'),
+A('pharmacy','الصيدليات','صيدلية الأندلس','الرمادي','','','صيدلية أدوية.','💊'),
+A('pharmacy','الصيدليات','صيدلية بابل','الرمادي','','','صيدلية أدوية.','💊'),
+A('pharmacy','الصيدليات','صيدلية حمورابي','الرمادي','','','صيدلية أدوية.','💊'),
+A('pharmacy','الصيدليات','صيدلية توليب','الرمادي','','','صيدلية أدوية.','💊'),
+A('pharmacy','الصيدليات','صيدلية الهجرة','الرمادي','','','صيدلية أدوية.','💊'),
+A('pharmacy','الصيدليات','الصيدلية المركزية','الفلوجة','','','صيدلية معروفة في الفلوجة مع تطبيق طلب وتوصيل للعناية والمكملات.','💊'),
+A('pharmacy','الصيدليات','صيدلية الوارف','الفلوجة','','','متجر صيدلية إلكتروني مع توصيل في محافظة الأنبار.','💊'),
+A('pharmacy','الصيدليات','صيدلية التعاون','الفلوجة','','','صيدلية أدوية.','💊'),
+/* المختبرات */
+A('lab','المختبرات الطبية','مختبر دار الشفاء للتحليلات المرضية','الرمادي','شارع المستودع — مجمع عالم الطب التخصصي','07800160300','تحليلات مرضية واختبارات مايكروبية وفحوصات متقدمة، بإشراف أ.د. مشتاق طالب الندا.','🔬'),
+A('lab','المختبرات الطبية','مختبر مستشفى الرازي','الرمادي','شارع ٦٠','07827784499','مختبر تحليلات مرضية داخل مستشفى الرازي.','🔬'),
+A('lab','المختبرات الطبية','مختبر الحارثية للتحليلات المرضية','الفلوجة','شارع الاستخبارات — مجاور مرطبات فستقة','07814993798','تحليلات مرضية متقدمة بدقة وسرعة إنجاز.','🔬'),
+A('lab','المختبرات الطبية','مختبر النظائر المركزي','الفلوجة','شارع الاستخبارات — مجمع البلسم','07802833486','تحليلات طبية ومختبرية بأجهزة حديثة: زرع بكتيري، كيمياء سريرية، هرمونات ودلالات أورام.','🔬'),
+A('lab','المختبرات الطبية','مختبر الشمس الطبي للتحليلات المرضية','الفلوجة','شارع العيادة الشعبية — مقابل مدرسة الجمهورية','07730788000','مختبر تحليلات مرضية.','🔬'),
+A('lab','المختبرات الطبية','مختبر دار الشفاء','الفلوجة','شارع الاستخبارات — مجمع دار الشفاء مجاور المستشفى العام','07719700007','مختبر تحليلات مرضية.','🔬'),
+A('lab','المختبرات الطبية','مختبر الرحمة الطبي','الفلوجة','حي الشرطة — شارع ٤٠','07713487023','تحليلات مرضية عامة: CBC، فيتامين D، سكر وفحوصات دورية.','🔬'),
+A('lab','المختبرات الطبية','مختبرات النخبة للتحليلات المرضية المتقدمة','الفلوجة','شارع الثرثار — مجاور بن العرب','07722223999','تحليلات مرضية متقدمة.','🔬'),
+A('lab','المختبرات الطبية','مختبر دجلة الطبي','الفلوجة','','','مختبر تحليلات مرضية.','🔬'),
+/* المستشفيات والمجمعات الطبية */
+A('hospital','المستشفيات والعيادات','مستشفى الرمادي التعليمي العام','الرمادي','','','مستشفى حكومي تعليمي رئيسي في مركز المحافظة.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الرمادي التعليمي للنسائية والأطفال','الرمادي','','','مستشفى تخصصي حكومي للنسائية والأطفال وحديثي الولادة.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الصفوة التخصصي','الرمادي','الشارع العام قرب مجسر الزيوت','07806667667','مستشفى أهلي تخصصي: طوارئ ٢٤ ساعة، عيادات استشارية، قسطرة قلب، عمليات، ولادة وخدج.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الرازي','الرمادي','شارع ٦٠','07827784499','مستشفى أهلي مع مختبر تحليلات.','🏥'),
+A('hospital','المستشفيات والعيادات','مجمع التأميم الطبي','الرمادي','التأميم — مجاور جامع الشافعي','07811724432','مجمع عيادات تخصصية وصيدلية.','🏥'),
+A('hospital','المستشفيات والعيادات','مجمع الحياة الطبي','الرمادي','منطقة جويبة','07817799986','مجمع عيادات طبية.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الفلوجة التعليمي العام','الفلوجة','','','مستشفى حكومي تعليمي رئيسي في الفلوجة.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الفلوجة للنسائية والأطفال التعليمي','الفلوجة','','','مستشفى تخصصي حكومي للنسائية والأطفال.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الملكي الأهلي','الفلوجة','الشارع العام','','مستشفى أهلي مع قسم عيادات.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى هيت العام','هيت','','','مستشفى حكومي عام لقضاء هيت.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى البغدادي للولادة والطوارئ','هيت','ناحية البغدادي','','مستشفى ولادة وطوارئ.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى حديثة العام','حديثة','','','مستشفى حكومي عام لقضاء حديثة.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى القائم العام','القائم','','','مستشفى حكومي عام لقضاء القائم.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى عانة العام','عانة','','','مستشفى حكومي عام لقضاء عانة مع قسم طوارئ.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى راوة','راوة','','','مستشفى حكومي لقضاء راوة.','🏥'),
+A('hospital','المستشفيات والعيادات','مستشفى الرطبة العام','الرطبة','','','مستشفى حكومي عام لقضاء الرطبة.','🏥')
+];
+const ANBAR_TYPES=[{id:'all',n:'الكل',ic:'🌴'},{id:'doctor',n:'الأطباء',ic:'🩺'},{id:'pharmacy',n:'الصيدليات',ic:'💊'},{id:'lab',n:'المختبرات',ic:'🔬'},{id:'hospital',n:'المستشفيات والمجمعات',ic:'🏥'}];
+function anbarListings(town,type,q){
+ return ANBAR.filter(l=>{
+  if(town&&town!=='كل الأنبار'&&l.town!==town)return false;
+  if(type&&type!=='all'&&l.atype!==type)return false;
+  if(q){const t=(l.name+' '+l.sub+' '+l.town+' '+(l.area||'')+' '+(l.desc||'')).toLowerCase();if(t.indexOf(q.toLowerCase())<0)return false;}
+  return true;
+ });
+}
+
 const DEFAULT_RATES=[
 {n:'الدولار الأمريكي 🇺🇸',buy:'',sell:''},{n:'اليورو 🇪🇺',buy:'',sell:''},{n:'الجنيه الإسترليني 🇬🇧',buy:'',sell:''},
 {n:'الليرة التركية 🇹🇷',buy:'',sell:''},{n:'الريال السعودي 🇸🇦',buy:'',sell:''},{n:'الدرهم الإماراتي 🇦🇪',buy:'',sell:''},
@@ -189,7 +285,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem('iqDalilIraqV1')||'{}');}catch(e){S={};}
 S.favs=S.favs||[];S.mine=S.mine||[];S.msgs=S.msgs||{};S.city=S.city||'عدة مدن';S.ratings=S.ratings||{};S.viewsX=S.viewsX||{};S.rates=S.rates||null;S.notifSeen=!!S.notifSeen;
 function save(){try{localStorage.setItem('iqDalilIraqV1',JSON.stringify(S));}catch(e){}}
-function allListings(){return S.mine.concat(SEED);}
+function allListings(){return S.mine.concat(ANBAR,SEED);}
 function listingById(id){return allListings().find(l=>l.id===id);}
 function isFav(id){return S.favs.indexOf(id)>=0;}
 function viewsOf(l){return (l.views||0)+(S.viewsX[l.id]||0);}
@@ -204,13 +300,13 @@ function listingCard(l,i){
  return '<div class="listing" role="button" tabindex="0" data-open="'+l.id+'">'
  +'<div class="ph" style="background:'+GRADS[i%GRADS.length]+'"><span>'+(l.ic||'📍')+'</span>'
  +(l.verified?'<span class="vf">✔ تم التحقق</span>':'')
- +(l.mine?'<span class="sample">⭐ إعلاني</span>':'<span class="sample">نموذج تجريبي</span>')
+ +(l.mine?'<span class="sample">⭐ إعلاني</span>':(l.anbar?'<span class="sample">🌴 الأنبار — بيانات منشورة</span>':'<span class="sample">نموذج تجريبي</span>'))
  +'<button class="heart'+(fav?' on':'')+'" data-fav="'+l.id+'" aria-label="مفضلة">'+(fav?'❤️':'🤍')+'</button></div>'
  +'<div class="lbody"><div class="lname">'+esc(l.name)+'</div>'
  +'<div class="lsub">'+esc(l.sub)+' — '+esc(catById(l.cat)?catById(l.cat).n:'')+'</div>'
  +'<div class="lmeta"><span>📍 '+esc(l.city)+(l.area?' — '+esc(l.area):'')+'</span>'
- +'<span>👁️ '+toAr(viewsOf(l))+' عرض</span>'
- +'<span class="stars">'+stars(l.rating||0)+'</span><span>'+toAr(l.rating||0)+' ('+toAr(l.reviews||0)+')</span>'
+ +(l.anbar?'':'<span>👁️ '+toAr(viewsOf(l))+' عرض</span>')
+ +(l.rating?'<span class="stars">'+stars(l.rating||0)+'</span><span>'+toAr(l.rating||0)+' ('+toAr(l.reviews||0)+')</span>':'')
  +(l.price?'<span class="price">💰 '+esc(l.price)+'</span>':'')
  +'</div></div></div>';
 }
@@ -225,7 +321,7 @@ function filtered(cat,sub,q){
 }
 function backRow(title){return '<div class="backrow"><button class="backbtn" data-back="1" aria-label="رجوع">➜</button><div class="ptitle">'+esc(title)+'</div></div>';}
 function searchBox(id,val){return '<div class="searchbox"><span class="sic">🔍</span><input id="'+id+'" type="search" placeholder="بحث…" value="'+esc(val||'')+'"></div>';}
-const SAMPLE_NOTE='<div class="note">ℹ️ الإعلانات المعروضة الآن <b>نماذج تجريبية للعرض</b> لتوضيح شكل الدليل. أضف إعلانك الحقيقي مجانًا من «أضف إعلانك» وسيظهر على جهازك، وأرسله واتساب للنشر.</div>';
+const SAMPLE_NOTE='<div class="note">ℹ️ قسم <b>محافظة الأنبار</b> فيه بيانات حقيقية منشورة علنًا لأطباء وصيدليات ومختبرات ومستشفيات — تأكد من الرقم قبل الزيارة. بقية الإعلانات <b>نماذج تجريبية للعرض</b>. أضف إعلانك مجانًا من «أضف إعلانك».</div>';
 const SERVER_NOTE='<div class="card">🌐 <b>ملاحظة صريحة:</b> ظهور الإعلانات والرسائل لجميع المستخدمين مباشرة يحتاج سيرفرًا مدفوعًا. في هذه النسخة المجانية: إعلاناتك ورسائلك تُحفظ على جهازك، وترسل إعلانك عبر واتساب إلى الإدارة لنشره.</div>';
 
 function vHome(){
@@ -233,6 +329,7 @@ function vHome(){
  let h='<div class="topcats">'+top.map(id=>{const c=catById(id);return '<button class="topcat" data-cat="'+id+'"><span class="ic">'+c.ic+'</span><span class="nm">'+c.n+'</span></button>';}).join('')+'</div>';
  h+='<div class="circles">'+circ.map(id=>{const c=catById(id);return '<button class="circle" data-cat="'+id+'"><span class="disc">'+c.ic+'</span><span class="nm">'+c.n+'</span></button>';}).join('')+'</div>';
  h+=searchBox('homeSearch',view.q||'');
+ h+='<button class="btn gold" data-go="anbar" style="font-size:19px;padding:16px">🌴 محافظة الأنبار — أطباء وصيدليات ومختبرات ومستشفيات</button>';
  h+=SAMPLE_NOTE;
  h+='<button class="btn gold" data-go="add">➕ أضف إعلانك مجانًا</button>';
  const q=(view.q||'').trim();
@@ -278,7 +375,7 @@ function vDetail(id){
  let h=backRow('تفاصيل الإعلان');
  h+='<div class="listing" style="cursor:default"><div class="ph" style="height:190px;font-size:92px;background:'+GRADS[0]+'"><span>'+(l.ic||'📍')+'</span>'
  +(l.verified?'<span class="vf">✔ تم التحقق</span>':'')
- +(l.mine?'<span class="sample">⭐ إعلاني</span>':'<span class="sample">نموذج تجريبي</span>')
+ +(l.mine?'<span class="sample">⭐ إعلاني</span>':(l.anbar?'<span class="sample">🌴 الأنبار — بيانات منشورة</span>':'<span class="sample">نموذج تجريبي</span>'))
  +'<button class="heart'+(fav?' on':'')+'" data-fav="'+l.id+'">'+(fav?'❤️':'🤍')+'</button></div>'
  +'<div class="lbody"><div class="lname" style="font-size:22px">'+esc(l.name)+'</div>'
  +'<div class="lsub">'+esc(l.sub)+' — '+esc(catById(l.cat)?catById(l.cat).n:'')+'</div>'
@@ -287,8 +384,9 @@ function vDetail(id){
  +(l.price?'<span class="price">💰 '+esc(l.price)+'</span>':'')+'</div></div></div>';
  h+='<div class="card"><b>📝 الوصف</b><br>'+esc(l.desc||'—')
  +(l.hours?'<br><br><b>🕐 أوقات العمل:</b> '+esc(l.hours):'')
- +'<br><b>📞 الهاتف:</b> <span dir="ltr">'+esc(l.phone||'')+'</span></div>';
- h+='<div class="btnrow"><button class="btn gold" data-call="'+esc(l.phone||'')+'">📞 اتصال</button>'
+ +(l.phone?'<br><b>📞 الهاتف:</b> <span dir="ltr">'+esc(l.phone)+'</span>':'<br><b>📞 الهاتف:</b> الرقم غير متوفر في المصدر المنشور')
+ +(l.src?'<br><br><span style="color:var(--mut)">ℹ️ '+esc(l.src)+'</span>':'')+'</div>';
+ if(l.phone)h+='<div class="btnrow"><button class="btn gold" data-call="'+esc(l.phone)+'">📞 اتصال</button>'
  +'<button class="btn green" data-wa-listing="'+l.id+'">💬 واتساب</button></div>';
  h+='<div class="btnrow"><button class="btn ghost" data-chat="'+l.id+'">✉️ مراسلة داخل التطبيق</button>'
  +'<button class="btn ghost" data-share="'+l.id+'">🔗 مشاركة الإعلان</button></div>';
@@ -298,6 +396,23 @@ function vDetail(id){
  if(l.mine)h+='<button class="btn ghost" data-del-mine="'+l.id+'" style="color:var(--red)">🗑️ حذف إعلاني</button>';
  const rel=allListings().filter(x=>x.cat===l.cat&&x.id!==l.id).slice(0,4);
  if(rel.length)h+='<div class="secttl">📌 إعلانات مشابهة</div>'+rel.map(listingCard).join('');
+ return h;
+}
+
+function vAnbar(){
+ const town=view.town||'كل الأنبار', type=view.atype||'all', q=(view.q||'').trim();
+ let h=backRow('🌴 محافظة الأنبار');
+ h+='<div class="note">أطباء وصيدليات ومختبرات ومستشفيات محافظة الأنبار من <b>بيانات منشورة علنًا</b> (دليل أطباء الرمادي، دليلك الطبي الفلوجة، طب نت، وزارة الصحة). الأرقام والعناوين قد تتغير — <b>اتصل وتأكد قبل الزيارة</b>. من لا رقم منشور له يظهر «الرقم غير متوفر».</div>';
+ h+=searchBox('anbarSearch',view.q||'');
+ h+='<div class="secttl">🏙️ المدينة</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px">'
+   +['كل الأنبار'].concat(ANBAR_TOWNS).map(t=>'<button class="chip'+(town===t?' on':'')+'" data-atown="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>';
+ h+='<div class="secttl">🗂️ النوع</div><div class="grid2">'
+   +ANBAR_TYPES.map(t=>{const n=anbarListings(town,t.id,'').length;
+     return '<button class="subcard" data-atype="'+t.id+'" style="'+(type===t.id?'outline:2px solid var(--gold)':'')+'"><span class="ic">'+t.ic+'</span><span><span class="nm">'+t.n+'</span><br><span class="ct">'+toAr(n)+' جهة</span></span></button>';}).join('')+'</div>';
+ const list=anbarListings(town,type,q);
+ h+='<div class="secttl">🌴 '+(town==='كل الأنبار'?'كل محافظة الأنبار':esc(town))+'<span class="more">'+toAr(list.length)+' جهة</span></div>';
+ h+=list.length?list.map(listingCard).join(''):'<div class="empty">لا توجد بيانات منشورة مطابقة هنا بعد 📭<br>جرّب مدينة أو نوعًا آخر، أو أضف الجهة من «أضف إعلانك» وأرسلها واتساب للنشر.<br><button class="btn gold" data-go="add" style="max-width:320px;margin:16px auto">➕ أضف إعلانك</button></div>';
+ h+='<button class="btn green" data-go="add">➕ عندك عيادة أو صيدلية أو مختبر بالأنبار؟ أضفه مجانًا</button>';
  return h;
 }
 function vFavs(){
@@ -353,6 +468,7 @@ function vNotif(){
  let h=backRow('الإشعارات 🔔');
  h+='<div class="card">🎉 <b>أهلًا بك في دليل العراق — الكودي</b><br>دليلك المجاني للأطباء والمدرسين والمحامين والمطاعم والوظائف والبيع والشراء والعروض والخدمات والبورصة في كل محافظات العراق.</div>';
  h+='<div class="card">➕ <b>أضف إعلانك مجانًا</b><br>إذا كنت طبيبًا أو مدرسًا أو صاحب مهنة أو محل، أضف إعلانك من القائمة وأرسله واتساب للنشر.</div>';
+ h+='<div class="card">🌴 <b>جديد: قسم محافظة الأنبار</b><br>أطباء باختصاصاتهم وصيدليات ومختبرات ومستشفيات الرمادي والفلوجة وبقية مدن الأنبار ببيانات منشورة علنًا.</div>';
  h+='<div class="card">🔔 <b>إشعار التحديث</b><br>عند صدور إصدار أحدث سيظهر لك شريط التحديث أعلى الشاشة، وبالضغط عليه يتحدث التطبيق مباشرة.</div>';
  return h;
 }
@@ -370,6 +486,7 @@ function vRates(){
 }
 function vMenu(){
  let h=backRow('القائمة ☰');
+ h+='<button class="menuitem" data-go="anbar"><span class="ic">🌴</span>محافظة الأنبار — أطباء وصيدليات ومختبرات<span class="arr">‹</span></button>';
  h+='<button class="menuitem" data-go="add"><span class="ic">➕</span>أضف إعلانك مجانًا<span class="arr">‹</span></button>';
  h+='<button class="menuitem" data-go="mine"><span class="ic">⭐</span>إعلاناتي<span class="arr">'+toAr(S.mine.length)+' ‹</span></button>';
  h+='<button class="menuitem" data-go="favs"><span class="ic">❤️</span>المفضلة<span class="arr">'+toAr(S.favs.length)+' ‹</span></button>';
@@ -388,6 +505,7 @@ function render(){
  else if(view.name==='sub')a.innerHTML=vSub(view.cat);
  else if(view.name==='list')a.innerHTML=vList(view.cat,view.sub);
  else if(view.name==='detail')a.innerHTML=vDetail(view.id);
+ else if(view.name==='anbar')a.innerHTML=vAnbar();
  else if(view.name==='favs')a.innerHTML=vFavs();
  else if(view.name==='mine')a.innerHTML=vMine();
  else if(view.name==='add')a.innerHTML=vAdd();
@@ -405,7 +523,7 @@ function render(){
  $('bellDot').style.display=S.notifSeen?'none':'block';
  const unread=S.notifSeen?0:1;
  $('msgBdg').style.display=unread?'block':'none';
- bindSearch('homeSearch');bindSearch('subSearch');bindSearch('listSearch');
+ bindSearch('homeSearch');bindSearch('subSearch');bindSearch('listSearch');bindSearch('anbarSearch');
  const fc=$('fCat'); if(fc)fc.onchange=()=>{view.form=readForm();view.form.cat=fc.value;view.form.sub='';render();};
  const as=$('addSave'); if(as)as.onclick=()=>saveListing(false);
  const ad=$('addSend'); if(ad)ad.onclick=()=>saveListing(true);
@@ -454,6 +572,8 @@ document.addEventListener('click',e=>{
  const back=e.target.closest('[data-back]'); if(back){clickSfx();goBack();return;}
  const nav=e.target.closest('[data-nav]'); if(nav){clickSfx();stack=[];go({name:nav.dataset.nav},false);return;}
  const g=e.target.closest('[data-go]'); if(g){clickSfx();go({name:g.dataset.go});return;}
+ const atown=e.target.closest('[data-atown]'); if(atown){clickSfx();view.town=atown.dataset.atown;render();return;}
+ const atype=e.target.closest('[data-atype]'); if(atype){clickSfx();view.atype=atype.dataset.atype;render();return;}
  const cat=e.target.closest('[data-cat]'); if(cat){clickSfx();go({name:'sub',cat:cat.dataset.cat});return;}
  const sub=e.target.closest('[data-sub]'); if(sub){clickSfx();go({name:'list',cat:sub.dataset.cat2,sub:sub.dataset.sub});return;}
  const call=e.target.closest('[data-call]'); if(call){openExt('tel:'+call.dataset.call);return;}
@@ -513,7 +633,7 @@ setTimeout(()=>checkUpdate(false),2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false);});
 
 render();
-window.__DI={CATS,SEED,CITIES,allListings,filtered,listingById,checkUpdate,cmpVer,doUpdate,updPlatform,UPDATE_LINKS,showUpdBanner,APP_VER,go,render,get view(){return view;},S};
+window.__DI={CATS,SEED,ANBAR,ANBAR_TOWNS,anbarListings,CITIES,allListings,filtered,listingById,checkUpdate,cmpVer,doUpdate,updPlatform,UPDATE_LINKS,showUpdBanner,APP_VER,go,render,get view(){return view;},S};
 </script>
 </body>
 </html>
