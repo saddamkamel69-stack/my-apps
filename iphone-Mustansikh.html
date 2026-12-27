@@ -109,7 +109,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:26px}
 .a4 .slot img{width:100%;height:100%;display:block;object-fit:cover}
 .a4 .slot .tag{position:absolute;bottom:4px;inset-inline-start:5px;background:rgba(27,32,64,.85);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:1px 8px}
 .a4.photo-sheet .slot{width:auto}
-.a4 .ph{border:1px solid #d5d8ea;background:#fff;overflow:hidden}
+.a4.photo-sheet{position:relative;display:block;padding:0}
+.a4 .ph{border:1px solid #000;background:#fff;overflow:hidden;box-sizing:border-box;position:absolute}
 .a4 .ph img{width:100%;height:100%;display:block;object-fit:cover}
 .a4 .none{width:100%;color:#8a90b8;font-size:15px;padding-top:18%}
 .export{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:20px}
@@ -170,8 +171,9 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
   #printArea .prow{display:flex;gap:6mm;margin-bottom:6mm;page-break-inside:avoid}
   #printArea .pcard{width:8.56cm;height:5.4cm;flex:none}
   #printArea .pcard img{width:8.56cm;height:5.4cm;display:block}
-  #printArea .pphotos{display:flex;flex-wrap:wrap;gap:4mm}
-  #printArea .pphoto img{display:block;background:#fff}
+  #printArea .pphotos{position:relative}
+  #printArea .pphoto{position:absolute;border:.25mm solid #000;box-sizing:border-box;background:#fff;overflow:hidden}
+  #printArea .pphoto img{display:block;background:#fff;width:100%;height:100%}
 }
 </style>
 </head>
@@ -278,7 +280,7 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
   <section id="photo-tool">
     <div class="sec-head">
       <h2>📷 قائمة صور <span class="g">المعاملات</span></h2>
-      <p>صورة معاملات بخلفية بيضاء مثل صورة البدلة: ارفع صورتك، اختار البدلة ولونها أو بدلة عسكرية، ظبّطها بالمنزلقات، واختار المقاس وعدد النسخ على ورقة بيضاء A4.</p>
+      <p>صورة معاملات بخلفية بيضاء مثل صورة البدلة: ارفع صورتك، اختار البدلة ولونها أو بدلة عسكرية، ظبّطها بالمنزلقات، واختر ترتيب الورقة: 4×6 بوصة ٨ نسخ لطابعات Selphy أو A4 خمس نسخ بصف واحد أعلى الورقة، مع إطار أسود رفيع للقص وإمكانية إضافة شخص ثانٍ لنفس الورقة.</p>
     </div>
     <div class="panel">
       <div class="photo-grid">
@@ -299,8 +301,22 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
               <label><input type="radio" name="phsize" value="4x6">4×6 سم</label>
             </div>
           </div>
-          <div class="field">
-            <span>عدد النسخ:</span>
+          <div class="field"><span>🖨 ترتيب ورقة صور المعاملات:</span>
+<div class="opts" id="phLayoutOpts">
+<label><input type="radio" name="phlayout" value="selphy" checked>ورقة 4×6 بوصة — ٨ نسخ (صفّان × ٤) لطابعات Selphy</label>
+<label><input type="radio" name="phlayout" value="a4five">ورقة A4 — ٥ نسخ بصف أفقي واحد أعلى الورقة وباقيها فارغ</label>
+<label><input type="radio" name="phlayout" value="custom">A4 مخصص بعدد النسخ</label>
+</div><p class="note">كل صورة 3.5×4.5 سم وحولها إطار أسود رفيع لسهولة القص. اختر 4×6 بوصة لطابعة Selphy أو A4 للطابعة العادية.</p>
+<button class="chip" type="button" id="phQuick">⚡ خلفية بيضاء وقص 3.5×4.5 سريع</button></div>
+<div class="field"><span>👥 شخص ثانٍ على نفس الورقة:</span>
+<button class="chip" type="button" id="phAddSecond">➕ أضف شخص ثاني لنفس الورقة</button>
+<div id="secondBox" style="display:none;margin-top:10px">
+<label class="drop" id="phDrop2" for="phInput2" aria-label="رفع صورة الشخص الثاني"><div class="ic">🧑‍🤝‍🧑</div><h3>صورة الشخص الثاني</h3><p>استيراد من المعرض — تُركّب بنفس البدلة والخلفية البيضاء</p><span class="pick-btn">🖼 اختيار صورة الشخص الثاني</span></label>
+<input class="file-input" type="file" id="phInput2" accept="image/*" multiple>
+<div class="copies" style="margin-top:10px"><span>نسخ الشخص الثاني:</span><button type="button" id="phMinus2">−</button><output id="phCopies2Out">0</output><button type="button" id="phPlus2">+</button></div>
+<button class="chip danger" type="button" id="phRemoveSecond" style="margin-top:8px">حذف الشخص الثاني</button></div></div>
+<div class="field">
+            <span>نسخ الشخص الأول:</span>
             <div class="copies">
               <button type="button" id="phMinus" aria-label="تقليل النسخ">−</button>
               <output id="phCopiesOut">8</output>
@@ -338,14 +354,14 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
           <p class="note" style="text-align:center">معاينة الصورة الوحدة — خلّي الوجه بالنص وقصّ الزايد من الحواف.</p>
         </div>
         <div class="sheet-box" style="margin-top:0">
-          <h3>📄 معاينة ورقة الصور A4</h3>
+          <h3 id="phSheetTitle">📄 معاينة ورقة 4×6 بوصة — ٨ نسخ</h3>
           <p id="phSheetInfo">ارفع صورتك حتى تترتب النسخ هنا على خلفية بيضاء.</p>
           <div class="a4 photo-sheet" id="phSheet"><div class="none">ورقة الصور فارغة بعد</div></div>
           <div class="export">
             <button class="btn btn-gold" id="phPrintBtn" type="button">🖨 طباعة / حفظ PDF</button>
             <button class="btn btn-ghost" id="phWordBtn" type="button">📝 حفظ Word</button><button class="btn btn-ghost" id="phPdfBtn" type="button">📕 حفظ PDF</button><button class="btn btn-ghost" id="phImgBtn" type="button">🖼 حفظ صورة عالية الدقة</button>
           </div>
-          <p class="note">⚠️ اطبع على <b>A4</b> وبحجم <b>100%</b> حتى يطلع مقاس الصورة مضبوط. تبييض الخلفية يفتّح الخلفية الفاتحة؛ الأحسن تصوّر على خلفية بيضاء أو فاتحة لنتيجة أنظف.</p>
+          <p class="note">⚠️ اطبع بنفس مقاس الورقة المختار وبحجم <b>100%</b> حتى يطلع مقاس الصورة مضبوط. تبييض الخلفية يفتّح الخلفية الفاتحة؛ الأحسن تصوّر على خلفية بيضاء أو فاتحة لنتيجة أنظف.</p>
         </div>
       </div>
     </div>
@@ -555,13 +571,13 @@ async function downloadBlob(blob, name){
   document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
 }
-function wordDoc(title, bodyHtml){
+function wordDoc(title, bodyHtml, pageW, pageH, margin){ pageW=pageW||21; pageH=pageH||29.7; margin=(margin==null?1:margin);
   return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar">' +
     '<head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
     '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->' +
-    '<style>@page{size:21cm 29.7cm;margin:1cm}body{font-family:Tahoma,Arial,sans-serif;margin:0}' +
+     '<style>@page{size:'+pageW+'cm '+pageH+'cm;margin:'+margin+'cm}body{font-family:Tahoma,Arial,sans-serif;margin:0}' +
     'table{border-collapse:separate;border-spacing:0.6cm}td{padding:0;vertical-align:top}' +
-    '.ph{display:inline-block;margin:0 0.2cm 0.4cm 0.2cm}</style></head><body>' + bodyHtml + '</body></html>';
+    '.ph{display:inline-block;border:.25mm solid #000;box-sizing:border-box}table.phgrid{border-collapse:separate;border-spacing:.3cm;margin:0 auto}table.phgrid td{padding:0}</style></head><body>' + bodyHtml + '</body></html>';
 }
 
 /* ============ أداة الهوية ============ */
@@ -832,23 +848,40 @@ function wordIds(){
   downloadBlob(new Blob(["\ufeff" + html], {type:"application/msword"}), "طباعة-المستمسكات.doc");
   toast("انحفظ Word — اطبعه على A4 بحجم 100%");
 }
+
+function sheetLayout(){var v=(document.querySelector('input[name="phlayout"]:checked')||{}).value||"selphy";var d=photoDims();
+ if(v==="selphy")return{id:v,w:15.24,h:10.16,cols:4,rows:2,slots:8,pw:3.5,ph:4.5,gap:.3,label:"ورقة 4×6 بوصة"};
+ if(v==="a4five")return{id:v,w:21,h:29.7,cols:5,rows:1,slots:5,pw:3.5,ph:4.5,gap:.3,label:"ورقة A4"};
+ var cols=Math.max(1,Math.floor((21-1.4+.3)/(d.w+.3)));return{id:v,w:21,h:29.7,cols:cols,rows:99,slots:24,pw:d.w,ph:d.h,gap:.3,label:"ورقة A4 مخصصة"};}
+function sheetPositions(L,count){var pos=[],tw=L.cols*L.pw+(L.cols-1)*L.gap,th=(L.id==="custom"?Math.ceil(count/L.cols):L.rows)*L.ph+(((L.id==="custom"?Math.ceil(count/L.cols):L.rows)-1)*L.gap);
+ var x0=(L.w-tw)/2,y0=L.id==="a4five"?.7:Math.max(.25,(L.h-th)/2);
+ for(var i=0;i<count;i++){var r=Math.floor(i/L.cols),c=i%L.cols;pos.push({x:x0+c*(L.pw+L.gap),y:y0+r*(L.ph+L.gap),w:L.pw,h:L.ph,row:r,col:c});}return pos;}
+function sheetItems(){var L=sheetLayout(),items=[],i;
+ if(photo.img)for(i=0;i<photo.copies;i++)items.push(photo);
+ if(photo2.img)for(i=0;i<photo2.copies;i++)items.push(photo2);
+ return items.slice(0,L.slots);}
+function clampCopies(){var L=sheetLayout();photo.copies=Math.max(photo.img?1:0,Math.min(L.slots,photo.copies));photo2.copies=Math.max(0,Math.min(L.slots-photo.copies,photo2.copies));}
 function sheetImage(isPhoto){
-  var W=exportW(), H=Math.round(W*29.7/21);
-  if(W>=16384) toast("دقة 16K: الملف كبير وقد يأخذ وقتًا…");
-  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
-  x.fillStyle="#fff";x.fillRect(0,0,W,H);var px=W/21,margin=px*0.7,cx=margin,cy=margin,rowH=0;
-  function place(url,wcm,hcm,done){var im=new Image();im.onload=function(){var w=wcm*px,h=hcm*px;
-    if(cx+w>W-margin){cx=margin;cy+=rowH+px*0.4;rowH=0;} x.drawImage(im,cx,cy,w,h);cx+=w+px*0.4;rowH=Math.max(rowH,h);done();};im.src=url;}
-  var items=[];
-  if(isPhoto){if(!photo.img){toast("ارفع صورتك أولًا");return;}var d=photoDims();
-    for(var i=0;i<photo.copies;i++)items.push({url:whitenURL(photo,Math.round(d.w*px),Math.round(d.h*px)),w:d.w,h:d.h});}
-  else{if(!cards.length){toast("ارفع صور المستمسكات أولًا");return;}
-    cards.forEach(function(card){var ds=docSize(card);items.push({url:cardDataURL(card,Math.round(ds.w*px),Math.round(ds.h*px)),w:ds.w,h:ds.h});});}
-  var idx=0;(function next(){if(idx>=items.length){c.toBlob(function(b){downloadBlob(b,(isPhoto?"صور-معاملات-":"مستمسكات-")+(W/1024)+"K.png");toast("انحفظت الصورة بدقة "+(W/1024)+"K");},"image/png");return;}
+  var W=exportW(); if(W>=16384) toast("دقة 16K: الملف كبير وقد يأخذ وقتًا…");
+  if(isPhoto){var L=sheetLayout(),people=sheetItems();if(!people.length){toast("ارفع صورتك أولًا");return;}
+    var H=Math.round(W*L.h/L.w),c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,W,H);var px=W/L.w,pos=sheetPositions(L,people.length);
+    people.forEach(function(person,i){var comp=composePhoto(person,Math.round(L.pw*px),Math.round(L.ph*px));
+      x.drawImage(comp,pos[i].x*px,pos[i].y*px,L.pw*px,L.ph*px);
+      x.strokeStyle="#000";x.lineWidth=Math.max(2,px*.025);x.strokeRect(pos[i].x*px,pos[i].y*px,L.pw*px,L.ph*px);});
+    c.toBlob(function(b){downloadBlob(b,"صور-معاملات-"+L.id+"-"+(W/1024)+"K.png");toast("انحفظت الصورة بدقة "+(W/1024)+"K");},"image/png");return;}
+  var H2=Math.round(W*29.7/21),c2=document.createElement("canvas");c2.width=W;c2.height=H2;var x2=c2.getContext("2d");
+  x2.fillStyle="#fff";x2.fillRect(0,0,W,H2);var px2=W/21,margin=px2*0.7,cx=margin,cy=margin,rowH=0;
+  function place(url,wcm,hcm,done){var im=new Image();im.onload=function(){var w=wcm*px2,h=hcm*px2;
+    if(cx+w>W-margin){cx=margin;cy+=rowH+px2*0.4;rowH=0;} x2.drawImage(im,cx,cy,w,h);cx+=w+px2*0.4;rowH=Math.max(rowH,h);done();};im.src=url;}
+  if(!cards.length){toast("ارفع صور المستمسكات أولًا");return;}
+  var items=[];cards.forEach(function(card){var ds=docSize(card);items.push({url:cardDataURL(card,Math.round(ds.w*px2),Math.round(ds.h*px2)),w:ds.w,h:ds.h});});
+  var idx=0;(function next(){if(idx>=items.length){c2.toBlob(function(b){downloadBlob(b,"مستمسكات-"+(W/1024)+"K.png");toast("انحفظت الصورة بدقة "+(W/1024)+"K");},"image/png");return;}
     var it=items[idx++];place(it.url,it.w,it.h,next);})();
 }
 /* ============ الصور الشخصية ============ */
 var photo = { img:null, origImg:null, enhanced:false, name:"", crop:{t:0,b:0,l:0,r:0}, rot:0, copies:8, size:"3.5x4.5" };
+var photo2 = { img:null, origImg:null, enhanced:false, name:"", crop:{t:0,b:0,l:0,r:0}, rot:0, copies:0, size:"3.5x4.5" };
 function photoDims(){ return photo.size === "3x4" ? {w:3,h:4} : photo.size === "4x6" ? {w:4,h:6} : {w:3.5,h:4.5}; }
 
 function buildPhotoSliders(){
@@ -880,49 +913,45 @@ function renderPhoto(){
     ctx.fillText("صورتك هنا", prev.width/2, prev.height/2);
     }
   }
+  clampCopies();
   $("phCopiesOut").textContent = photo.copies;
-  var sheet = $("phSheet"); sheet.innerHTML = "";
-  if(!photo.img){
-    sheet.innerHTML = '<div class="none">ورقة الصور فارغة بعد</div>';
-    $("phSheetInfo").textContent = "ارفع صورتك حتى تترتب النسخ هنا على خلفية بيضاء.";
-    return;
-  }
-  $("phSheetInfo").textContent = photo.copies + " نسخ بمقاس " + d.w + "×" + d.h + " سم على ورقة A4 بيضاء.";
-  var url = whitenURL(photo, Math.round(d.w*Math.min(600,Math.max(150,exportW()/21))), Math.round(d.h*Math.min(600,Math.max(150,exportW()/21))));
-  for(var i=0;i<photo.copies;i++){
-    var ph = document.createElement("div"); ph.className = "ph";
-    ph.style.width = (d.w/21*100) + "%";
-    ph.style.aspectRatio = d.w + "/" + d.h;
-    var img = document.createElement("img"); img.src = url; img.alt = "صورة شخصية";
-    ph.appendChild(img); sheet.appendChild(ph);
-  }
+  var o2=$("phCopies2Out"); if(o2)o2.textContent=photo2.copies;
+  var L=sheetLayout(),sheet=$("phSheet");sheet.innerHTML="";sheet.style.aspectRatio=L.w+"/"+L.h;
+  sheet.style.width=L.id==="selphy"?"min(680px,100%)":"min(520px,100%)";
+  $("phSheetTitle").textContent="📄 معاينة "+L.label+" — "+(L.id==="custom"?(photo.copies+photo2.copies):L.slots)+" نسخ";
+  var people=sheetItems();
+  if(!people.length){sheet.innerHTML='<div class="none">ورقة الصور فارغة بعد</div>';$("phSheetInfo").textContent="ارفع صورتك حتى تترتب النسخ هنا على خلفية بيضاء.";return;}
+  $("phSheetInfo").textContent=people.length+" نسخ بمقاس "+L.pw+"×"+L.ph+" سم على "+L.label+(photo2.img?" (شخصان بنفس الورقة)":"")+" — إطار أسود رفيع حول كل صورة للقص.";
+  var pxcm=Math.min(600,Math.max(150,exportW()/L.w)),urls={};
+  people.forEach(function(person){if(!urls[person===photo2?"2":"1"])urls[person===photo2?"2":"1"]=whitenURL(person,Math.round(L.pw*pxcm),Math.round(L.ph*pxcm));});
+  var pos=sheetPositions(L,people.length);
+  people.forEach(function(person,i){var ph=document.createElement("div");ph.className="ph";ph.dataset.person=person===photo2?"2":"1";ph.dataset.row=pos[i].row;ph.dataset.col=pos[i].col;
+    ph.style.left=(pos[i].x/L.w*100)+"%";ph.style.top=(pos[i].y/L.h*100)+"%";ph.style.width=(L.pw/L.w*100)+"%";ph.style.height=(L.ph/L.h*100)+"%";
+    var img=document.createElement("img");img.src=urls[person===photo2?"2":"1"];img.alt="صورة معاملات";ph.appendChild(img);sheet.appendChild(ph);});
 }
 function printPhoto(){
-  if(!photo.img){ toast("ارفع صورتك الشخصية أولًا"); return; }
-  var d = photoDims();
-  var url = whitenURL(photo, Math.round(d.w*Math.min(600,Math.max(150,exportW()/21))), Math.round(d.h*Math.min(600,Math.max(150,exportW()/21))));
-  var html = '<div class="pphotos">';
-  for(var i=0;i<photo.copies;i++){
-    html += '<div class="pphoto"><img src="' + url + '" style="width:' + d.w + 'cm;height:' + d.h + 'cm" alt=""></div>';
-  }
-  html += "</div>";
-  $("printArea").innerHTML = html;
+  var L=sheetLayout(),people=sheetItems();if(!people.length){toast("ارفع صورتك الشخصية أولًا");return;}
+  var st=document.getElementById("dynPage");if(!st){st=document.createElement("style");st.id="dynPage";document.head.appendChild(st);}
+  st.textContent="@media print{@page{size:"+L.w+"cm "+L.h+"cm;margin:0}}";
+  var pxcm=Math.min(600,Math.max(150,exportW()/L.w)),urls={},pos=sheetPositions(L,people.length),html='<div class="pphotos" style="width:'+L.w+'cm;height:'+L.h+'cm">';
+  people.forEach(function(person,i){var k=person===photo2?"2":"1";if(!urls[k])urls[k]=whitenURL(person,Math.round(L.pw*pxcm),Math.round(L.ph*pxcm));
+    html+='<div class="pphoto" style="left:'+pos[i].x+'cm;top:'+pos[i].y+'cm;width:'+L.pw+'cm;height:'+L.ph+'cm"><img src="'+urls[k]+'" alt=""></div>';});
+  html+="</div>";$("printArea").innerHTML=html;
   (window.Android&&Android.printPage?Android.printPage():window.print());
 }
 function wordPhoto(){
-  if(!photo.img){ toast("ارفع صورتك الشخصية أولًا"); return; }
-  var d = photoDims();
-  var url = whitenURL(photo, Math.round(d.w*Math.min(600,Math.max(150,exportW()/21))), Math.round(d.h*Math.min(600,Math.max(150,exportW()/21))));
-  var body = "";
-  for(var i=0;i<photo.copies;i++){
-    body += '<span class="ph"><img src="' + url + '" width="' + Math.round(d.w*37.8) + '" height="' + Math.round(d.h*37.8) +
-      '" style="width:' + d.w + 'cm;height:' + d.h + 'cm" alt="صورة شخصية"></span>';
-  }
-  var html = wordDoc("صور شخصية — مستنسخ الكودي", body);
-  downloadBlob(new Blob(["\ufeff" + html], {type:"application/msword"}), "صور-شخصية.doc");
-  toast("نزل ملف Word — افتحه واطبعه على A4 بحجم 100%");
+  var L=sheetLayout(),people=sheetItems();if(!people.length){toast("ارفع صورتك الشخصية أولًا");return;}
+  var pxcm=Math.min(600,Math.max(150,exportW()/L.w)),urls={},rows=Math.ceil(people.length/L.cols),body='<table class="phgrid">';
+  for(var r=0;r<rows;r++){body+="<tr>";for(var cix=0;cix<L.cols;cix++){var person=people[r*L.cols+cix];
+    if(!person){body+='<td style="width:'+L.pw+'cm;height:'+L.ph+'cm"></td>';continue;}
+    var k=person===photo2?"2":"1";if(!urls[k])urls[k]=whitenURL(person,Math.round(L.pw*pxcm),Math.round(L.ph*pxcm));
+    body+='<td><span class="ph"><img src="'+urls[k]+'" width="'+Math.round(L.pw*37.8)+'" height="'+Math.round(L.ph*37.8)+'" style="width:'+L.pw+'cm;height:'+L.ph+'cm;display:block" alt="صورة معاملات"></span></td>';}
+    body+="</tr>";}
+  body+="</table>";
+  var html=wordDoc("صور معاملات — مستنسخ الكودي",body,L.w,L.h,L.id==="a4five"?.7:.25);
+  downloadBlob(new Blob(["\ufeff"+html],{type:"application/msword"}),"صور-معاملات-"+L.id+".doc");
+  toast("نزل ملف Word — اطبعه على "+L.label+" بحجم 100%");
 }
-
 /* ============ الربط ============ */
 function wireDrop(dropId, inputId, onFiles){
   var drop = $(dropId), input = $(inputId);
@@ -948,26 +977,24 @@ wireDrop("idDrop","idInput",function(files){
   imgs.forEach(function(f){ addImageFile(f); });
   toast("جاري إضافة " + imgs.length + " صورة…");
 });
-wireDrop("phDrop","phInput",function(files){
-  var f = files.filter(function(x){ return /^image\//.test(x.type||""); })[0];
-  if(!f){ toast("اختار ملف صورة (JPG أو PNG)"); return; }
-  var reader = new FileReader();
-  reader.onload = function(){
-    var img = new Image();
-    img.onload = function(){
-      photo.img = img; photo.origImg = img; photo.enhanced=false; photo.name = f.name || "";
-      if($("autoEnhance") && $("autoEnhance").checked){
-        enhanceImage(img,function(ni){ photo.img=ni; photo.enhanced=true; var b=$("phEnhance"); if(b){b.classList.add("on");b.textContent="✨ الجودة محسّنة ✓";} renderPhoto(); });
-      }
-      photo.crop = {t:0,b:0,l:0,r:0}; photo.rot = 0;
-      buildPhotoSliders(); renderPhoto();
-      toast("انرفعت صورتك — ظبّط القص وعدد النسخ");
-    };
-    img.onerror = function(){ toast("تعذّرت قراءة الصورة، جرّب صورة ثانية"); };
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(f);
-});
+function loadPerson(files,target){
+  var f=files.filter(function(x){return /^image\//.test(x.type||"");})[0];
+  if(!f){toast("اختار ملف صورة (JPG أو PNG)");return;}
+  var reader=new FileReader();reader.onload=function(){var img=new Image();img.onload=function(){
+    target.img=img;target.origImg=img;target.enhanced=false;target.name=f.name||"";target.crop={t:0,b:0,l:0,r:0};target.rot=0;
+    if(target===photo2&&target.copies===0){var L=sheetLayout();target.copies=L.id==="a4five"?2:4;photo.copies=Math.max(1,L.slots-target.copies);}
+    quickWhiteCrop(target,false);
+    if($("autoEnhance")&&$("autoEnhance").checked)enhanceImage(img,function(ni){target.img=ni;target.enhanced=true;renderPhoto();});
+    buildPhotoSliders();renderPhoto();toast(target===photo2?"انضافت صورة الشخص الثاني لنفس الورقة":"انرفعت صورتك — خلفية بيضاء وقص 3.5×4.5 جاهز");
+  };img.onerror=function(){toast("تعذّرت قراءة الصورة، جرّب صورة ثانية");};img.src=reader.result;};reader.readAsDataURL(f);}
+function quickWhiteCrop(target,announce){
+  $("phWhite").checked=true;$("phWhiteAmt").value=90;$("phWhiteOut").textContent="90%";
+  photo.size="3.5x4.5";document.querySelectorAll('input[name="phsize"]').forEach(function(r){r.checked=r.value==="3.5x4.5";});
+  if(target){target.crop={t:0,b:0,l:0,r:0};target.rot=0;}
+  if(announce){buildPhotoSliders();renderPhoto();toast("⚡ خلفية بيضاء وقص 3.5×4.5 سريع جاهز");}
+}
+wireDrop("phDrop","phInput",function(files){loadPerson(files,photo);});
+wireDrop("phDrop2","phInput2",function(files){loadPerson(files,photo2);});
 $("idEnhanceAll").addEventListener("click", function(){
   if(!cards.length){ toast("ارفع الصور أولًا حتى تحسّن جودتها"); return; }
   var todo=cards.filter(function(c){return !c.enhanced;});
@@ -989,6 +1016,12 @@ $("idWordBtn").addEventListener("click", wordIds);
 $("phPrintBtn").addEventListener("click", printPhoto);
 $("phWordBtn").addEventListener("click", wordPhoto);
 $("phMinus").addEventListener("click", function(){ photo.copies = Math.max(1, photo.copies-1); renderPhoto(); });
+$("phMinus2").addEventListener("click",function(){photo2.copies=Math.max(0,photo2.copies-1);renderPhoto();});
+$("phPlus2").addEventListener("click",function(){photo2.copies=Math.min(24,photo2.copies+1);renderPhoto();});
+$("phAddSecond").addEventListener("click",function(){$("secondBox").style.display="";$("phInput2").focus();toast("اختر صورة الشخص الثاني من المعرض");});
+$("phRemoveSecond").addEventListener("click",function(){photo2.img=null;photo2.origImg=null;photo2.copies=0;$("secondBox").style.display="none";var L=sheetLayout();if(L.id!=="custom")photo.copies=L.slots;renderPhoto();});
+$("phQuick").addEventListener("click",function(){quickWhiteCrop(photo,true);if(photo2.img)quickWhiteCrop(photo2,false);renderPhoto();});
+document.querySelectorAll('input[name="phlayout"]').forEach(function(r){r.addEventListener("change",function(){var L=sheetLayout();if(L.id!=="custom"){if(photo2.img){photo2.copies=L.id==="a4five"?2:4;photo.copies=L.slots-photo2.copies;}else photo.copies=L.slots;}renderPhoto();});});
 $("phPlus").addEventListener("click", function(){ photo.copies = Math.min(24, photo.copies+1); renderPhoto(); });
 $("phRotate").addEventListener("click", function(){ photo.rot = (photo.rot+90)%360; renderPhoto(); });
 $("phEnhance").addEventListener("click", function(){
@@ -1045,7 +1078,7 @@ renderPhoto();
 <div id="updBanner" style="display:none;position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#14532d,#b8860b);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div>
 <script>
 (function(){
- var VER="1.3";
+ var VER="1.4";
  function cmp(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1;}return 0;}
  function target(){ if(window.Android) return "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/Mustansikh.apk";
    if(/iPhone|iPad/i.test(navigator.userAgent)) return "https://saddamkamel69-stack.github.io/my-apps/iphone-Mustansikh.html";
