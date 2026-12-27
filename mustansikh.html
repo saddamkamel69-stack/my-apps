@@ -354,6 +354,10 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
           <div class="field"><span>👔 اختيار البدلة:</span>
             <div class="suit-grid" id="suitGrid"></div>
             <p class="note">بدلات حقيقية بصور واقعية تُركَّب تحت وجهك على خلفية بيضاء. ظبّط حجم وموضع الوجه والبدلة ودمج الرقبة بالمنزلقات حتى تلتقي الرقبة مع ياقة القميص — التركيب يعتمد على ظبطك، والأفضل صورة وجه واضحة بخلفية بيضاء أو فاتحة.</p>
+            <div class="acts" style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0">
+              <button class="chip on" type="button" id="phAutoFit">🎯 ضبط تلقائي: توسيط الوجه + خلفية بيضاء + البدلة تحت الذقن</button>
+            </div>
+            <p class="note">الضبط التلقائي يشتغل وحده عند استيراد الصورة: يكشف الوجه، يوسّطه، يزيل الخلفية إلى بيضاء ناصعة، ويضع البدلة تحت الذقن حتى لا تغطي الفم. المنزلقات تحت تبقى للضبط اليدوي.</p>
             <div class="sliders">
               <label>حجم البدلة<input type="range" id="suitSize" min="70" max="170" value="122"><output id="suitSizeOut">122%</output></label>
               <label>موضع البدلة (فوك/جوه)<input type="range" id="suitY" min="-25" max="25" value="0"><output id="suitYOut">0</output></label>
@@ -687,13 +691,65 @@ var SUIT_IMG_SRC={"grey": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAM
 var suitImgs={};
 Object.keys(SUIT_IMG_SRC).forEach(function(k){var im=new Image();im.onload=function(){if(typeof renderPhoto==="function")renderPhoto();};im.src=SUIT_IMG_SRC[k];suitImgs[k]=im;});
 var suitState={id:"grey"};
-function drawSuit(x,w,h,suit){
+
+/* ===== ضبط تلقائي: كشف الوجه + إزالة الخلفية + بدلة تحت الذقن (v1.6) ===== */
+function skinLike(r,g,b){
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+  return (r>95&&g>35&&b>15&&(mx-mn)>=25&&(r-g)>=18&&(r-b)>=30&&(g-b)>=5&&r<252)||(r>175&&g>115&&b>85&&(r-g)>25&&(r-b)>45);
+}
+function detectFace(img,rot){
+  try{
+    var W=180,H=Math.max(60,Math.round(180*(img.naturalHeight||img.height)/(img.naturalWidth||img.width)));
+    if(rot===90||rot===270){var t=W;W=H;H=t;}
+    var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+    x.save();x.translate(W/2,H/2);x.rotate((rot||0)*Math.PI/180);
+    var dw=(rot===90||rot===270)?H:W,dh=(rot===90||rot===270)?W:H;
+    x.drawImage(img,-dw/2,-dh/2,dw,dh);x.restore();
+    var d=x.getImageData(0,0,W,H).data,mask=new Uint8Array(W*H);
+    for(var i=0;i<W*H;i++){var j=i*4;if(skinLike(d[j],d[j+1],d[j+2]))mask[i]=1;}
+    // largest connected skin component (face), prefer upper 80%
+    var seen=new Uint8Array(W*H),best=null;
+    for(var s0=0;s0<W*H;s0++){
+      if(!mask[s0]||seen[s0])continue;
+      var stack=[s0];seen[s0]=1;var n=0,minx=W,maxx=0,miny=H,maxy=0,sx=0,sy=0,pts=[];
+      while(stack.length){var q=stack.pop(),qx=q%W,qy=(q/W)|0;n++;sx+=qx;sy+=qy;pts.push(q);
+        if(qx<minx)minx=qx;if(qx>maxx)maxx=qx;if(qy<miny)miny=qy;if(qy>maxy)maxy=qy;
+        var nb=[q-1,q+1,q-W,q+W];
+        for(var k=0;k<4;k++){var m=nb[k];if(m<0||m>=W*H||seen[m]||!mask[m])continue;
+          if(Math.abs((m%W)-qx)>1)continue;seen[m]=1;stack.push(m);}}
+      var cy=sy/n/H,score=n*(cy<0.82?1:0.35);
+      if(!best||score>best.score)best={score:score,n:n,minx:minx,maxx:maxx,miny:miny,maxy:maxy,cx:sx/n/W,cy:cy,pts:pts};
+    }
+    if(!best||best.n<W*H*0.004)return null;
+    // trim bbox by skin-density profile (drops beige background/collar merged into component)
+    var cols=new Array(W).fill(0),rows=new Array(H).fill(0);
+    best.pts.forEach(function(q){cols[q%W]++;rows[(q/W)|0]++;});
+    function span(a,frac){var mx=0,mi=0;for(var i=0;i<a.length;i++)if(a[i]>mx){mx=a[i];mi=i;}
+      var l=mi,r=mi,thr=mx*frac;
+      while(l>0&&a[l-1]>thr)l--; while(r<a.length-1&&a[r+1]>thr)r++;
+      return [l,r];}
+    var cs=span(cols,0.30),rs=span(rows,0.20);
+    var x0=cs[0],x1=cs[1],y0=rs[0],y1=rs[1];
+    if(x1-x0<W*0.06||y1-y0<H*0.05){x0=best.minx;x1=best.maxx;y0=best.miny;y1=best.maxy;}
+    var fw=(x1-x0+1)/W,fh=(y1-y0+1)/H;
+    if(fw<0.06||fh<0.05||fw>0.92)return null;
+    return {cx:(x0+x1+1)/2/W, top:y0/H, chin:Math.min(0.99,(y1+1)/H+fh*0.22),
+            fw:fw, fh:fh, W:W,H:H};
+  }catch(e){return null;}
+}
+function autoFitPerson(item){
+  if(!item||!item.img)return false;
+  var f=detectFace(item.img,item.rot||0);
+  item.auto=f; item.autoFit=!!f;
+  return !!f;
+}
+function drawSuit(x,w,h,suit,topOverride,swOverride){
  var im=suitImgs[suit.id];
  if(!im||!im.complete||!im.naturalWidth)return;
  var size=(+$("suitSize").value)/100;
- var sw=w*size, sh=sw*im.naturalHeight/im.naturalWidth;
+ var sw=(swOverride?swOverride*size/1.22:w*size), sh=sw*im.naturalHeight/im.naturalWidth;
  var sx=(w-sw)/2+(+$("suitX").value)/100*w;
- var top=h*0.52+(+$("suitY").value)/100*h;
+ var top=(topOverride!=null?topOverride:h*0.52)+(+$("suitY").value)/100*h;
  var blend=(+$("neckBlend").value)/100;
  if(blend<=0.01){x.drawImage(im,sx,top,sw,sh);return;}
  // feather the suit top edge so the neck blends into the collar
@@ -710,23 +766,97 @@ function composePhoto(item,w,h){
  var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
  x.fillStyle="#ffffff";x.fillRect(0,0,w,h);
  var suit=SUITS.filter(function(t){return t.id===suitState.id;})[0];
- var tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;
- drawCropped(tmp,item.img,item.crop,item.rot);
+ var hasSuit=suit&&suit.id!=="none";
  var zoom=(+$("faceZoom").value)/100, dy=(+$("faceY").value)/100*h, dx=(+$("faceX").value)/100*w;
- if(suit&&suit.id!=="none"){
-   var dw=w*zoom,dh=h*zoom;
-   x.drawImage(tmp,(w-dw)/2+dx,(h-dh)/2+dy,dw,dh);
- } else x.drawImage(tmp,0,0);
  var light=$("phLight")?(+$("phLight").value):0, erase=$("phErase")?(+$("phErase").value)/100:0;
- if(($("phWhite")&&$("phWhite").checked)||light||erase){try{var im=x.getImageData(0,0,w,h),d=im.data,amt=(+$("phWhiteAmt").value)/100;
-  var thr=200-erase*130, sat=42+erase*90, str=Math.min(1,amt+erase*.7);
-  for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){var i=(yy*w+xx)*4;
-   if(light){var lf=1+light/100;d[i]=Math.min(255,d[i]*lf);d[i+1]=Math.min(255,d[i+1]*lf);d[i+2]=Math.min(255,d[i+2]*lf);}
-   var ex=(xx-w/2)/(w*0.36),ey=(yy-h*0.36)/(h*0.38);if(ex*ex+ey*ey<1)continue; // حماية الوجه من التبييض والمسح
-   var mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);
-   if(mx>thr&&(mx-mn)<sat){var f=str*Math.min(1,(mx-thr)/50+erase*.5);d[i]+=(255-d[i])*f;d[i+1]+=(255-d[i+1])*f;d[i+2]+=(255-d[i+2])*f;}}
-  x.putImageData(im,0,0);}catch(e){}}
- if(suit&&suit.id!=="none")drawSuit(x,w,h,suit);
+ var chinY=null,headW=null;
+ if(item.autoFit&&item.auto&&item.img){
+   // --- auto: center face, correct head scale, pure-white background ---
+   var f=item.auto, iw=item.img.naturalWidth||item.img.width, ih=item.img.naturalHeight||item.img.height;
+   var rot=item.rot||0, swap=(rot===90||rot===270);
+   var srcW=swap?ih:iw, srcH=swap?iw:ih;
+   headW=w*0.50;                                   // head width target
+   var scale=headW/(f.fw*1.18*srcW)*zoom;          // px per source px
+   var headTop=h*0.055+dy;
+   var drawW=srcW*scale, drawH=srcH*scale;
+   var ox=w/2+dx-f.cx*srcW*scale;
+   var oy=headTop+headW*0.30-f.top*srcH*scale;     // forehead below hairline
+   chinY=headTop+headW*1.30;                       // proportions: chin below mouth, always
+   var tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;var tx=tmp.getContext("2d");
+   tx.fillStyle="#ffffff";tx.fillRect(0,0,w,h);
+   tx.save();tx.translate(ox+drawW/2,oy+drawH/2);tx.rotate(rot*Math.PI/180);
+   tx.drawImage(item.img,-(swap?drawH:drawW)/2,-(swap?drawW:drawH)/2,swap?drawH:drawW,swap?drawW:drawH);
+   tx.restore();
+   // background removal: flood-fill light background from borders + white outside tight head ellipse
+   try{
+     var sw=Math.min(720,w),sh=Math.max(2,Math.round(h*sw/w));
+     var sc=document.createElement("canvas");sc.width=sw;sc.height=sh;var sx2=sc.getContext("2d");
+     sx2.drawImage(tmp,0,0,sw,sh);
+     var sd=sx2.getImageData(0,0,sw,sh).data;
+     // person mask: skin or dark (hair/beard); keep only component connected to face centre
+     var person=new Uint8Array(sw*sh),keep=new Uint8Array(sw*sh);
+     for(var q=0;q<sw*sh;q++){var j=q*4,r=sd[j],g=sd[j+1],b=sd[j+2];
+       var lum=0.299*r+0.587*g+0.114*b;
+       person[q]=(skinLike(r,g,b)||lum<158)?1:0;}
+     var ecx0=Math.round((w/2+dx)*sw/w),ecy0=Math.round((headTop+headW*0.62)*sh/h);
+     var seed=-1;
+     outer:for(var rad=0;rad<Math.max(sw,sh)/2;rad++){
+       for(var yy0=Math.max(0,ecy0-rad);yy0<=Math.min(sh-1,ecy0+rad);yy0++)
+         for(var xx0=Math.max(0,ecx0-rad);xx0<=Math.min(sw-1,ecx0+rad);xx0++)
+           if(person[yy0*sw+xx0]){seed=yy0*sw+xx0;break outer;}
+     }
+     if(seed>=0){var stack=[seed];keep[seed]=1;
+       while(stack.length){var cur=stack.pop(),cxq=cur%sw,cyq=(cur/sw)|0;
+         for(var dyq=-1;dyq<=1;dyq++)for(var dxq=-1;dxq<=1;dxq++){
+           var nx=cxq+dxq,ny=cyq+dyq;
+           if(nx<0||ny<0||nx>=sw||ny>=sh)continue;
+           var m=ny*sw+nx;
+           if(keep[m]||!person[m])continue;
+           keep[m]=1;stack.push(m);}}}
+     var im=tx.getImageData(0,0,w,h),d=im.data;
+     var ecx=w/2+dx, ecy=headTop+headW*0.60;
+     var erx=headW*0.47, ery=headW*0.66;
+     var neckHalf=headW*0.17, suitTopEst=chinY+h*0.06;
+     for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){
+       var i=(yy*w+xx)*4;
+       if(light){var lf=1+light/100;d[i]=Math.min(255,d[i]*lf);d[i+1]=Math.min(255,d[i+1]*lf);d[i+2]=Math.min(255,d[i+2]*lf);}
+       var ex=(xx-ecx)/erx, ey=(yy-ecy)/ery, dist=ex*ex+ey*ey;
+       var inNeck=(yy>chinY-headW*0.10&&yy<suitTopEst+headW*0.25&&Math.abs(xx-ecx)<neckHalf);
+       if(inNeck)continue;
+       if(skinLike(d[i],d[i+1],d[i+2])&&dist<1.15)continue;   // never eat the face
+       var fx=Math.min(sw-1,(xx*sw/w)|0),fy=Math.min(sh-1,(yy*sh/h)|0);
+       var isKeep=keep[fy*sw+fx]===1;
+       if(isKeep&&dist<1.02)continue;
+       if(dist<0.55)continue;
+       var a=1;
+       if(a<=0)continue;
+       d[i]+=(255-d[i])*a;d[i+1]+=(255-d[i+1])*a;d[i+2]+=(255-d[i+2])*a;
+     }
+     tx.putImageData(im,0,0);
+   }catch(e){}
+   x.drawImage(tmp,0,0);
+ } else {
+   var tmp2=document.createElement("canvas");tmp2.width=w;tmp2.height=h;
+   drawCropped(tmp2,item.img,item.crop,item.rot);
+   if(hasSuit){var dw=w*zoom,dh=h*zoom;x.drawImage(tmp2,(w-dw)/2+dx,(h-dh)/2+dy,dw,dh);}
+   else x.drawImage(tmp2,0,0);
+   if(($("phWhite")&&$("phWhite").checked)||light||erase){try{var im2=x.getImageData(0,0,w,h),d2=im2.data,amt=(+$("phWhiteAmt").value)/100;
+    var thr=200-erase*130, sat=42+erase*90, str=Math.min(1,amt+erase*.7);
+    for(var yy2=0;yy2<h;yy2++)for(var xx2=0;xx2<w;xx2++){var i2=(yy2*w+xx2)*4;
+     if(light){var lf2=1+light/100;d2[i2]=Math.min(255,d2[i2]*lf2);d2[i2+1]=Math.min(255,d2[i2+1]*lf2);d2[i2+2]=Math.min(255,d2[i2+2]*lf2);}
+     var ex2=(xx2-w/2)/(w*0.36),ey2=(yy2-h*0.36)/(h*0.38);if(ex2*ex2+ey2*ey2<1)continue;
+     var mx=Math.max(d2[i2],d2[i2+1],d2[i2+2]),mn=Math.min(d2[i2],d2[i2+1],d2[i2+2]);
+     if(mx>thr&&(mx-mn)<sat){var ff=str*Math.min(1,(mx-thr)/50+erase*.5);d2[i2]+=(255-d2[i2])*ff;d2[i2+1]+=(255-d2[i2+1])*ff;d2[i2+2]+=(255-d2[i2+2])*ff;}}
+    x.putImageData(im2,0,0);}catch(e2){}}
+ }
+ if(hasSuit){
+   if(chinY!=null){
+     // suit top BELOW chin always (slider can lower it, never raise over mouth/chin)
+     var top=Math.max(chinY+h*0.035, chinY+h*0.06+(+$("suitY").value)/100*h);
+     var sw=Math.min(w*1.38,Math.max(w*1.08,headW*2.95));
+     drawSuit(x,w,h,suit,top-(+$("suitY").value)/100*h,sw);
+   } else drawSuit(x,w,h,suit);
+ }
  return c;
 }
 function whitenURL(item,w,h){return composePhoto(item,w,h).toDataURL("image/jpeg",0.95);}
@@ -1027,10 +1157,10 @@ function loadPerson(files,target){
   var f=files.filter(function(x){return /^image\//.test(x.type||"");})[0];
   if(!f){toast("اختار ملف صورة (JPG أو PNG)");return;}
   var reader=new FileReader();reader.onload=function(){var img=new Image();img.onload=function(){
-    target.img=img;target.origImg=img;target.enhanced=false;target.name=f.name||"";target.crop={t:0,b:0,l:0,r:0};target.rot=0;
+    target.img=img;target.origImg=img;target.enhanced=false;target.name=f.name||"";target.crop={t:0,b:0,l:0,r:0};target.rot=0;autoFitPerson(target);
     distributeCount();
     quickWhiteCrop(target,false);
-    if($("autoEnhance")&&$("autoEnhance").checked)enhanceImage(img,function(ni){target.img=ni;target.enhanced=true;renderPhoto();});
+    if($("autoEnhance")&&$("autoEnhance").checked)enhanceImage(img,function(ni){target.img=ni;target.enhanced=true;autoFitPerson(target);renderPhoto();});
     buildPhotoSliders();renderPhoto();toast(target===photo?"انرفعت صورتك — خلفية بيضاء وقص 3.5×4.5 جاهز":"انضافت صورة شخص جديد لنفس الورقة ("+activePersons().length+" أشخاص)");
   };img.onerror=function(){toast("تعذّرت قراءة الصورة، جرّب صورة ثانية");};img.src=reader.result;};reader.readAsDataURL(f);}
 function quickWhiteCrop(target,announce){
@@ -1095,13 +1225,13 @@ document.addEventListener("drop",function(e){var files=e.dataTransfer?Array.prot
 $("phQuick").addEventListener("click",function(){quickWhiteCrop(photo,true);persons.slice(1).forEach(function(p){if(p.img)quickWhiteCrop(p,false);});renderPhoto();});
 document.querySelectorAll('input[name="phlayout"]').forEach(function(r){r.addEventListener("change",function(){renderPhoto();});});
 $("phPlus").addEventListener("click", function(){ photo.copies = Math.min(24, photo.copies+1); renderPhoto(); });
-$("phRotate").addEventListener("click", function(){ photo.rot = (photo.rot+90)%360; renderPhoto(); });
+$("phRotate").addEventListener("click", function(){ photo.rot = (photo.rot+90)%360; autoFitPerson(photo); renderPhoto(); });
 $("phEnhance").addEventListener("click", function(){
   if(!photo.img){ toast("ارفع صورتك أولًا"); return; }
   var b=$("phEnhance");
   if(photo.enhanced){ photo.img=photo.origImg; photo.enhanced=false; b.classList.remove("on"); b.textContent="✨ تحسين الدقة والجودة"; renderPhoto(); return; }
   toast("جاري تحسين الدقة والجودة…");
-  enhanceImage(photo.origImg,function(ni){photo.img=ni;photo.enhanced=true;b.classList.add("on");b.textContent="✨ الجودة محسّنة ✓";renderPhoto();toast("تم تحسين الدقة والجودة ✨");});
+  enhanceImage(photo.origImg,function(ni){photo.img=ni;photo.enhanced=true;autoFitPerson(photo);b.classList.add("on");b.textContent="✨ الجودة محسّنة ✓";renderPhoto();toast("تم تحسين الدقة والجودة ✨");});
 });
 $("phReset").addEventListener("click", function(){
   photo.crop = {t:0,b:0,l:0,r:0}; photo.rot = 0; buildPhotoSliders(); renderPhoto();
@@ -1144,13 +1274,23 @@ document.querySelectorAll("[data-menu]").forEach(function(a){a.addEventListener(
 })();
 buildPhotoSliders();
 renderCards();
+$("phAutoFit").addEventListener("click",function(){
+  var ok=0;persons.forEach(function(p){if(p.img&&autoFitPerson(p))ok++;});
+  $("faceZoom").value=100;$("faceZoomOut").textContent="100%";
+  $("faceX").value=0;$("faceXOut").textContent="0";$("faceY").value=0;$("faceYOut").textContent="0";
+  $("suitY").value=0;$("suitYOut").textContent="0";$("suitX").value=0;$("suitXOut").textContent="0";
+  $("phWhite").checked=true;$("phErase").value=80;$("phEraseOut").textContent="80%";
+  renderPhoto();
+  toast(ok?"🎯 ضبط تلقائي جاهز: الوجه بالنص، الخلفية بيضاء، والبدلة تحت الذقن":"ما كدرت أكشف وجه واضح — جرّب صورة أوضح أو ظبّط بالمنزلقات");
+});
 renderPhoto();
+
 </script>
 
 <div id="updBanner" style="display:none;position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#14532d,#b8860b);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div>
 <script>
 (function(){
- var VER="1.5";
+ var VER="1.6";
  function cmp(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1;}return 0;}
  function target(){ if(window.Android) return "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/Mustansikh.apk";
    if(/iPhone|iPad/i.test(navigator.userAgent)) return "https://saddamkamel69-stack.github.io/my-apps/iphone-Mustansikh.html";
