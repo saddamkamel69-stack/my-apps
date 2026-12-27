@@ -52,6 +52,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(20,24,54,.94);backdrop-f
 .honest b{color:var(--teal)}
 /* ===== الأقسام ===== */
 section{padding:44px 0 6px;scroll-margin-top:76px}
+.menu-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 4px}
+.menu-tabs button{flex:1;min-width:220px;padding:18px 14px;border-radius:18px;border:2px solid #d4af37;background:linear-gradient(160deg,#16204a,#0d1430);color:#fff;font-size:21px;font-weight:800;cursor:pointer;font-family:inherit}
+.menu-tabs button.on{background:linear-gradient(160deg,#f3d27a,#c9962e);color:#231a04;box-shadow:0 8px 24px rgba(212,175,55,.35)}
+.suit-grid{display:flex;flex-wrap:wrap;gap:8px}
+.suit-grid button{border:2px solid #3a4678;background:#141d42;color:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;font-family:inherit;font-weight:700}
+.suit-grid button.on{border-color:#f3d27a;background:#2a2a12;color:#f3d27a}
+.suit-grid .sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-left:6px;border:1px solid #888}
 .sec-head{text-align:center;margin-bottom:20px}
 .sec-head h2{font-size:clamp(24px,4.5vw,34px);font-weight:900;color:#fff}
 .sec-head h2 .g{color:var(--gold)}
@@ -197,8 +204,8 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
       <span>📏 مقاس حقيقي 8.56×5.4 سم</span>
     </div>
     <div class="cta">
-      <a class="btn btn-gold" href="#id-tool">🪪 ابدأ استنساخ الهوية</a>
-      <a class="btn btn-ghost" href="#photo-tool">📷 الصور الشخصية</a>
+      <a class="btn btn-gold" href="#photo-tool" data-menu="photo">📷 صور المعاملات</a>
+      <a class="btn btn-ghost" href="#id-tool" data-menu="docs">🪪 استنساخ المستمسكات</a>
     </div>
 
     <div class="steps">
@@ -212,10 +219,15 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
     </div>
   </div>
 
+  <div class="menu-tabs" role="tablist" aria-label="قائمتا التطبيق">
+    <button type="button" id="tabPhoto" class="on">📷 قائمة صور المعاملات</button>
+    <button type="button" id="tabDocs">🪪 قائمة استنساخ المستمسكات</button>
+  </div>
+
   <!-- ===== أداة الهوية ===== -->
-  <section id="id-tool">
+  <section id="id-tool" style="display:none">
     <div class="sec-head">
-      <h2>🪪 استنساخ <span class="g">الهوية وبطاقة السكن</span></h2>
+      <h2>🪪 قائمة استنساخ <span class="g">المستمسكات</span></h2>
       <p>ارفع صور البطاقات، ظبّط كل وحدة، وراح تترتب على ورقة A4 بالمقاس الحقيقي. الوجه والظهر ينجمعون زوج زوج حتى يسهل عليك القص والترتيب.</p>
     </div>
     <div class="panel">
@@ -263,8 +275,8 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
   <!-- ===== الصور الشخصية ===== -->
   <section id="photo-tool">
     <div class="sec-head">
-      <h2>📷 الصور <span class="g">الشخصية</span></h2>
-      <p>ارفع صورتك الشخصية واختار المقاس وعدد النسخ، وراح تترتب على ورقة بيضاء A4 جاهزة للطباعة والقص.</p>
+      <h2>📷 قائمة صور <span class="g">المعاملات</span></h2>
+      <p>صورة معاملات بخلفية بيضاء مثل صورة البدلة: ارفع صورتك، اختار البدلة ولونها أو بدلة عسكرية، ظبّطها بالمنزلقات، واختار المقاس وعدد النسخ على ورقة بيضاء A4.</p>
     </div>
     <div class="panel">
       <div class="photo-grid">
@@ -282,6 +294,7 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
             <div class="opts" id="phSizeOpts">
               <label><input type="radio" name="phsize" value="3.5x4.5" checked>3.5×4.5 سم</label>
               <label><input type="radio" name="phsize" value="3x4">3×4 سم</label>
+              <label><input type="radio" name="phsize" value="4x6">4×6 سم</label>
             </div>
           </div>
           <div class="field">
@@ -296,6 +309,20 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
 <label><input type="checkbox" id="phWhite" checked> تبييض الخلفية</label>
 <label>قوة التبييض <input type="range" id="phWhiteAmt" min="0" max="100" value="70" style="width:130px"> <output id="phWhiteOut">70%</output></label>
 <p class="note">يفتّح الخلفية الفاتحة إلى بيضاء على جهازك؛ الخلفية الملونة الغامقة قد لا تصبح بيضاء تمامًا.</p></div>
+          <div class="field"><span>👔 اختيار البدلة:</span>
+            <div class="suit-grid" id="suitGrid"></div>
+            <p class="note">البدلة قالب مرسوم يُركَّب فوق صورتك وتظبطه بالمنزلقات حتى يناسب وجهك وكتفيك — ليست استبدال جسم بالذكاء الاصطناعي، فالنتيجة تعتمد على ظبطك. الأفضل صورة وجه واضحة بخلفية بيضاء أو فاتحة.</p>
+            <div class="sliders">
+              <label>حجم البدلة<input type="range" id="suitSize" min="60" max="140" value="100"><output id="suitSizeOut">100%</output></label>
+              <label>موضع البدلة (فوك/جوه)<input type="range" id="suitY" min="-20" max="20" value="0"><output id="suitYOut">0</output></label>
+              <label>موضع الوجه (فوك/جوه)<input type="range" id="faceY" min="-25" max="25" value="0"><output id="faceYOut">0</output></label>
+              <label>حجم الوجه<input type="range" id="faceZoom" min="70" max="150" value="100"><output id="faceZoomOut">100%</output></label>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
+              <label>لون القميص <input type="color" id="shirtColor" value="#ffffff"></label>
+              <label>لون الربطة <input type="color" id="tieColor" value="#5a5f6e"></label>
+            </div>
+          </div>
 <div class="field">
             <span>ظبط الصورة (قصّ الحواف):</span>
             <div class="sliders" id="phSliders"></div>
@@ -600,14 +627,108 @@ function smartProcess(card){
  }catch(e){toast("تعذّرت المعالجة الذكية، عدّل يدويًا بالمنزلقات");}
  renderCards();
 }
-function whitenURL(item,w,h){
- var c=document.createElement("canvas");c.width=w;c.height=h;drawCropped(c,item.img,item.crop,item.rot);
- if($("phWhite")&&$("phWhite").checked){try{var x=c.getContext("2d"),im=x.getImageData(0,0,w,h),d=im.data,amt=(+$("phWhiteAmt").value)/100;
-  for(var i=0;i<d.length;i+=4){var mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);
-   if(mx>150&&(mx-mn)<70){var f=amt*Math.min(1,(mx-150)/80);d[i]+=(255-d[i])*f;d[i+1]+=(255-d[i+1])*f;d[i+2]+=(255-d[i+2])*f;}}
-  x.putImageData(im,0,0);}catch(e){}}
- return c.toDataURL("image/jpeg",0.95);
+var SUITS=[
+ {id:"none",name:"بدون بدلة",color:""},
+ {id:"grey",name:"رمادية",color:"#5a5f6e"},
+ {id:"navy",name:"كحلية",color:"#1d2a52"},
+ {id:"black",name:"سوداء",color:"#17181c"},
+ {id:"brown",name:"بنية",color:"#5b4030"},
+ {id:"charcoal",name:"فحمية",color:"#33363d"},
+ {id:"beige",name:"بيج",color:"#b39b78"},
+ {id:"olive",name:"زيتونية",color:"#55603c"},
+ {id:"mil-olive",name:"عسكرية زيتونية",color:"#4c5a36",mil:true},
+ {id:"mil-camo",name:"عسكرية مموهة",color:"#5a6148",mil:true,camo:true},
+ {id:"mil-desert",name:"عسكرية صحراوية",color:"#b49a6d",mil:true,camo:true},
+ {id:"mil-navy",name:"عسكرية بحرية",color:"#1c2f4a",mil:true}
+];
+var suitState={id:"grey"};
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+ r=Math.max(0,Math.min(255,Math.round(r*f)));g=Math.max(0,Math.min(255,Math.round(g*f)));b=Math.max(0,Math.min(255,Math.round(b*f)));
+ return "rgb("+r+","+g+","+b+")";}
+function drawSuit(x,w,h,suit){
+ var size=(+$("suitSize").value)/100, yOff=(+$("suitY").value)/100*h;
+ var sw=w*size, sx=(w-sw)/2, top=h*0.635+yOff, bot=h+2;
+ var shirt=$("shirtColor").value, tie=$("tieColor").value, col=suit.color;
+ x.save();
+ // jacket body / shoulders
+ x.beginPath();
+ x.moveTo(sx,bot); x.lineTo(sx,top+h*0.10);
+ x.quadraticCurveTo(sx+sw*0.06,top+h*0.015,sx+sw*0.30,top);
+ x.lineTo(sx+sw*0.70,top);
+ x.quadraticCurveTo(sx+sw*0.94,top+h*0.015,sx+sw,top+h*0.10);
+ x.lineTo(sx+sw,bot); x.closePath();
+ x.fillStyle=col; x.fill();
+ x.clip();
+ if(suit.camo){var cols=["rgba(60,70,45,.55)","rgba(110,100,70,.5)","rgba(40,45,35,.5)","rgba(140,125,90,.45)"];
+  for(var i=0;i<70;i++){x.fillStyle=cols[i%4];x.beginPath();
+   x.ellipse(sx+((i*137)%100)/100*sw,top+((i*89)%100)/100*(bot-top),sw*(0.05+(i%5)*0.02),h*0.035,(i%7),0,7);x.fill();}}
+ // shading sides
+ var gr=x.createLinearGradient(sx,0,sx+sw,0);
+ gr.addColorStop(0,"rgba(0,0,0,.35)");gr.addColorStop(.25,"rgba(0,0,0,0)");gr.addColorStop(.75,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,.35)");
+ x.fillStyle=gr;x.fillRect(sx,top,sw,bot-top);
+ if(suit.mil){
+   // shirt collar area small, closed jacket, chest pockets, epaulettes, buttons
+   x.beginPath();x.moveTo(w/2-sw*0.10,top);x.lineTo(w/2+sw*0.10,top);x.lineTo(w/2,top+h*0.10);x.closePath();
+   x.fillStyle=shirt;x.fill();
+   x.strokeStyle=shade(col,0.55);x.lineWidth=Math.max(2,w*0.006);
+   x.beginPath();x.moveTo(w/2,top+h*0.10);x.lineTo(w/2,bot);x.stroke();
+   [0.16,0.30].forEach(function(f){x.beginPath();x.arc(w/2,top+h*f,Math.max(3,w*0.012),0,7);x.fillStyle="#d8c37a";x.fill();});
+   [-1,1].forEach(function(sgn){
+     var px=w/2+sgn*sw*0.27, pw=sw*0.20, ph=h*0.075, py=top+h*0.17;
+     x.fillStyle=shade(col,0.82);x.fillRect(px-pw/2,py,pw,ph);
+     x.strokeStyle=shade(col,0.5);x.strokeRect(px-pw/2,py,pw,ph);
+     x.fillStyle=shade(col,0.7);x.fillRect(px-pw/2,py,pw,ph*0.32);
+     // epaulette + rank stripes
+     x.save();x.translate(sx+(sgn<0?sw*0.10:sw*0.90),top+h*0.035);x.rotate(sgn*0.18);
+     x.fillStyle=shade(col,0.75);x.fillRect(-sw*0.09,-h*0.018,sw*0.18,h*0.036);
+     x.fillStyle="#e8cf7e";for(var k=0;k<3;k++)x.fillRect(-sw*0.07+k*sw*0.045,-h*0.018,sw*0.02,h*0.036);
+     x.restore();
+   });
+ } else {
+   // shirt V
+   x.beginPath();x.moveTo(w/2-sw*0.16,top);x.lineTo(w/2+sw*0.16,top);x.lineTo(w/2,top+h*0.30);x.closePath();
+   x.fillStyle=shirt;x.fill();
+   // tie
+   x.beginPath();x.moveTo(w/2-sw*0.035,top+h*0.005);x.lineTo(w/2+sw*0.035,top+h*0.005);
+   x.lineTo(w/2+sw*0.028,top+h*0.07);x.lineTo(w/2-sw*0.028,top+h*0.07);x.closePath();x.fillStyle=tie;x.fill();
+   x.beginPath();x.moveTo(w/2-sw*0.028,top+h*0.07);x.lineTo(w/2+sw*0.028,top+h*0.07);
+   x.lineTo(w/2+sw*0.045,top+h*0.26);x.lineTo(w/2,top+h*0.32);x.lineTo(w/2-sw*0.045,top+h*0.26);x.closePath();x.fill();
+   // lapels
+   [-1,1].forEach(function(sgn){
+     x.beginPath();
+     x.moveTo(w/2+sgn*sw*0.16,top);
+     x.lineTo(w/2+sgn*sw*0.30,top+h*0.05);
+     x.lineTo(w/2+sgn*sw*0.10,top+h*0.20);
+     x.lineTo(w/2,top+h*0.30);
+     x.closePath();x.fillStyle=shade(col,0.78);x.fill();
+     x.strokeStyle=shade(col,0.5);x.lineWidth=Math.max(1.5,w*0.004);x.stroke();
+   });
+   // pocket square + button
+   x.fillStyle="#f5f5f5";x.beginPath();
+   x.moveTo(sx+sw*0.72,top+h*0.20);x.lineTo(sx+sw*0.82,top+h*0.185);x.lineTo(sx+sw*0.83,top+h*0.215);x.lineTo(sx+sw*0.73,top+h*0.225);x.closePath();x.fill();
+   x.beginPath();x.arc(w/2,top+h*0.36,Math.max(3,w*0.011),0,7);x.fillStyle=shade(col,0.45);x.fill();
+ }
+ x.restore();
 }
+function composePhoto(item,w,h){
+ var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+ x.fillStyle="#ffffff";x.fillRect(0,0,w,h);
+ var suit=SUITS.filter(function(t){return t.id===suitState.id;})[0];
+ var tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;
+ drawCropped(tmp,item.img,item.crop,item.rot);
+ var zoom=(+$("faceZoom").value)/100, dy=(+$("faceY").value)/100*h;
+ if(suit&&suit.id!=="none"&&(zoom!==1||dy!==0)){
+   var dw=w*zoom,dh=h*zoom;
+   x.drawImage(tmp,(w-dw)/2,(h-dh)/2+dy,dw,dh);
+ } else x.drawImage(tmp,0,0);
+ if($("phWhite")&&$("phWhite").checked){try{var im=x.getImageData(0,0,w,h),d=im.data,amt=(+$("phWhiteAmt").value)/100;
+  for(var i=0;i<d.length;i+=4){var mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);
+   if(mx>175&&(mx-mn)<55){var f=amt*Math.min(1,(mx-175)/65);d[i]+=(255-d[i])*f;d[i+1]+=(255-d[i+1])*f;d[i+2]+=(255-d[i+2])*f;}}
+  x.putImageData(im,0,0);}catch(e){}}
+ if(suit&&suit.id!=="none")drawSuit(x,w,h,suit);
+ return c;
+}
+function whitenURL(item,w,h){return composePhoto(item,w,h).toDataURL("image/jpeg",0.95);}
 var SIDES = [["t","قص من فوك"],["b","قص من جوه"],["l","قص من اليسار"],["r","قص من اليمين"]];
 function renderCards(){
   var box = $("cards"); box.innerHTML = "";
@@ -770,7 +891,7 @@ function sheetImage(isPhoto){
 }
 /* ============ الصور الشخصية ============ */
 var photo = { img:null, origImg:null, enhanced:false, name:"", crop:{t:0,b:0,l:0,r:0}, rot:0, copies:8, size:"3.5x4.5" };
-function photoDims(){ return photo.size === "3x4" ? {w:3,h:4} : {w:3.5,h:4.5}; }
+function photoDims(){ return photo.size === "3x4" ? {w:3,h:4} : photo.size === "4x6" ? {w:4,h:6} : {w:3.5,h:4.5}; }
 
 function buildPhotoSliders(){
   var box = $("phSliders"); box.innerHTML = "";
@@ -791,7 +912,7 @@ function renderPhoto(){
   var d = photoDims();
   var prev = $("phPrevCanvas");
   prev.width = Math.round(d.w*120); prev.height = Math.round(d.h*120);
-  if(photo.img) drawCropped(prev, photo.img, photo.crop, photo.rot);
+  if(photo.img){ var comp=composePhoto(photo,prev.width,prev.height); prev.getContext("2d").drawImage(comp,0,0); }
   else {
     var ctx = prev.getContext("2d");
     if(!ctx){ /* بيئة بدون كانفس */ }
@@ -934,6 +1055,32 @@ $("phPdfBtn").addEventListener("click",printPhoto);
 $("phImgBtn").addEventListener("click",function(){sheetImage(true);});
 $("phWhite").addEventListener("change",renderPhoto);
 $("phWhiteAmt").addEventListener("input",function(){$("phWhiteOut").textContent=this.value+"%";renderPhoto();});
+function showMenu(which){
+  $("photo-tool").style.display = which==="photo" ? "" : "none";
+  $("id-tool").style.display = which==="docs" ? "" : "none";
+  $("tabPhoto").classList.toggle("on",which==="photo");
+  $("tabDocs").classList.toggle("on",which==="docs");
+}
+$("tabPhoto").addEventListener("click",function(){showMenu("photo");});
+$("tabDocs").addEventListener("click",function(){showMenu("docs");});
+document.querySelectorAll("[data-menu]").forEach(function(a){a.addEventListener("click",function(){showMenu(a.dataset.menu);});});
+(function(){
+  var grid=$("suitGrid");
+  SUITS.forEach(function(t){
+    var b=document.createElement("button");b.type="button";b.dataset.suit=t.id;
+    b.innerHTML=(t.color?'<span class="sw" style="background:'+t.color+'"></span>':"")+t.name;
+    if(t.id===suitState.id)b.classList.add("on");
+    b.addEventListener("click",function(){suitState.id=t.id;
+      grid.querySelectorAll("button").forEach(function(o){o.classList.toggle("on",o.dataset.suit===t.id);});
+      renderPhoto();});
+    grid.appendChild(b);
+  });
+  [["suitSize","suitSizeOut","%"],["suitY","suitYOut",""],["faceY","faceYOut",""],["faceZoom","faceZoomOut","%"]].forEach(function(t){
+    $(t[0]).addEventListener("input",function(){$(t[1]).textContent=this.value+t[2];renderPhoto();});
+  });
+  $("shirtColor").addEventListener("input",renderPhoto);
+  $("tieColor").addEventListener("input",renderPhoto);
+})();
 buildPhotoSliders();
 renderCards();
 renderPhoto();
@@ -942,7 +1089,7 @@ renderPhoto();
 <div id="updBanner" style="display:none;position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#14532d,#b8860b);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div>
 <script>
 (function(){
- var VER="1.1";
+ var VER="1.2";
  function cmp(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1;}return 0;}
  function target(){ if(window.Android) return "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/Mustansikh.apk";
    if(/iPhone|iPad/i.test(navigator.userAgent)) return "https://saddamkamel69-stack.github.io/my-apps/iphone-Mustansikh.html";
