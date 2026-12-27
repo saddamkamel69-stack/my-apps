@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستنسخ الكودي — استنساخ الهوية والصور الشخصية مجانًا</title>
+<meta name="description" content="استنسخ هويتك الوطنية وبطاقة السكن بالحجم الحقيقي على ورقة A4، وجهّز صورك الشخصية، مجانًا وبدون حساب. صورك تبقى على جهازك وما تنرفع لأي خادم.">
+<style>
+:root{
+  --navy:#1b2040; --navy2:#232a52; --navy3:#2c3468; --ink:#eef0ff; --muted:#b9bde0;
+  --gold:#f2c14e; --gold2:#ffd97a; --teal:#2dd4bf; --green:#25d366; --red:#ff7a7a;
+  --card:#222850; --line:#3a4176; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#141836 0%,var(--navy) 340px,#171c3d 100%);color:var(--ink);line-height:1.8;min-height:100vh}
+a{color:var(--gold2)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* ===== الهيدر ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(20,24,54,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#fff;text-decoration:none}
+.logo .mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,var(--gold),#d99a1f);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 14px rgba(242,193,78,.35)}
+.logo small{display:block;font-size:11px;color:var(--gold);font-weight:700;line-height:1.2}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.nav nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:7px 11px;border-radius:9px}
+.nav nav a:hover{background:var(--navy3);color:var(--gold2)}
+/* ===== الهيرو ===== */
+.hero{padding:38px 0 10px;text-align:center}
+.dua{color:var(--gold);font-weight:900;font-size:clamp(15px,2.6vw,20px);text-shadow:0 2px 12px rgba(242,193,78,.25);margin-bottom:14px}
+.hero h1{font-size:clamp(30px,6vw,52px);font-weight:900;line-height:1.35;color:#fff}
+.hero h1 .g{color:var(--gold)}
+.hero p.sub{color:var(--muted);font-size:clamp(15px,2.6vw,19px);max-width:760px;margin:12px auto 6px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.badges span{background:var(--navy2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
+.badges .free{color:#0d2b16;background:linear-gradient(145deg,#4ade80,#22c55e);border-color:#22c55e}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:13px;padding:13px 24px;font-size:16.5px;font-weight:900;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#3a2a00;box-shadow:0 6px 20px rgba(242,193,78,.3)}
+.btn-ghost{background:var(--navy2);color:var(--ink);border:1px solid var(--line)}
+.btn-wa{background:linear-gradient(145deg,#2ee06f,var(--green));color:#06340f}
+.btn-sm{padding:9px 16px;font-size:14.5px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 6px;text-align:right}
+.step{background:linear-gradient(160deg,var(--navy2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;position:relative}
+.step .n{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#3a2a00;font-weight:900;font-size:19px;display:grid;place-items:center;margin-bottom:10px}
+.step h3{font-size:18px;color:#fff;margin-bottom:4px}
+.step p{color:var(--muted);font-size:14.5px}
+.honest{margin:22px auto 0;max-width:860px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.45);border-radius:var(--radius);padding:14px 18px;font-size:14.5px;color:#d7fff7;text-align:right}
+.honest b{color:var(--teal)}
+/* ===== الأقسام ===== */
+section{padding:44px 0 6px;scroll-margin-top:76px}
+.sec-head{text-align:center;margin-bottom:20px}
+.sec-head h2{font-size:clamp(24px,4.5vw,34px);font-weight:900;color:#fff}
+.sec-head h2 .g{color:var(--gold)}
+.sec-head p{color:var(--muted);max-width:720px;margin:6px auto 0;font-size:15px}
+.panel{background:linear-gradient(165deg,var(--navy2),#1e2450);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+/* منطقة الرفع */
+.drop{display:block;border:2.5px dashed #5560a8;border-radius:var(--radius);padding:30px 18px;text-align:center;background:rgba(255,255,255,.025);transition:border-color .15s,background .15s;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--gold);background:rgba(242,193,78,.06)}
+.drop .ic{font-size:44px;line-height:1.2}
+.drop h3{font-size:19px;color:#fff}
+.drop p{color:var(--muted);font-size:14px}
+.file-input{position:absolute;width:1px;height:1px;opacity:.01;overflow:hidden}
+.pick-btn{display:inline-block;margin-top:14px;padding:14px 26px;border-radius:14px;font-size:17px;font-weight:900;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#3a2a00;box-shadow:0 6px 20px rgba(242,193,78,.35)}
+.chip.on{border-color:var(--gold);color:#3a2a00;background:linear-gradient(145deg,var(--gold2),var(--gold))}
+.enh-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-weight:800}
+.enh-row label{display:flex;gap:7px;align-items:center;cursor:pointer}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
+.toolbar .sp{flex:1}
+.count{font-weight:900;color:var(--gold2);font-size:15px}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;font-size:15px}
+/* بطاقات الصور */
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px}
+.icard{background:#191e42;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.icard .top{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.icard .num{background:var(--gold);color:#3a2a00;font-weight:900;border-radius:8px;padding:1px 10px;font-size:14px}
+.icard .pair{font-size:12.5px;color:var(--teal);font-weight:700}
+.icard select{background:var(--navy3);color:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-family:inherit;font-weight:700;font-size:14px}
+.icard .fname{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
+.prev{width:100%;aspect-ratio:856/540;background:#0f1330;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.prev canvas{width:100%;height:100%;display:block}
+.sliders{margin-top:12px;display:grid;gap:7px}
+.sliders label{display:grid;grid-template-columns:100px 1fr 42px;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.sliders output{color:var(--gold2);font-weight:900;text-align:center}
+input[type=range]{width:100%;accent-color:var(--gold);height:26px}
+.icard .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--navy3);color:var(--ink);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:800}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chip.danger:hover{border-color:var(--red);color:var(--red)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+/* ورقة A4 */
+.sheet-box{margin-top:22px;text-align:center}
+.sheet-box h3{color:#fff;font-size:19px;margin-bottom:4px}
+.sheet-box p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.a4{background:#fff;color:#222;width:min(680px,100%);aspect-ratio:210/297;margin:0 auto;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:4.8%;display:flex;flex-wrap:wrap;gap:2.2% 3%;align-content:flex-start;overflow:hidden}
+.a4 .slot{position:relative;width:48.5%;aspect-ratio:856/540;border:1px solid #d5d8ea;border-radius:3px;overflow:hidden;background:#f4f5fb}
+.a4 .slot img{width:100%;height:100%;display:block;object-fit:cover}
+.a4 .slot .tag{position:absolute;bottom:4px;inset-inline-start:5px;background:rgba(27,32,64,.85);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:1px 8px}
+.a4.photo-sheet .slot{width:auto}
+.a4 .ph{border:1px solid #d5d8ea;background:#fff;overflow:hidden}
+.a4 .ph img{width:100%;height:100%;display:block;object-fit:cover}
+.a4 .none{width:100%;color:#8a90b8;font-size:15px;padding-top:18%}
+.export{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.note{color:var(--muted);font-size:13.5px;margin-top:12px}
+.note b{color:var(--gold2)}
+/* الصور الشخصية */
+.photo-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.field{margin-bottom:16px}
+.field>span{display:block;font-weight:900;color:#fff;margin-bottom:8px;font-size:15.5px}
+.opts{display:flex;gap:9px;flex-wrap:wrap}
+.opts label{border:1.5px solid var(--line);background:var(--navy3);border-radius:11px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14.5px}
+.opts input{accent-color:var(--gold);margin-inline-end:6px}
+.opts label:has(input:checked){border-color:var(--gold);color:var(--gold2);background:rgba(242,193,78,.1)}
+.copies{display:flex;align-items:center;gap:12px}
+.copies button{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--navy3);color:#fff;font-size:21px;font-weight:900}
+.copies output{font-size:21px;font-weight:900;color:var(--gold2);min-width:44px;text-align:center}
+.photo-prev{width:min(230px,70%);margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.photo-prev canvas{width:100%;display:block}
+/* نصوص وأسئلة */
+.text-card{background:linear-gradient(165deg,var(--navy2),#1e2450);border:1px solid var(--line);border-radius:20px;padding:26px}
+.text-card h3{color:var(--gold2);font-size:19px;margin:14px 0 5px}
+.text-card h3:first-child{margin-top:0}
+.text-card p,.text-card li{color:#d6d9f5;font-size:15px}
+.text-card ul,.text-card ol{padding-inline-start:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.free-banner{text-align:center;background:linear-gradient(145deg,rgba(74,222,128,.14),rgba(45,212,191,.08));border:1.5px solid #22c55e;border-radius:20px;padding:30px 20px}
+.free-banner .big{font-size:clamp(30px,6vw,46px);font-weight:900;color:#4ade80}
+.free-banner p{color:#d9ffe6;max-width:640px;margin:6px auto 0;font-size:15.5px}
+.faq{display:grid;gap:11px;max-width:860px;margin:0 auto}
+.faq details{background:var(--navy2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{cursor:pointer;padding:15px 18px;font-weight:900;color:#fff;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--gold);font-size:19px;flex:none}
+.faq details[open] summary::after{content:"－"}
+.faq details p{padding:0 18px 16px;color:#d6d9f5;font-size:14.5px}
+.contact{text-align:center}
+.contact .phone{font-size:clamp(22px,5vw,32px);font-weight:900;color:#fff;direction:ltr;display:inline-block;margin:6px 0 14px}
+footer{margin-top:56px;border-top:1px solid var(--line);background:#141836;padding:30px 0 90px;text-align:center}
+footer .dua{font-size:16px}
+footer p{color:var(--muted);font-size:14px}
+footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:linear-gradient(145deg,#2ee06f,var(--green));color:#06340f;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 20px;box-shadow:0 10px 28px rgba(37,211,102,.45);font-size:15.5px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f1330;border:1.5px solid var(--gold);color:#fff;font-weight:800;border-radius:13px;padding:11px 22px;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:92vw;text-align:center;font-size:15px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#printArea{display:none}
+@media(max-width:820px){
+  .steps{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .photo-grid{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .panel,.text-card{padding:17px}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  body>*{display:none!important}
+  #printArea{display:block!important}
+  #printArea .prow{display:flex;gap:6mm;margin-bottom:6mm;page-break-inside:avoid}
+  #printArea .pcard{width:8.56cm;height:5.4cm;flex:none}
+  #printArea .pcard img{width:8.56cm;height:5.4cm;display:block}
+  #printArea .pphotos{display:flex;flex-wrap:wrap;gap:4mm}
+  #printArea .pphoto img{display:block;background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">🪪</span><span>مستنسخ الكودي<small>استنساخ الهوية والصور — مجانًا</small></span></a>
+    <nav>
+      <a href="#id-tool">استنساخ الهوية</a>
+      <a href="#photo-tool">الصور الشخصية</a>
+      <a href="#how">طريقة الاستخدام</a>
+      <a href="#offices">لأصحاب المكاتب</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#contact">تواصل ويّانا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ===== الهيرو ===== -->
+  <div class="hero">
+    <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+    <h1>استنسخ هويتك <span class="g">بالحجم الحقيقي</span><br>من تلفونك، وبثواني</h1>
+    <p class="sub">صوّر وجه الهوية وظهرها وبطاقة السكن، رتّبهن مثل ما تريد، واطبعهن على ورقة A4 بمقاس البطاقة الأصلي 8.56×5.4 سم — أو نزّل ملف Word جاهز للطباعة بالمكتبة.</p>
+    <div class="badges">
+      <span class="free">✅ مجاني بالكامل</span>
+      <span>🚫 بدون حساب وبدون تسجيل</span>
+      <span>🔒 صورك تبقى على جهازك</span>
+      <span>📏 مقاس حقيقي 8.56×5.4 سم</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="#id-tool">🪪 ابدأ استنساخ الهوية</a>
+      <a class="btn btn-ghost" href="#photo-tool">📷 الصور الشخصية</a>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>ارفع الصور</h3><p>اختار صور وجه الهوية وظهرها وبطاقة السكن من تلفونك — تكدر ترفع هواية صور دفعة وحدة، إلك وللعائلة كلها.</p></div>
+      <div class="step"><div class="n">2</div><h3>ظبّط ورتّب</h3><p>قصّ الحواف الزايدة بالمنزلقات، دوّر الصورة إذا مايلة، وسمّي كل بطاقة وجه لو ظهر ورتّب أفراد العائلة بالترتيب اللي يعجبك.</p></div>
+      <div class="step"><div class="n">3</div><h3>اطبع أو نزّل</h3><p>اطبع مباشرة على A4، أو احفظ PDF من نافذة الطباعة، أو نزّل ملف Word بالمقاسات الحقيقية وودّيه لأي مكتبة استنساخ.</p></div>
+    </div>
+
+    <div class="honest">
+      <b>ملاحظة صريحة:</b> بعض المواقع تستخدم ذكاءً اصطناعيًا يكتشف البطاقة ويعدّل ميلانها تلقائيًا — هاي تحتاج معالجة متقدمة. هنا الظبط يدوي وبسيط: منزلقات قصّ لكل جهة وزر تدوير، وتشوف النتيجة مباشرة قبل الطباعة. وبالمقابل: كلشي <b>مجاني بالكامل</b>، بدون حساب وبدون اشتراك، وصورك <b>ما تنرفع لأي خادم</b> — الشغل كله يصير على جهازك.
+    </div>
+  </div>
+
+  <!-- ===== أداة الهوية ===== -->
+  <section id="id-tool">
+    <div class="sec-head">
+      <h2>🪪 استنساخ <span class="g">الهوية وبطاقة السكن</span></h2>
+      <p>ارفع صور البطاقات، ظبّط كل وحدة، وراح تترتب على ورقة A4 بالمقاس الحقيقي. الوجه والظهر ينجمعون زوج زوج حتى يسهل عليك القص والترتيب.</p>
+    </div>
+    <div class="panel">
+      <label class="drop" id="idDrop" for="idInput" aria-label="رفع صور الهوية">
+        <div class="ic">📸</div>
+        <h3>اضغط هنا واختار صور الهوية</h3>
+        <p>تكدر تختار أكثر من صورة مرة وحدة (وجه + ظهر + بطاقة سكن + أفراد العائلة) — أو اسحب الصور وذبّهن هنا</p>
+        <span class="pick-btn">📁 اختيار الصور</span>
+      </label>
+      <input class="file-input" type="file" id="idInput" accept="image/*" multiple>
+
+      <div class="toolbar">
+        <span class="count" id="idCount">ما رفعت أي صورة بعد</span>
+        <span class="sp"></span>
+        <label class="btn btn-ghost btn-sm" for="idInput" id="idAddBtn">➕ إضافة صور</label>
+        <button class="btn btn-gold btn-sm" id="idEnhanceAll" type="button">✨ تحسين دقة وجودة الكل</button>
+        <button class="btn btn-ghost btn-sm" id="idDemoBtn" type="button">🧪 جرّب ببطاقة تجريبية</button>
+        <button class="btn btn-ghost btn-sm" id="idClearBtn" type="button">🗑 مسح الكل</button>
+      </div>
+
+      <div class="enh-row"><label><input type="checkbox" id="autoEnhance" checked> ✨ تحسين الدقة والجودة تلقائيًا عند إضافة الصور</label><span class="note" style="margin:0">تباين وإضاءة وحدة وتكبير الصور الصغيرة — على جهازك</span></div>
+      <div id="cards"></div>
+      <div class="empty" id="idEmpty">بعد ما ترفع الصور، راح تطلع هنا كل بطاقة بمعاينة مباشرة وأدوات قصّ وتدوير وترتيب.</div>
+
+      <div class="sheet-box">
+        <h3>📄 معاينة ورقة A4 — بالمقاس الحقيقي</h3>
+        <p>كل بطاقة تنطبع بمقاس 8.56×5.4 سم بالضبط، بطاقتين بكل صف. الترتيب هنا نفس ترتيب البطاقات فوك.</p>
+        <div class="a4" id="idSheet"><div class="none">ورقة A4 فارغة — ارفع صور الهوية حتى تترتب هنا</div></div>
+        <div class="export">
+          <button class="btn btn-gold" id="idPrintBtn" type="button">🖨 طباعة / حفظ PDF</button>
+          <button class="btn btn-ghost" id="idWordBtn" type="button">📝 تنزيل ملف Word</button>
+        </div>
+        <p class="note">⚠️ مهم للطباعة بالمقاس الصحيح: من نافذة الطباعة اختار مقاس الورق <b>A4</b> والحجم <b>100%</b> (مو «ملاءمة للصفحة»). لحفظ PDF اختار «حفظ بصيغة PDF» من نفس النافذة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الصور الشخصية ===== -->
+  <section id="photo-tool">
+    <div class="sec-head">
+      <h2>📷 الصور <span class="g">الشخصية</span></h2>
+      <p>ارفع صورتك الشخصية واختار المقاس وعدد النسخ، وراح تترتب على ورقة بيضاء A4 جاهزة للطباعة والقص.</p>
+    </div>
+    <div class="panel">
+      <div class="photo-grid">
+        <div>
+          <label class="drop" id="phDrop" for="phInput" aria-label="رفع الصورة الشخصية">
+            <div class="ic">🧑</div>
+            <h3>اضغط واختار صورتك</h3>
+            <p>يفضّل صورة واضحة بخلفية بيضاء أو فاتحة — تكدر تختار أكثر من صورة وتُستخدم الأولى</p>
+            <span class="pick-btn">📁 اختيار الصورة</span>
+          </label>
+          <input class="file-input" type="file" id="phInput" accept="image/*" multiple>
+          <div style="height:16px"></div>
+          <div class="field">
+            <span>مقاس الصورة:</span>
+            <div class="opts" id="phSizeOpts">
+              <label><input type="radio" name="phsize" value="3.5x4.5" checked>3.5×4.5 سم</label>
+              <label><input type="radio" name="phsize" value="3x4">3×4 سم</label>
+            </div>
+          </div>
+          <div class="field">
+            <span>عدد النسخ:</span>
+            <div class="copies">
+              <button type="button" id="phMinus" aria-label="تقليل النسخ">−</button>
+              <output id="phCopiesOut">8</output>
+              <button type="button" id="phPlus" aria-label="زيادة النسخ">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>ظبط الصورة (قصّ الحواف):</span>
+            <div class="sliders" id="phSliders"></div>
+            <div class="acts" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+              <button class="chip" type="button" id="phRotate">🔄 تدوير 90°</button>
+              <button class="chip" type="button" id="phReset">↩ إعادة الظبط</button>
+              <button class="chip" type="button" id="phEnhance">✨ تحسين الدقة والجودة</button>
+            </div>
+          </div>
+          <div class="photo-prev" id="phPrevBox"><canvas id="phPrevCanvas" width="420" height="540"></canvas></div>
+          <p class="note" style="text-align:center">معاينة الصورة الوحدة — خلّي الوجه بالنص وقصّ الزايد من الحواف.</p>
+        </div>
+        <div class="sheet-box" style="margin-top:0">
+          <h3>📄 معاينة ورقة الصور A4</h3>
+          <p id="phSheetInfo">ارفع صورتك حتى تترتب النسخ هنا على خلفية بيضاء.</p>
+          <div class="a4 photo-sheet" id="phSheet"><div class="none">ورقة الصور فارغة بعد</div></div>
+          <div class="export">
+            <button class="btn btn-gold" id="phPrintBtn" type="button">🖨 طباعة / حفظ PDF</button>
+            <button class="btn btn-ghost" id="phWordBtn" type="button">📝 تنزيل ملف Word</button>
+          </div>
+          <p class="note">⚠️ اطبع على <b>A4</b> وبحجم <b>100%</b> حتى يطلع مقاس الصورة مضبوط. ملاحظة: الموقع ما يبدّل خلفية صورتك — إذا خلفيتها ملونة راح تنطبع مثل ما هي، فالأحسن تصوّر على خلفية بيضاء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== طريقة الاستخدام ===== -->
+  <section id="how">
+    <div class="sec-head"><h2>📖 طريقة <span class="g">الاستخدام</span></h2><p>خطوات بسيطة حتى تطلع نسخة نظيفة من أول مرة.</p></div>
+    <div class="text-card">
+      <h3>أولًا: التصوير الصحيح</h3>
+      <ul>
+        <li>حط البطاقة على سطح مستوٍ وفاتح اللون، وصوّرها من فوك مباشرة بدون ميلان.</li>
+        <li>خلّي الإضاءة زينة وتجنّب الظل واللمعة على وجه البطاقة.</li>
+        <li>قرّب الكاميرا بحيث البطاقة تملأ الصورة، واترك هامش صغير حولها للقص.</li>
+      </ul>
+      <h3>ثانيًا: الظبط داخل الموقع</h3>
+      <ol>
+        <li>ارفع صور الوجه والظهر وبطاقة السكن — تكدر ترفعهن كلهن دفعة وحدة.</li>
+        <li>سمّي كل بطاقة: وجه، ظهر، بطاقة سكن، أو أخرى.</li>
+        <li>حرّك منزلقات القص (فوك، جوه، يمين، يسار) حتى تختفي الخلفية الزايدة وتبقى البطاقة بس.</li>
+        <li>إذا الصورة مقلوبة أو مايلة بالعرض، اضغط «تدوير» لحد ما تستعدل.</li>
+        <li>رتّب البطاقات بأزرار «تقديم» و«تأخير» — الأحسن وجه كل شخص وبعده ظهره مباشرة، وبترتيب أفراد العائلة.</li>
+      </ol>
+      <h3>ثالثًا: الطباعة أو التنزيل</h3>
+      <ul>
+        <li><b>طباعة مباشرة:</b> اضغط «طباعة / حفظ PDF» واختار طابعتك، الورق A4، والحجم 100%.</li>
+        <li><b>PDF:</b> من نفس نافذة الطباعة اختار «حفظ بصيغة PDF» بدل الطابعة.</li>
+        <li><b>Word:</b> نزّل ملف Word وافتحه بأي مكتبة — الصور بيه بمقاساتها الحقيقية بالسنتيمتر.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== المكاتب ===== -->
+  <section id="offices">
+    <div class="sec-head"><h2>🏢 لأصحاب <span class="g">المكاتب والمكتبات</span></h2><p>إذا عندك مكتب استنساخ أو مكتبة، هذا الموقع يوفّر عليك وقت الترتيب اليدوي.</p></div>
+    <div class="two">
+      <div class="text-card">
+        <h3>شلون يفيدك بشغلك؟</h3>
+        <ul>
+          <li>استلم صور الهويات من الزبون، ارفعهن مرة وحدة، واطبع العائلة كلها بورقة وحدة أو أكثر.</li>
+          <li>المقاس ثابت وحقيقي، فما تحتاج تقيس وتظبط كل بطاقة ببرنامج تصميم.</li>
+          <li>ملف Word يخليك تحفظ شغل الزبون وترجع تطبع منه بأي وقت.</li>
+          <li>الصور الشخصية تترتب بنسخ متعددة على ورقة وحدة جاهزة للقص.</li>
+        </ul>
+      </div>
+      <div class="text-card">
+        <h3>نصائح للشغل اليومي</h3>
+        <ul>
+          <li>ثبّت إعدادات الطابعة على A4 وحجم 100% حتى ما يتغيّر المقاس بين زبون وزبون.</li>
+          <li>استخدم ورقًا أبيض نظيفًا، وجرّب أول نسخة على ورقة عادية قبل الورق اللمّاع.</li>
+          <li>صور الزبائن ما تنحفظ بالموقع أبدًا — الشغل على جهازك، وبمجرد ما تسد الصفحة تروح الصور.</li>
+          <li>عندك اقتراح يطوّر الشغل؟ راسلنا واتساب ونسمع منك.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الأسعار ===== -->
+  <section id="pricing">
+    <div class="sec-head"><h2>💰 الأسعار</h2></div>
+    <div class="free-banner">
+      <div class="big">مجاني بالكامل 🎉</div>
+      <p>كل الميزات مفتوحة للكل: استنساخ الهوية وبطاقة السكن، الصور الشخصية، الطباعة، وملف Word. ماكو اشتراك، ماكو حد لعدد الصور، وماكو حساب تسجّله. هذا العمل صدقة جارية، ودعوتك إلنا بالخير هي أغلى أجر.</p>
+    </div>
+  </section>
+
+  <!-- ===== الأسئلة ===== -->
+  <section id="faq">
+    <div class="sec-head"><h2>❓ الأسئلة <span class="g">الشائعة</span></h2></div>
+    <div class="faq">
+      <details><summary>الموقع مجاني لو بيه اشتراك؟</summary><p>مجاني بالكامل وبدون أي اشتراك أو حد لعدد الصور. ارفع واطبع شكد ما تريد، بدون تسجيل حساب وبدون دفع أي مبلغ.</p></details>
+      <details><summary>صوري تنرفع على الإنترنت؟ آمنة لو لا؟</summary><p>لا، أبدًا. كل الشغل يصير داخل متصفحك على جهازك نفسه، والصور ما تنرسل لأي خادم وما تنحفظ بأي مكان. من تسد الصفحة أو تحدّثها، تروح الصور من الذاكرة.</p></details>
+      <details><summary>المقاس المطبوع يطلع نفس مقاس الهوية الأصلية؟</summary><p>إي، البطاقة تنطبع بمقاس 8.56×5.4 سم وهو مقاس البطاقة الوطنية الحقيقي، بشرط تطبع على ورق A4 وبحجم 100% من إعدادات الطباعة (مو «ملاءمة للصفحة»).</p></details>
+      <details><summary>صورتي مايلة أو بيها خلفية هواية، شنو أسوي؟</summary><p>استخدم منزلقات القص الأربعة (فوك، جوه، يمين، يسار) حتى تقص الخلفية الزايدة، وزر التدوير إذا الصورة بالعرض أو مقلوبة. راح تشوف النتيجة مباشرة بالمعاينة قبل الطباعة. الظبط هنا يدوي وبسيط، فكلما كانت صورتك الأصلية مستقيمة وواضحة طلعت النسخة أنظف.</p></details>
+      <details><summary>أكدر أستنسخ هويات العائلة كلها مرة وحدة؟</summary><p>إي، ارفع صور كل أفراد العائلة دفعة وحدة، سمّي كل بطاقة وجه أو ظهر، ورتّبهن بأزرار التقديم والتأخير. راح يترتبن على أوراق A4 بالمقاس الحقيقي، وجه كل شخص وظهره زوجًا واحدًا ورا الثاني.</p></details>
+      <details><summary>ما عندي طابعة، شلون أطبع؟</summary><p>نزّل ملف Word أو احفظ PDF من نافذة الطباعة، وودّي الملف لأي مكتبة استنساخ بفلاش أو بالتلفون. كلّهم يطبعون على A4 بحجم 100% حتى يبقى المقاس مضبوط.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== الخصوصية والشروط ===== -->
+  <section id="privacy">
+    <div class="two">
+      <div class="text-card">
+        <h3>🔒 الخصوصية</h3>
+        <p>صور هويتك وصورك الشخصية تبقى على جهازك فقط. الموقع يشتغل بالكامل داخل متصفحك: ما يرفع الصور لأي خادم، ما يحفظها، وما يشاركها ويا أي جهة. إغلاق الصفحة أو تحديثها يمسح كلشي من الذاكرة. أنت وحدك المسؤول عن الملفات اللي تنزّلها (Word أو PDF) وعن مكان حفظها ومشاركتها.</p>
+      </div>
+      <div class="text-card">
+        <h3>📜 الشروط</h3>
+        <p>هذا الموقع أداة مجانية لترتيب وطباعة نسخ من مستمسكاتك الخاصة. استخدمه فقط لمستمسكاتك أو مستمسكات من فوّضك بذلك، ولا تستخدمه لتزوير أي وثيقة أو انتحال شخصية غيرك — النسخة المطبوعة صورة استنساخ عادية ولا تُعد وثيقة رسمية. الخدمة مقدَّمة كما هي وبدون ضمان، ويُنصح دائمًا بمراجعة المعاينة قبل الطباعة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== التواصل ===== -->
+  <section id="contact">
+    <div class="sec-head"><h2>📞 تواصل <span class="g">ويّانا</span></h2><p>عندك سؤال، اقتراح، أو واجهتك مشكلة؟ راسلنا واتساب ونرد عليك بأقرب وقت.</p></div>
+    <div class="panel contact">
+      <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+      <p style="color:var(--gold2);font-weight:900">تصميم وبرمجة: صدام كامل كودي</p>
+      <span class="phone">07830819695</span><br>
+      <a class="btn btn-wa" href="https://wa.me/9647830819695" target="_blank" rel="noopener">💬 تواصل واستفسار — واتساب</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+    <p class="credit">تصميم وبرمجة: صدام كامل كودي — 07830819695</p>
+    <p>مستنسخ الكودي — استنساخ الهوية والصور الشخصية مجانًا، وصورك تبقى على جهازك.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/9647830819695" target="_blank" rel="noopener">💬 واتساب</a>
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ============ أدوات عامة ============ */
+var $ = function(id){ return document.getElementById(id); };
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+/* تحسين الدقة والجودة: تكبير الصغيرة + تباين/إضاءة + حدة (convolution) */
+function enhanceImage(img, done){
+  try{
+    var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+    var scale=Math.min(2.5, Math.max(1, 1600/Math.max(iw,ih)));
+    var W=Math.round(iw*scale), H=Math.round(ih*scale);
+    var c=document.createElement("canvas"); c.width=W; c.height=H;
+    var x=c.getContext("2d"); if(!x){done(img);return;}
+    x.imageSmoothingEnabled=true; x.imageSmoothingQuality="high";
+    try{ x.filter="contrast(1.12) brightness(1.04) saturate(1.08)"; }catch(e){}
+    x.drawImage(img,0,0,W,H);
+    try{ x.filter="none"; }catch(e){}
+    // sharpen convolution (skip huge)
+    if(W*H<=6000000){
+      var src=x.getImageData(0,0,W,H), out=x.createImageData(W,H);
+      var d=src.data,o=out.data,k=[0,-0.6,0,-0.6,3.4,-0.6,0,-0.6,0];
+      for(var yy=0;yy<H;yy++)for(var xx=0;xx<W;xx++){
+        var idx=(yy*W+xx)*4;
+        for(var ch=0;ch<3;ch++){var sum=0,ki=0;
+          for(var ky=-1;ky<=1;ky++)for(var kx=-1;kx<=1;kx++){
+            var px=Math.min(W-1,Math.max(0,xx+kx)), py=Math.min(H-1,Math.max(0,yy+ky));
+            sum+=d[(py*W+px)*4+ch]*k[ki++];
+          }
+          o[idx+ch]=Math.max(0,Math.min(255,sum));
+        }
+        o[idx+3]=255;
+      }
+      x.putImageData(out,0,0);
+    }
+    var ni=new Image(); ni.onload=function(){done(ni);}; ni.onerror=function(){done(img);};
+    ni.src=c.toDataURL("image/jpeg",0.95);
+  }catch(e){ done(img); }
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* رسم صورة مقصوصة ومدوّرة على كانفس بنسبة أبعاد الهدف (ملء بدون تشويه) */
+function drawCropped(canvas, img, crop, rot){
+  var W = canvas.width, H = canvas.height;
+  var ctx = canvas.getContext("2d");
+  if(!ctx) return;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,W,H);
+  if(!img) return;
+  var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if(!iw || !ih) return;
+  var sx = iw * crop.l/100, sy = ih * crop.t/100;
+  var sw = Math.max(10, iw * (1 - (crop.l+crop.r)/100));
+  var sh = Math.max(10, ih * (1 - (crop.t+crop.b)/100));
+  var swap = (rot === 90 || rot === 270);
+  var effW = swap ? sh : sw, effH = swap ? sw : sh;
+  var target = W/H, src = effW/effH;
+  if(src > target){ /* أعرض من اللازم: قص من الجوانب */
+    var newEffW = effH * target, dx = (effW - newEffW)/2;
+    if(swap){ sy += dx; sh = newEffW; } else { sx += dx; sw = newEffW; }
+  } else if(src < target){ /* أطول من اللازم: قص من فوك وجوه */
+    var newEffH = effW / target, dy = (effH - newEffH)/2;
+    if(swap){ sx += dy; sw = newEffH; } else { sy += dy; sh = newEffH; }
+  }
+  ctx.save();
+  ctx.translate(W/2, H/2);
+  ctx.rotate(rot * Math.PI/180);
+  if(swap) ctx.drawImage(img, sx, sy, sw, sh, -H/2, -W/2, H, W);
+  else     ctx.drawImage(img, sx, sy, sw, sh, -W/2, -H/2, W, H);
+  ctx.restore();
+}
+function cardDataURL(item, w, h){
+  var c = document.createElement("canvas"); c.width = w; c.height = h;
+  drawCropped(c, item.img, item.crop, item.rot);
+  try { return c.toDataURL("image/jpeg", 0.92); }
+  catch(e){ return "data:image/gif;base64,R0lGODlhAQABAAAAACw="; }
+}
+async function downloadBlob(blob, name){
+  if(window.Android && Android.saveFileBase64){
+    var buf = await blob.arrayBuffer(); var bytes=new Uint8Array(buf); var bin="";
+    for(var i=0;i<bytes.length;i+=8192){ bin += String.fromCharCode.apply(null, bytes.subarray(i,i+8192)); }
+    Android.saveFileBase64(name, blob.type||"application/octet-stream", btoa(bin)); return;
+  }
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+function wordDoc(title, bodyHtml){
+  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar">' +
+    '<head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
+    '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->' +
+    '<style>@page{size:21cm 29.7cm;margin:1cm}body{font-family:Tahoma,Arial,sans-serif;margin:0}' +
+    'table{border-collapse:separate;border-spacing:0.6cm}td{padding:0;vertical-align:top}' +
+    '.ph{display:inline-block;margin:0 0.2cm 0.4cm 0.2cm}</style></head><body>' + bodyHtml + '</body></html>';
+}
+
+/* ============ أداة الهوية ============ */
+var LABELS = ["وجه الهوية","ظهر الهوية","بطاقة سكن","أخرى"];
+var cards = []; /* {id,img,name,label,crop:{t,b,l,r},rot} */
+var nextId = 1;
+
+function addImageFile(file, label){
+  if(!file || !/^image\//.test(file.type || "")) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var card={ id: nextId++, img: img, origImg: img, enhanced:false, name: file.name || "صورة",
+        label: label || guessLabel(cards.length),
+        crop: {t:0,b:0,l:0,r:0}, rot: 0 };
+      cards.push(card); renderCards();
+      if($("autoEnhance") && $("autoEnhance").checked){
+        enhanceImage(img,function(ni){ card.img=ni; card.enhanced=true; renderCards(); });
+      }
+    };
+    img.onerror = function(){ toast("تعذّرت قراءة إحدى الصور، جرّب صورة ثانية"); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function guessLabel(i){ return i % 2 === 0 ? "وجه الهوية" : "ظهر الهوية"; }
+
+function pairText(i){
+  var pair = Math.floor(i/2) + 1;
+  var a = cards[i - (i%2)], b = cards[i - (i%2) + 1];
+  var names = a ? a.label : "";
+  if(b) names += " + " + b.label;
+  return "زوج " + pair + ": " + names;
+}
+
+var SIDES = [["t","قص من فوك"],["b","قص من جوه"],["l","قص من اليسار"],["r","قص من اليمين"]];
+function renderCards(){
+  var box = $("cards"); box.innerHTML = "";
+  $("idEmpty").style.display = cards.length ? "none" : "block";
+  $("idCount").textContent = cards.length
+    ? "عدد البطاقات: " + cards.length + " — رتّبهن وجه وظهر لكل شخص"
+    : "ما رفعت أي صورة بعد";
+  cards.forEach(function(card, i){
+    var el = document.createElement("div"); el.className = "icard";
+    var opts = LABELS.map(function(l){
+      return '<option value="' + esc(l) + '"' + (l===card.label?" selected":"") + '>' + esc(l) + '</option>';
+    }).join("");
+    var sliders = SIDES.map(function(s){
+      return '<label>' + s[1] + '<input type="range" min="0" max="45" step="1" value="' + card.crop[s[0]] +
+        '" data-side="' + s[0] + '" aria-label="' + s[1] + '"><output>' + card.crop[s[0]] + '%</output></label>';
+    }).join("");
+    el.innerHTML =
+      '<div class="top"><span class="num">' + (i+1) + '</span>' +
+      '<select aria-label="نوع البطاقة">' + opts + '</select>' +
+      '<span class="pair">' + esc(pairText(i)) + '</span>' +
+      '<span class="fname" title="' + esc(card.name) + '">' + esc(card.name) + '</span></div>' +
+      '<div class="prev"><canvas width="856" height="540"></canvas></div>' +
+      '<div class="sliders">' + sliders + '</div>' +
+      '<div class="acts">' +
+        '<button class="chip' + (card.enhanced?" on":"") + '" data-act="enhance" type="button">✨ ' + (card.enhanced?"الجودة محسّنة ✓":"تحسين الدقة والجودة") + '</button>' +
+        '<button class="chip" data-act="rotate" type="button">🔄 تدوير</button>' +
+        '<button class="chip" data-act="reset" type="button">↩ إعادة الظبط</button>' +
+        '<button class="chip" data-act="up" type="button"' + (i===0?" disabled":"") + '>⬆ تقديم</button>' +
+        '<button class="chip" data-act="down" type="button"' + (i===cards.length-1?" disabled":"") + '>⬇ تأخير</button>' +
+        '<button class="chip danger" data-act="del" type="button">🗑 حذف</button>' +
+      '</div>';
+    var canvas = el.querySelector("canvas");
+    drawCropped(canvas, card.img, card.crop, card.rot);
+    el.querySelector("select").addEventListener("change", function(e){
+      card.label = e.target.value; renderCards();
+    });
+    el.querySelectorAll("input[type=range]").forEach(function(r){
+      r.addEventListener("input", function(){
+        card.crop[r.dataset.side] = +r.value;
+        r.nextElementSibling.textContent = r.value + "%";
+        drawCropped(canvas, card.img, card.crop, card.rot);
+        renderIdSheet();
+      });
+    });
+    el.querySelectorAll("[data-act]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var act = btn.dataset.act;
+        if(act === "enhance"){
+          if(card.enhanced){ card.img=card.origImg; card.enhanced=false; renderCards(); }
+          else { toast("جاري تحسين الدقة والجودة…"); enhanceImage(card.origImg,function(ni){card.img=ni;card.enhanced=true;renderCards();toast("تم تحسين الدقة والجودة ✨");}); }
+          return;
+        }
+        else if(act === "rotate"){ card.rot = (card.rot + 90) % 360; }
+        else if(act === "reset"){ card.crop = {t:0,b:0,l:0,r:0}; card.rot = 0; }
+        else if(act === "del"){ cards.splice(i,1); toast("انحذفت البطاقة"); }
+        else if(act === "up" && i > 0){ cards.splice(i-1,0,cards.splice(i,1)[0]); }
+        else if(act === "down" && i < cards.length-1){ cards.splice(i+1,0,cards.splice(i,1)[0]); }
+        renderCards();
+      });
+    });
+    box.appendChild(el);
+  });
+  renderIdSheet();
+}
+
+function renderIdSheet(){
+  var sheet = $("idSheet"); sheet.innerHTML = "";
+  if(!cards.length){
+    sheet.innerHTML = '<div class="none">ورقة A4 فارغة — ارفع صور الهوية حتى تترتب هنا</div>';
+    return;
+  }
+  cards.forEach(function(card, i){
+    var slot = document.createElement("div"); slot.className = "slot";
+    var img = document.createElement("img");
+    img.src = cardDataURL(card, 856, 540);
+    img.alt = card.label;
+    var tag = document.createElement("span"); tag.className = "tag";
+    tag.textContent = (i+1) + " • " + card.label;
+    slot.appendChild(img); slot.appendChild(tag);
+    sheet.appendChild(slot);
+  });
+}
+
+/* بطاقة تجريبية مرسومة حتى يجرب الزبون بدون صورة حقيقية */
+function makeDemoCard(front){
+  var c = document.createElement("canvas"); c.width = 1011; c.height = 638;
+  var x = c.getContext("2d");
+  if(!x){ toast("المتصفح ما يدعم الرسم على الكانفس"); return; }
+  var g = x.createLinearGradient(0,0,1011,638);
+  g.addColorStop(0,"#e8f0e9"); g.addColorStop(1,"#cfe3d4");
+  x.fillStyle = g; x.fillRect(0,0,1011,638);
+  x.strokeStyle = "#2e7d4f"; x.lineWidth = 10; x.strokeRect(14,14,983,610);
+  x.fillStyle = "#14532d"; x.textAlign = "center";
+  x.font = "bold 52px Tahoma, Arial";
+  x.fillText(front ? "بطاقة تجريبية — وجه" : "بطاقة تجريبية — ظهر", 505, 120);
+  x.font = "38px Tahoma, Arial"; x.fillStyle = "#333";
+  x.fillText("هاي بطاقة للتجربة فقط، مو وثيقة حقيقية", 505, 200);
+  x.fillStyle = "#b9c9bd"; x.fillRect(90,260,240,300);
+  x.fillStyle = "#5b7263"; x.font = "90px Tahoma, Arial"; x.fillText("🧑", 210, 440);
+  x.fillStyle = "#222"; x.textAlign = "right"; x.font = "40px Tahoma, Arial";
+  x.fillText("الاسم: مثال تجريبي", 920, 330);
+  x.fillText("الرقم: 000000000000", 920, 410);
+  x.fillText("مستنسخ الكودي", 920, 490);
+  var img = new Image();
+  img.onload = function(){
+    cards.push({ id: nextId++, img: img, origImg: img, enhanced:false, name: front ? "تجريبية-وجه.png" : "تجريبية-ظهر.png",
+      label: front ? "وجه الهوية" : "ظهر الهوية", crop:{t:0,b:0,l:0,r:0}, rot:0 });
+    renderCards();
+  };
+  img.src = c.toDataURL("image/png");
+}
+
+/* طباعة الهوية */
+function printIds(){
+  if(!cards.length){ toast("ارفع صور الهوية أولًا حتى تطبع"); return; }
+  var html = "";
+  for(var i=0;i<cards.length;i+=2){
+    html += '<div class="prow">';
+    for(var j=i;j<Math.min(i+2,cards.length);j++){
+      html += '<div class="pcard"><img src="' + cardDataURL(cards[j],1011,638) + '" alt=""></div>';
+    }
+    html += '</div>';
+  }
+  $("printArea").innerHTML = html;
+  (window.Android&&Android.printPage?Android.printPage():window.print());
+}
+function wordIds(){
+  if(!cards.length){ toast("ارفع صور الهوية أولًا حتى تنزّل ملف Word"); return; }
+  var rows = "";
+  for(var i=0;i<cards.length;i+=2){
+    rows += "<tr>";
+    for(var j=i;j<Math.min(i+2,cards.length);j++){
+      rows += '<td><img src="' + cardDataURL(cards[j],1011,638) +
+        '" width="323" height="204" style="width:8.56cm;height:5.4cm" alt="' + esc(cards[j].label) + '"></td>';
+    }
+    if(i+1 >= cards.length) rows += "<td></td>";
+    rows += "</tr>";
+  }
+  var html = wordDoc("استنساخ الهوية — مستنسخ الكودي", "<table>" + rows + "</table>");
+  downloadBlob(new Blob(["\ufeff" + html], {type:"application/msword"}), "استنساخ-الهوية.doc");
+  toast("نزل ملف Word — افتحه واطبعه على A4 بحجم 100%");
+}
+
+/* ============ الصور الشخصية ============ */
+var photo = { img:null, origImg:null, enhanced:false, name:"", crop:{t:0,b:0,l:0,r:0}, rot:0, copies:8, size:"3.5x4.5" };
+function photoDims(){ return photo.size === "3x4" ? {w:3,h:4} : {w:3.5,h:4.5}; }
+
+function buildPhotoSliders(){
+  var box = $("phSliders"); box.innerHTML = "";
+  SIDES.forEach(function(s){
+    var lab = document.createElement("label");
+    lab.innerHTML = s[1] + '<input type="range" min="0" max="45" step="1" value="' + photo.crop[s[0]] +
+      '" aria-label="' + s[1] + '"><output>' + photo.crop[s[0]] + '%</output>';
+    var r = lab.querySelector("input");
+    r.addEventListener("input", function(){
+      photo.crop[s[0]] = +r.value;
+      r.nextElementSibling.textContent = r.value + "%";
+      renderPhoto();
+    });
+    box.appendChild(lab);
+  });
+}
+function renderPhoto(){
+  var d = photoDims();
+  var prev = $("phPrevCanvas");
+  prev.width = Math.round(d.w*120); prev.height = Math.round(d.h*120);
+  if(photo.img) drawCropped(prev, photo.img, photo.crop, photo.rot);
+  else {
+    var ctx = prev.getContext("2d");
+    if(!ctx){ /* بيئة بدون كانفس */ }
+    else {
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,prev.width,prev.height);
+    ctx.fillStyle = "#9aa0c4"; ctx.font = "bold 30px Tahoma, Arial"; ctx.textAlign = "center";
+    ctx.fillText("صورتك هنا", prev.width/2, prev.height/2);
+    }
+  }
+  $("phCopiesOut").textContent = photo.copies;
+  var sheet = $("phSheet"); sheet.innerHTML = "";
+  if(!photo.img){
+    sheet.innerHTML = '<div class="none">ورقة الصور فارغة بعد</div>';
+    $("phSheetInfo").textContent = "ارفع صورتك حتى تترتب النسخ هنا على خلفية بيضاء.";
+    return;
+  }
+  $("phSheetInfo").textContent = photo.copies + " نسخ بمقاس " + d.w + "×" + d.h + " سم على ورقة A4 بيضاء.";
+  var url = cardDataURL(photo, Math.round(d.w*300/2.54), Math.round(d.h*300/2.54));
+  for(var i=0;i<photo.copies;i++){
+    var ph = document.createElement("div"); ph.className = "ph";
+    ph.style.width = (d.w/21*100) + "%";
+    ph.style.aspectRatio = d.w + "/" + d.h;
+    var img = document.createElement("img"); img.src = url; img.alt = "صورة شخصية";
+    ph.appendChild(img); sheet.appendChild(ph);
+  }
+}
+function printPhoto(){
+  if(!photo.img){ toast("ارفع صورتك الشخصية أولًا"); return; }
+  var d = photoDims();
+  var url = cardDataURL(photo, Math.round(d.w*300/2.54), Math.round(d.h*300/2.54));
+  var html = '<div class="pphotos">';
+  for(var i=0;i<photo.copies;i++){
+    html += '<div class="pphoto"><img src="' + url + '" style="width:' + d.w + 'cm;height:' + d.h + 'cm" alt=""></div>';
+  }
+  html += "</div>";
+  $("printArea").innerHTML = html;
+  (window.Android&&Android.printPage?Android.printPage():window.print());
+}
+function wordPhoto(){
+  if(!photo.img){ toast("ارفع صورتك الشخصية أولًا"); return; }
+  var d = photoDims();
+  var url = cardDataURL(photo, Math.round(d.w*300/2.54), Math.round(d.h*300/2.54));
+  var body = "";
+  for(var i=0;i<photo.copies;i++){
+    body += '<span class="ph"><img src="' + url + '" width="' + Math.round(d.w*37.8) + '" height="' + Math.round(d.h*37.8) +
+      '" style="width:' + d.w + 'cm;height:' + d.h + 'cm" alt="صورة شخصية"></span>';
+  }
+  var html = wordDoc("صور شخصية — مستنسخ الكودي", body);
+  downloadBlob(new Blob(["\ufeff" + html], {type:"application/msword"}), "صور-شخصية.doc");
+  toast("نزل ملف Word — افتحه واطبعه على A4 بحجم 100%");
+}
+
+/* ============ الربط ============ */
+function wireDrop(dropId, inputId, onFiles){
+  var drop = $(dropId), input = $(inputId);
+  /* الفتح الأصلي عبر label/for — لا نقرة برمجية حتى لا يُحجب في متصفحات الهاتف الداخلية */
+  input.addEventListener("change", function(){
+    onFiles(Array.prototype.slice.call(input.files || []));
+    input.value = "";
+  });
+  ["dragover","dragenter"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    var files = e.dataTransfer ? Array.prototype.slice.call(e.dataTransfer.files || []) : [];
+    onFiles(files);
+  });
+}
+wireDrop("idDrop","idInput",function(files){
+  var imgs = files.filter(function(f){ return /^image\//.test(f.type||""); });
+  if(!imgs.length){ toast("اختار ملفات صور (JPG أو PNG)"); return; }
+  imgs.forEach(function(f){ addImageFile(f); });
+  toast("جاري إضافة " + imgs.length + " صورة…");
+});
+wireDrop("phDrop","phInput",function(files){
+  var f = files.filter(function(x){ return /^image\//.test(x.type||""); })[0];
+  if(!f){ toast("اختار ملف صورة (JPG أو PNG)"); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      photo.img = img; photo.origImg = img; photo.enhanced=false; photo.name = f.name || "";
+      if($("autoEnhance") && $("autoEnhance").checked){
+        enhanceImage(img,function(ni){ photo.img=ni; photo.enhanced=true; var b=$("phEnhance"); if(b){b.classList.add("on");b.textContent="✨ الجودة محسّنة ✓";} renderPhoto(); });
+      }
+      photo.crop = {t:0,b:0,l:0,r:0}; photo.rot = 0;
+      buildPhotoSliders(); renderPhoto();
+      toast("انرفعت صورتك — ظبّط القص وعدد النسخ");
+    };
+    img.onerror = function(){ toast("تعذّرت قراءة الصورة، جرّب صورة ثانية"); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+$("idEnhanceAll").addEventListener("click", function(){
+  if(!cards.length){ toast("ارفع الصور أولًا حتى تحسّن جودتها"); return; }
+  var todo=cards.filter(function(c){return !c.enhanced;});
+  if(!todo.length){ toast("كل الصور محسّنة الجودة أصلًا ✨"); return; }
+  toast("جاري تحسين دقة وجودة " + todo.length + " صورة…");
+  var left=todo.length;
+  todo.forEach(function(card){ enhanceImage(card.origImg,function(ni){card.img=ni;card.enhanced=true;if(--left===0){renderCards();toast("تم تحسين كل الصور ✨");}}); });
+});
+$("idDemoBtn").addEventListener("click", function(){
+  makeDemoCard(true);
+  setTimeout(function(){ makeDemoCard(false); toast("انضافت بطاقتان تجريبيتان — جرّب القص والتدوير والترتيب"); }, 60);
+});
+$("idClearBtn").addEventListener("click", function(){
+  if(!cards.length){ toast("ماكو بطاقات حتى تنمسح"); return; }
+  cards = []; renderCards(); toast("انمسحت كل البطاقات");
+});
+$("idPrintBtn").addEventListener("click", printIds);
+$("idWordBtn").addEventListener("click", wordIds);
+$("phPrintBtn").addEventListener("click", printPhoto);
+$("phWordBtn").addEventListener("click", wordPhoto);
+$("phMinus").addEventListener("click", function(){ photo.copies = Math.max(1, photo.copies-1); renderPhoto(); });
+$("phPlus").addEventListener("click", function(){ photo.copies = Math.min(24, photo.copies+1); renderPhoto(); });
+$("phRotate").addEventListener("click", function(){ photo.rot = (photo.rot+90)%360; renderPhoto(); });
+$("phEnhance").addEventListener("click", function(){
+  if(!photo.img){ toast("ارفع صورتك أولًا"); return; }
+  var b=$("phEnhance");
+  if(photo.enhanced){ photo.img=photo.origImg; photo.enhanced=false; b.classList.remove("on"); b.textContent="✨ تحسين الدقة والجودة"; renderPhoto(); return; }
+  toast("جاري تحسين الدقة والجودة…");
+  enhanceImage(photo.origImg,function(ni){photo.img=ni;photo.enhanced=true;b.classList.add("on");b.textContent="✨ الجودة محسّنة ✓";renderPhoto();toast("تم تحسين الدقة والجودة ✨");});
+});
+$("phReset").addEventListener("click", function(){
+  photo.crop = {t:0,b:0,l:0,r:0}; photo.rot = 0; buildPhotoSliders(); renderPhoto();
+});
+document.querySelectorAll('input[name="phsize"]').forEach(function(r){
+  r.addEventListener("change", function(){ photo.size = r.value; renderPhoto(); });
+});
+
+buildPhotoSliders();
+renderCards();
+renderPhoto();
+</script>
+
+<div id="updBanner" style="display:none;position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#14532d,#b8860b);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div>
+<script>
+(function(){
+ var VER="1.0";
+ function cmp(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1;}return 0;}
+ function target(){ if(window.Android) return "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/Mustansikh.apk";
+   if(/iPhone|iPad/i.test(navigator.userAgent)) return "https://saddamkamel69-stack.github.io/my-apps/iphone-Mustansikh.html";
+   return "https://github.com/saddamkamel69-stack/my-apps/releases/download/win-v1/Mustansikh-Windows.zip"; }
+ window.__checkUpdate=function(manual){
+  fetch("https://saddamkamel69-stack.github.io/my-apps/apps.json?x="+Date.now()).then(function(r){return r.json();}).then(function(d){
+   var a=d.filter(function(x){return x.apk==="Mustansikh.apk";})[0];
+   if(a && cmp(a.ver,VER)>0){ var b=document.getElementById("updBanner"); b.style.display="block";
+     b.innerHTML='🔔 تحديث جديد متاح v'+a.ver+' <button style="background:#fff;color:#14532d;border:0;padding:8px 18px;border-radius:10px;font-weight:bold;cursor:pointer" onclick="window.__doUpdate()">حدّث الآن</button>';
+   } else if(manual && window.__toastUpd) window.__toastUpd();
+  }).catch(function(){ if(manual && window.__toastUpd) window.__toastUpd(true); });
+ };
+ window.__doUpdate=function(){ var u=target(); if(window.Android&&Android.openExternal) Android.openExternal(u); else location.href=u; };
+ document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href^="https://wa.me"]');
+   if(a && window.Android && Android.openExternal){ e.preventDefault(); Android.openExternal(a.href); } });
+ // manual update button in footer area
+ var btn=document.createElement("button"); btn.textContent="🔔 التحقق من التحديث الجديد"; btn.className="btn btn-ghost btn-sm";
+ btn.style.cssText="display:block;margin:14px auto"; btn.onclick=function(){window.__checkUpdate(true);};
+ var f=document.querySelector("footer"); if(f) f.appendChild(btn);
+ setTimeout(function(){window.__checkUpdate(false);},1200);
+ document.addEventListener("visibilitychange",function(){ if(!document.hidden) window.__checkUpdate(false); });
+})();
+</script>
+</body>
+</html>
