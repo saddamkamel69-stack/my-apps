@@ -208,7 +208,7 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
     </div>
 
     <div class="honest">
-      <b>ملاحظة صريحة:</b> بعض المواقع تستخدم ذكاءً اصطناعيًا يكتشف البطاقة ويعدّل ميلانها تلقائيًا — هاي تحتاج معالجة متقدمة. هنا الظبط يدوي وبسيط: منزلقات قصّ لكل جهة وزر تدوير، وتشوف النتيجة مباشرة قبل الطباعة. وبالمقابل: كلشي <b>مجاني بالكامل</b>، بدون حساب وبدون اشتراك، وصورك <b>ما تنرفع لأي خادم</b> — الشغل كله يصير على جهازك.
+      <b>ملاحظة صريحة:</b> فيه معالجة ذكية على جهازك: تحسين تلقائي، قص تلقائي باكتشاف الحواف، ومحاولة تعديل الميلان — بلا خادم وبلا رفع صور. النتيجة تقريبية وتكدر تعدّلها يدويًا بالمنزلقات قبل الطباعة. وبالمقابل: كلشي <b>مجاني بالكامل</b>، بدون حساب وبدون اشتراك، وصورك <b>ما تنرفع لأي خادم</b> — الشغل كله يصير على جهازك.
     </div>
   </div>
 
@@ -240,13 +240,20 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
       <div id="cards"></div>
       <div class="empty" id="idEmpty">بعد ما ترفع الصور، راح تطلع هنا كل بطاقة بمعاينة مباشرة وأدوات قصّ وتدوير وترتيب.</div>
 
-      <div class="sheet-box">
+      <div class="enh-row" style="flex-wrap:wrap;gap:10px">
+<label>🖨 نمط الطباعة: <select id="printMode"><option value="both">وجه وظهر (زوج بكل صف)</option><option value="single">وجه واحد (كل بطاقة بصف)</option></select></label>
+<label>📏 القياس: <select id="sizePreset"><option value="orig">القياس الأصلي لكل مستمسك</option><option value="id">موحدة 8.56×5.4 سم</option><option value="sakan">بطاقة سكن 9×6 سم</option><option value="tamween">بطاقة تموينية 12×8.5 سم</option></select></label>
+<label>تكبير/تصغير <input type="range" id="sizeScale" min="50" max="150" value="100" style="width:110px"> <output id="sizeScaleOut">100%</output></label>
+<label>🖼 دقة التصدير: <select id="exportRes"><option value="6144">6K</option><option value="8192" selected>8K</option><option value="10240">10K</option><option value="16384">16K</option></select></label>
+</div>
+<p class="note">القياسات الأصلية: الموحدة 8.56×5.4 سم، بطاقة السكن 9×6 سم، البطاقة التموينية 12×8.5 سم — وتكدر تغيّرها بالقياس والتكبير. دقة 16K ملفها كبير وقد تأخذ وقتًا.</p>
+<div class="sheet-box">
         <h3>📄 معاينة ورقة A4 — بالمقاس الحقيقي</h3>
         <p>كل بطاقة تنطبع بمقاس 8.56×5.4 سم بالضبط، بطاقتين بكل صف. الترتيب هنا نفس ترتيب البطاقات فوك.</p>
         <div class="a4" id="idSheet"><div class="none">ورقة A4 فارغة — ارفع صور الهوية حتى تترتب هنا</div></div>
         <div class="export">
           <button class="btn btn-gold" id="idPrintBtn" type="button">🖨 طباعة / حفظ PDF</button>
-          <button class="btn btn-ghost" id="idWordBtn" type="button">📝 تنزيل ملف Word</button>
+          <button class="btn btn-ghost" id="idWordBtn" type="button">📝 حفظ Word</button><button class="btn btn-ghost" id="idPdfBtn" type="button">📕 حفظ PDF</button><button class="btn btn-ghost" id="idImgBtn" type="button">🖼 حفظ صورة عالية الدقة</button>
         </div>
         <p class="note">⚠️ مهم للطباعة بالمقاس الصحيح: من نافذة الطباعة اختار مقاس الورق <b>A4</b> والحجم <b>100%</b> (مو «ملاءمة للصفحة»). لحفظ PDF اختار «حفظ بصيغة PDF» من نفس النافذة.</p>
       </div>
@@ -285,7 +292,11 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
               <button type="button" id="phPlus" aria-label="زيادة النسخ">+</button>
             </div>
           </div>
-          <div class="field">
+          <div class="field"><span>الخلفية البيضاء لصور المعاملات:</span>
+<label><input type="checkbox" id="phWhite" checked> تبييض الخلفية</label>
+<label>قوة التبييض <input type="range" id="phWhiteAmt" min="0" max="100" value="70" style="width:130px"> <output id="phWhiteOut">70%</output></label>
+<p class="note">يفتّح الخلفية الفاتحة إلى بيضاء على جهازك؛ الخلفية الملونة الغامقة قد لا تصبح بيضاء تمامًا.</p></div>
+<div class="field">
             <span>ظبط الصورة (قصّ الحواف):</span>
             <div class="sliders" id="phSliders"></div>
             <div class="acts" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
@@ -303,9 +314,9 @@ footer .credit{color:var(--gold2);font-weight:900;font-size:16px;margin:6px 0}
           <div class="a4 photo-sheet" id="phSheet"><div class="none">ورقة الصور فارغة بعد</div></div>
           <div class="export">
             <button class="btn btn-gold" id="phPrintBtn" type="button">🖨 طباعة / حفظ PDF</button>
-            <button class="btn btn-ghost" id="phWordBtn" type="button">📝 تنزيل ملف Word</button>
+            <button class="btn btn-ghost" id="phWordBtn" type="button">📝 حفظ Word</button><button class="btn btn-ghost" id="phPdfBtn" type="button">📕 حفظ PDF</button><button class="btn btn-ghost" id="phImgBtn" type="button">🖼 حفظ صورة عالية الدقة</button>
           </div>
-          <p class="note">⚠️ اطبع على <b>A4</b> وبحجم <b>100%</b> حتى يطلع مقاس الصورة مضبوط. ملاحظة: الموقع ما يبدّل خلفية صورتك — إذا خلفيتها ملونة راح تنطبع مثل ما هي، فالأحسن تصوّر على خلفية بيضاء.</p>
+          <p class="note">⚠️ اطبع على <b>A4</b> وبحجم <b>100%</b> حتى يطلع مقاس الصورة مضبوط. تبييض الخلفية يفتّح الخلفية الفاتحة؛ الأحسن تصوّر على خلفية بيضاء أو فاتحة لنتيجة أنظف.</p>
         </div>
       </div>
     </div>
@@ -470,7 +481,7 @@ function enhanceImage(img, done){
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 /* رسم صورة مقصوصة ومدوّرة على كانفس بنسبة أبعاد الهدف (ملء بدون تشويه) */
-function drawCropped(canvas, img, crop, rot){
+function drawCropped(canvas, img, crop, rot, fine){
   var W = canvas.width, H = canvas.height;
   var ctx = canvas.getContext("2d");
   if(!ctx) return;
@@ -493,14 +504,14 @@ function drawCropped(canvas, img, crop, rot){
   }
   ctx.save();
   ctx.translate(W/2, H/2);
-  ctx.rotate(rot * Math.PI/180);
+  ctx.rotate(((rot||0)+(fine||0)) * Math.PI/180);
   if(swap) ctx.drawImage(img, sx, sy, sw, sh, -H/2, -W/2, H, W);
   else     ctx.drawImage(img, sx, sy, sw, sh, -W/2, -H/2, W, H);
   ctx.restore();
 }
 function cardDataURL(item, w, h){
   var c = document.createElement("canvas"); c.width = w; c.height = h;
-  drawCropped(c, item.img, item.crop, item.rot);
+  drawCropped(c, item.img, item.crop, item.rot, item.fine||0);
   try { return c.toDataURL("image/jpeg", 0.92); }
   catch(e){ return "data:image/gif;base64,R0lGODlhAQABAAAAACw="; }
 }
@@ -525,7 +536,13 @@ function wordDoc(title, bodyHtml){
 }
 
 /* ============ أداة الهوية ============ */
-var LABELS = ["وجه الهوية","ظهر الهوية","بطاقة سكن","أخرى"];
+var LABELS = ["وجه الموحدة","ظهر الموحدة","وجه بطاقة السكن","ظهر بطاقة السكن","وجه البطاقة التموينية","ظهر البطاقة التموينية","أخرى"];
+var DOC_SIZES={"الموحدة":{w:8.56,h:5.4},"بطاقة السكن":{w:9,h:6},"البطاقة التموينية":{w:12,h:8.5},"أخرى":{w:8.56,h:5.4}};
+function docSize(card){var preset=($("sizePreset")||{}).value||"orig";var base;
+ if(preset==="id")base={w:8.56,h:5.4};else if(preset==="sakan")base={w:9,h:6};else if(preset==="tamween")base={w:12,h:8.5};
+ else{var k=card.label.indexOf("التموينية")>=0?"البطاقة التموينية":card.label.indexOf("السكن")>=0?"بطاقة السكن":card.label.indexOf("الموحدة")>=0?"الموحدة":"أخرى";base=DOC_SIZES[k];}
+ var sc=(+((($("sizeScale")||{}).value)||100))/100;return{w:+(base.w*sc).toFixed(2),h:+(base.h*sc).toFixed(2)};}
+function exportW(){return +((($("exportRes")||{}).value)||8192);}
 var cards = []; /* {id,img,name,label,crop:{t,b,l,r},rot} */
 var nextId = 1;
 
@@ -548,7 +565,7 @@ function addImageFile(file, label){
   };
   reader.readAsDataURL(file);
 }
-function guessLabel(i){ return i % 2 === 0 ? "وجه الهوية" : "ظهر الهوية"; }
+function guessLabel(i){ return i % 2 === 0 ? "وجه الموحدة" : "ظهر الموحدة"; }
 
 function pairText(i){
   var pair = Math.floor(i/2) + 1;
@@ -558,6 +575,39 @@ function pairText(i){
   return "زوج " + pair + ": " + names;
 }
 
+
+/* معالجة ذكية على الجهاز: اكتشاف حواف + قص تلقائي + محاولة تعديل ميلان */
+function smartProcess(card){
+ try{
+  var img=card.origImg, iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+  var W=320,H=Math.max(1,Math.round(320*ih/iw)),c=document.createElement("canvas");c.width=W;c.height=H;
+  var x=c.getContext("2d");x.drawImage(img,0,0,W,H);var d=x.getImageData(0,0,W,H).data;
+  function lum(px,py){var i=(py*W+px)*4;return (d[i]+d[i+1]+d[i+2])/3;}
+  var corners=[lum(2,2),lum(W-3,2),lum(2,H-3),lum(W-3,H-3)],bg=corners.reduce(function(a,b){return a+b;},0)/4;
+  var minX=W,minY=H,maxX=0,maxY=0,found=false;
+  for(var py=0;py<H;py+=2)for(var px=0;px<W;px+=2){if(Math.abs(lum(px,py)-bg)>28){found=true;if(px<minX)minX=px;if(px>maxX)maxX=px;if(py<minY)minY=py;if(py>maxY)maxY=py;}}
+  if(found&&(maxX-minX)>W*0.3&&(maxY-minY)>H*0.3){
+    var R=function(v){return Math.round(Math.max(0,Math.min(45,v)));};
+    card.crop={l:R(minX/W*100-1),r:R((W-maxX)/W*100-1),t:R(minY/H*100-1),b:R((H-maxY)/H*100-1)};
+  }
+  // deskew attempt: score horizontal edge alignment at small angles
+  var best=0,bestScore=-1;
+  for(var a=-5;a<=5;a+=1){var rad=a*Math.PI/180,score=0;
+    for(var yy=4;yy<H-4;yy+=4){var row=0;for(var xx=4;xx<W-4;xx+=4){var sy=Math.round(yy+Math.tan(rad)*(xx-W/2));if(sy>0&&sy<H)row+=Math.abs(lum(xx,sy)-lum(xx,Math.min(H-1,sy+2)));}score+=row*row;}
+    if(score>bestScore){bestScore=score;best=a;}}
+  card.fine=-best;
+  toast("🤖 معالجة ذكية على جهازك: قص تلقائي"+(best?" وتعديل ميلان "+(-best)+"°":"")+" — راجع المعاينة وعدّل يدويًا إذا احتاج");
+ }catch(e){toast("تعذّرت المعالجة الذكية، عدّل يدويًا بالمنزلقات");}
+ renderCards();
+}
+function whitenURL(item,w,h){
+ var c=document.createElement("canvas");c.width=w;c.height=h;drawCropped(c,item.img,item.crop,item.rot);
+ if($("phWhite")&&$("phWhite").checked){try{var x=c.getContext("2d"),im=x.getImageData(0,0,w,h),d=im.data,amt=(+$("phWhiteAmt").value)/100;
+  for(var i=0;i<d.length;i+=4){var mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);
+   if(mx>150&&(mx-mn)<70){var f=amt*Math.min(1,(mx-150)/80);d[i]+=(255-d[i])*f;d[i+1]+=(255-d[i+1])*f;d[i+2]+=(255-d[i+2])*f;}}
+  x.putImageData(im,0,0);}catch(e){}}
+ return c.toDataURL("image/jpeg",0.95);
+}
 var SIDES = [["t","قص من فوك"],["b","قص من جوه"],["l","قص من اليسار"],["r","قص من اليمين"]];
 function renderCards(){
   var box = $("cards"); box.innerHTML = "";
@@ -583,6 +633,7 @@ function renderCards(){
       '<div class="sliders">' + sliders + '</div>' +
       '<div class="acts">' +
         '<button class="chip' + (card.enhanced?" on":"") + '" data-act="enhance" type="button">✨ ' + (card.enhanced?"الجودة محسّنة ✓":"تحسين الدقة والجودة") + '</button>' +
+         '<button class="chip" data-act="smart" type="button">🤖 قص وميلان ذكي</button>' +
         '<button class="chip" data-act="rotate" type="button">🔄 تدوير</button>' +
         '<button class="chip" data-act="reset" type="button">↩ إعادة الظبط</button>' +
         '<button class="chip" data-act="up" type="button"' + (i===0?" disabled":"") + '>⬆ تقديم</button>' +
@@ -590,7 +641,7 @@ function renderCards(){
         '<button class="chip danger" data-act="del" type="button">🗑 حذف</button>' +
       '</div>';
     var canvas = el.querySelector("canvas");
-    drawCropped(canvas, card.img, card.crop, card.rot);
+    drawCropped(canvas, card.img, card.crop, card.rot, card.fine||0);
     el.querySelector("select").addEventListener("change", function(e){
       card.label = e.target.value; renderCards();
     });
@@ -598,7 +649,7 @@ function renderCards(){
       r.addEventListener("input", function(){
         card.crop[r.dataset.side] = +r.value;
         r.nextElementSibling.textContent = r.value + "%";
-        drawCropped(canvas, card.img, card.crop, card.rot);
+        drawCropped(canvas, card.img, card.crop, card.rot, card.fine||0);
         renderIdSheet();
       });
     });
@@ -610,8 +661,9 @@ function renderCards(){
           else { toast("جاري تحسين الدقة والجودة…"); enhanceImage(card.origImg,function(ni){card.img=ni;card.enhanced=true;renderCards();toast("تم تحسين الدقة والجودة ✨");}); }
           return;
         }
+        else if(act === "smart"){ smartProcess(card); return; }
         else if(act === "rotate"){ card.rot = (card.rot + 90) % 360; }
-        else if(act === "reset"){ card.crop = {t:0,b:0,l:0,r:0}; card.rot = 0; }
+        else if(act === "reset"){ card.crop = {t:0,b:0,l:0,r:0}; card.rot = 0; card.fine=0; }
         else if(act === "del"){ cards.splice(i,1); toast("انحذفت البطاقة"); }
         else if(act === "up" && i > 0){ cards.splice(i-1,0,cards.splice(i,1)[0]); }
         else if(act === "down" && i < cards.length-1){ cards.splice(i+1,0,cards.splice(i,1)[0]); }
@@ -635,7 +687,7 @@ function renderIdSheet(){
     img.src = cardDataURL(card, 856, 540);
     img.alt = card.label;
     var tag = document.createElement("span"); tag.className = "tag";
-    tag.textContent = (i+1) + " • " + card.label;
+    var ds=docSize(card); tag.textContent = (i+1) + " • " + card.label + " • " + ds.w + "×" + ds.h + " سم"; slot.style.width=(ds.w/21*100)+"%";
     slot.appendChild(img); slot.appendChild(tag);
     sheet.appendChild(slot);
   });
@@ -664,7 +716,7 @@ function makeDemoCard(front){
   var img = new Image();
   img.onload = function(){
     cards.push({ id: nextId++, img: img, origImg: img, enhanced:false, name: front ? "تجريبية-وجه.png" : "تجريبية-ظهر.png",
-      label: front ? "وجه الهوية" : "ظهر الهوية", crop:{t:0,b:0,l:0,r:0}, rot:0 });
+      label: front ? "وجه الموحدة" : "ظهر الموحدة", crop:{t:0,b:0,l:0,r:0}, rot:0 });
     renderCards();
   };
   img.src = c.toDataURL("image/png");
@@ -672,12 +724,13 @@ function makeDemoCard(front){
 
 /* طباعة الهوية */
 function printIds(){
-  if(!cards.length){ toast("ارفع صور الهوية أولًا حتى تطبع"); return; }
-  var html = "";
-  for(var i=0;i<cards.length;i+=2){
+  if(!cards.length){ toast("ارفع صور المستمسكات أولًا حتى تطبع"); return; }
+  var mode=($("printMode")||{}).value||"both", per=mode==="single"?1:2, html="";
+  var pxPerCm=Math.min(600,Math.max(150,exportW()/21));
+  for(var i=0;i<cards.length;i+=per){
     html += '<div class="prow">';
-    for(var j=i;j<Math.min(i+2,cards.length);j++){
-      html += '<div class="pcard"><img src="' + cardDataURL(cards[j],1011,638) + '" alt=""></div>';
+    for(var j=i;j<Math.min(i+per,cards.length);j++){var ds=docSize(cards[j]);
+      html += '<div class="pcard"><img src="' + cardDataURL(cards[j],Math.round(ds.w*pxPerCm),Math.round(ds.h*pxPerCm)) + '" style="width:'+ds.w+'cm;height:'+ds.h+'cm" alt=""></div>';
     }
     html += '</div>';
   }
@@ -685,22 +738,36 @@ function printIds(){
   (window.Android&&Android.printPage?Android.printPage():window.print());
 }
 function wordIds(){
-  if(!cards.length){ toast("ارفع صور الهوية أولًا حتى تنزّل ملف Word"); return; }
-  var rows = "";
-  for(var i=0;i<cards.length;i+=2){
-    rows += "<tr>";
-    for(var j=i;j<Math.min(i+2,cards.length);j++){
-      rows += '<td><img src="' + cardDataURL(cards[j],1011,638) +
-        '" width="323" height="204" style="width:8.56cm;height:5.4cm" alt="' + esc(cards[j].label) + '"></td>';
+  if(!cards.length){ toast("ارفع صور المستمسكات أولًا حتى تحفظ Word"); return; }
+  var mode=($("printMode")||{}).value||"both", per=mode==="single"?1:2, rows="";
+  var pxPerCm=Math.min(600,Math.max(150,exportW()/21));
+  for(var i=0;i<cards.length;i+=per){ rows += "<tr>";
+    for(var j=i;j<Math.min(i+per,cards.length);j++){var ds=docSize(cards[j]);
+      rows += '<td><img src="' + cardDataURL(cards[j],Math.round(ds.w*pxPerCm),Math.round(ds.h*pxPerCm)) +
+        '" width="'+Math.round(ds.w*37.8)+'" height="'+Math.round(ds.h*37.8)+'" style="width:'+ds.w+'cm;height:'+ds.h+'cm" alt="' + esc(cards[j].label) + '"></td>';
     }
-    if(i+1 >= cards.length) rows += "<td></td>";
+    if(per===2&&i+1>=cards.length) rows += "<td></td>";
     rows += "</tr>";
   }
-  var html = wordDoc("استنساخ الهوية — مستنسخ الكودي", "<table>" + rows + "</table>");
-  downloadBlob(new Blob(["\ufeff" + html], {type:"application/msword"}), "استنساخ-الهوية.doc");
-  toast("نزل ملف Word — افتحه واطبعه على A4 بحجم 100%");
+  var html = wordDoc("طباعة المستمسكات — مستنسخ الكودي", "<table>" + rows + "</table>");
+  downloadBlob(new Blob(["\ufeff" + html], {type:"application/msword"}), "طباعة-المستمسكات.doc");
+  toast("انحفظ Word — اطبعه على A4 بحجم 100%");
 }
-
+function sheetImage(isPhoto){
+  var W=exportW(), H=Math.round(W*29.7/21);
+  if(W>=16384) toast("دقة 16K: الملف كبير وقد يأخذ وقتًا…");
+  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);var px=W/21,margin=px*0.7,cx=margin,cy=margin,rowH=0;
+  function place(url,wcm,hcm,done){var im=new Image();im.onload=function(){var w=wcm*px,h=hcm*px;
+    if(cx+w>W-margin){cx=margin;cy+=rowH+px*0.4;rowH=0;} x.drawImage(im,cx,cy,w,h);cx+=w+px*0.4;rowH=Math.max(rowH,h);done();};im.src=url;}
+  var items=[];
+  if(isPhoto){if(!photo.img){toast("ارفع صورتك أولًا");return;}var d=photoDims();
+    for(var i=0;i<photo.copies;i++)items.push({url:whitenURL(photo,Math.round(d.w*px),Math.round(d.h*px)),w:d.w,h:d.h});}
+  else{if(!cards.length){toast("ارفع صور المستمسكات أولًا");return;}
+    cards.forEach(function(card){var ds=docSize(card);items.push({url:cardDataURL(card,Math.round(ds.w*px),Math.round(ds.h*px)),w:ds.w,h:ds.h});});}
+  var idx=0;(function next(){if(idx>=items.length){c.toBlob(function(b){downloadBlob(b,(isPhoto?"صور-معاملات-":"مستمسكات-")+(W/1024)+"K.png");toast("انحفظت الصورة بدقة "+(W/1024)+"K");},"image/png");return;}
+    var it=items[idx++];place(it.url,it.w,it.h,next);})();
+}
 /* ============ الصور الشخصية ============ */
 var photo = { img:null, origImg:null, enhanced:false, name:"", crop:{t:0,b:0,l:0,r:0}, rot:0, copies:8, size:"3.5x4.5" };
 function photoDims(){ return photo.size === "3x4" ? {w:3,h:4} : {w:3.5,h:4.5}; }
@@ -742,7 +809,7 @@ function renderPhoto(){
     return;
   }
   $("phSheetInfo").textContent = photo.copies + " نسخ بمقاس " + d.w + "×" + d.h + " سم على ورقة A4 بيضاء.";
-  var url = cardDataURL(photo, Math.round(d.w*300/2.54), Math.round(d.h*300/2.54));
+  var url = whitenURL(photo, Math.round(d.w*Math.min(600,Math.max(150,exportW()/21))), Math.round(d.h*Math.min(600,Math.max(150,exportW()/21))));
   for(var i=0;i<photo.copies;i++){
     var ph = document.createElement("div"); ph.className = "ph";
     ph.style.width = (d.w/21*100) + "%";
@@ -754,7 +821,7 @@ function renderPhoto(){
 function printPhoto(){
   if(!photo.img){ toast("ارفع صورتك الشخصية أولًا"); return; }
   var d = photoDims();
-  var url = cardDataURL(photo, Math.round(d.w*300/2.54), Math.round(d.h*300/2.54));
+  var url = whitenURL(photo, Math.round(d.w*Math.min(600,Math.max(150,exportW()/21))), Math.round(d.h*Math.min(600,Math.max(150,exportW()/21))));
   var html = '<div class="pphotos">';
   for(var i=0;i<photo.copies;i++){
     html += '<div class="pphoto"><img src="' + url + '" style="width:' + d.w + 'cm;height:' + d.h + 'cm" alt=""></div>';
@@ -766,7 +833,7 @@ function printPhoto(){
 function wordPhoto(){
   if(!photo.img){ toast("ارفع صورتك الشخصية أولًا"); return; }
   var d = photoDims();
-  var url = cardDataURL(photo, Math.round(d.w*300/2.54), Math.round(d.h*300/2.54));
+  var url = whitenURL(photo, Math.round(d.w*Math.min(600,Math.max(150,exportW()/21))), Math.round(d.h*Math.min(600,Math.max(150,exportW()/21))));
   var body = "";
   for(var i=0;i<photo.copies;i++){
     body += '<span class="ph"><img src="' + url + '" width="' + Math.round(d.w*37.8) + '" height="' + Math.round(d.h*37.8) +
@@ -859,6 +926,14 @@ document.querySelectorAll('input[name="phsize"]').forEach(function(r){
   r.addEventListener("change", function(){ photo.size = r.value; renderPhoto(); });
 });
 
+["printMode","sizePreset"].forEach(function(id){$(id).addEventListener("change",renderCards);});
+$("sizeScale").addEventListener("input",function(){$("sizeScaleOut").textContent=this.value+"%";renderCards();});
+$("idPdfBtn").addEventListener("click",printIds);
+$("idImgBtn").addEventListener("click",function(){sheetImage(false);});
+$("phPdfBtn").addEventListener("click",printPhoto);
+$("phImgBtn").addEventListener("click",function(){sheetImage(true);});
+$("phWhite").addEventListener("change",renderPhoto);
+$("phWhiteAmt").addEventListener("input",function(){$("phWhiteOut").textContent=this.value+"%";renderPhoto();});
 buildPhotoSliders();
 renderCards();
 renderPhoto();
@@ -867,7 +942,7 @@ renderPhoto();
 <div id="updBanner" style="display:none;position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#14532d,#b8860b);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div>
 <script>
 (function(){
- var VER="1.0";
+ var VER="1.1";
  function cmp(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1;}return 0;}
  function target(){ if(window.Android) return "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/Mustansikh.apk";
    if(/iPhone|iPad/i.test(navigator.userAgent)) return "https://saddamkamel69-stack.github.io/my-apps/iphone-Mustansikh.html";
