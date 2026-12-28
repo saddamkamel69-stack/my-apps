@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>مولدة الكودي — حسابات الأمبيرية</title>
+<style>
+:root{
+  --bg:#0a1230; --bg2:#101c4a; --card:rgba(255,255,255,.08); --card2:rgba(255,255,255,.13);
+  --text:#f5f7ff; --muted:#b9c4e8; --gold:#f2c14e; --gold2:#c9932b; --line:rgba(242,193,78,.35);
+  --ok:#2ecc71; --warn:#f39c12; --bad:#e74c3c; --btn:#1b2a63; --input:rgba(0,0,0,.35);
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+body.light{
+  --bg:#eef2fb; --bg2:#dbe6fb; --card:rgba(255,255,255,.85); --card2:#ffffff;
+  --text:#14204d; --muted:#4a5a8a; --gold:#a9760a; --gold2:#c9932b; --line:rgba(169,118,10,.4);
+  --btn:#22377c; --input:#ffffff; --shadow:0 8px 24px rgba(30,50,120,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;padding-bottom:24px}
+header{padding:16px 14px 8px;text-align:center}
+h1{margin:4px 0;font-size:clamp(22px,6vw,32px);color:var(--gold);text-shadow:0 2px 14px rgba(242,193,78,.35)}
+.dua{color:var(--gold);font-weight:700;font-size:15px;line-height:1.7;margin:6px auto;max-width:640px}
+.credit{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.credit b{color:var(--text)}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+#updBanner{display:none;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#231a00;font-weight:800;text-align:center;padding:14px;margin:8px 12px;border-radius:14px;cursor:pointer;min-height:48px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:52px;padding:10px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.tab.on{background:linear-gradient(160deg,var(--gold),var(--gold2));color:#231a00;border-color:transparent;box-shadow:var(--shadow)}
+section{display:none}
+section.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.on{animation:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.card h2{margin:0 0 12px;font-size:20px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat .v{font-size:22px;font-weight:800;color:var(--gold);word-break:break-word}
+.stat .l{color:var(--muted);font-size:14px;margin-top:4px}
+.bar{height:18px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--ok),#7bed9f);width:0%;transition:width .4s}
+label{display:block;font-size:15px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;min-height:52px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:17px;font-family:inherit}
+textarea{min-height:64px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+button{min-height:52px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--btn);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+body.light button{color:#fff}
+button.gold{background:linear-gradient(160deg,var(--gold),var(--gold2));color:#231a00;border-color:transparent}
+button.ghost{background:var(--card);color:var(--text)}
+button.danger{background:#8e2323}
+button.small{min-height:48px;padding:8px 12px;font-size:15px}
+button:active{transform:scale(.98)}
+.sub{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.sub .nm{font-size:19px;font-weight:800}
+.sub .meta{color:var(--muted);font-size:15px;line-height:1.8}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:800;color:#fff}
+.b-ok{background:var(--ok)} .b-part{background:var(--warn)} .b-no{background:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts button{flex:1 1 100px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:16px;line-height:1.9}
+.note{color:var(--muted);font-size:14px;line-height:1.8}
+.wa{display:block;text-align:center;text-decoration:none;background:#128c4b;color:#fff;font-weight:800;padding:14px;border-radius:16px;margin:14px 0;min-height:52px;font-size:17px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;padding:16px;overflow-y:auto}
+.modal.on{display:block}
+.sheet{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:560px;margin:24px auto;padding:20px;box-shadow:var(--shadow)}
+body.light .sheet{background:#fff}
+.sheet h3{margin:0 0 8px;color:var(--gold);font-size:21px}
+#toast{display:none;position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:#111;color:#fff;border:1px solid var(--gold);padding:13px 20px;border-radius:14px;z-index:99;font-weight:700;max-width:92vw;text-align:center}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{flex:1 1 100px}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header,.tabs,#updBanner,.wa,#toast,.modal,section{display:none!important}
+  #printArea{display:block;color:#000;font-size:15px}
+  #printArea table{font-size:14px}
+  #printArea th,#printArea td{border:1px solid #888;padding:7px}
+  #printArea h2{text-align:center;color:#000}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ مولدة الكودي — حسابات الأمبيرية</h1>
+  <div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+  <div class="credit">تصميم وبرمجة: <b>صدام كامل كودي</b> — 07830819695 · الإصدار 1.0 · مجانًا بالكامل</div>
+</header>
+<div id="updBanner" onclick="doUpdate()">🔔 تحديث جديد متاح — اضغط للتحديث مباشرة</div>
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="home" onclick="showTab('home',this)">🏠 الرئيسية</button>
+    <button class="tab" data-tab="subs" onclick="showTab('subs',this)">👥 المشتركون</button>
+    <button class="tab" data-tab="calc" onclick="showTab('calc',this)">🧮 الحاسبة</button>
+    <button class="tab" data-tab="report" onclick="showTab('report',this)">📋 الكشف</button>
+    <button class="tab" data-tab="settings" onclick="showTab('settings',this)">⚙️ الإعدادات</button>
+  </div>
+
+  <section id="tab-home" class="on">
+    <div class="card">
+      <h2>ملخص الشهر</h2>
+      <label for="monthPick">الشهر</label>
+      <input type="month" id="monthPick" onchange="setMonth(this.value)">
+      <div class="grid" style="margin-top:14px">
+        <div class="stat"><div class="v" id="stSubs">0</div><div class="l">عدد المشتركين</div></div>
+        <div class="stat"><div class="v" id="stAmps">0</div><div class="l">مجموع الأمبيرات</div></div>
+        <div class="stat"><div class="v" id="stDue">0</div><div class="l">المبلغ المتوقع</div></div>
+        <div class="stat"><div class="v" id="stPaid">0</div><div class="l">المحصّل</div></div>
+        <div class="stat"><div class="v" id="stRemain">0</div><div class="l">المتبقي</div></div>
+      </div>
+      <label>تقدم التحصيل: <span id="stPct">0%</span></label>
+      <div class="bar"><div id="stBar"></div></div>
+      <p class="note" id="homeNote"></p>
+    </div>
+    <div class="card" id="emptyHome">
+      <h2>البداية</h2>
+      <p class="note">التطبيق يبدأ فارغًا. أضف مشتركي مولدتك من تبويب «المشتركون»، أو جرّب أولًا بأمثلة تجريبية يمكنك حذفها في أي وقت. بياناتك على جهازك فقط — لا خادم ولا حسابات.</p>
+      <button class="gold" onclick="addSamples()">إضافة أمثلة تجريبية</button>
+    </div>
+  </section>
+
+  <section id="tab-subs">
+    <div class="card">
+      <h2>المشتركون</h2>
+      <div class="row">
+        <div style="flex:2 1 180px"><label for="search">بحث بالاسم أو الهاتف</label><input id="search" placeholder="ابحث…" oninput="renderSubs()"></div>
+        <div><label for="sortBy">الترتيب</label>
+          <select id="sortBy" onchange="renderSubs()">
+            <option value="name">الاسم</option>
+            <option value="amps">الأمبيرات</option>
+            <option value="remain">المتبقي</option>
+          </select></div>
+      </div>
+      <button class="gold" style="width:100%;margin-top:14px" onclick="openSubForm()">➕ إضافة مشترك</button>
+      <div id="subList"></div>
+    </div>
+  </section>
+
+  <section id="tab-calc">
+    <div class="card">
+      <h2>حاسبة الاستهلاك (220 فولت)</h2>
+      <div class="presets">
+        <button class="ghost small" onclick="preset(200)">ثلاجة</button>
+        <button class="ghost small" onclick="preset(1500)">سبلت 1 طن</button>
+        <button class="ghost small" onclick="preset(2800)">سبلت 2 طن</button>
+        <button class="ghost small" onclick="preset(250)">مبردة</button>
+        <button class="ghost small" onclick="preset(500)">غسالة</button>
+        <button class="ghost small" onclick="preset(2000)">سخان</button>
+      </div>
+      <p class="note">قيم الواط تقريبية وقابلة للتعديل في الحقل بالأسفل.</p>
+      <div class="row">
+        <div><label for="watts">القدرة (واط)</label><input id="watts" type="number" inputmode="decimal" min="0" value="1500" oninput="calcFromWatts()"></div>
+        <div><label for="ampsIn">الأمبيرات</label><input id="ampsIn" type="number" inputmode="decimal" min="0" step="0.1" oninput="calcFromAmps()"></div>
+        <div><label for="hours">ساعات التشغيل يوميًا</label><input id="hours" type="number" inputmode="decimal" min="0" max="24" value="12" oninput="calcCost()"></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="stat"><div class="v" id="cAmps">0</div><div class="l">أمبير يحتاجه الجهاز</div></div>
+        <div class="stat"><div class="v" id="cHour">0</div><div class="l">كلفة الساعة</div></div>
+        <div class="stat"><div class="v" id="cDay">0</div><div class="l">كلفة اليوم</div></div>
+        <div class="stat"><div class="v" id="cMonth">0</div><div class="l">كلفة الشهر</div></div>
+      </div>
+      <p class="note" id="calcNote"></p>
+    </div>
+  </section>
+
+  <section id="tab-report">
+    <div class="card">
+      <h2>كشف الشهر</h2>
+      <div id="reportBody"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="gold" onclick="printReport()">🖨️ طباعة الكشف</button>
+        <button onclick="exportExcel()">📗 حفظ Excel</button>
+      </div>
+      <p class="note">كشف حساب كل مشترك وإرساله واتساب من زر «كشف واتساب» في بطاقته بتبويب المشتركين.</p>
+    </div>
+  </section>
+
+  <section id="tab-settings">
+    <div class="card">
+      <h2>الإعدادات</h2>
+      <label for="priceIn">سعر الأمبير الشهري (دينار) — إعدادك أنت لحساباتك</label>
+      <input id="priceIn" type="number" inputmode="numeric" min="0" step="500">
+      <label for="genNameIn">اسم المولدة / المسؤول (يظهر في الكشف والطباعة)</label>
+      <input id="genNameIn" placeholder="مثال: مولدة حي النور — أبو أحمد">
+      <button class="gold" style="width:100%;margin-top:14px" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" onclick="toggleTheme()">🌗 فاتح / داكن</button>
+        <button class="ghost" onclick="checkUpdate(true)">🔔 التحقق من التحديث</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>النسخة الاحتياطية</h2>
+      <p class="note">بياناتك على جهازك فقط. احفظ نسخة احتياطية JSON من وقت لآخر حتى لا تضيع عند تغيير الهاتف.</p>
+      <div class="row">
+        <button onclick="exportBackup()">⬇️ تصدير نسخة احتياطية</button>
+        <button onclick="document.getElementById('importFile').click()">⬆️ استيراد نسخة</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+      <button class="danger" style="width:100%;margin-top:14px" onclick="askWipe()">🗑️ مسح كل البيانات</button>
+    </div>
+  </section>
+
+  <a class="wa" href="https://wa.me/9647830819695" target="_blank" rel="noopener">تواصل واستفسار — واتساب</a>
+  <p class="note" style="text-align:center">مولدة الكودي v1.0 — تصميم وبرمجة صدام كامل كودي — 07830819695</p>
+</div>
+
+<div class="modal" id="subModal"><div class="sheet">
+  <h3 id="subFormTitle">إضافة مشترك</h3>
+  <input type="hidden" id="fId">
+  <label for="fName">الاسم *</label><input id="fName" placeholder="اسم المشترك">
+  <label for="fPhone">رقم الهاتف</label><input id="fPhone" type="tel" inputmode="tel" placeholder="07xxxxxxxxx">
+  <label for="fAmps">عدد الأمبيرات *</label><input id="fAmps" type="number" inputmode="decimal" min="0" step="0.5" value="4">
+  <label for="fNotes">ملاحظات</label><textarea id="fNotes" placeholder="ملاحظات اختيارية"></textarea>
+  <div class="row" style="margin-top:14px">
+    <button class="gold" onclick="saveSub()">💾 حفظ</button>
+    <button class="ghost" onclick="closeModal('subModal')">إلغاء</button>
+  </div>
+</div></div>
+
+<div class="modal" id="payModal"><div class="sheet">
+  <h3 id="payTitle">الدفعات</h3>
+  <div id="paySummary" class="note"></div>
+  <label for="pAmount">مبلغ الدفعة (دينار)</label><input id="pAmount" type="number" inputmode="numeric" min="0" step="1000">
+  <label for="pDate">التاريخ</label><input id="pDate" type="date">
+  <label for="pNote">ملاحظة</label><input id="pNote" placeholder="ملاحظة اختيارية">
+  <div class="row" style="margin-top:14px">
+    <button class="gold" onclick="addPayment()">➕ تسجيل الدفعة</button>
+    <button onclick="payFull()">✅ تسديد كامل</button>
+  </div>
+  <h3 style="margin-top:20px">سجل دفعات الشهر</h3>
+  <div id="payList"></div>
+  <button class="ghost" style="width:100%;margin-top:14px" onclick="closeModal('payModal')">إغلاق</button>
+</div></div>
+
+<div class="modal" id="confirmModal"><div class="sheet">
+  <h3 id="confirmTitle">تأكيد</h3>
+  <p id="confirmText" class="note"></p>
+  <div class="row" style="margin-top:14px">
+    <button class="danger" id="confirmYes">نعم، متأكد</button>
+    <button class="ghost" onclick="closeModal('confirmModal')">إلغاء</button>
+  </div>
+</div></div>
+
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script>
+var APP_VER="1.0", APK="KodyGenerator.apk";
+var isAndroid=!!window.Android;
+var KEY="kodyGeneratorV1";
+function thisMonth(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+var S={price:15000,genName:"",subs:[],pays:{},month:thisMonth(),theme:"dark"};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")S=Object.assign(S,p);}}catch(e){}
+if(!S.month)S.month=thisMonth();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(n){n=Math.round(Number(n)||0);return n.toLocaleString("en-US")+" د.ع";}
+function num(n){return Math.round(Number(n)||0).toLocaleString("en-US");}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none";},2600);if(isAndroid&&Android.toast)Android.toast(m);}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function due(sub){return (Number(sub.amps)||0)*(Number(S.price)||0);}
+function monthPays(month){return (S.pays&&S.pays[month])||{};}
+function paidOf(sub,month){var arr=monthPays(month||S.month)[sub.id]||[];return arr.reduce(function(a,x){return a+(Number(x.amount)||0);},0);}
+function remainOf(sub,month){return Math.max(0,due(sub)-paidOf(sub,month));}
+function statusOf(sub,month){var d=due(sub),p=paidOf(sub,month);if(d<=0||p>=d)return["مسدد","b-ok"];if(p>0)return["جزئي","b-part"];return["غير مسدد","b-no"];}
+function totals(month){
+  var t={subs:S.subs.length,amps:0,due:0,paid:0,remain:0};
+  S.subs.forEach(function(s){t.amps+=Number(s.amps)||0;t.due+=due(s);t.paid+=paidOf(s,month);});
+  t.remain=Math.max(0,t.due-t.paid);return t;
+}
+function showTab(name,btn){
+  ["home","subs","calc","report","settings"].forEach(function(n){$("tab-"+n).classList.toggle("on",n===name);});
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===name);});
+  renderAll();
+}
+window.__onBack=function(){
+  var open=document.querySelector(".modal.on");
+  if(open){open.classList.remove("on");return "1";}
+  if(!$("tab-home").classList.contains("on")){showTab("home");return "1";}
+  return "";
+};
+function setMonth(m){if(m){S.month=m;save();renderAll();}}
+function renderHome(){
+  var t=totals(S.month);
+  $("monthPick").value=S.month;
+  $("stSubs").textContent=t.subs;
+  $("stAmps").textContent=t.amps;
+  $("stDue").textContent=fmt(t.due);
+  $("stPaid").textContent=fmt(t.paid);
+  $("stRemain").textContent=fmt(t.remain);
+  var pct=t.due>0?Math.min(100,Math.round(t.paid/t.due*100)):0;
+  $("stPct").textContent=pct+"%";
+  $("stBar").style.width=pct+"%";
+  $("homeNote").textContent="سعر الأمبير الحالي (إعدادك): "+fmt(S.price)+(S.genName?" · "+S.genName:"")+" · بياناتك على جهازك فقط.";
+  $("emptyHome").style.display=S.subs.length?"none":"block";
+}
+function renderSubs(){
+  var q=($("search").value||"").trim();
+  var sort=$("sortBy").value;
+  var list=S.subs.filter(function(s){return !q||s.name.indexOf(q)>-1||String(s.phone||"").indexOf(q)>-1;});
+  list.sort(function(a,b){
+    if(sort==="amps")return (Number(b.amps)||0)-(Number(a.amps)||0);
+    if(sort==="remain")return remainOf(b)-remainOf(a);
+    return String(a.name).localeCompare(String(b.name),"ar");
+  });
+  if(!list.length){$("subList").innerHTML='<div class="empty">لا يوجد مشتركون بعد.<br>اضغط «إضافة مشترك» للبدء.</div>';return;}
+  $("subList").innerHTML=list.map(function(s){
+    var st=statusOf(s);
+    return '<div class="sub"><div class="nm">'+esc(s.name)+' <span class="badge '+st[1]+'">'+st[0]+'</span></div>'
+      +'<div class="meta">⚡ '+esc(s.amps)+' أمبير · المستحق: <b>'+fmt(due(s))+'</b> · المدفوع: '+fmt(paidOf(s))+' · المتبقي: <b>'+fmt(remainOf(s))+'</b>'
+      +(s.phone?'<br>📱 '+esc(s.phone):"")+(s.notes?'<br>📝 '+esc(s.notes):"")+'</div>'
+      +'<div class="acts">'
+      +'<button class="small gold" onclick="openPay(\''+s.id+'\')">💵 الدفعات</button>'
+      +'<button class="small" onclick="payFullFor(\''+s.id+'\')">✅ تسديد كامل</button>'
+      +'<button class="small" onclick="sendStatement(\''+s.id+'\')">💬 كشف واتساب</button>'
+      +'<button class="small ghost" onclick="openSubForm(\''+s.id+'\')">✏️ تعديل</button>'
+      +'<button class="small danger" onclick="askDeleteSub(\''+s.id+'\')">🗑️ حذف</button>'
+      +'</div></div>';
+  }).join("");
+}
+function renderReport(){
+  var t=totals(S.month);
+  var paid=S.subs.filter(function(s){return statusOf(s)[0]==="مسدد";});
+  var unpaid=S.subs.filter(function(s){return statusOf(s)[0]!=="مسدد";});
+  function rows(list){return list.map(function(s){var st=statusOf(s);
+    return "<tr><td>"+esc(s.name)+"</td><td>"+esc(s.amps)+"</td><td>"+num(due(s))+"</td><td>"+num(paidOf(s))+"</td><td>"+num(remainOf(s))+'</td><td><span class="badge '+st[1]+'">'+st[0]+"</span></td></tr>";}).join("");}
+  var html="<p class='note'>شهر "+esc(S.month)+" · سعر الأمبير: "+fmt(S.price)+(S.genName?" · "+esc(S.genName):"")+"</p>"
+    +"<div class='grid'><div class='stat'><div class='v'>"+paid.length+"</div><div class='l'>مسددون</div></div>"
+    +"<div class='stat'><div class='v'>"+unpaid.length+"</div><div class='l'>غير مسددين / جزئي</div></div>"
+    +"<div class='stat'><div class='v'>"+fmt(t.paid)+"</div><div class='l'>المحصّل</div></div>"
+    +"<div class='stat'><div class='v'>"+fmt(t.remain)+"</div><div class='l'>المتبقي</div></div></div>";
+  if(S.subs.length){
+    html+="<div style='overflow-x:auto'><table><tr><th>المشترك</th><th>أمبير</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th></tr>"
+      +rows(S.subs)+"</table></div>";
+  }else html+="<div class='empty'>لا بيانات لهذا الشهر بعد.</div>";
+  $("reportBody").innerHTML=html;
+}
+function renderSettings(){
+  $("priceIn").value=S.price;
+  $("genNameIn").value=S.genName||"";
+}
+function renderAll(){renderHome();renderSubs();renderReport();calcCost();}
+function openModal(id){$(id).classList.add("on");}
+function closeModal(id){$(id).classList.remove("on");}
+var confirmCb=null;
+function askConfirm(title,text,cb){
+  $("confirmTitle").textContent=title;$("confirmText").textContent=text;confirmCb=cb;openModal("confirmModal");
+}
+$("confirmYes").onclick=function(){closeModal("confirmModal");if(confirmCb)confirmCb();};
+function findSub(id){return S.subs.filter(function(s){return s.id===id;})[0];}
+function openSubForm(id){
+  var s=id?findSub(id):null;
+  $("subFormTitle").textContent=s?"تعديل مشترك":"إضافة مشترك";
+  $("fId").value=s?s.id:"";
+  $("fName").value=s?s.name:"";
+  $("fPhone").value=s?(s.phone||""):"";
+  $("fAmps").value=s?s.amps:4;
+  $("fNotes").value=s?(s.notes||""):"";
+  openModal("subModal");
+}
+function saveSub(){
+  var name=$("fName").value.trim();
+  var amps=parseFloat($("fAmps").value);
+  if(!name){toast("اكتب اسم المشترك");return;}
+  if(!(amps>0)){toast("اكتب عدد أمبيرات صحيحًا");return;}
+  var id=$("fId").value;
+  if(id){var s=findSub(id);if(s){s.name=name;s.phone=$("fPhone").value.trim();s.amps=amps;s.notes=$("fNotes").value.trim();}}
+  else S.subs.push({id:uid(),name:name,phone:$("fPhone").value.trim(),amps:amps,notes:$("fNotes").value.trim()});
+  save();closeModal("subModal");renderAll();toast("حُفظ المشترك ✅");
+}
+function askDeleteSub(id){
+  var s=findSub(id);if(!s)return;
+  askConfirm("حذف مشترك","سيُحذف «"+s.name+"» وكل دفعاته نهائيًا. متأكد؟",function(){
+    S.subs=S.subs.filter(function(x){return x.id!==id;});
+    Object.keys(S.pays||{}).forEach(function(m){delete S.pays[m][id];});
+    save();renderAll();toast("حُذف المشترك");
+  });
+}
+function addSamples(){
+  [["أبو أحمد — نموذج تجريبي","07700000001",4],["أم سارة — نموذج تجريبي","07700000002",6],["حسين علي — نموذج تجريبي","07700000003",2]]
+  .forEach(function(a){S.subs.push({id:uid(),name:a[0],phone:a[1],amps:a[2],notes:"نموذج تجريبي — احذفه متى شئت"});});
+  save();renderAll();toast("أُضيفت الأمثلة التجريبية");
+}
+var paySubId=null;
+function openPay(id){
+  paySubId=id;var s=findSub(id);if(!s)return;
+  $("payTitle").textContent="دفعات: "+s.name+" — "+S.month;
+  $("pAmount").value=remainOf(s)||"";
+  $("pDate").value=new Date().toISOString().slice(0,10);
+  $("pNote").value="";
+  renderPayList();openModal("payModal");
+}
+function renderPayList(){
+  var s=findSub(paySubId);if(!s)return;
+  var st=statusOf(s);
+  $("paySummary").innerHTML="المستحق: <b>"+fmt(due(s))+"</b> · المدفوع: "+fmt(paidOf(s))+" · المتبقي: <b>"+fmt(remainOf(s))+'</b> · <span class="badge '+st[1]+'">'+st[0]+"</span>";
+  var arr=monthPays(S.month)[s.id]||[];
+  if(!arr.length){$("payList").innerHTML='<div class="empty">لا دفعات في هذا الشهر بعد.</div>';return;}
+  $("payList").innerHTML="<table><tr><th>المبلغ</th><th>التاريخ</th><th>ملاحظة</th><th></th></tr>"+arr.map(function(p){
+    return "<tr><td>"+fmt(p.amount)+"</td><td>"+esc(p.date||"")+"</td><td>"+esc(p.note||"")+'</td><td><button class="small danger" onclick="deletePayment(\''+p.id+'\')">حذف</button></td></tr>';
+  }).join("")+"</table>";
+}
+function recordPayment(sub,amount,date,note){
+  if(!S.pays[S.month])S.pays[S.month]={};
+  if(!S.pays[S.month][sub.id])S.pays[S.month][sub.id]=[];
+  S.pays[S.month][sub.id].push({id:uid(),amount:amount,date:date||new Date().toISOString().slice(0,10),note:note||""});
+  save();
+}
+function addPayment(){
+  var s=findSub(paySubId);if(!s)return;
+  var amount=parseFloat($("pAmount").value);
+  if(!(amount>0)){toast("اكتب مبلغًا صحيحًا");return;}
+  recordPayment(s,amount,$("pDate").value,$("pNote").value.trim());
+  renderAll();renderPayList();$("pAmount").value=remainOf(s)||"";toast("سُجلت الدفعة ✅");
+}
+function payFullFor(id){
+  var s=findSub(id);if(!s)return;
+  var r=remainOf(s);
+  if(r<=0){toast("مسدد بالكامل ✅");return;}
+  recordPayment(s,r,new Date().toISOString().slice(0,10),"تسديد كامل");
+  renderAll();if(paySubId===id&&$("payModal").classList.contains("on"))renderPayList();
+  toast("سُدد كاملًا: "+fmt(r)+" ✅");
+}
+function payFull(){if(paySubId)payFullFor(paySubId);}
+function deletePayment(pid){
+  var s=findSub(paySubId);if(!s)return;
+  askConfirm("حذف دفعة","سيُحذف هذا السجل من دفعات الشهر. متأكد؟",function(){
+    var arr=monthPays(S.month)[s.id]||[];
+    S.pays[S.month][s.id]=arr.filter(function(p){return p.id!==pid;});
+    save();renderAll();renderPayList();toast("حُذفت الدفعة");
+  });
+}
+function preset(w){$("watts").value=w;calcFromWatts();}
+function calcFromWatts(){
+  var w=parseFloat($("watts").value)||0;
+  $("ampsIn").value=w?Math.round(w/220*100)/100:"";
+  calcCost();
+}
+function calcFromAmps(){
+  var a=parseFloat($("ampsIn").value)||0;
+  $("watts").value=a?Math.round(a*220):"";
+  calcCost();
+}
+function calcCost(){
+  var w=parseFloat($("watts").value)||0;
+  var amps=w/220;
+  var h=Math.min(24,Math.max(0,parseFloat($("hours").value)||0));
+  var hourCost=amps*(Number(S.price)||0)/720;
+  $("cAmps").textContent=Math.round(amps*100)/100;
+  $("cHour").textContent=fmt(hourCost);
+  $("cDay").textContent=fmt(hourCost*h);
+  $("cMonth").textContent=fmt(hourCost*h*30);
+  $("calcNote").textContent="الحساب على 220 فولت وبسعر أمبيرك الحالي "+fmt(S.price)+" شهريًا (÷ 720 ساعة). أمبيرات الجهاز = الواط ÷ 220.";
+}
+function saveSettings(){
+  var price=parseFloat($("priceIn").value);
+  if(!(price>=0)){toast("اكتب سعر أمبير صحيحًا");return;}
+  S.price=price;S.genName=$("genNameIn").value.trim();save();renderAll();toast("حُفظت الإعدادات ✅");
+}
+function toggleTheme(){
+  S.theme=(S.theme==="light")?"dark":"light";
+  document.body.classList.toggle("light",S.theme==="light");save();
+}
+function statementText(s){
+  var st=statusOf(s);
+  return "كشف حساب مولدة"+(S.genName?" — "+S.genName:"")+"\n"
+    +"المشترك: "+s.name+"\nالشهر: "+S.month+"\n"
+    +"الأمبيرات: "+s.amps+" × سعر الأمبير "+fmt(S.price)+"\n"
+    +"المستحق: "+fmt(due(s))+"\nالمدفوع: "+fmt(paidOf(s))+"\nالمتبقي: "+fmt(remainOf(s))+"\n"
+    +"الحالة: "+st[0]+"\nشكرًا لتعاونكم 🌹";
+}
+function sendStatement(id){
+  var s=findSub(id);if(!s)return;
+  var text=statementText(s);
+  var phone=String(s.phone||"").replace(/\D/g,"");
+  if(phone){
+    if(phone.indexOf("964")!==0)phone="964"+phone.replace(/^0/,"");
+    openUrl("https://wa.me/"+phone+"?text="+encodeURIComponent(text));
+  }else if(isAndroid&&Android.shareText){Android.shareText(text);}
+  else openUrl("https://wa.me/?text="+encodeURIComponent(text));
+}
+function openUrl(u){
+  if(isAndroid&&Android.openExternal)Android.openExternal(u);
+  else window.open(u,"_blank");
+}
+function printReport(){
+  var t=totals(S.month);
+  var rows=S.subs.map(function(s,i){var st=statusOf(s);
+    return "<tr><td>"+(i+1)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.phone||"")+"</td><td>"+esc(s.amps)+"</td><td>"+num(due(s))+"</td><td>"+num(paidOf(s))+"</td><td>"+num(remainOf(s))+"</td><td>"+st[0]+"</td></tr>";}).join("");
+  $("printArea").innerHTML="<h2>⚡ كشف حسابات المولدة"+(S.genName?" — "+esc(S.genName):"")+"</h2>"
+    +"<p style='text-align:center'>شهر "+esc(S.month)+" · سعر الأمبير: "+fmt(S.price)+" · تصميم وبرمجة: صدام كامل كودي — 07830819695</p>"
+    +"<table><tr><th>ت</th><th>المشترك</th><th>الهاتف</th><th>أمبير</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th></tr>"
+    +rows+"<tr><th colspan='3'>المجموع</th><th>"+t.amps+"</th><th>"+num(t.due)+"</th><th>"+num(t.paid)+"</th><th>"+num(t.remain)+"</th><th></th></tr></table>"
+    +"<p style='text-align:center'>🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</p>";
+  if(isAndroid&&Android.printPage)Android.printPage();else window.print();
+}
+/* ---- file saving: Android bridge signature is saveFileBase64(name, mime, b64) ---- */
+async function dlBytes(name,mime,bytes){
+  var blob=(bytes instanceof Blob)?bytes:new Blob([bytes],{type:mime});
+  if(isAndroid&&Android.saveFileBase64){
+    var buf=new Uint8Array(await blob.arrayBuffer());
+    var bin="";var CH=32768;
+    for(var i=0;i<buf.length;i+=CH)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+CH));
+    Android.saveFileBase64(name,mime,btoa(bin));
+    toast("حُفظ في التنزيلات: "+name);
+  }else{
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  }
+}
+function exportBackup(){
+  var data=JSON.stringify({app:"KodyGenerator",ver:APP_VER,exported:new Date().toISOString(),data:S},null,2);
+  dlBytes("KodyGenerator-backup-"+S.month+".json","application/json",new Blob([data],{type:"application/json"}));
+}
+function importBackup(input){
+  var f=input.files&&input.files[0];input.value="";
+  if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var p=JSON.parse(String(r.result));
+      var d=(p&&p.data)?p.data:p;
+      if(!d||!Array.isArray(d.subs))throw new Error("bad");
+      askConfirm("استيراد نسخة احتياطية","ستُستبدل بياناتك الحالية ببيانات النسخة ("+d.subs.length+" مشترك). متأكد؟",function(){
+        S=Object.assign({price:15000,genName:"",subs:[],pays:{},month:thisMonth(),theme:"dark"},d);
+        document.body.classList.toggle("light",S.theme==="light");
+        save();renderSettings();renderAll();toast("استُوردت النسخة ✅");
+      });
+    }catch(e){toast("الملف ليس نسخة احتياطية صالحة");}
+  };
+  r.readAsText(f);
+}
+function askWipe(){
+  askConfirm("مسح كل البيانات","سيُحذف كل المشتركين والدفعات نهائيًا من هذا الجهاز. متأكد؟",function(){
+    S={price:S.price,genName:S.genName,subs:[],pays:{},month:thisMonth(),theme:S.theme};
+    save();renderAll();toast("مُسحت البيانات");
+  });
+}
+/* ---- minimal XLSX writer (store-only ZIP + inline strings) ---- */
+function crc32(bytes){
+  var table=crc32.t;
+  if(!table){table=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);table[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc=new TextEncoder();var chunks=[];var central=[];var offset=0;
+  function u16(v){return [v&255,(v>>8)&255];}
+  function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];}
+  files.forEach(function(f){
+    var name=enc.encode(f.name);var data=(typeof f.data==="string")?enc.encode(f.data):f.data;
+    var crc=crc32(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(head),name,data);
+    var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    central.push(new Uint8Array(cen),name);
+    offset+=head.length+name.length+data.length;
+  });
+  var cenSize=central.reduce(function(a,c){return a+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0)));
+  var all=chunks.concat(central,[end]);
+  var total=all.reduce(function(a,c){return a+c.length;},0);
+  var out=new Uint8Array(total);var pos=0;
+  all.forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;
+}
+function xesc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function colName(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function sheetXml(rows){
+  var body=rows.map(function(r,ri){
+    return '<row r="'+(ri+1)+'">'+r.map(function(v,ci){
+      var ref=colName(ci)+(ri+1);
+      if(typeof v==="number")return '<c r="'+ref+'"><v>'+v+"</v></c>";
+      return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(v)+"</t></is></c>";
+    }).join("")+"</row>";
+  }).join("");
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    +'<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>'
+    +'<cols><col min="1" max="1" width="8"/><col min="2" max="2" width="26"/><col min="3" max="3" width="16"/><col min="4" max="8" width="15"/></cols>'
+    +"<sheetData>"+body+"</sheetData></worksheet>";
+}
+function buildXlsx(rows){
+  var files=[
+    {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:"xl/workbook.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="كشف الشهر" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:"xl/_rels/workbook.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:"xl/styles.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="12"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'},
+    {name:"xl/worksheets/sheet1.xml",data:sheetXml(rows)}
+  ];
+  return zipStore(files);
+}
+function exportExcel(){
+  var t=totals(S.month);
+  var rows=[
+    ["كشف حسابات المولدة"+(S.genName?" — "+S.genName:"")],
+    ["الشهر",S.month,"سعر الأمبير (دينار)",Number(S.price)||0],
+    ["ت","المشترك","الهاتف","الأمبيرات","المستحق","المدفوع","المتبقي","الحالة"]
+  ];
+  S.subs.forEach(function(s,i){rows.push([i+1,s.name,s.phone||"",Number(s.amps)||0,due(s),paidOf(s),remainOf(s),statusOf(s)[0]]);});
+  rows.push(["","المجموع","",t.amps,t.due,t.paid,t.remain,""]);
+  rows.push(["تصميم وبرمجة: صدام كامل كودي — 07830819695"]);
+  var bytes=buildXlsx(rows);
+  dlBytes("KodyGenerator-"+S.month+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",bytes);
+}
+/* ---- update check ---- */
+function verCmp(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);
+  for(var i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);}return 0;}
+function checkUpdate(manual){
+  if(typeof fetch!=="function"){if(manual)toast("تعذّر التحقق من التحديث");return;}
+  fetch("https://saddamkamel69-stack.github.io/my-apps/apps.json?x="+Date.now())
+  .then(function(r){return r.json();}).then(function(d){
+    var a=(d||[]).filter(function(x){return x.apk===APK;})[0];
+    if(a&&verCmp(a.ver,APP_VER)>0)$("updBanner").style.display="block";
+    else if(manual)toast("أنت على أحدث إصدار "+APP_VER+" ✅");
+  }).catch(function(){if(manual)toast("تعذّر التحقق من التحديث — تحقق من الإنترنت");});
+}
+function doUpdate(){
+  var u;
+  if(isAndroid)u="https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/"+APK;
+  else if(/iPhone|iPad|iPod/.test(navigator.userAgent))u="https://saddamkamel69-stack.github.io/my-apps/iphone-KodyGenerator.html";
+  else u="https://github.com/saddamkamel69-stack/my-apps/releases/download/win-v1/KodyGenerator-Windows.zip";
+  openUrl(u);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpdate(false);});
+document.body.classList.toggle("light",S.theme==="light");
+renderSettings();
+calcFromWatts();
+renderAll();
+checkUpdate(false);
+</script>
+</body>
+</html>
