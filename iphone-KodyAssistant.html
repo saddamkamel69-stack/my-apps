@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساعد الكودي الصوتي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2a1a5e,transparent),radial-gradient(800px 500px at 10% 110%,#063b4d,transparent),#070b1e;color:#fff;min-height:100dvh}
+.wrap{max-width:720px;margin:auto;padding:16px 16px 110px}
+.dua{text-align:center;color:#f5c542;font-weight:700;font-size:15px;line-height:1.9;text-shadow:0 2px 12px #f5c54255}
+.hero{text-align:center;padding:18px 10px 6px}
+.orb{width:150px;height:150px;margin:10px auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8,#7dd3fc 22%,#2563eb 48%,#7c3aed 75%,#1e1b4b);box-shadow:0 24px 60px #2563eb88,inset 0 -18px 36px #0008,inset 0 14px 28px #fff5;animation:float 3.4s ease-in-out infinite;position:relative}
+.orb::after{content:"🎙️";position:absolute;inset:0;display:grid;place-items:center;font-size:56px;filter:drop-shadow(0 6px 10px #0009)}
+.orb.listening{animation:pulse 1s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) scale(1.03)}}
+@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 0 26px #38bdf833,0 24px 60px #2563ebaa}}
+h1{margin:6px 0 2px;font-size:32px;background:linear-gradient(90deg,#fde68a,#f59e0b,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c7d2fe;margin:0}
+.card{background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid #ffffff2a;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 18px 40px #0007,inset 0 1px 0 #fff3;backdrop-filter:blur(10px)}
+.card h2{margin:0 0 10px;font-size:19px;color:#fde68a}
+button{font:inherit;border:0;border-radius:16px;padding:13px 16px;cursor:pointer;font-weight:800;color:#111;background:linear-gradient(180deg,#fde68a,#f59e0b);box-shadow:0 8px 20px #f59e0b55,inset 0 1px 0 #fff}
+button:active{transform:scale(.97)}
+.btn2{background:linear-gradient(180deg,#334155,#1e293b);color:#e2e8f0;box-shadow:0 8px 20px #0008,inset 0 1px 0 #fff3}
+.btnG{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+input,select{width:100%;font:inherit;padding:13px;border-radius:14px;border:1px solid #ffffff33;background:#0b1230;color:#fff}
+#log{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{padding:10px 13px;border-radius:16px;line-height:1.8;background:#1e293b}
+.msg.me{background:linear-gradient(160deg,#1d4ed8,#6d28d9);align-self:flex-start}
+.msg small{color:#fde68a;display:block}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:7px 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2a;font-size:14px}
+.ok{color:#4ade80}.bad{color:#fca5a5}
+.note{color:#c7d2fe;line-height:1.9;font-size:14.5px}
+#updBanner{display:none;background:linear-gradient(90deg,#14532d,#166534);border:1px solid #4ade80;border-radius:16px;padding:13px;margin:12px 0;font-weight:800;cursor:pointer;text-align:center}
+.wa{position:fixed;bottom:18px;inset-inline-start:18px;background:linear-gradient(180deg,#25d366,#128c4a);color:#fff;border-radius:999px;padding:14px 20px;font-weight:900;text-decoration:none;box-shadow:0 14px 34px #128c4a88;z-index:9}
+.credit{text-align:center;color:#f5c542;font-weight:800;margin-top:18px}
+kbd{background:#0b1230;border:1px solid #ffffff33;border-bottom-width:3px;border-radius:8px;padding:1px 8px}
+</style></head><body><div class="wrap">
+<div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+<div id="updBanner" onclick="doUpdate()">🔔 تحديث جديد متاح — اضغط للتحديث مباشرة</div>
+<div class="hero"><div class="orb" id="orb"></div>
+<h1>مساعد الكودي الصوتي</h1>
+<p class="sub">تكلّم… والهاتف ينفّذ: فتح التطبيقات، الضغط، الكتابة، التمرير، قراءة الشاشة</p></div>
+
+<div class="card"><h2>🎙️ الأمر الصوتي</h2>
+<div class="status" id="status"></div>
+<div class="row" style="margin-top:12px">
+<button id="micBtn" onclick="listen()">🎙️ اضغط وتكلّم</button>
+<button class="btn2" onclick="toggleWake()" id="wakeBtn">👂 الاستماع لكلمة «يا كودي»: مطفأ</button>
+</div>
+<div class="row" style="margin-top:10px">
+<input id="cmd" placeholder="أو اكتب أمرك هنا… مثال: افتح واتساب" onkeydown="if(event.key==='Enter')runCmd()">
+<button onclick="runCmd()" style="flex:0 0 110px">تنفيذ ▶</button></div>
+<p class="note" id="hint"></p></div>
+
+<div class="card"><h2>⚡ أوامر سريعة</h2><div class="grid" id="quick"></div></div>
+
+<div class="card"><h2>💬 سجل الأوامر</h2><div id="log"></div></div>
+
+<div class="card"><h2>🛠️ تفعيل التحكم بالهاتف</h2>
+<p class="note">حتى ينفّذ المساعد الضغط والكتابة وقراءة الشاشة داخل التطبيقات الأخرى، فعّل خدمة <b>«مساعد الكودي — التحكم بالهاتف»</b> من إعدادات إمكانية الوصول. لا تُرسل أي بيانات من هاتفك.</p>
+<div class="row"><button class="btnG" onclick="openAcc()">فتح إعدادات إمكانية الوصول</button>
+<button class="btn2" onclick="refreshStatus()">فحص الحالة</button></div></div>
+
+<div class="card"><h2>🤖 الذكاء الاصطناعي (اختياري)</h2>
+<p class="note">الأوامر الأساسية تعمل مجانًا على الجهاز. للأسئلة الحرة والمحادثة الذكية ضع مفتاح OpenRouter الخاص بك هنا داخل التطبيق فقط — لا ترسله لأي شخص. قد يتطلب رصيدًا عند المزوّد.</p>
+<input id="aiKey" type="password" placeholder="مفتاح OpenRouter (اختياري)">
+<div class="row" style="margin-top:10px"><button class="btn2" onclick="saveKey()">حفظ المفتاح على الجهاز</button>
+<button class="btn2" onclick="checkUpdate(true)">🔔 التحقق من التحديث</button></div></div>
+
+<div class="card"><h2>📖 أمثلة الأوامر</h2><p class="note">
+<kbd>افتح واتساب</kbd> <kbd>ارجع</kbd> <kbd>الرئيسية</kbd> <kbd>الإشعارات</kbd> <kbd>اضغط إرسال</kbd>
+<kbd>اكتب السلام عليكم</kbd> <kbd>انزل</kbd> <kbd>اصعد</kbd> <kbd>اقرأ الشاشة</kbd> <kbd>لقطة شاشة</kbd>
+<kbd>ارفع الصوت</kbd> <kbd>اكتم الصوت</kbd> <kbd>ابحث عن الطقس في بغداد</kbd> <kbd>اتصل 0783…</kbd>
+<kbd>منبه الساعة 7</kbd> <kbd>مؤقت 5 دقائق</kbd> <kbd>معلومات الجهاز</kbd></p>
+<p class="note">حدّ صريح: التحكم الكامل داخل التطبيقات يعمل على أندرويد بعد تفعيل إمكانية الوصول. على آيفون وويندوز تعمل الواجهة والأوامر الصوتية المحدودة فقط، لأن النظام لا يسمح لتطبيق بالتحكم ببقية التطبيقات. كلمة التنبيه تعمل أثناء فتح التطبيق.</p></div>
+
+<div class="credit">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+</div>
+<a class="wa" href="https://wa.me/9647830819695" target="_blank">💬 واتساب</a>
+<script>
+var APP_VER="1.0", APK="KodyAssistant.apk";
+var $=function(id){return document.getElementById(id)};
+var isAndroid=!!window.Android, wake=false, apps=[];
+function log(txt,me){var d=document.createElement('div');d.className='msg'+(me?' me':'');
+ d.innerHTML=(me?'<small>أنت</small>':'<small>مساعد الكودي</small>')+txt.replace(/</g,'&lt;');
+ $('log').appendChild(d);$('log').scrollTop=1e9;}
+function say(t){log(t);try{var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ar-IQ';speechSynthesis.speak(u);}catch(e){}}
+function openAcc(){if(isAndroid&&Android.openAccessibilitySettings)Android.openAccessibilitySettings();
+ else say('التحكم بالهاتف متاح في نسخة أندرويد فقط.');}
+function refreshStatus(){
+ var acc=isAndroid&&Android.isAccessibilityOn&&Android.isAccessibilityOn();
+ var dev='';try{if(isAndroid&&Android.deviceInfo){var d=JSON.parse(Android.deviceInfo());
+  dev='<span class="pill">📱 '+d.model+' • أندرويد '+d.android+(d.battery>=0?' • 🔋 '+d.battery+'٪':'')+'</span>';}}catch(e){}
+ $('status').innerHTML='<span class="pill '+(acc?'ok':'bad')+'">'+(acc?'✅ التحكم بالهاتف مفعّل':'⚠️ التحكم بالهاتف غير مفعّل')+'</span>'
+  +'<span class="pill">'+(isAndroid?'🤖 أندرويد':'🌐 متصفح')+'</span>'+dev;
+ $('hint').textContent=acc?'جاهز. اضغط الميكروفون وقل أمرك.':'فعّل إمكانية الوصول أولًا حتى أنفّذ الضغط والكتابة داخل التطبيقات.';
+ if(isAndroid&&Android.listApps){try{apps=JSON.parse(Android.listApps());}catch(e){}}
+}
+var QUICK=[['🏠 الرئيسية','الرئيسية'],['↩️ رجوع','ارجع'],['🔔 الإشعارات','الإشعارات'],
+ ['📋 الأخيرة','التطبيقات الأخيرة'],['⬇️ انزل','انزل'],['⬆️ اصعد','اصعد'],
+ ['📸 لقطة','لقطة شاشة'],['👁️ اقرأ الشاشة','اقرأ الشاشة'],['🔊 ارفع الصوت','ارفع الصوت'],
+ ['🔇 اكتم','اكتم الصوت'],['💬 واتساب','افتح واتساب'],['📷 الكاميرا','افتح الكاميرا']];
+$('quick').innerHTML=QUICK.map(function(q){return '<button class="btn2" onclick="exec(\''+q[1]+'\')">'+q[0]+'</button>'}).join('');
+
+function norm(s){return (s||'').replace(/[ً-ٟ]/g,'').replace(/إ|أ|آ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim().toLowerCase();}
+function findApp(name){var n=norm(name);if(!apps.length)refreshStatus();
+ var aliases={'واتساب':'whatsapp','يوتيوب':'youtube','فيسبوك':'facebook','انستغرام':'instagram',
+ 'تلغرام':'telegram','تيليجرام':'telegram','كاميرا':'camera','الكاميرا':'camera','متصفح':'chrome',
+ 'الاعدادات':'settings','الإعدادات':'settings','المعرض':'gallery','الصور':'gallery','الهاتف':'phone',
+ 'الرسائل':'messaging','الحاسبة':'calculator','الخرائط':'maps','متجر بلاي':'play store'};
+ var best=null;
+ for(var i=0;i<apps.length;i++){var an=norm(apps[i].name);
+  if(an===n)return apps[i]; if(an.indexOf(n)>=0||n.indexOf(an)>=0)best=best||apps[i];
+  var al=aliases[name.trim()]; if(al&&an.indexOf(al)>=0)return apps[i];}
+ return best;}
+function needAcc(){say('فعّل «مساعد الكودي — التحكم بالهاتف» من إعدادات إمكانية الوصول أولًا، ثم أعد الأمر.');openAcc();}
+
+function exec(raw){
+ var t=(raw||'').trim(); if(!t)return; log(t,true);
+ var n=norm(t).replace(/^يا كودي[، ]*/,'').replace(/^كودي[، ]*/,'');
+ var m;
+ if(/^(ارجع|رجوع|عوده)$/.test(n))return acc('back','رجعت.');
+ if(/^(الرئيسيه|البيت|هوم)$/.test(n))return acc('home','هذه الشاشة الرئيسية.');
+ if(/الاشعارات/.test(n))return acc('notifications','فتحت الإشعارات.');
+ if(/الاخيره|المفتوحه/.test(n))return acc('recents','هذه التطبيقات الأخيرة.');
+ if(/الاعدادات السريعه/.test(n))return acc('quicksettings','فتحت الإعدادات السريعة.');
+ if(/لقطه/.test(n))return acc('screenshot','أخذت لقطة شاشة.');
+ if(/اقفل|اغلق الشاشه/.test(n))return acc('lock','قفلت الشاشة.');
+ if(/^(انزل|مرر لاسفل|نزل)$/.test(n))return scrollIt(true);
+ if(/^(اصعد|مرر لاعلى|طلع)$/.test(n))return scrollIt(false);
+ if(m=n.match(/^اضغط (?:على )?(.+)$/))return tapIt(t.replace(/^\S+\s+(?:على\s+)?/,''));
+ if(m=n.match(/^اكتب (.+)$/))return typeIt(t.replace(/^\S+\s+/,''),false);
+ if(m=n.match(/^استبدل (.+)$/))return typeIt(t.replace(/^\S+\s+/,''),true);
+ if(/اقرا الشاشه|ماذا في الشاشه|شنو بالشاشه/.test(n))return readIt();
+ if(m=n.match(/^(?:افتح|شغل) (.+)$/))return openIt(t.replace(/^\S+\s+/,''),m[1]);
+ if(/ارفع الصوت|علي الصوت/.test(n))return vol('up','رفعت الصوت.');
+ if(/اخفض الصوت|وطي الصوت|نزل الصوت/.test(n))return vol('down','خفّضت الصوت.');
+ if(/اكتم/.test(n))return vol('mute','كتمت الصوت.');
+ if(m=t.match(/اتصل[^\d]*(\d[\d\s]{6,})/))return ext('tel:'+m[1].replace(/\s/g,''),'أتصل الآن.');
+ if(m=t.match(/واتساب[^\d]*(\d[\d\s]{6,})/))return ext('https://wa.me/'+m[1].replace(/\D/g,'').replace(/^0/,'964'),'فتحت واتساب.');
+ if(m=n.match(/^ابحث عن (.+)$/))return ext('https://www.google.com/search?q='+encodeURIComponent(m[1]),'بحثت عن: '+m[1]);
+ if(m=n.match(/منبه.*(?:الساعه )?(\d{1,2})(?:[:.](\d{2}))?/))return alarm(+m[1],+(m[2]||0));
+ if(m=n.match(/مؤقت (\d+) ?(دقيقه|دقائق|ثانيه|ثواني)?/))return timer(+m[1]*(/ثان/.test(m[2]||'')?1:60));
+ if(/معلومات الجهاز|بطاريه/.test(n))return device();
+ if(/مرحبا|السلام عليكم|هلا/.test(n))return say('وعليكم السلام! أنا مساعد الكودي. قل: افتح واتساب، أو اضغط إرسال، أو اقرأ الشاشة.');
+ return aiAsk(t);
+}
+function acc(g,ok){if(!isAndroid||!Android.agentGlobal)return say('هذا الأمر يعمل في نسخة أندرويد.');
+ if(Android.agentGlobal(g))say(ok);else needAcc();}
+function scrollIt(d){if(isAndroid&&Android.agentScroll&&Android.agentScroll(d))say(d?'نزلت.':'صعدت.');else needAcc();}
+function tapIt(x){if(isAndroid&&Android.agentTapText&&Android.agentTapText(x))say('ضغطت «'+x+'».');
+ else say('لم أجد «'+x+'» في الشاشة الحالية، أو أن التحكم غير مفعّل.');}
+function typeIt(x,r){if(isAndroid&&Android.agentType&&Android.agentType(x,r))say('كتبت: '+x);else needAcc();}
+function readIt(){var s=isAndroid&&Android.agentReadScreen?Android.agentReadScreen():'';
+ say(s?('في الشاشة: '+s):'لا أستطيع قراءة الشاشة — فعّل إمكانية الوصول أولًا.');}
+function openIt(orig,normName){var a=findApp(orig)||findApp(normName);
+ if(a&&isAndroid&&Android.openApp(a.pkg))return say('فتحت '+a.name+'.');
+ if(/واتساب/.test(normName))return ext('https://wa.me/','فتحت واتساب.');
+ say('لم أجد تطبيق «'+orig+'» على هذا الجهاز.');}
+function vol(d,ok){if(isAndroid&&Android.volume){Android.volume(d);say(ok);}else say('التحكم بالصوت يعمل في نسخة أندرويد.');}
+function ext(url,ok){if(isAndroid&&Android.openExternal)Android.openExternal(url);else window.open(url,'_blank');say(ok);}
+function alarm(h,mi){if(isAndroid&&Android.setAlarm){Android.setAlarm(h,mi,'مساعد الكودي');say('ضبطت المنبه '+h+':'+('0'+mi).slice(-2)+'.');}
+ else say('المنبه يعمل في نسخة أندرويد.');}
+function timer(s){if(isAndroid&&Android.setTimer){Android.setTimer(s,'مساعد الكودي');say('بدأ المؤقت '+s+' ثانية.');}
+ else say('المؤقت يعمل في نسخة أندرويد.');}
+function device(){try{var d=JSON.parse(Android.deviceInfo());
+ say('جهازك '+d.model+'، أندرويد '+d.android+(d.battery>=0?'، البطارية '+d.battery+' بالمئة.':'.'));}
+ catch(e){say('معلومات الجهاز متاحة في نسخة أندرويد.');}}
+
+function saveKey(){localStorage.setItem('kodyAiKey',$('aiKey').value.trim());say('حُفظ المفتاح على هذا الجهاز فقط.');}
+function aiAsk(t){var key=localStorage.getItem('kodyAiKey')||'';
+ if(!key)return say('لم أفهم الأمر. جرّب: افتح واتساب، اضغط إرسال، اكتب نصًا، اقرأ الشاشة. وللأسئلة الحرة ضع مفتاح الذكاء الاصطناعي في قسمه بالأسفل.');
+ say('أفكّر…');
+ fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+  body:JSON.stringify({model:'openai/gpt-4o-mini',messages:[
+   {role:'system',content:'أنت مساعد الكودي الصوتي. أجب بالعربية باختصار ووضوح.'},
+   {role:'user',content:t}]})})
+ .then(function(r){return r.json()}).then(function(d){
+   var a=d.choices&&d.choices[0]&&d.choices[0].message.content;
+   say(a||'لم يصل رد من خدمة الذكاء الاصطناعي.');})
+ .catch(function(){say('تعذّر الاتصال بخدمة الذكاء الاصطناعي — تحقق من الإنترنت والمفتاح.');});}
+
+function listen(){
+ $('orb').classList.add('listening');$('micBtn').textContent='👂 أستمع… تكلّم الآن';
+ if(isAndroid&&Android.startVoice){Android.startVoice('ar-IQ');return;}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){stopListen();say('التعرف الصوتي غير متاح في هذا المتصفح — اكتب الأمر.');return;}
+ var r=new SR();r.lang='ar-IQ';
+ r.onresult=function(e){stopListen();exec(e.results[0][0].transcript);};
+ r.onerror=function(){stopListen();say('لم أسمعك جيدًا، حاول مرة أخرى.');};
+ r.onend=stopListen;r.start();}
+function stopListen(){$('orb').classList.remove('listening');$('micBtn').textContent='🎙️ اضغط وتكلّم';}
+window.__onVoice=function(t){stopListen();
+ if(wake&&!/كودي/.test(t)){setTimeout(listen,600);return;}
+ exec(t); if(wake)setTimeout(listen,1200);};
+window.__onVoiceError=function(e){stopListen();
+ if(wake){setTimeout(listen,1500);return;}
+ say(e==='permission'?'اسمح باستخدام الميكروفون حتى أسمعك.':'لم أسمعك جيدًا، حاول مرة أخرى.');};
+function toggleWake(){wake=!wake;
+ $('wakeBtn').textContent='👂 الاستماع لكلمة «يا كودي»: '+(wake?'يعمل':'مطفأ');
+ if(wake){say('أستمع الآن. قل: يا كودي، ثم أمرك.');listen();}}
+function runCmd(){exec($('cmd').value);$('cmd').value='';}
+window.__onBack=function(){return ''};
+
+function verCmp(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);
+ for(var i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);}return 0;}
+function checkUpdate(manual){
+ fetch('https://saddamkamel69-stack.github.io/my-apps/apps.json?x='+Date.now())
+ .then(function(r){return r.json()}).then(function(d){
+  var a=d.filter(function(x){return x.apk===APK})[0];
+  if(a&&verCmp(a.ver,APP_VER)>0){$('updBanner').style.display='block';}
+  else if(manual)say('أنت على أحدث إصدار '+APP_VER+'.');})
+ .catch(function(){if(manual)say('تعذّر التحقق من التحديث — تحقق من الإنترنت.');});}
+function doUpdate(){var u='https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/'+APK;
+ if(isAndroid&&Android.openExternal)Android.openExternal(u);else location.href=u;}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshStatus();checkUpdate(false);}});
+$('aiKey').value=localStorage.getItem('kodyAiKey')||'';
+refreshStatus();checkUpdate(false);
+log('أهلًا بك في مساعد الكودي الصوتي. فعّل التحكم بالهاتف ثم قل أمرك.');
+</script></body></html>
