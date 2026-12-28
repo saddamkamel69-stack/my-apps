@@ -59,8 +59,14 @@ kbd{background:#0b1230;border:1px solid #ffffff33;border-bottom-width:3px;border
 
 <div class="card"><h2>🛠️ تفعيل التحكم بالهاتف</h2>
 <p class="note">حتى ينفّذ المساعد الضغط والكتابة وقراءة الشاشة داخل التطبيقات الأخرى، فعّل خدمة <b>«مساعد الكودي — التحكم بالهاتف»</b> من إعدادات إمكانية الوصول. لا تُرسل أي بيانات من هاتفك.</p>
-<div class="row"><button class="btnG" onclick="openAcc()">فتح إعدادات إمكانية الوصول</button>
-<button class="btn2" onclick="refreshStatus()">فحص الحالة</button></div></div>
+<p class="note"><b style="color:#fca5a5">إذا ظهرت رسالة «الإعداد محظور»</b> فهذا حظر أندرويد المعتاد للتطبيقات المثبّتة من خارج المتجر، وفكّه بهذه الخطوات بالترتيب:</p>
+<p class="note">١) اضغط زر <b>«فتح معلومات التطبيق»</b> بالأسفل.<br>
+٢) في صفحة معلومات التطبيق اضغط <b>⋮</b> (النقاط الثلاث) أعلى الشاشة.<br>
+٣) اختر <b>«السماح بالإعدادات المقيدة»</b> (Allow restricted settings) وأكّد.<br>
+٤) ارجع هنا واضغط <b>«فتح إمكانية الوصول»</b>، ثم فعّل <b>«مساعد الكودي — التحكم بالهاتف»</b> ووافق على السماح.</p>
+<div class="row"><button onclick="openAppInfo()">١) فتح معلومات التطبيق</button>
+<button class="btnG" onclick="openAcc()">٢) فتح إمكانية الوصول</button></div>
+<div class="row" style="margin-top:10px"><button class="btn2" onclick="refreshStatus()">فحص الحالة</button></div></div>
 
 <div class="card"><h2>🤖 الذكاء الاصطناعي (اختياري)</h2>
 <p class="note">الأوامر الأساسية تعمل مجانًا على الجهاز. للأسئلة الحرة والمحادثة الذكية ضع مفتاح OpenRouter الخاص بك هنا داخل التطبيق فقط — لا ترسله لأي شخص. قد يتطلب رصيدًا عند المزوّد.</p>
@@ -79,7 +85,7 @@ kbd{background:#0b1230;border:1px solid #ffffff33;border-bottom-width:3px;border
 </div>
 <a class="wa" href="https://wa.me/9647830819695" target="_blank">💬 واتساب</a>
 <script>
-var APP_VER="1.0", APK="KodyAssistant.apk";
+var APP_VER="1.1", APK="KodyAssistant.apk";
 var $=function(id){return document.getElementById(id)};
 var isAndroid=!!window.Android, wake=false, apps=[];
 function log(txt,me){var d=document.createElement('div');d.className='msg'+(me?' me':'');
@@ -88,6 +94,8 @@ function log(txt,me){var d=document.createElement('div');d.className='msg'+(me?'
 function say(t){log(t);try{var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ar-IQ';speechSynthesis.speak(u);}catch(e){}}
 function openAcc(){if(isAndroid&&Android.openAccessibilitySettings)Android.openAccessibilitySettings();
  else say('التحكم بالهاتف متاح في نسخة أندرويد فقط.');}
+function openAppInfo(){if(isAndroid&&Android.openAppInfoSettings)Android.openAppInfoSettings();
+ else say('معلومات التطبيق متاحة في نسخة أندرويد فقط.');}
 function refreshStatus(){
  var acc=isAndroid&&Android.isAccessibilityOn&&Android.isAccessibilityOn();
  var dev='';try{if(isAndroid&&Android.deviceInfo){var d=JSON.parse(Android.deviceInfo());
