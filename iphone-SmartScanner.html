@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SADDAM SMART SCANNER — الماسح الذكي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#d4af37;--gold2:#f5d76e;--silver:#c0c6ce;--bg:#0b0b0e;--card:#17171d;--card2:#1f1f27;--txt:#f4f1e6;--mut:#b9b4a4;--line:#3a3524}
+body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#2a2410,var(--bg));color:var(--txt);min-height:100vh}
+header{padding:14px 14px 8px;text-align:center}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px;background:linear-gradient(180deg,#fff6c9,var(--gold2) 45%,#8a6d1c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sub{color:var(--silver);font-size:14px;margin-top:2px}
+.dua{margin:10px auto 4px;max-width:640px;color:var(--gold2);font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:linear-gradient(180deg,#1d1a10,#121208)}
+.credit{color:var(--mut);font-size:13px;margin-top:6px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 90px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;cursor:pointer;transition:transform .15s;min-height:118px}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:38px}
+.tile .t{font-weight:800;font-size:17px;margin-top:6px;color:#fff}
+.tile .d{color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.5}
+.screen{display:none;animation:fade .25s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.back{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1503;border:0;border-radius:12px;font-size:20px;font-weight:900;padding:6px 16px;cursor:pointer}
+.bar h2{margin:0;font-size:20px;color:#fff}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1503;border:0;border-radius:12px;font-weight:800;font-size:15px;padding:11px 16px;margin:4px;cursor:pointer;min-height:48px}
+.btn.silver{background:linear-gradient(180deg,#eef1f5,#9aa3ae);color:#111}
+.btn.dark{background:#26262f;color:var(--gold2);border:1px solid var(--line)}
+.btn.wa{background:linear-gradient(180deg,#2ee06f,#128c4a);color:#fff}
+.btn:active{transform:scale(.97)}
+label.lbl{display:block;color:var(--silver);font-size:13px;margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+select,input[type=text],textarea{width:100%;background:#101014;color:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px;font-family:inherit}
+textarea{min-height:180px;line-height:1.9}
+canvas.view{width:100%;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:64px;height:80px;object-fit:cover;border-radius:8px;border:2px solid var(--line);cursor:pointer}
+.thumbs img.sel{border-color:var(--gold2)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:12px;border:2px solid #555;cursor:pointer}
+.sw.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
+.note{color:var(--mut);font-size:13px;line-height:1.8}
+.warn{color:#ffd98a;font-size:13px;line-height:1.8;border:1px dashed var(--gold);border-radius:12px;padding:9px 12px;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fileitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #2a2a33}
+#updateBanner{display:none;background:linear-gradient(180deg,#3a2f08,#241d05);border:1px solid var(--gold);color:var(--gold2);border-radius:14px;padding:12px;margin:10px auto;max-width:640px;font-weight:800;cursor:pointer;text-align:center}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,13,.94);border-top:1px solid var(--line);padding:8px;text-align:center;z-index:5}
+#toast{position:fixed;bottom:76px;right:50%;transform:translateX(50%);background:#222;color:var(--gold2);border:1px solid var(--gold);padding:10px 18px;border-radius:12px;display:none;z-index:9;font-weight:700;max-width:92%}
+@media print{header,footer,.bar,.noprint{display:none!important}main{padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SADDAM SMART SCANNER</div>
+<div class="sub">📷 الماسح الذكي — كل مستمسكاتك ومعاملاتك بجودة احترافية في تطبيق واحد</div>
+<div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+<div id="updateBanner" onclick="doUpdate()">🔔 تحديث جديد متوفر — اضغط للتحديث الآن</div>
+<div class="credit">تصميم وبرمجة: صدام كامل كودي — 07830819695</div>
+</header>
+<main>
+<!-- HOME -->
+<section id="scr-home" class="screen on">
+<div class="grid">
+<div class="tile" onclick="go('scan')"><div class="ic">📄</div><div class="t">الماسح الضوئي الذكي</div><div class="d">تصوير المستمسكات، كشف الحواف، تصحيح الميلان، PDF متعدد الصفحات</div></div>
+<div class="tile" onclick="go('doc')"><div class="ic">🪪</div><div class="t">توضيح المستمسكات</div><div class="d">رفع الدقة، إزالة التشويش، توضيح الأختام والتواقيع</div></div>
+<div class="tile" onclick="go('photo')"><div class="ic">👔</div><div class="t">صور المعاملات</div><div class="d">خلفية بيضاء/زرقاء، بدلات بألوان متعددة، مقاس 3.5×4.5</div></div>
+<div class="tile" onclick="go('pdf')"><div class="ic">📑</div><div class="t">PDF إلى Word</div><div class="d">تحويل عربي RTL مع مراجعة النص قبل الحفظ DOCX</div></div>
+<div class="tile" onclick="go('enh')"><div class="ic">🖼️</div><div class="t">تحسين الصور</div><div class="d">جودة، حدة، ألوان، استعادة الصور القديمة، تكبير</div></div>
+<div class="tile" onclick="go('files')"><div class="ic">📂</div><div class="t">إدارة الملفات</div><div class="d">مجلدات معاملات، إعادة تسمية، مشاركة، طباعة</div></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="row" style="justify-content:center">
+<button class="btn wa" onclick="openExt('https://wa.me/9647830819695')">تواصل واستفسار — واتساب</button>
+<button class="btn dark" id="sfxBtn" onclick="toggleSfx()">🔊 المؤثرات: تعمل</button>
+<button class="btn dark" onclick="checkUpdate(true)">🔔 فحص التحديث</button>
+</div>
+<p class="note" style="text-align:center">كل المعالجة على جهازك — مستمسكاتك لا تُرفع لأي خادم. الإصدار 1.0</p>
+</div>
+</section>
+
+<!-- SCANNER -->
+<section id="scr-scan" class="screen">
+<div class="bar"><button class="back" onclick="go('home')">➜</button><h2>📄 الماسح الضوئي الذكي</h2></div>
+<div class="card">
+<label class="lbl">نوع المستمسك (الأبعاد الحقيقية عند الطباعة)</label>
+<select id="docMode">
+<option value="a4">ورقة A4 — 21×29.7 سم</option>
+<option value="id">الهوية الوطنية / البطاقة الموحدة — 8.56×5.4 سم</option>
+<option value="jinsiya">الجنسية — 9×6 سم</option>
+<option value="tamween">البطاقة التموينية — 12×8.5 سم</option>
+<option value="free">حر — بدون مقاس ثابت</option>
+</select>
+<div class="row" style="margin-top:8px">
+<button class="btn" onclick="pickImages('scan',true)">📷 تصوير / اختيار صور</button>
+<button class="btn silver" onclick="autoEdges()">🎯 كشف الحواف تلقائيًا</button>
+<button class="btn dark" onclick="applyScanPreset()">✨ تحسين مسح (إزالة ظل + وضوح نص)</button>
+</div>
+<canvas id="scanCanvas" class="view" width="700" height="900"></canvas>
+<div class="thumbs" id="scanThumbs"></div>
+<label class="lbl">قصّ من الأعلى %</label><input type="range" id="cropT" min="0" max="45" value="0" oninput="renderScan()">
+<label class="lbl">قصّ من الأسفل %</label><input type="range" id="cropB" min="0" max="45" value="0" oninput="renderScan()">
+<label class="lbl">قصّ من اليمين %</label><input type="range" id="cropR" min="0" max="45" value="0" oninput="renderScan()">
+<label class="lbl">قصّ من اليسار %</label><input type="range" id="cropL" min="0" max="45" value="0" oninput="renderScan()">
+<label class="lbl">تصحيح الميلان (درجة)</label><input type="range" id="deskew" min="-15" max="15" step="0.5" value="0" oninput="renderScan()">
+<label class="lbl">الإضاءة</label><input type="range" id="scanBright" min="50" max="170" value="108" oninput="renderScan()">
+<label class="lbl">التباين</label><input type="range" id="scanContrast" min="50" max="200" value="118" oninput="renderScan()">
+<label class="lbl"><input type="checkbox" id="scanBW" onchange="renderScan()"> أبيض وأسود (نص حاد)</label>
+<div class="row">
+<button class="btn" onclick="exportScanPDF()">📕 حفظ PDF (كل الصفحات)</button>
+<button class="btn silver" onclick="exportCanvasJPG('scanCanvas','مستمسك-ممسوح.jpg')">🖼️ حفظ JPG</button>
+<button class="btn dark" onclick="printCanvas('scanCanvas')">🖨️ طباعة</button>
+<button class="btn dark" onclick="delPage()">🗑️ حذف الصفحة</button>
+</div>
+<p class="note">أضف عدة صور لتصبح صفحات في ملف PDF واحد. كشف الحواف تقريبي — اضبط القصّ بالمنزلقات عند الحاجة.</p>
+</div>
+</section>
+
+<!-- DOC ENHANCE -->
+<section id="scr-doc" class="screen">
+<div class="bar"><button class="back" onclick="go('home')">➜</button><h2>🪪 توضيح المستمسكات الرسمية</h2></div>
+<div class="card">
+<button class="btn" onclick="pickImages('doc',false)">🖼️ اختيار صورة المستمسك</button>
+<canvas id="docCanvas" class="view" width="700" height="440"></canvas>
+<label class="lbl">رفع الدقة / التكبير</label>
+<select id="docScale"><option value="1">الحجم الأصلي</option><option value="2" selected>×2</option><option value="3">×3</option><option value="4">×4</option></select>
+<label class="lbl">الحدة (توضيح النصوص والأختام)</label><input type="range" id="docSharp" min="0" max="100" value="55" oninput="renderDoc()">
+<label class="lbl">إزالة التشويش والضبابية</label><input type="range" id="docDenoise" min="0" max="100" value="25" oninput="renderDoc()">
+<label class="lbl">الإضاءة</label><input type="range" id="docBright" min="50" max="170" value="106" oninput="renderDoc()">
+<label class="lbl">التباين</label><input type="range" id="docContrast" min="50" max="200" value="115" oninput="renderDoc()">
+<div class="row">
+<button class="btn" onclick="exportCanvasJPG('docCanvas','مستمسك-موضح.jpg')">💾 حفظ JPG عالي الجودة</button>
+<button class="btn silver" onclick="exportSinglePDF('docCanvas','مستمسك-موضح.pdf')">📕 حفظ PDF</button>
+<button class="btn dark" onclick="printCanvas('docCanvas')">🖨️ طباعة</button>
+</div>
+<p class="note">التوضيح يحسّن الإضاءة والحدة فقط — لا يغيّر الأسماء أو الأرقام أو محتوى المستمسك.</p>
+</div>
+</section>
+
+<!-- ID PHOTO -->
+<section id="scr-photo" class="screen">
+<div class="bar"><button class="back" onclick="go('home')">➜</button><h2>👔 صور المعاملات الشخصية</h2></div>
+<div class="card">
+<button class="btn" onclick="pickImages('photo',false)">🖼️ اختيار الصورة الشخصية</button>
+<canvas id="photoCanvas" class="view" width="525" height="675" style="max-width:340px;display:block;margin:8px auto"></canvas>
+<label class="lbl">الخلفية</label>
+<select id="bgMode" onchange="renderPhoto()"><option value="white">بيضاء</option><option value="blue">زرقاء</option><option value="keep">إبقاء الأصلية (تحسين فقط)</option></select>
+<label class="lbl">تكبير الوجه / الإطار</label><input type="range" id="faceZoom" min="60" max="220" value="100" oninput="renderPhoto()">
+<label class="lbl">إزاحة عمودية</label><input type="range" id="faceY" min="-40" max="40" value="0" oninput="renderPhoto()">
+<label class="lbl">إضاءة الوجه</label><input type="range" id="faceBright" min="60" max="160" value="108" oninput="renderPhoto()">
+<label class="lbl"><input type="checkbox" id="suitOn" checked onchange="renderPhoto()"> إظهار البدلة الرسمية</label>
+<label class="lbl">لون البدلة</label><div class="swatches" id="suitColors"></div>
+<label class="lbl">لون القميص</label><div class="swatches" id="shirtColors"></div>
+<label class="lbl">لون ربطة العنق</label><div class="swatches" id="tieColors"></div>
+<label class="lbl">موضع البدلة (أسفل الذقن)</label><input type="range" id="suitY" min="55" max="92" value="74" oninput="renderPhoto()">
+<label class="lbl">عدد النسخ في ورقة الطباعة</label>
+<select id="copies"><option>4</option><option selected>6</option><option>8</option><option>12</option></select>
+<div class="row">
+<button class="btn" onclick="exportCanvasJPG('photoCanvas','صورة-معاملة.jpg')">💾 حفظ الصورة 3.5×4.5</button>
+<button class="btn silver" onclick="exportSheet()">🖨️ ورقة نسخ للطباعة</button>
+</div>
+<div class="warn">تنبيه صريح: البدلة قالب مرسوم يُركّب أسفل الذقن بألوان تختارها، وليست تركيبًا فوتوغرافيًا كالاستوديو. اضبط موضعها بالمنزلق حتى لا تغطي الذقن. الخلفية البيضاء/الزرقاء تعمل أفضل مع خلفية فاتحة وسادة خلفك.</div>
+</div>
+</section>
+
+<!-- PDF TO WORD -->
+<section id="scr-pdf" class="screen">
+<div class="bar"><button class="back" onclick="go('home')">➜</button><h2>📑 تحويل PDF إلى Word</h2></div>
+<div class="card">
+<button class="btn" onclick="pickPDF()">📂 اختيار ملف PDF</button>
+<button class="btn silver" onclick="pickImages('ocr',false)">🖼️ أو صورة للتعرف على نصها OCR</button>
+<p class="note" id="pdfStatus">لم يُختر ملف بعد.</p>
+<label class="lbl">النص المستخرج — راجعه وصحّحه قبل الحفظ</label>
+<textarea id="pdfText" dir="rtl" placeholder="سيظهر النص العربي هنا…"></textarea>
+<div class="row">
+<button class="btn" onclick="exportDOCX()">📘 حفظ Word ‏(DOCX عربي RTL)</button>
+<button class="btn silver" onclick="exportTextPDF()">📕 حفظ PDF</button>
+<button class="btn dark" onclick="copyText()">📋 نسخ النص</button>
+</div>
+<div class="warn">حدّ صريح: استخراج نص PDF النصي دقيق غالبًا. أما المستندات المصوّرة فتحتاج OCR عربيًا يعمل عند توفر الإنترنت لتحميل محرك التعرف أول مرة، ودقته حسب وضوح الصورة والخط — لذلك راجع النص وصحّحه دائمًا قبل الحفظ. الجداول تُحفظ كنص مرتّب قدر الإمكان.</div>
+</div>
+</section>
+
+<!-- ENHANCE -->
+<section id="scr-enh" class="screen">
+<div class="bar"><button class="back" onclick="go('home')">➜</button><h2>🖼️ تحسين الصور</h2></div>
+<div class="card">
+<button class="btn" onclick="pickImages('enh',false)">🖼️ اختيار صورة</button>
+<canvas id="enhCanvas" class="view" width="700" height="520"></canvas>
+<div class="row">
+<button class="btn dark" onclick="enhPreset('auto')">✨ تحسين تلقائي</button>
+<button class="btn dark" onclick="enhPreset('old')">🕰️ استعادة صورة قديمة</button>
+<button class="btn dark" onclick="enhPreset('vivid')">🌈 ألوان حية</button>
+</div>
+<label class="lbl">التكبير مع الحفاظ على التفاصيل</label>
+<select id="enhScale"><option value="1">الأصلي</option><option value="2" selected>×2</option><option value="3">×3</option></select>
+<label class="lbl">الحدة والتفاصيل</label><input type="range" id="enhSharp" min="0" max="100" value="40" oninput="renderEnh()">
+<label class="lbl">إزالة التشويش</label><input type="range" id="enhDenoise" min="0" max="100" value="20" oninput="renderEnh()">
+<label class="lbl">الإضاءة</label><input type="range" id="enhBright" min="50" max="170" value="105" oninput="renderEnh()">
+<label class="lbl">التباين</label><input type="range" id="enhContrast" min="50" max="200" value="110" oninput="renderEnh()">
+<label class="lbl">تشبع الألوان</label><input type="range" id="enhSat" min="0" max="220" value="112" oninput="renderEnh()">
+<div class="row">
+<button class="btn" onclick="exportCanvasJPG('enhCanvas','صورة-محسنة.jpg')">💾 حفظ JPG</button>
+<button class="btn silver" onclick="exportCanvasPNG('enhCanvas','صورة-محسنة.png')">💾 حفظ PNG</button>
+<button class="btn dark" onclick="printCanvas('enhCanvas')">🖨️ طباعة</button>
+</div>
+</div>
+</section>
+
+<!-- FILES -->
+<section id="scr-files" class="screen">
+<div class="bar"><button class="back" onclick="go('home')">➜</button><h2>📂 إدارة الملفات</h2></div>
+<div class="card">
+<label class="lbl">مجلد المعاملة الحالي (تُسجَّل فيه ملفاتك المحفوظة)</label>
+<div class="row"><select id="folderSel" style="flex:1"></select>
+<button class="btn dark" onclick="addFolder()">➕ مجلد جديد</button></div>
+<input type="text" id="newFolder" placeholder="اسم المجلد الجديد…" style="margin-top:8px;display:none">
+<div id="fileList" style="margin-top:10px"></div>
+<p class="note">الملفات نفسها تُحفظ في مجلد «التنزيلات» بهاتفك، وهذه القائمة سجلّك المحلي لتنظيمها ومشاركتها. المشاركة تفتح واتساب/تليجرام لإرفاق الملف من التنزيلات.</p>
+</div>
+</section>
+</main>
+<footer>
+<button class="btn wa" style="margin:0" onclick="openExt('https://wa.me/9647830819695')">تواصل واستفسار — واتساب</button>
+</footer>
+<div id="toast"></div>
+<input type="file" id="fileIn" style="position:absolute;left:-9999px" accept="image/*">
+<script>
+"use strict";
+var APP_VER="1.0", APP_APK="SmartScanner.apk";
+var sfxOn=localStorage.getItem("sssSfx")!=="0";
+function beep(f){if(!sfxOn)return;try{var C=window.__ac||(window.__ac=new(window.AudioContext||window.webkitAudioContext)());var o=C.createOscillator(),g=C.createGain();o.frequency.value=f||880;g.gain.setValueAtTime(.06,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.15);o.connect(g);g.connect(C.destination);o.start();o.stop(C.currentTime+.16);}catch(e){}}
+function toggleSfx(){sfxOn=!sfxOn;localStorage.setItem("sssSfx",sfxOn?"1":"0");document.getElementById("sfxBtn").textContent=sfxOn?"🔊 المؤثرات: تعمل":"🔇 المؤثرات: متوقفة";beep(990);}
+var stack=["home"];
+function go(id){beep(760);document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById("scr-"+id).classList.add("on");if(stack[stack.length-1]!==id)stack.push(id);window.scrollTo(0,0);if(id==="files")renderFiles();}
+window.__onBack=function(){if(stack.length>1){stack.pop();var id=stack[stack.length-1];document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById("scr-"+id).classList.add("on");return 1;}return 0;};
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},3200);}
+function openExt(u){beep(880);if(window.Android&&Android.openExternal)Android.openExternal(u);else window.open(u,"_blank");}
+/* update check */
+var updateUrl="";
+function verGt(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
+function checkUpdate(manual){
+ fetch("https://saddamkamel69-stack.github.io/my-apps/apps.json?x="+Date.now()).then(function(r){return r.json()}).then(function(d){
+  var apps=Array.isArray(d)?d:(d.apps||[]);var me=null;
+  apps.forEach(function(a){if(a.apk===APP_APK)me=a;});
+  if(me&&verGt(String(me.ver),APP_VER)){updateUrl="https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/"+APP_APK;document.getElementById("updateBanner").style.display="block";if(manual)toast("🔔 يوجد تحديث "+me.ver);}
+  else if(manual)toast("✅ أنت على أحدث إصدار "+APP_VER);
+ }).catch(function(){if(manual)toast("تعذّر فحص التحديث — تحقق من الإنترنت");});
+}
+function doUpdate(){if(updateUrl)openExt(updateUrl);}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpdate(false);});
+/* save bridge: saveFileBase64(name, mime, b64) */
+function b64FromBytes(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
+async function dlBytes(name,mime,bytes){
+ var buf=bytes instanceof Blob?await bytes.arrayBuffer():bytes;
+ if(window.Android&&Android.saveFileBase64){Android.saveFileBase64(name,mime,b64FromBytes(buf));}
+ else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:mime}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);}
+ logFile(name,mime);beep(1180);toast("💾 حُفظ: "+name);
+}
+function canvasBlob(cv,type,q){return new Promise(function(res){cv.toBlob(res,type,q);});}
+async function exportCanvasJPG(id,name){var b=await canvasBlob(document.getElementById(id),"image/jpeg",.95);dlBytes(name,"image/jpeg",b);}
+async function exportCanvasPNG(id,name){var b=await canvasBlob(document.getElementById(id),"image/png");dlBytes(name,"image/png",b);}
+function printCanvas(id){
+ var cv=document.getElementById(id),w=window.open("","_blank");
+ if(window.Android&&Android.printPage&&!w){Android.printPage();return;}
+ if(!w){toast("استخدم زر الطباعة من المتصفح");window.print();return;}
+ w.document.write('<html dir="rtl"><head><title>طباعة</title><style>@page{size:A4;margin:8mm}img{width:100%}</style></head><body><img src="'+cv.toDataURL("image/jpeg",.95)+'"><script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();
+}
+/* files log */
+function folders(){try{return JSON.parse(localStorage.getItem("sssFolders")||'["عام"]')}catch(e){return["عام"]}}
+function fileLog(){try{return JSON.parse(localStorage.getItem("sssFiles")||"[]")}catch(e){return[]}}
+function logFile(name,mime){var f=fileLog();f.unshift({name:name,mime:mime,folder:document.getElementById("folderSel").value||"عام",date:new Date().toLocaleString("ar-IQ")});localStorage.setItem("sssFiles",JSON.stringify(f.slice(0,200)));}
+function addFolder(){var i=document.getElementById("newFolder");if(i.style.display==="none"){i.style.display="block";i.focus();return;}var v=i.value.trim();if(!v)return;var f=folders();if(f.indexOf(v)<0)f.push(v);localStorage.setItem("sssFolders",JSON.stringify(f));i.value="";i.style.display="none";renderFiles();toast("📁 أُنشئ مجلد: "+v);}
+function renderFiles(){
+ var sel=document.getElementById("folderSel"),cur=sel.value;
+ sel.innerHTML=folders().map(function(f){return '<option'+(f===cur?" selected":"")+'>'+f+"</option>"}).join("");
+ var list=fileLog(),el=document.getElementById("fileList");
+ if(!list.length){el.innerHTML='<p class="note">لا ملفات محفوظة بعد — احفظ من أي قسم وستظهر هنا.</p>';return;}
+ el.innerHTML=list.map(function(f,i){
+  return '<div class="fileitem"><div><b>'+f.name+'</b><div class="note">📁 '+f.folder+' — '+f.date+'</div></div><div class="row">'
+  +'<button class="btn dark" onclick="renameFile('+i+')">✏️</button>'
+  +'<button class="btn wa" onclick="shareFile(\''+f.name.replace(/'/g,"")+'\',\'wa\')">واتساب</button>'
+  +'<button class="btn silver" onclick="shareFile(\''+f.name.replace(/'/g,"")+'\',\'tg\')">تليجرام</button>'
+  +'<button class="btn dark" onclick="delFile('+i+')">🗑️</button></div></div>';
+ }).join("");
+}
+function renameFile(i){var f=fileLog();var el=document.getElementById("newFolder");el.style.display="block";el.value=f[i].name;el.focus();el.onchange=function(){if(el.value.trim()){f[i].name=el.value.trim();localStorage.setItem("sssFiles",JSON.stringify(f));}el.style.display="none";el.onchange=null;renderFiles();};toast("اكتب الاسم الجديد ثم اضغط خارج الحقل");}
+function delFile(i){var f=fileLog();f.splice(i,1);localStorage.setItem("sssFiles",JSON.stringify(f));renderFiles();}
+function shareFile(name,via){var txt=encodeURIComponent("ملف من تطبيق SADDAM SMART SCANNER: "+name+" (أرفقه من مجلد التنزيلات)");
+ openExt(via==="wa"?"https://wa.me/?text="+txt:"https://t.me/share/url?url=&text="+txt);}
+/* ===== image picking (native bridge first, file input fallback) ===== */
+var pickTarget="scan",pickMulti=false;
+function pickImages(target,multi){
+ pickTarget=target;pickMulti=!!multi;beep(820);
+ if(window.Android&&Android.pickFile){Android.pickFile("image/*",multi?1:0);return;}
+ var i=document.getElementById("fileIn");i.accept="image/*";i.multiple=!!multi;i.value="";i.click();
+}
+function pickPDF(){
+ pickTarget="pdf";pickMulti=false;
+ if(window.Android&&Android.pickFile){Android.pickFile("application/pdf",0);return;}
+ var i=document.getElementById("fileIn");i.accept="application/pdf";i.multiple=false;i.value="";i.click();
+}
+window.__onPickedFile=function(name,mime,b64){
+ var bin=atob(b64),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ handleFile(new File([bytes],name,{type:mime}));
+};
+document.getElementById("fileIn").addEventListener("change",function(e){
+ Array.prototype.forEach.call(e.target.files,function(f){handleFile(f);});
+});
+function handleFile(f){
+ if(pickTarget==="pdf"||/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){extractPDF(f);return;}
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){
+  if(pickTarget==="scan"){scanPages.push(img);scanIdx=scanPages.length-1;renderScanThumbs();renderScan();}
+  else if(pickTarget==="doc"){docImg=img;renderDoc();}
+  else if(pickTarget==="photo"){photoImg=img;renderPhoto();}
+  else if(pickTarget==="enh"){enhImg=img;renderEnh();}
+  else if(pickTarget==="ocr"){ocrImage(img,f.name);}
+  toast("✅ حُمّلت: "+f.name);
+ };
+ img.src=url;
+}
+/* ===== shared image processing ===== */
+function filteredCanvas(img,w,h,bright,contrast,sat){
+ var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+ x.filter="brightness("+bright+"%) contrast("+contrast+"%) saturate("+(sat==null?100:sat)+"%)";
+ x.drawImage(img,0,0,w,h);return c;
+}
+function sharpen(cv,amount){
+ if(!amount)return;var x=cv.getContext("2d"),w=cv.width,h=cv.height;
+ var src=x.getImageData(0,0,w,h),out=x.createImageData(w,h),d=src.data,o=out.data,a=amount/100;
+ for(var j=1;j<h-1;j++)for(var i=1;i<w-1;i++){var p=(j*w+i)*4;
+  for(var k=0;k<3;k++){var v=d[p+k]*(1+4*a)-a*(d[p-4+k]+d[p+4+k]+d[p-w*4+k]+d[p+w*4+k]);o[p+k]=v<0?0:v>255?255:v;}
+  o[p+3]=255;}
+ x.putImageData(out,0,0);
+}
+function denoise(cv,amount){
+ if(!amount)return;var x=cv.getContext("2d");
+ var t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;
+ var tx=t.getContext("2d");tx.filter="blur(1.2px)";tx.drawImage(cv,0,0);
+ x.globalAlpha=amount/130;x.drawImage(t,0,0);x.globalAlpha=1;
+}
+function whiten(cv,strength){
+ var x=cv.getContext("2d"),im=x.getImageData(0,0,cv.width,cv.height),d=im.data,s=strength;
+ for(var i=0;i<d.length;i+=4){for(var k=0;k<3;k++){var v=d[i+k];if(v>150)d[i+k]=Math.min(255,v+(255-v)*s);}}
+ x.putImageData(im,0,0);
+}
+function bwThreshold(cv){
+ var x=cv.getContext("2d"),im=x.getImageData(0,0,cv.width,cv.height),d=im.data;
+ for(var i=0;i<d.length;i+=4){var g=.299*d[i]+.587*d[i+1]+.114*d[i+2];var v=g>165?255:0;d[i]=d[i+1]=d[i+2]=v;}
+ x.putImageData(im,0,0);
+}
+/* ===== scanner ===== */
+var scanPages=[],scanIdx=0;
+function renderScanThumbs(){
+ document.getElementById("scanThumbs").innerHTML=scanPages.map(function(p,i){
+  return '<img src="'+p.src+'" class="'+(i===scanIdx?"sel":"")+'" onclick="scanIdx='+i+';renderScanThumbs();renderScan()">';
+ }).join("");
+}
+function val(id){return parseFloat(document.getElementById(id).value);}
+function renderScan(){
+ var cv=document.getElementById("scanCanvas"),x=cv.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+ var img=scanPages[scanIdx];
+ if(!img){x.fillStyle="#888";x.font="28px sans-serif";x.textAlign="center";x.fillText("صوّر مستمسكًا أو اختر صورًا",cv.width/2,cv.height/2);return;}
+ var L=img.naturalWidth*val("cropL")/100,R=img.naturalWidth*(1-val("cropR")/100);
+ var T=img.naturalHeight*val("cropT")/100,B=img.naturalHeight*(1-val("cropB")/100);
+ var sw=Math.max(10,R-L),sh=Math.max(10,B-T);
+ cv.width=Math.min(1400,Math.round(sw));cv.height=Math.round(cv.width*sh/sw);
+ x.save();x.translate(cv.width/2,cv.height/2);x.rotate(val("deskew")*Math.PI/180);
+ x.filter="brightness("+val("scanBright")+"%) contrast("+val("scanContrast")+"%)";
+ x.drawImage(img,L,T,sw,sh,-cv.width/2,-cv.height/2,cv.width,cv.height);x.restore();
+ whiten(cv,.45);
+ if(document.getElementById("scanBW").checked)bwThreshold(cv);
+ sharpen(cv,35);
+}
+function autoEdges(){
+ var img=scanPages[scanIdx];if(!img){toast("اختر صورة أولًا");return;}
+ var w=220,h=Math.round(220*img.naturalHeight/img.naturalWidth);
+ var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.drawImage(img,0,0,w,h);
+ var d=x.getImageData(0,0,w,h).data,minX=w,minY=h,maxX=0,maxY=0;
+ function lum(i){return .299*d[i]+.587*d[i+1]+.114*d[i+2];}
+ var bg=(lum(0)+lum((w-1)*4)+lum(((h-1)*w)*4)+lum((h*w-1)*4))/4;
+ for(var j=0;j<h;j++)for(var i=0;i<w;i++){if(Math.abs(lum((j*w+i)*4)-bg)>42){if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j;}}
+ if(maxX<=minX||maxY<=minY){toast("لم تُكتشف حواف واضحة — اضبط القصّ يدويًا");return;}
+ document.getElementById("cropL").value=Math.max(0,minX/w*100-1);
+ document.getElementById("cropR").value=Math.max(0,100-maxX/w*100-1);
+ document.getElementById("cropT").value=Math.max(0,minY/h*100-1);
+ document.getElementById("cropB").value=Math.max(0,100-maxY/h*100-1);
+ renderScan();toast("🎯 قُصّت الحواف تقريبيًا — راجع النتيجة");
+}
+function applyScanPreset(){document.getElementById("scanBright").value=114;document.getElementById("scanContrast").value=132;renderScan();toast("✨ طُبّق تحسين المسح");}
+function delPage(){if(!scanPages.length)return;scanPages.splice(scanIdx,1);scanIdx=Math.max(0,scanIdx-1);renderScanThumbs();renderScan();}
+var DOC_SIZES={a4:[595,842],id:[243,153],jinsiya:[255,170],tamween:[340,241],free:[595,842]};
+async function pageJPEG(img){
+ var keep=scanIdx;scanPages.indexOf(img)>=0&&(scanIdx=scanPages.indexOf(img));renderScan();
+ var cv=document.getElementById("scanCanvas");
+ var b=await canvasBlob(cv,"image/jpeg",.92);scanIdx=keep;renderScan();
+ return {bytes:new Uint8Array(await b.arrayBuffer()),w:cv.width,h:cv.height};
+}
+async function exportScanPDF(){
+ if(!scanPages.length){toast("أضف صورة واحدة على الأقل");return;}
+ toast("⏳ يُبنى ملف PDF…");
+ var pages=[];for(var i=0;i<scanPages.length;i++)pages.push(await pageJPEG(scanPages[i]));
+ var size=DOC_SIZES[document.getElementById("docMode").value]||DOC_SIZES.a4;
+ dlBytes("مستمسكات-ممسوحة.pdf","application/pdf",buildPDF(pages,size[0],size[1]));
+}
+async function exportSinglePDF(id,name){
+ var cv=document.getElementById(id);var b=await canvasBlob(cv,"image/jpeg",.92);
+ dlBytes(name,"application/pdf",buildPDF([{bytes:new Uint8Array(await b.arrayBuffer()),w:cv.width,h:cv.height}],595,842));
+}
+/* minimal PDF writer (JPEG pages) */
+function buildPDF(pages,pw,ph){
+ var enc=new TextEncoder(),parts=[],offsets=[],len=0;
+ function push(u){if(typeof u==="string")u=enc.encode(u);parts.push(u);len+=u.length;}
+ push("%PDF-1.4\n");
+ var objs=[];
+ pages.forEach(function(p,i){
+  var imgId=3+i*3,conId=4+i*3,pageId=5+i*3;
+  var land=p.w>p.h,W=land?ph:pw,H=land?pw:ph;
+  var scale=Math.min((W-36)/p.w,(H-36)/p.h),dw=Math.round(p.w*scale),dh=Math.round(p.h*scale);
+  var dx=Math.round((W-dw)/2),dy=Math.round((H-dh)/2);
+  objs.push({id:imgId,head:"<< /Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.bytes.length+" >>\nstream\n",body:p.bytes,tail:"\nendstream"});
+  var content="q "+dw+" 0 0 "+dh+" "+dx+" "+dy+" cm /Im"+i+" Do Q";
+  objs.push({id:conId,head:"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream"});
+  objs.push({id:pageId,head:"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im"+i+" "+imgId+" 0 R >> >> /Contents "+conId+" 0 R >>"});
+ });
+ var kids=pages.map(function(_,i){return (5+i*3)+" 0 R"}).join(" ");
+ var all=[{id:1,head:"<< /Type /Catalog /Pages 2 0 R >>"},{id:2,head:"<< /Type /Pages /Kids ["+kids+"] /Count "+pages.length+" >>"}].concat(objs);
+ all.sort(function(a,b){return a.id-b.id});
+ all.forEach(function(o){offsets[o.id]=len;push(o.id+" 0 obj\n"+o.head);if(o.body)push(o.body);push((o.tail||"")+"\nendobj\n");});
+ var xref=len,maxId=2+pages.length*3;
+ var x="xref\n0 "+(maxId+1)+"\n0000000000 65535 f \n";
+ for(var i=1;i<=maxId;i++)x+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+ push(x+"trailer\n<< /Size "+(maxId+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+ var out=new Uint8Array(len),pos=0;parts.forEach(function(p){out.set(p,pos);pos+=p.length;});
+ return out;
+}
+/* ===== doc enhance / photo enhance ===== */
+var docImg=null,enhImg=null,photoImg=null;
+function renderInto(img,cvId,scale,bright,contrast,sat,sharp,den){
+ var cv=document.getElementById(cvId),x=cv.getContext("2d");
+ if(!img){x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#888";x.font="26px sans-serif";x.textAlign="center";x.fillText("اختر صورة",cv.width/2,cv.height/2);return;}
+ var w=Math.min(2200,Math.round(img.naturalWidth*scale)),h=Math.round(w*img.naturalHeight/img.naturalWidth);
+ cv.width=w;cv.height=h;
+ x.filter="brightness("+bright+"%) contrast("+contrast+"%) saturate("+sat+"%)";
+ x.drawImage(img,0,0,w,h);denoise(cv,den);sharpen(cv,sharp);
+}
+function renderDoc(){renderInto(docImg,"docCanvas",val("docScale"),val("docBright"),val("docContrast"),104,val("docSharp"),val("docDenoise"));if(docImg)whiten(document.getElementById("docCanvas"),.25);}
+function renderEnh(){renderInto(enhImg,"enhCanvas",val("enhScale"),val("enhBright"),val("enhContrast"),val("enhSat"),val("enhSharp"),val("enhDenoise"));}
+function enhPreset(k){
+ var s={auto:[105,110,112,40,20],old:[112,118,88,50,35],vivid:[104,112,165,45,15]}[k];
+ ["enhBright","enhContrast","enhSat","enhSharp","enhDenoise"].forEach(function(id,i){document.getElementById(id).value=s[i];});
+ renderEnh();toast("✨ طُبّق التحسين");
+}
+/* ===== ID photo + suit template ===== */
+var SUITS=[["أسود","#15151a"],["نيلي","#1d2a52"],["رصاصي","#6b7280"],["بني","#4a2f22"],["بني فاتح","#8a6248"],["جوزي","#5d4037"],["أزرق داكن","#0f2a5c"]];
+var SHIRTS=[["أبيض","#ffffff"],["سماوي","#bcd7f5"],["وردي فاتح","#f6d7dd"],["رصاصي فاتح","#d7dade"]];
+var TIES=[["أحمر","#8e1620"],["نيلي","#1d2a52"],["أسود","#15151a"],["ذهبي","#b8912f"],["أخضر","#14532d"]];
+var suitColor=SUITS[1][1],shirtColor=SHIRTS[0][1],tieColor=TIES[0][1];
+function buildSwatches(id,list,setter){
+ document.getElementById(id).innerHTML=list.map(function(c,i){
+  return '<div class="sw'+(i===0?" sel":"")+'" title="'+c[0]+'" style="background:'+c[1]+'" onclick="'+setter+'(\''+c[1]+'\',this)"></div>';
+ }).join("");
+}
+function setSuit(c,el){suitColor=c;markSel(el);renderPhoto();}
+function setShirt(c,el){shirtColor=c;markSel(el);renderPhoto();}
+function setTie(c,el){tieColor=c;markSel(el);renderPhoto();}
+function markSel(el){Array.prototype.forEach.call(el.parentNode.children,function(n){n.classList.remove("sel")});el.classList.add("sel");}
+function renderPhoto(){
+ var cv=document.getElementById("photoCanvas"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
+ var bg=document.getElementById("bgMode").value;
+ x.fillStyle=bg==="blue"?"#2f6fb4":"#ffffff";x.fillRect(0,0,W,H);
+ if(!photoImg){x.fillStyle="#888";x.font="26px sans-serif";x.textAlign="center";x.fillText("اختر صورة شخصية",W/2,H/2);return;}
+ var zoom=val("faceZoom")/100,scale=Math.max(W/photoImg.naturalWidth,H/photoImg.naturalHeight)*zoom;
+ var dw=photoImg.naturalWidth*scale,dh=photoImg.naturalHeight*scale;
+ var dx=(W-dw)/2,dy=(H-dh)/2+val("faceY")*3;
+ x.save();
+ x.filter="brightness("+val("faceBright")+"%) contrast(106%) saturate(104%)";
+ if(bg!=="keep"){
+  var t=document.createElement("canvas");t.width=W;t.height=H;var tx=t.getContext("2d");
+  tx.filter=x.filter;tx.drawImage(photoImg,dx,dy,dw,dh);
+  var im=tx.getImageData(0,0,W,H),d=im.data;
+  var corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]].map(function(p){var i=(p[1]*W+p[0])*4;return[d[i],d[i+1],d[i+2]];});
+  var br=corners.reduce(function(a,c){return a+c[0]},0)/4,bgc=corners.reduce(function(a,c){return a+c[1]},0)/4,bb=corners.reduce(function(a,c){return a+c[2]},0)/4;
+  for(var i=0;i<d.length;i+=4){
+   var dist=Math.abs(d[i]-br)+Math.abs(d[i+1]-bgc)+Math.abs(d[i+2]-bb);
+   if(dist<110)d[i+3]=0;else if(dist<170)d[i+3]=Math.round(255*(dist-110)/60);
+  }
+  tx.putImageData(im,0,0);x.drawImage(t,0,0);
+ }else x.drawImage(photoImg,dx,dy,dw,dh);
+ x.restore();
+ if(document.getElementById("suitOn").checked)drawSuit(x,W,H,val("suitY")/100*H);
+}
+function drawSuit(x,W,H,top){
+ var cx=W/2;
+ x.fillStyle=suitColor;
+ x.beginPath();x.moveTo(0,H);x.lineTo(0,top+70);x.quadraticCurveTo(cx-120,top-6,cx-58,top+18);
+ x.lineTo(cx,top+150);x.lineTo(cx+58,top+18);x.quadraticCurveTo(cx+120,top-6,W,top+70);x.lineTo(W,H);x.closePath();x.fill();
+ x.fillStyle=shirtColor;
+ x.beginPath();x.moveTo(cx-58,top+18);x.lineTo(cx,top+150);x.lineTo(cx+58,top+18);x.lineTo(cx+30,top+2);x.lineTo(cx-30,top+2);x.closePath();x.fill();
+ x.fillStyle=tieColor;
+ x.beginPath();x.moveTo(cx-13,top+16);x.lineTo(cx+13,top+16);x.lineTo(cx+9,top+52);x.lineTo(cx+16,top+150);x.lineTo(cx,top+178);x.lineTo(cx-16,top+150);x.lineTo(cx-9,top+52);x.closePath();x.fill();
+ x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=3;
+ x.beginPath();x.moveTo(cx-58,top+18);x.lineTo(cx,top+150);x.lineTo(cx+58,top+18);x.stroke();
+ x.fillStyle="rgba(255,255,255,.9)";
+ x.beginPath();x.moveTo(cx-86,top+96);x.lineTo(cx-48,top+96);x.lineTo(cx-67,top+118);x.closePath();x.fill();
+}
+async function exportSheet(){
+ var n=parseInt(document.getElementById("copies").value),cols=n<=6?3:4,rows=Math.ceil(n/cols);
+ var pw=413,ph=531,sheet=document.createElement("canvas");
+ sheet.width=cols*pw+40;sheet.height=rows*ph+40;
+ var x=sheet.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,sheet.width,sheet.height);
+ var src=document.getElementById("photoCanvas");
+ for(var i=0;i<n;i++){var cx=20+(i%cols)*pw,cy=20+Math.floor(i/cols)*ph;
+  x.drawImage(src,cx,cy,pw,ph);x.strokeStyle="#999";x.strokeRect(cx,cy,pw,ph);}
+ var b=await canvasBlob(sheet,"image/jpeg",.95);
+ dlBytes("ورقة-صور-معاملة.jpg","image/jpeg",b);
+ toast("🖨️ ورقة "+n+" نسخ بمقاس 3.5×4.5 سم عند الطباعة 300dpi");
+}
+/* ===== PDF text extraction + OCR + DOCX ===== */
+async function inflate(bytes){
+ try{var ds=new DecompressionStream("deflate");var s=new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(s).arrayBuffer());}catch(e){return null;}
+}
+async function extractPDF(f){
+ var st=document.getElementById("pdfStatus");st.textContent="⏳ يُستخرج النص من: "+f.name;
+ var buf=new Uint8Array(await f.arrayBuffer());
+ var raw=new TextDecoder("latin1").decode(buf);
+ var texts=[],re=/stream\r?\n([\s\S]*?)\r?\nendstream/g,m;
+ while((m=re.exec(raw))){
+  var start=m.index+m[0].indexOf(m[1]);
+  var chunk=buf.subarray(start,start+m[1].length);
+  var dec=await inflate(chunk);
+  var content=dec?new TextDecoder("latin1").decode(dec):m[1];
+  if(!/Tj|TJ/.test(content))continue;
+  var tm,tj=/\((?:\\.|[^\\()])*\)\s*Tj|\[(?:[^\]])*\]\s*TJ/g;
+  while((tm=tj.exec(content))){
+   var parts=tm[0].match(/\((?:\\.|[^\\()])*\)/g)||[];
+   var line=parts.map(function(p){return p.slice(1,-1).replace(/\\([()\\])/g,"$1").replace(/\\n/g," ");}).join("");
+   try{line=decodeURIComponent(escape(line));}catch(e){}
+   if(line.trim())texts.push(line);
+  }
+ }
+ var out=texts.join("\n").replace(/[ \t]+/g," ").trim();
+ if(out.length<20){
+  st.textContent="⚠️ لم يُوجد نص قابل للاستخراج في "+f.name+" — يبدو ممسوحًا ضوئيًا. جرّب زر OCR بصورة الصفحة.";
+  document.getElementById("pdfText").value=out;
+ }else{
+  document.getElementById("pdfText").value=out;
+  st.textContent="✅ استُخرج النص من "+f.name+" — راجعه وصحّحه ثم احفظ Word.";
+ }
+ beep(1180);
+}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function ocrImage(img,name){
+ var st=document.getElementById("pdfStatus");go("pdf");
+ st.textContent="⏳ يُحمَّل محرك OCR العربي (يحتاج إنترنت أول مرة)…";
+ try{
+  if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+  var c=filteredCanvas(img,Math.min(2000,img.naturalWidth),Math.round(Math.min(2000,img.naturalWidth)*img.naturalHeight/img.naturalWidth),112,135,0);
+  whiten(c,.5);
+  var r=await Tesseract.recognize(c,"ara+eng",{logger:function(m){if(m.status==="recognizing text")st.textContent="⏳ التعرف على النص… "+Math.round(m.progress*100)+"%";}});
+  document.getElementById("pdfText").value=(r.data.text||"").trim();
+  st.textContent="✅ انتهى OCR لـ "+name+" — راجع النص وصحّحه قبل الحفظ.";
+ }catch(e){
+  st.textContent="⚠️ تعذّر OCR: يحتاج إنترنت لتحميل المحرك أول مرة. استخراج نص PDF النصي يعمل دون إنترنت.";
+ }
+}
+function crc32(bytes){
+ var table=crc32.t;if(!table){table=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0;}}
+ var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&0xFF]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+ var enc=new TextEncoder(),parts=[],central=[],len=0;
+ files.forEach(function(f){
+  var name=enc.encode(f.name),data=typeof f.data==="string"?enc.encode(f.data):f.data,crc=crc32(data);
+  var head=new DataView(new ArrayBuffer(30));
+  head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+  head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);
+  head.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(head.buffer),name,data);
+  var cen=new DataView(new ArrayBuffer(46));
+  cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+  cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+  cen.setUint16(28,name.length,true);cen.setUint32(42,len,true);
+  central.push(new Uint8Array(cen.buffer),name);
+  len+=30+name.length+data.length;
+ });
+ var cenStart=len;central.forEach(function(p){len+=p.length;});
+ var end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+ end.setUint32(12,len-cenStart,true);end.setUint32(16,cenStart,true);
+ var all=parts.concat(central,[new Uint8Array(end.buffer)]);
+ var out=new Uint8Array(len+22),pos=0;all.forEach(function(p){out.set(p,pos);pos+=p.length;});
+ return out;
+}
+function xmlEsc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function exportDOCX(){
+ var text=document.getElementById("pdfText").value.trim();
+ if(!text){toast("لا نص لحفظه — استخرج أو اكتب نصًا أولًا");return;}
+ var paras=text.split(/\n+/).map(function(line){
+  var cells=line.split(/\t|\s{3,}/).filter(Boolean);
+  if(cells.length>2){
+   return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:bidiVisual/></w:tblPr><w:tblGrid>'
+    +cells.map(function(){return '<w:gridCol w:w="2000"/>';}).join("")+'</w:tblGrid><w:tr>'
+    +cells.map(function(c){return '<w:tc><w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:rtl/><w:sz w:val="28"/></w:rPr><w:t xml:space="preserve">'+xmlEsc(c)+'</w:t></w:r></w:p></w:tc>';}).join("")
+    +'</w:tr></w:tbl>';
+  }
+  return '<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:rtl/><w:sz w:val="28"/><w:rFonts w:ascii="Calibri" w:cs="Calibri"/></w:rPr><w:t xml:space="preserve">'+xmlEsc(line)+'</w:t></w:r></w:p>';
+ }).join("");
+ var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paras
+  +'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>';
+ var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+  +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+  +'<Default Extension="xml" ContentType="application/xml"/>'
+  +'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+ var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+  +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+ var zip=zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc}]);
+ dlBytes("مستند-محول.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",zip);
+}
+async function exportTextPDF(){
+ var text=document.getElementById("pdfText").value.trim();
+ if(!text){toast("لا نص لحفظه");return;}
+ var lines=[];text.split(/\n+/).forEach(function(l){while(l.length>60){lines.push(l.slice(0,60));l=l.slice(60);}lines.push(l);});
+ var pages=[];
+ for(var i=0;i<lines.length;i+=34){
+  var c=document.createElement("canvas");c.width=1240;c.height=1754;var x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,1240,1754);x.fillStyle="#111";x.font="34px sans-serif";x.textAlign="right";x.direction="rtl";
+  lines.slice(i,i+34).forEach(function(l,j){x.fillText(l,1160,110+j*48);});
+  var b=await canvasBlob(c,"image/jpeg",.92);
+  pages.push({bytes:new Uint8Array(await b.arrayBuffer()),w:1240,h:1754});
+ }
+ dlBytes("مستند-محول.pdf","application/pdf",buildPDF(pages,595,842));
+}
+function copyText(){var t=document.getElementById("pdfText");t.select();
+ if(navigator.clipboard)navigator.clipboard.writeText(t.value);else document.execCommand("copy");
+ toast("📋 نُسخ النص");}
+/* init */
+buildSwatches("suitColors",SUITS,"setSuit");
+buildSwatches("shirtColors",SHIRTS,"setShirt");
+buildSwatches("tieColors",TIES,"setTie");
+document.getElementById("sfxBtn").textContent=sfxOn?"🔊 المؤثرات: تعمل":"🔇 المؤثرات: متوقفة";
+renderScan();renderDoc();renderPhoto();renderEnh();renderFiles();
+setTimeout(function(){checkUpdate(false);},1200);
+</script>
+</body>
+</html>
