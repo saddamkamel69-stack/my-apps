@@ -87,7 +87,7 @@ h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
 <button class="btn dark" id="sfxBtn" onclick="toggleSfx()">🔊 المؤثرات: تعمل</button>
 <button class="btn dark" onclick="checkUpdate(true)">🔔 فحص التحديث</button>
 </div>
-<p class="note" style="text-align:center">كل المعالجة على جهازك — مستمسكاتك لا تُرفع لأي خادم. الإصدار 1.1 — ضبط ذكي للوجه والبدلة + جودة أعلى</p>
+<p class="note" style="text-align:center">كل المعالجة على جهازك — مستمسكاتك لا تُرفع لأي خادم. الإصدار 1.2 — اختيار بدلة تلقائي + دقة حتى 8K</p>
 </div>
 </section>
 
@@ -118,9 +118,12 @@ h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
 <label class="lbl">الإضاءة</label><input type="range" id="scanBright" min="50" max="170" value="108" oninput="renderScan()">
 <label class="lbl">التباين</label><input type="range" id="scanContrast" min="50" max="200" value="118" oninput="renderScan()">
 <label class="lbl"><input type="checkbox" id="scanBW" onchange="renderScan()"> أبيض وأسود (نص حاد)</label>
+<label class="lbl">دقة التصدير (الجانب الأطول)</label>
+<select id="scanRes"><option value="0">الحالية (سريعة)</option><option value="2048">2K — 2048px</option><option value="4096">4K — 4096px</option><option value="7680">8K — 7680px (ملف كبير، قد يبطئ)</option></select>
 <div class="row">
 <button class="btn" onclick="exportScanPDF()">📕 حفظ PDF (كل الصفحات)</button>
-<button class="btn silver" onclick="exportCanvasJPG('scanCanvas','مستمسك-ممسوح.jpg')">🖼️ حفظ JPG</button>
+<button class="btn silver" onclick="exportHiRes('scanCanvas','مستمسك-ممسوح','jpg','scanRes')">🖼️ حفظ JPG</button>
+<button class="btn silver" onclick="exportHiRes('scanCanvas','مستمسك-ممسوح','png','scanRes')">🖼️ حفظ PNG</button>
 <button class="btn dark" onclick="printCanvas('scanCanvas')">🖨️ طباعة</button>
 <button class="btn dark" onclick="delPage()">🗑️ حذف الصفحة</button>
 </div>
@@ -140,8 +143,11 @@ h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
 <label class="lbl">إزالة التشويش والضبابية</label><input type="range" id="docDenoise" min="0" max="100" value="25" oninput="renderDoc()">
 <label class="lbl">الإضاءة</label><input type="range" id="docBright" min="50" max="170" value="106" oninput="renderDoc()">
 <label class="lbl">التباين</label><input type="range" id="docContrast" min="50" max="200" value="115" oninput="renderDoc()">
+<label class="lbl">دقة التصدير (الجانب الأطول)</label>
+<select id="docRes"><option value="0">الحالية (سريعة)</option><option value="2048">2K — 2048px</option><option value="4096">4K — 4096px</option><option value="7680">8K — 7680px (ملف كبير، قد يبطئ)</option></select>
 <div class="row">
-<button class="btn" onclick="exportCanvasJPG('docCanvas','مستمسك-موضح.jpg')">💾 حفظ JPG عالي الجودة</button>
+<button class="btn" onclick="exportHiRes('docCanvas','مستمسك-موضح','jpg','docRes')">💾 حفظ JPG عالي الجودة</button>
+<button class="btn silver" onclick="exportHiRes('docCanvas','مستمسك-موضح','png','docRes')">💾 حفظ PNG</button>
 <button class="btn silver" onclick="exportSinglePDF('docCanvas','مستمسك-موضح.pdf')">📕 حفظ PDF</button>
 <button class="btn dark" onclick="printCanvas('docCanvas')">🖨️ طباعة</button>
 </div>
@@ -165,15 +171,21 @@ h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
 <label class="lbl">إزاحة عمودية</label><input type="range" id="faceY" min="-40" max="40" value="0" oninput="renderPhoto()">
 <label class="lbl">إضاءة الوجه</label><input type="range" id="faceBright" min="60" max="160" value="108" oninput="renderPhoto()">
 <label class="lbl"><input type="checkbox" id="suitOn" checked onchange="renderPhoto()"> إظهار البدلة الرسمية</label>
+<div class="row"><button class="btn" onclick="autoPickSuit(false)">✨ اختيار تلقائي للبدلة</button>
+<button class="btn silver" onclick="autoPickSuit(true)">🔁 اقتراح بديل</button></div>
+<p class="note" id="suitStatus">عند اختيار صورة يقترح التطبيق تلقائيًا أنسب بدلة وقميص وربطة حسب لون الخلفية والبشرة والإضاءة — ويمكنك التغيير يدويًا دائمًا.</p>
 <label class="lbl">لون البدلة</label><div class="swatches" id="suitColors"></div>
 <label class="lbl">لون القميص</label><div class="swatches" id="shirtColors"></div>
 <label class="lbl">لون ربطة العنق</label><div class="swatches" id="tieColors"></div>
 <label class="lbl">موضع البدلة (أسفل الذقن)</label><input type="range" id="suitY" min="55" max="92" value="74" oninput="renderPhoto()">
 <label class="lbl">عدد النسخ في ورقة الطباعة</label>
 <select id="copies"><option>4</option><option selected>6</option><option>8</option><option>12</option></select>
+<label class="lbl">دقة التصدير (الجانب الأطول)</label>
+<select id="photoRes"><option value="0">الحالية (سريعة)</option><option value="2048">2K — 2048px</option><option value="4096">4K — 4096px</option><option value="7680">8K — 7680px (ملف كبير، قد يبطئ)</option></select>
 <div class="row">
-<button class="btn" onclick="exportCanvasJPG('photoCanvas','صورة-معاملة.jpg')">💾 حفظ الصورة 3.5×4.5</button>
-<button class="btn silver" onclick="exportSheet()">🖨️ ورقة نسخ للطباعة</button>
+<button class="btn" onclick="exportHiRes('photoCanvas','صورة-معاملة','jpg','photoRes')">💾 حفظ الصورة 3.5×4.5</button>
+<button class="btn silver" onclick="exportHiRes('photoCanvas','صورة-معاملة','png','photoRes')">💾 حفظ PNG</button>
+<button class="btn silver" onclick="exportSheet()">🖨️ ورقة نسخ للطباعة (بنفس الدقة المختارة)</button>
 </div>
 <div class="warn">تنبيه صريح: البدلة قالب مرسوم يُركّب أسفل الذقن بألوان تختارها، وليست تركيبًا فوتوغرافيًا كالاستوديو. اضبط موضعها بالمنزلق حتى لا تغطي الذقن. الخلفية البيضاء/الزرقاء تعمل أفضل مع خلفية فاتحة وسادة خلفك.</div>
 </div>
@@ -215,9 +227,11 @@ h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
 <label class="lbl">الإضاءة</label><input type="range" id="enhBright" min="50" max="170" value="105" oninput="renderEnh()">
 <label class="lbl">التباين</label><input type="range" id="enhContrast" min="50" max="200" value="110" oninput="renderEnh()">
 <label class="lbl">تشبع الألوان</label><input type="range" id="enhSat" min="0" max="220" value="112" oninput="renderEnh()">
+<label class="lbl">دقة التصدير (الجانب الأطول)</label>
+<select id="enhRes"><option value="0">الحالية (سريعة)</option><option value="2048">2K — 2048px</option><option value="4096">4K — 4096px</option><option value="7680">8K — 7680px (ملف كبير، قد يبطئ)</option></select>
 <div class="row">
-<button class="btn" onclick="exportCanvasJPG('enhCanvas','صورة-محسنة.jpg')">💾 حفظ JPG</button>
-<button class="btn silver" onclick="exportCanvasPNG('enhCanvas','صورة-محسنة.png')">💾 حفظ PNG</button>
+<button class="btn" onclick="exportHiRes('enhCanvas','صورة-محسنة','jpg','enhRes')">💾 حفظ JPG</button>
+<button class="btn silver" onclick="exportHiRes('enhCanvas','صورة-محسنة','png','enhRes')">💾 حفظ PNG</button>
 <button class="btn dark" onclick="printCanvas('enhCanvas')">🖨️ طباعة</button>
 </div>
 </div>
@@ -248,7 +262,7 @@ h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
 <input type="file" id="fileIn" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" accept="image/*">
 <script>
 "use strict";
-var APP_VER="1.1", APP_APK="SmartScanner.apk";
+var APP_VER="1.2", APP_APK="SmartScanner.apk";
 var sfxOn=localStorage.getItem("sssSfx")!=="0";
 function beep(f){if(!sfxOn)return;try{var C=window.__ac||(window.__ac=new(window.AudioContext||window.webkitAudioContext)());var o=C.createOscillator(),g=C.createGain();o.frequency.value=f||880;g.gain.setValueAtTime(.06,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.15);o.connect(g);g.connect(C.destination);o.start();o.stop(C.currentTime+.16);}catch(e){}}
 function toggleSfx(){sfxOn=!sfxOn;localStorage.setItem("sssSfx",sfxOn?"1":"0");document.getElementById("sfxBtn").textContent=sfxOn?"🔊 المؤثرات: تعمل":"🔇 المؤثرات: متوقفة";beep(990);}
@@ -281,6 +295,51 @@ async function dlBytes(name,mime,bytes){
 function canvasBlob(cv,type,q){return new Promise(function(res){cv.toBlob(res,type,q);});}
 async function exportCanvasJPG(id,name){var b=await canvasBlob(document.getElementById(id),"image/jpeg",.97);dlBytes(name,"image/jpeg",b);}
 async function exportCanvasPNG(id,name){var b=await canvasBlob(document.getElementById(id),"image/png");dlBytes(name,"image/png",b);}
+
+/* ===== hi-res export up to 8K (long side 7680) with safe fallback ===== */
+function upscaleToLong(cv,target){
+ var cur=cv;
+ while(Math.max(cur.width,cur.height)<target*0.99){
+  var f=Math.min(1.5,target/Math.max(cur.width,cur.height));
+  var nw=Math.round(cur.width*f),nh=Math.round(cur.height*f);
+  var c=document.createElement("canvas");c.width=nw;c.height=nh;
+  if(c.width!==nw||c.height!==nh)throw new Error("canvas-limit");
+  var x=c.getContext("2d");if(!x)throw new Error("no-ctx");
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  x.filter="contrast(103%) saturate(102%)";x.drawImage(cur,0,0,nw,nh);x.filter="none";
+  if(nw<=3000){denoise(c,14);sharpen(c,20);}
+  if(cur!==cv){cur.width=1;cur.height=1;}
+  cur=c;
+ }
+ return cur;
+}
+async function exportHiRes(id,base,fmt,resId){
+ var cv=document.getElementById(id);
+ var target=resId?parseInt(document.getElementById(resId).value):0;
+ var mime=fmt==="png"?"image/png":"image/jpeg",ext=fmt==="png"?".png":".jpg";
+ if(!target||Math.max(cv.width,cv.height)>=target&&target<=Math.max(cv.width,cv.height)&&target===0){
+  var b0=await canvasBlob(cv,mime,.97);dlBytes(base+ext,mime,b0);return;
+ }
+ if(target&&Math.max(cv.width,cv.height)>target){ /* downscale to chosen */
+  var f=target/Math.max(cv.width,cv.height),c=document.createElement("canvas");
+  c.width=Math.round(cv.width*f);c.height=Math.round(cv.height*f);
+  var x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(cv,0,0,c.width,c.height);
+  var b1=await canvasBlob(c,mime,.97);dlBytes(base+"-"+target+"px"+ext,mime,b1);return;
+ }
+ toast("⏳ يُجهَّز تصدير "+(target>=7680?"8K":target>=4096?"4K":"2K")+" — قد يستغرق وقتًا وملفه كبير…");
+ await new Promise(function(r){setTimeout(r,60);});
+ var t=target,out=null;
+ while(t>=1024){
+  try{out=upscaleToLong(cv,t);var b=await canvasBlob(out,mime,.97);
+   if(!b||b.size<1000)throw new Error("empty-blob");
+   dlBytes(base+"-"+out.width+"x"+out.height+ext,mime,b);
+   if(t<target)toast("⚠️ ذاكرة الجهاز لم تكفِ لـ"+target+"px فحُفظ بـ"+t+"px بدلًا منه");
+   return;
+  }catch(e){if(out){out.width=1;out.height=1;out=null;}t=Math.floor(t/2);}
+ }
+ toast("⚠️ تعذّر التصدير عالي الدقة على هذا الجهاز — حُفظ بالدقة الحالية");
+ var bb=await canvasBlob(cv,mime,.97);dlBytes(base+ext,mime,bb);
+}
 function printCanvas(id){
  var cv=document.getElementById(id),w=window.open("","_blank");
  if(window.Android&&Android.printPage&&!w){Android.printPage();return;}
@@ -507,7 +566,7 @@ function buildSwatches(id,list,setter){
   return '<div class="sw'+(i===0?" sel":"")+'" title="'+c[0]+'" style="background:'+c[1]+'" onclick="'+setter+'(\''+c[1]+'\',this)"></div>';
  }).join("");
 }
-function setSuit(c,el){suitColor=c;markSel(el);renderPhoto();}
+function setSuit(c,el){suitColor=c;markSel(el);document.getElementById("suitStatus").textContent="اخترت لون البدلة يدويًا — اضغط «اختيار تلقائي» ليقترح التطبيق الأنسب.";renderPhoto();}
 function setShirt(c,el){shirtColor=c;markSel(el);renderPhoto();}
 function setTie(c,el){tieColor=c;markSel(el);renderPhoto();}
 function markSel(el){Array.prototype.forEach.call(el.parentNode.children,function(n){n.classList.remove("sel")});el.classList.add("sel");}
@@ -553,6 +612,67 @@ function drawSuit(x,W,H,top){
  x.beginPath();x.moveTo(cx-86*k,top+96*k);x.lineTo(cx-48*k,top+96*k);x.lineTo(cx-67*k,top+118*k);x.closePath();x.fill();
 }
 
+
+/* ===== automatic suit choice (local logic: background + skin tone + light) =====
+   Scoring: contrast of suit vs skin luminance and vs chosen background,
+   warmth harmony with skin, formality prior. Shirt/tie paired per suit. */
+var suitAltIdx=0,suitRanked=[];
+function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function lumRgb(c){return .299*c[0]+.587*c[1]+.114*c[2];}
+function analyzePhotoTone(){
+ var w=160,h=Math.max(2,Math.round(160*photoImg.naturalHeight/photoImg.naturalWidth));
+ var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+ x.drawImage(photoImg,0,0,w,h);var d=x.getImageData(0,0,w,h).data;
+ var sr=0,sg=0,sb=0,sn=0,lr=0,lg=0,lb=0,ln=0;
+ for(var j=0;j<h;j++)for(var i=0;i<w;i++){var p=(j*w+i)*4,r=d[p],g=d[p+1],b=d[p+2];
+  lr+=r;lg+=g;lb+=b;ln++;
+  var cb=128-.168736*r-.331264*g+.5*b,cr=128+.5*r-.418688*g-.081312*b;
+  if(r>60&&r>g&&g>=b&&cr>133&&cr<180&&cb>77&&cb<130&&(r-b)>18){sr+=r;sg+=g;sb+=b;sn++;}}
+ var skin=sn>20?[sr/sn,sg/sn,sb/sn]:[190,150,120];
+ return {skin:skin,skinLum:lumRgb(skin),warm:(skin[0]-skin[2]),light:lumRgb([lr/ln,lg/ln,lb/ln])};
+}
+var SUIT_PAIRS={ /* suit hex -> [shirt hex, tie hex] */
+ "#15151a":["#ffffff","#8e1620"],"#1d2a52":["#ffffff","#8e1620"],
+ "#6b7280":["#ffffff","#1d2a52"],"#4a2f22":["#ffffff","#b8912f"],
+ "#8a6248":["#ffffff","#14532d"],"#5d4037":["#f6d7dd","#15151a"],
+ "#0f2a5c":["#bcd7f5","#8e1620"]};
+function rankSuits(t){
+ var bg=document.getElementById("bgMode").value;
+ var bgLum=bg==="blue"?105:245;
+ return SUITS.map(function(su,i){
+  var c=hexRgb(su[1]),L=lumRgb(c),warm=c[0]-c[2],score=0;
+  score+=Math.min(70,Math.abs(L-t.skinLum)*0.45);          /* contrast vs skin */
+  score+=Math.min(50,Math.abs(L-bgLum)*0.28);               /* separation from bg */
+  if(bg==="blue"&&(su[1]==="#1d2a52"||su[1]==="#0f2a5c"))score-=45; /* blue on blue */
+  if(t.light<95&&L<45)score-=22;                            /* dim photo: avoid darkest */
+  if(t.light>175&&L<60)score+=10;                           /* bright photo: dark suit pops */
+  if(t.warm>55&&warm>18)score+=12;                          /* warm skin + warm suit */
+  if(t.warm<=55&&warm<-18)score+=12;                        /* cool skin + cool suit */
+  score+=[16,18,8,10,6,9,14][i];                            /* formality prior */
+  return {i:i,name:su[0],hex:su[1],score:score};
+ }).sort(function(a,b){return b.score-a.score;});
+}
+function applySuitChoice(ch,t,auto){
+ suitColor=ch.hex;var pair=SUIT_PAIRS[ch.hex]||["#ffffff","#8e1620"];
+ shirtColor=pair[0];tieColor=pair[1];
+ [["suitColors",suitColor],["shirtColors",shirtColor],["tieColors",tieColor]].forEach(function(pr){
+  var list=pr[0]==="suitColors"?SUITS:pr[0]==="shirtColors"?SHIRTS:TIES;
+  var idx=list.findIndex(function(c){return c[1]===pr[1];});
+  Array.prototype.forEach.call(document.getElementById(pr[0]).children,function(n,j){n.classList.toggle("sel",j===idx);});
+ });
+ var shirtName=(SHIRTS.find(function(c){return c[1]===shirtColor;})||[""])[0];
+ var tieName=(TIES.find(function(c){return c[1]===tieColor;})||[""])[0];
+ document.getElementById("suitStatus").textContent=(auto?"✨ اختار التطبيق تلقائيًا: ":"✨ الاقتراح: ")
+  +"بدلة "+ch.name+" + قميص "+shirtName+" + ربطة "+tieName
+  +" — بناءً على لون بشرتك وإضاءة الصورة والخلفية المختارة. غيّر يدويًا أو اضغط «اقتراح بديل».";
+ renderPhoto();
+}
+function autoPickSuit(alternative){
+ if(!photoImg){toast("اختر صورة شخصية أولًا");return;}
+ var t=analyzePhotoTone();suitRanked=rankSuits(t);
+ if(!alternative)suitAltIdx=0;else suitAltIdx=(suitAltIdx+1)%Math.min(4,suitRanked.length);
+ applySuitChoice(suitRanked[suitAltIdx],t,!alternative);beep(1180);
+}
 /* ===== on-device face detection (skin-tone + density, no cloud) ===== */
 function detectFace(img){
  var w=320,h=Math.max(2,Math.round(320*img.naturalHeight/img.naturalWidth));
@@ -582,7 +702,7 @@ function autoFitPhoto(manual){
  var st=document.getElementById("faceStatus");
  if(!photoImg){if(manual)toast("اختر صورة شخصية أولًا");return;}
  var f=detectFace(photoImg);
- if(!f){st.textContent="⚠️ لم يُكتشف وجه بوضوح — اضبط التكبير والإزاحة يدويًا بالمنزلقات.";renderPhoto();return;}
+ if(!f){st.textContent="⚠️ لم يُكتشف وجه بوضوح — اضبط التكبير والإزاحة يدويًا بالمنزلقات.";autoPickSuit(false);return;}
  var W=700,H=900,iw=photoImg.naturalWidth,ih=photoImg.naturalHeight;
  var faceH=(f.chin-f.top)*ih,faceCx=f.cx*iw,faceCy=(f.top+f.chin)/2*ih;
  /* head (top..chin) target 58% of frame height; eyes ~42% from top */
@@ -597,7 +717,7 @@ function autoFitPhoto(manual){
  var chinY=(dy+f.chin*ih*scale)/H*100;
  document.getElementById("suitY").value=Math.max(55,Math.min(92,Math.round(chinY+4)));
  st.textContent="🎯 ضُبط الوجه والبدلة تلقائيًا على جهازك (ثقة الكشف "+Math.round(f.conf*100)+"٪) — البدلة أسفل الذقن، عدّل بالمنزلقات إن لزم.";
- renderPhoto();beep(1180);
+ autoPickSuit(false);beep(1180);
 }
 async function exportSheet(){
  var n=parseInt(document.getElementById("copies").value),cols=n<=6?3:4,rows=Math.ceil(n/cols);
@@ -607,6 +727,16 @@ async function exportSheet(){
  var src=document.getElementById("photoCanvas");
  for(var i=0;i<n;i++){var cx=20+(i%cols)*pw,cy=20+Math.floor(i/cols)*ph;
   x.drawImage(src,cx,cy,pw,ph);x.strokeStyle="#999";x.strokeRect(cx,cy,pw,ph);}
+ var target=parseInt(document.getElementById("photoRes").value);
+ if(target&&Math.max(sheet.width,sheet.height)<target){
+  toast("⏳ تُجهَّز ورقة النسخ بدقة عالية…");await new Promise(function(r){setTimeout(r,60);});
+  var t=target,done=false;
+  while(t>=1024&&!done){try{var big=upscaleToLong(sheet,t);var bb=await canvasBlob(big,"image/jpeg",.97);
+   if(!bb||bb.size<1000)throw new Error("empty");
+   dlBytes("ورقة-صور-معاملة-"+big.width+"x"+big.height+".jpg","image/jpeg",bb);done=true;
+  }catch(e){t=Math.floor(t/2);}}
+  if(done){toast("🖨️ ورقة "+n+" نسخ — اطبعها بمقاس A4/4×6 دون تمديد");return;}
+ }
  var b=await canvasBlob(sheet,"image/jpeg",.97);
  dlBytes("ورقة-صور-معاملة.jpg","image/jpeg",b);
  toast("🖨️ ورقة "+n+" نسخ بمقاس 3.5×4.5 سم عند الطباعة 300dpi");
