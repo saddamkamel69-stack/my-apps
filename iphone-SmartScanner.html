@@ -13,7 +13,7 @@ header{padding:14px 14px 8px;text-align:center}
 .sub{color:var(--silver);font-size:14px;margin-top:2px}
 .dua{margin:10px auto 4px;max-width:640px;color:var(--gold2);font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:linear-gradient(180deg,#1d1a10,#121208)}
 .credit{color:var(--mut);font-size:13px;margin-top:6px}
-main{max-width:760px;margin:0 auto;padding:10px 12px 90px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 110px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;cursor:pointer;transition:transform .15s;min-height:118px}
 .tile:active{transform:scale(.97)}
@@ -51,6 +51,15 @@ canvas.view{width:100%;border-radius:12px;background:#fff;border:1px solid var(-
 footer{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,13,.94);border-top:1px solid var(--line);padding:8px;text-align:center;z-index:5}
 #toast{position:fixed;bottom:76px;right:50%;transform:translateX(50%);background:#222;color:var(--gold2);border:1px solid var(--gold);padding:10px 18px;border-radius:12px;display:none;z-index:9;font-weight:700;max-width:92%}
 @media print{header,footer,.bar,.noprint{display:none!important}main{padding:0}body{background:#fff}}
+
+.nav{display:flex;justify-content:space-around;gap:2px}
+.nav button{background:none;border:0;color:var(--mut);font-size:11px;font-weight:700;padding:6px 4px;cursor:pointer;border-radius:10px;min-width:52px}
+.nav button .ni{display:block;font-size:21px}
+.nav button.on{color:var(--gold2);background:#241d08}
+h3.grp{color:var(--gold2);margin:16px 4px 8px;font-size:16px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--mut);line-height:1.9;margin-top:10px}
+.step{display:inline-block;background:#241d08;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800;margin:2px}
+@media(max-width:400px){.grid{gap:9px}.tile{padding:14px 8px;min-height:104px}.tile .t{font-size:15px}.logo{font-size:21px}.btn{padding:10px 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -64,11 +73,11 @@ footer{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,13,.94);bord
 <main>
 <!-- HOME -->
 <section id="scr-home" class="screen on">
-<div class="grid">
+<h3 class="grp">📄 المستمسكات</h3><div class="grid">
 <div class="tile" onclick="go('scan')"><div class="ic">📄</div><div class="t">الماسح الضوئي الذكي</div><div class="d">تصوير المستمسكات، كشف الحواف، تصحيح الميلان، PDF متعدد الصفحات</div></div>
 <div class="tile" onclick="go('doc')"><div class="ic">🪪</div><div class="t">توضيح المستمسكات</div><div class="d">رفع الدقة، إزالة التشويش، توضيح الأختام والتواقيع</div></div>
-<div class="tile" onclick="go('photo')"><div class="ic">👔</div><div class="t">صور المعاملات</div><div class="d">خلفية بيضاء/زرقاء، بدلات بألوان متعددة، مقاس 3.5×4.5</div></div>
-<div class="tile" onclick="go('pdf')"><div class="ic">📑</div><div class="t">PDF إلى Word</div><div class="d">تحويل عربي RTL مع مراجعة النص قبل الحفظ DOCX</div></div>
+</div><h3 class="grp">👔 المعاملات والصور</h3><div class="grid"><div class="tile" onclick="go('photo')"><div class="ic">👔</div><div class="t">صور المعاملات</div><div class="d">خلفية بيضاء/زرقاء، بدلات بألوان متعددة، مقاس 3.5×4.5</div></div>
+</div><h3 class="grp">📑 الملفات</h3><div class="grid"><div class="tile" onclick="go('pdf')"><div class="ic">📑</div><div class="t">PDF إلى Word</div><div class="d">تحويل عربي RTL مع مراجعة النص قبل الحفظ DOCX</div></div>
 <div class="tile" onclick="go('enh')"><div class="ic">🖼️</div><div class="t">تحسين الصور</div><div class="d">جودة، حدة، ألوان، استعادة الصور القديمة، تكبير</div></div>
 <div class="tile" onclick="go('files')"><div class="ic">📂</div><div class="t">إدارة الملفات</div><div class="d">مجلدات معاملات، إعادة تسمية، مشاركة، طباعة</div></div>
 </div>
@@ -78,7 +87,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,13,.94);bord
 <button class="btn dark" id="sfxBtn" onclick="toggleSfx()">🔊 المؤثرات: تعمل</button>
 <button class="btn dark" onclick="checkUpdate(true)">🔔 فحص التحديث</button>
 </div>
-<p class="note" style="text-align:center">كل المعالجة على جهازك — مستمسكاتك لا تُرفع لأي خادم. الإصدار 1.0</p>
+<p class="note" style="text-align:center">كل المعالجة على جهازك — مستمسكاتك لا تُرفع لأي خادم. الإصدار 1.1 — ضبط ذكي للوجه والبدلة + جودة أعلى</p>
 </div>
 </section>
 
@@ -144,11 +153,15 @@ footer{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,13,.94);bord
 <section id="scr-photo" class="screen">
 <div class="bar"><button class="back" onclick="go('home')">➜</button><h2>👔 صور المعاملات الشخصية</h2></div>
 <div class="card">
-<button class="btn" onclick="pickImages('photo',false)">🖼️ اختيار الصورة الشخصية</button>
-<canvas id="photoCanvas" class="view" width="525" height="675" style="max-width:340px;display:block;margin:8px auto"></canvas>
+<div class="row"><button class="btn" onclick="pickImages('photo',false)">🖼️ اختيار الصورة الشخصية</button>
+<button class="btn silver" onclick="autoFitPhoto(true)">🎯 ضبط تلقائي ذكي (وجه + بدلة)</button></div>
+<p class="note" id="faceStatus">اختر صورة وسيضبط التطبيق الوجه والبدلة تلقائيًا على جهازك، ثم عدّل بالمنزلقات إن لزم.</p>
+<div><span class="step">١ الصورة</span><span class="step">٢ الضبط الذكي</span><span class="step">٣ الألوان</span><span class="step">٤ الحفظ/الطباعة</span></div>
+<canvas id="photoCanvas" class="view" width="700" height="900" style="max-width:340px;display:block;margin:8px auto"></canvas>
 <label class="lbl">الخلفية</label>
 <select id="bgMode" onchange="renderPhoto()"><option value="white">بيضاء</option><option value="blue">زرقاء</option><option value="keep">إبقاء الأصلية (تحسين فقط)</option></select>
 <label class="lbl">تكبير الوجه / الإطار</label><input type="range" id="faceZoom" min="60" max="220" value="100" oninput="renderPhoto()">
+<label class="lbl">إزاحة أفقية (تمركز الوجه)</label><input type="range" id="faceX" min="-40" max="40" value="0" oninput="renderPhoto()">
 <label class="lbl">إزاحة عمودية</label><input type="range" id="faceY" min="-40" max="40" value="0" oninput="renderPhoto()">
 <label class="lbl">إضاءة الوجه</label><input type="range" id="faceBright" min="60" max="160" value="108" oninput="renderPhoto()">
 <label class="lbl"><input type="checkbox" id="suitOn" checked onchange="renderPhoto()"> إظهار البدلة الرسمية</label>
@@ -223,19 +236,24 @@ footer{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,13,.94);bord
 </div>
 </section>
 </main>
-<footer>
-<button class="btn wa" style="margin:0" onclick="openExt('https://wa.me/9647830819695')">تواصل واستفسار — واتساب</button>
-</footer>
+<footer><div class="nav" id="bottomNav">
+<button data-s="home" class="on" onclick="go('home')"><span class="ni">🏠</span>الرئيسية</button>
+<button data-s="scan" onclick="go('scan')"><span class="ni">📄</span>الماسح</button>
+<button data-s="photo" onclick="go('photo')"><span class="ni">👔</span>المعاملات</button>
+<button data-s="pdf" onclick="go('pdf')"><span class="ni">📑</span>PDF</button>
+<button data-s="files" onclick="go('files')"><span class="ni">📂</span>ملفاتي</button>
+<button onclick="openExt('https://wa.me/9647830819695')"><span class="ni">💬</span>واتساب</button>
+</div></footer>
 <div id="toast"></div>
-<input type="file" id="fileIn" style="position:absolute;left:-9999px" accept="image/*">
+<input type="file" id="fileIn" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" accept="image/*">
 <script>
 "use strict";
-var APP_VER="1.0", APP_APK="SmartScanner.apk";
+var APP_VER="1.1", APP_APK="SmartScanner.apk";
 var sfxOn=localStorage.getItem("sssSfx")!=="0";
 function beep(f){if(!sfxOn)return;try{var C=window.__ac||(window.__ac=new(window.AudioContext||window.webkitAudioContext)());var o=C.createOscillator(),g=C.createGain();o.frequency.value=f||880;g.gain.setValueAtTime(.06,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.15);o.connect(g);g.connect(C.destination);o.start();o.stop(C.currentTime+.16);}catch(e){}}
 function toggleSfx(){sfxOn=!sfxOn;localStorage.setItem("sssSfx",sfxOn?"1":"0");document.getElementById("sfxBtn").textContent=sfxOn?"🔊 المؤثرات: تعمل":"🔇 المؤثرات: متوقفة";beep(990);}
 var stack=["home"];
-function go(id){beep(760);document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById("scr-"+id).classList.add("on");if(stack[stack.length-1]!==id)stack.push(id);window.scrollTo(0,0);if(id==="files")renderFiles();}
+function go(id){beep(760);document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById("scr-"+id).classList.add("on");if(stack[stack.length-1]!==id)stack.push(id);window.scrollTo(0,0);if(id==="files")renderFiles();document.querySelectorAll("#bottomNav button[data-s]").forEach(function(b){b.classList.toggle("on",b.dataset.s===id)});}
 window.__onBack=function(){if(stack.length>1){stack.pop();var id=stack[stack.length-1];document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById("scr-"+id).classList.add("on");return 1;}return 0;};
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},3200);}
 function openExt(u){beep(880);if(window.Android&&Android.openExternal)Android.openExternal(u);else window.open(u,"_blank");}
@@ -261,13 +279,13 @@ async function dlBytes(name,mime,bytes){
  logFile(name,mime);beep(1180);toast("💾 حُفظ: "+name);
 }
 function canvasBlob(cv,type,q){return new Promise(function(res){cv.toBlob(res,type,q);});}
-async function exportCanvasJPG(id,name){var b=await canvasBlob(document.getElementById(id),"image/jpeg",.95);dlBytes(name,"image/jpeg",b);}
+async function exportCanvasJPG(id,name){var b=await canvasBlob(document.getElementById(id),"image/jpeg",.97);dlBytes(name,"image/jpeg",b);}
 async function exportCanvasPNG(id,name){var b=await canvasBlob(document.getElementById(id),"image/png");dlBytes(name,"image/png",b);}
 function printCanvas(id){
  var cv=document.getElementById(id),w=window.open("","_blank");
  if(window.Android&&Android.printPage&&!w){Android.printPage();return;}
  if(!w){toast("استخدم زر الطباعة من المتصفح");window.print();return;}
- w.document.write('<html dir="rtl"><head><title>طباعة</title><style>@page{size:A4;margin:8mm}img{width:100%}</style></head><body><img src="'+cv.toDataURL("image/jpeg",.95)+'"><script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();
+ w.document.write('<html dir="rtl"><head><title>طباعة</title><style>@page{size:A4;margin:8mm}img{width:100%}</style></head><body><img src="'+cv.toDataURL("image/jpeg",.97)+'"><script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();
 }
 /* files log */
 function folders(){try{return JSON.parse(localStorage.getItem("sssFolders")||'["عام"]')}catch(e){return["عام"]}}
@@ -317,7 +335,7 @@ function handleFile(f){
  img.onload=function(){
   if(pickTarget==="scan"){scanPages.push(img);scanIdx=scanPages.length-1;renderScanThumbs();renderScan();}
   else if(pickTarget==="doc"){docImg=img;renderDoc();}
-  else if(pickTarget==="photo"){photoImg=img;renderPhoto();}
+  else if(pickTarget==="photo"){photoImg=img;autoFitPhoto(false);}
   else if(pickTarget==="enh"){enhImg=img;renderEnh();}
   else if(pickTarget==="ocr"){ocrImage(img,f.name);}
   toast("✅ حُمّلت: "+f.name);
@@ -374,7 +392,7 @@ function renderScan(){
  x.save();x.translate(cv.width/2,cv.height/2);x.rotate(val("deskew")*Math.PI/180);
  x.filter="brightness("+val("scanBright")+"%) contrast("+val("scanContrast")+"%)";
  x.drawImage(img,L,T,sw,sh,-cv.width/2,-cv.height/2,cv.width,cv.height);x.restore();
- whiten(cv,.45);
+ denoise(cv,15);whiten(cv,.45);
  if(document.getElementById("scanBW").checked)bwThreshold(cv);
  sharpen(cv,35);
 }
@@ -442,13 +460,35 @@ function buildPDF(pages,pw,ph){
 }
 /* ===== doc enhance / photo enhance ===== */
 var docImg=null,enhImg=null,photoImg=null;
+function whiteBalance(cv){
+ var x=cv.getContext("2d"),w=cv.width,h=cv.height,step=Math.max(1,Math.floor(w*h/60000));
+ var im=x.getImageData(0,0,w,h),d=im.data,sr=0,sg=0,sb=0,n=0;
+ for(var i=0;i<d.length;i+=4*step){sr+=d[i];sg+=d[i+1];sb+=d[i+2];n++;}
+ var avg=(sr+sg+sb)/(3*n)||1,kr=Math.min(1.25,Math.max(.8,avg/(sr/n||1))),kg=Math.min(1.25,Math.max(.8,avg/(sg/n||1))),kb=Math.min(1.25,Math.max(.8,avg/(sb/n||1)));
+ for(var j=0;j<d.length;j+=4){d[j]=Math.min(255,d[j]*kr);d[j+1]=Math.min(255,d[j+1]*kg);d[j+2]=Math.min(255,d[j+2]*kb);}
+ x.putImageData(im,0,0);
+}
+function upscaleClean(src,tw,th){
+ var cur=src;
+ while(cur.width<tw*0.99){
+  var nw=Math.min(tw,Math.round(cur.width*1.5)),nh=Math.round(nw*th/tw);
+  var c=document.createElement("canvas");c.width=nw;c.height=nh;var x=c.getContext("2d");
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(cur,0,0,nw,nh);
+  denoise(c,18);sharpen(c,22);cur=c;
+ }
+ if(cur.width!==tw||cur.height!==th){var f=document.createElement("canvas");f.width=tw;f.height=th;var fx=f.getContext("2d");fx.imageSmoothingQuality="high";fx.drawImage(cur,0,0,tw,th);cur=f;}
+ return cur;
+}
 function renderInto(img,cvId,scale,bright,contrast,sat,sharp,den){
  var cv=document.getElementById(cvId),x=cv.getContext("2d");
  if(!img){x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#888";x.font="26px sans-serif";x.textAlign="center";x.fillText("اختر صورة",cv.width/2,cv.height/2);return;}
- var w=Math.min(2200,Math.round(img.naturalWidth*scale)),h=Math.round(w*img.naturalHeight/img.naturalWidth);
- cv.width=w;cv.height=h;
- x.filter="brightness("+bright+"%) contrast("+contrast+"%) saturate("+sat+"%)";
- x.drawImage(img,0,0,w,h);denoise(cv,den);sharpen(cv,sharp);
+ var w=Math.min(2600,Math.round(img.naturalWidth*scale)),h=Math.round(w*img.naturalHeight/img.naturalWidth);
+ var base=document.createElement("canvas");base.width=img.naturalWidth;base.height=img.naturalHeight;
+ var bx=base.getContext("2d");bx.filter="brightness("+bright+"%) contrast("+contrast+"%) saturate("+sat+"%)";
+ bx.drawImage(img,0,0);denoise(base,den);
+ var up=scale>1?upscaleClean(base,w,h):base;
+ cv.width=w;cv.height=h;x.drawImage(up,0,0,w,h);
+ whiteBalance(cv);sharpen(cv,sharp);
 }
 function renderDoc(){renderInto(docImg,"docCanvas",val("docScale"),val("docBright"),val("docContrast"),104,val("docSharp"),val("docDenoise"));if(docImg)whiten(document.getElementById("docCanvas"),.25);}
 function renderEnh(){renderInto(enhImg,"enhCanvas",val("enhScale"),val("enhBright"),val("enhContrast"),val("enhSat"),val("enhSharp"),val("enhDenoise"));}
@@ -478,7 +518,7 @@ function renderPhoto(){
  if(!photoImg){x.fillStyle="#888";x.font="26px sans-serif";x.textAlign="center";x.fillText("اختر صورة شخصية",W/2,H/2);return;}
  var zoom=val("faceZoom")/100,scale=Math.max(W/photoImg.naturalWidth,H/photoImg.naturalHeight)*zoom;
  var dw=photoImg.naturalWidth*scale,dh=photoImg.naturalHeight*scale;
- var dx=(W-dw)/2,dy=(H-dh)/2+val("faceY")*3;
+ var dx=(W-dw)/2+val("faceX")*(W/175),dy=(H-dh)/2+val("faceY")*(H/225);
  x.save();
  x.filter="brightness("+val("faceBright")+"%) contrast(106%) saturate(104%)";
  if(bg!=="keep"){
@@ -491,24 +531,73 @@ function renderPhoto(){
    var dist=Math.abs(d[i]-br)+Math.abs(d[i+1]-bgc)+Math.abs(d[i+2]-bb);
    if(dist<110)d[i+3]=0;else if(dist<170)d[i+3]=Math.round(255*(dist-110)/60);
   }
-  tx.putImageData(im,0,0);x.drawImage(t,0,0);
+  var trans=0;for(var q=3;q<d.length;q+=16)if(d[q]===0)trans++;
+  if(trans/(d.length/16)>0.78){x.drawImage(photoImg,dx,dy,dw,dh);}
+  else{tx.putImageData(im,0,0);x.drawImage(t,0,0);}
  }else x.drawImage(photoImg,dx,dy,dw,dh);
  x.restore();
  if(document.getElementById("suitOn").checked)drawSuit(x,W,H,val("suitY")/100*H);
 }
 function drawSuit(x,W,H,top){
- var cx=W/2;
+ var cx=W/2,k=W/525;
  x.fillStyle=suitColor;
- x.beginPath();x.moveTo(0,H);x.lineTo(0,top+70);x.quadraticCurveTo(cx-120,top-6,cx-58,top+18);
- x.lineTo(cx,top+150);x.lineTo(cx+58,top+18);x.quadraticCurveTo(cx+120,top-6,W,top+70);x.lineTo(W,H);x.closePath();x.fill();
+ x.beginPath();x.moveTo(0,H);x.lineTo(0,top+70*k);x.quadraticCurveTo(cx-120*k,top-6*k,cx-58*k,top+18*k);
+ x.lineTo(cx,top+150*k);x.lineTo(cx+58*k,top+18*k);x.quadraticCurveTo(cx+120*k,top-6*k,W,top+70*k);x.lineTo(W,H);x.closePath();x.fill();
  x.fillStyle=shirtColor;
- x.beginPath();x.moveTo(cx-58,top+18);x.lineTo(cx,top+150);x.lineTo(cx+58,top+18);x.lineTo(cx+30,top+2);x.lineTo(cx-30,top+2);x.closePath();x.fill();
+ x.beginPath();x.moveTo(cx-58*k,top+18*k);x.lineTo(cx,top+150*k);x.lineTo(cx+58*k,top+18*k);x.lineTo(cx+30*k,top+2*k);x.lineTo(cx-30*k,top+2*k);x.closePath();x.fill();
  x.fillStyle=tieColor;
- x.beginPath();x.moveTo(cx-13,top+16);x.lineTo(cx+13,top+16);x.lineTo(cx+9,top+52);x.lineTo(cx+16,top+150);x.lineTo(cx,top+178);x.lineTo(cx-16,top+150);x.lineTo(cx-9,top+52);x.closePath();x.fill();
- x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=3;
- x.beginPath();x.moveTo(cx-58,top+18);x.lineTo(cx,top+150);x.lineTo(cx+58,top+18);x.stroke();
+ x.beginPath();x.moveTo(cx-13*k,top+16*k);x.lineTo(cx+13*k,top+16*k);x.lineTo(cx+9*k,top+52*k);x.lineTo(cx+16*k,top+150*k);x.lineTo(cx,top+178*k);x.lineTo(cx-16*k,top+150*k);x.lineTo(cx-9*k,top+52*k);x.closePath();x.fill();
+ x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=3*k;
+ x.beginPath();x.moveTo(cx-58*k,top+18*k);x.lineTo(cx,top+150*k);x.lineTo(cx+58*k,top+18*k);x.stroke();
  x.fillStyle="rgba(255,255,255,.9)";
- x.beginPath();x.moveTo(cx-86,top+96);x.lineTo(cx-48,top+96);x.lineTo(cx-67,top+118);x.closePath();x.fill();
+ x.beginPath();x.moveTo(cx-86*k,top+96*k);x.lineTo(cx-48*k,top+96*k);x.lineTo(cx-67*k,top+118*k);x.closePath();x.fill();
+}
+
+/* ===== on-device face detection (skin-tone + density, no cloud) ===== */
+function detectFace(img){
+ var w=320,h=Math.max(2,Math.round(320*img.naturalHeight/img.naturalWidth));
+ var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+ x.drawImage(img,0,0,w,h);var d=x.getImageData(0,0,w,h).data;
+ var mask=new Uint8Array(w*h);
+ for(var j=0;j<h;j++)for(var i=0;i<w;i++){var p=(j*w+i)*4,r=d[p],g=d[p+1],b=d[p+2];
+  var cb=128-.168736*r-.331264*g+.5*b,cr=128+.5*r-.418688*g-.081312*b;
+  if(r>60&&r>g&&g>=b&&cr>133&&cr<180&&cb>77&&cb<130&&(r-b)>18)mask[j*w+i]=1;}
+ var rows=new Array(h).fill(0),cols=new Array(w).fill(0),tot=0;
+ for(var j2=0;j2<h;j2++)for(var i2=0;i2<w;i2++)if(mask[j2*w+i2]){rows[j2]++;cols[i2]++;tot++;}
+ if(tot<w*h*0.008)return null;
+ var maxR=Math.max.apply(null,rows),maxC=Math.max.apply(null,cols);
+ var top=0,bottom=h-1,left=0,right=w-1;
+ while(top<h&&rows[top]<maxR*0.18)top++;
+ while(bottom>0&&rows[bottom]<maxR*0.18)bottom--;
+ while(left<w&&cols[left]<maxC*0.15)left++;
+ while(right>0&&cols[right]<maxC*0.15)right--;
+ /* chin: last row in central columns with solid skin, before neck narrows */
+ var cx0=Math.round((left+right)/2),chin=bottom;
+ for(var j3=bottom;j3>top;j3--){var cnt=0;for(var i3=cx0-14;i3<=cx0+14;i3++)if(i3>=0&&i3<w&&mask[j3*w+i3])cnt++;
+  if(cnt>=16){chin=j3;break;}}
+ if((right-left)/w>0.86||(bottom-top)/h>0.9||tot/(w*h)>0.42)return null;
+ return {left:left/w,right:right/w,top:top/h,bottom:bottom/h,chin:chin/h,cx:(left+right)/2/w,conf:Math.min(1,tot/(w*h*0.09))};
+}
+function autoFitPhoto(manual){
+ var st=document.getElementById("faceStatus");
+ if(!photoImg){if(manual)toast("اختر صورة شخصية أولًا");return;}
+ var f=detectFace(photoImg);
+ if(!f){st.textContent="⚠️ لم يُكتشف وجه بوضوح — اضبط التكبير والإزاحة يدويًا بالمنزلقات.";renderPhoto();return;}
+ var W=700,H=900,iw=photoImg.naturalWidth,ih=photoImg.naturalHeight;
+ var faceH=(f.chin-f.top)*ih,faceCx=f.cx*iw,faceCy=(f.top+f.chin)/2*ih;
+ /* head (top..chin) target 58% of frame height; eyes ~42% from top */
+ var scale=(0.50*H)/Math.max(20,faceH);
+ var cover=Math.max(W/iw,H/ih),zoom=scale/cover;
+ zoom=Math.max(.6,Math.min(2.2,zoom));scale=cover*zoom;
+ var dw=iw*scale,dh=ih*scale;
+ var dx=W/2-faceCx*scale,dy=0.37*H-faceCy*scale;
+ document.getElementById("faceZoom").value=Math.round(zoom*100);
+ document.getElementById("faceX").value=Math.max(-40,Math.min(40,Math.round((dx-(W-dw)/2)/(W/175))));
+ document.getElementById("faceY").value=Math.max(-40,Math.min(40,Math.round((dy-(H-dh)/2)/(H/225))));
+ var chinY=(dy+f.chin*ih*scale)/H*100;
+ document.getElementById("suitY").value=Math.max(55,Math.min(92,Math.round(chinY+4)));
+ st.textContent="🎯 ضُبط الوجه والبدلة تلقائيًا على جهازك (ثقة الكشف "+Math.round(f.conf*100)+"٪) — البدلة أسفل الذقن، عدّل بالمنزلقات إن لزم.";
+ renderPhoto();beep(1180);
 }
 async function exportSheet(){
  var n=parseInt(document.getElementById("copies").value),cols=n<=6?3:4,rows=Math.ceil(n/cols);
@@ -518,7 +607,7 @@ async function exportSheet(){
  var src=document.getElementById("photoCanvas");
  for(var i=0;i<n;i++){var cx=20+(i%cols)*pw,cy=20+Math.floor(i/cols)*ph;
   x.drawImage(src,cx,cy,pw,ph);x.strokeStyle="#999";x.strokeRect(cx,cy,pw,ph);}
- var b=await canvasBlob(sheet,"image/jpeg",.95);
+ var b=await canvasBlob(sheet,"image/jpeg",.97);
  dlBytes("ورقة-صور-معاملة.jpg","image/jpeg",b);
  toast("🖨️ ورقة "+n+" نسخ بمقاس 3.5×4.5 سم عند الطباعة 300dpi");
 }
