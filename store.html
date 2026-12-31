@@ -1487,7 +1487,7 @@
         </div>
         <p class="free-note"><a href="index.html" style="color:var(--accent-bright)">🏠 منصة تطبيقات صدام كامل كودي — كل التطبيقات</a></p>
         <p class="free-note">جميع التطبيقات في هذا المتجر مجانية 🎁</p>
-        <p class="small">متجر صدام للتطبيقات — 58 تطبيقًا من تصميم وبرمجة صدام كامل كودي.</p>
+        <p class="small">متجر صدام للتطبيقات — <span id="footer-count">59</span> تطبيقًا من تصميم وبرمجة صدام كامل كودي.</p>
 
         <div class="admin-note">
           <h3>🛠️ إدارة المتجر</h3>
@@ -2199,6 +2199,9 @@ StudentMalazem: {
         var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
         var empty = document.getElementById("empty");
         var count = document.getElementById("count");
+        var totalApps = cards.filter(function (card) { return card.querySelector("[data-apk]"); }).length;
+        var footerCount = document.getElementById("footer-count");
+        if (footerCount) footerCount.textContent = totalApps;
         function applyFilter() {
           var q = normalize(search.value);
           var visible = 0;
@@ -2210,8 +2213,8 @@ StudentMalazem: {
           });
           empty.style.display = visible === 0 ? "block" : "none";
           count.textContent = q
-            ? (visible === 0 ? "لا نتائج" : "يُعرض " + visible + " من " + cards.length + " تطبيقات")
-            : cards.length + " تطبيقات";
+            ? (visible === 0 ? "لا نتائج" : "يُعرض " + visible + " من " + totalApps + " تطبيقات")
+            : totalApps + " تطبيقات";
         }
         search.addEventListener("input", applyFilter);
         applyFilter();
