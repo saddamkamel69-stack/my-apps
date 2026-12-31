@@ -88,7 +88,9 @@ label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 
 <body>
 <header>
   <h1>🎓 تصميم الأسئلة الامتحانية</h1>
-  <div class="sub">منصة احترافية لتصميم أوراق الأسئلة — معادلات ورسوم، حلّ ذكي تلقائي، تنقيح، ومعاينة A4 فورية بثلاث لغات</div>
+  <div style="color:#ffd700;font-weight:800;font-size:13px;position:relative;z-index:1;margin-top:6px;text-shadow:0 2px 4px rgba(0,0,0,.4)">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
+  <a href="https://wa.me/9647830819695" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#25d366;color:#fff;font-weight:800;font-size:13px;padding:7px 16px;border-radius:999px;text-decoration:none;position:relative;z-index:1;box-shadow:0 3px 0 #128c4a">💬 تواصل واستفسار — واتساب</a>
+  <div class="sub">منصة احترافية لتصميم أوراق الأسئلة — معادلات ورسوم، حلّ ذكي تلقائي، تنقيح، ومعاينة A4 فورية بخمس لغات</div>
 </header>
 <nav class="steps">
   <button data-tab="paper" class="on">١ 📋 الورقة</button>
@@ -111,6 +113,8 @@ label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 
     <div class="card"><h3>📐 تنسيق الصفحة</h3>
       <div class="row"><div><label>الهوامش</label><select id="fMargins"><option value="narrow">ضيقة</option><option value="normal">عادية</option><option value="wide">واسعة</option></select></div>
       <div><label>كثافة المحتوى</label><select id="fDensity"><option value="compact">مضغوط</option><option value="normal">عادي</option><option value="wide">واسع</option></select></div></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="fMCustom" style="width:auto"> هوامش A4 قابلة للتعديل (ملم)</label>
+      <div class="row"><div><label>أعلى</label><input id="fMT" type="number" min="0" max="40"></div><div><label>أسفل</label><input id="fMB" type="number" min="0" max="40"></div><div><label>يمين</label><input id="fMR" type="number" min="0" max="40"></div><div><label>يسار</label><input id="fML" type="number" min="0" max="40"></div></div>
       <div class="row"><div><label>إطار الصفحة</label><select id="fFrame"><option value="none">بدون</option><option value="simple">بسيط</option><option value="thick">سميك</option><option value="double">مزدوج</option><option value="dashed">متقطع</option><option value="dotted">منقط</option><option value="shadow">بظل</option><option value="decor">زخرفي</option></select></div>
       <div><label>لون الإطار</label><input id="fFrameColor" type="color" style="padding:4px;height:42px"></div></div>
       <div class="row"><div><label>ترقيم الفروع</label><select id="fBnum"><option value="abj">أ ب ج</option><option value="num">1 2 3</option><option value="abc">a b c</option><option value="ABC">A B C</option><option value="roman">i ii iii</option><option value="Roman">I II III</option><option value="pabj">(أ) (ب)</option><option value="pabc">(a) (b)</option><option value="pnum">(1) (2)</option></select></div>
@@ -120,14 +124,19 @@ label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 
       <label>تباعد الأسطر: <span id="fLineHVal"></span></label><input id="fLineH" type="range" min="1.3" max="2.6" step="0.1">
       <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="fShowFr" style="width:auto"> إظهار إطارات العناصر أثناء التحرير</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fBw" style="width:auto"> طباعة أبيض وأسود</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fDivider" style="width:auto"> خط فاصل تحت الكليشة والعنوان</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fTitleDeep" style="width:auto"> تعميق عنوان الامتحان (عريض جدًا وأكبر)</label>
     </div>
     <div class="card"><h3>🎨 التصميم واللغة</h3>
       <div class="row"><div><label>تصميم الكليشة</label><select id="dChead">
         <option value="modern">حديث ملوّن</option><option value="classic">رسمي كلاسيكي</option><option value="minimal">بسيط أنيق</option>
       </select></div>
-      <div><label>لغة الورقة</label><select id="dPlang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div></div>
-      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dInstr" style="width:auto"> صندوق ملاحظة قبل الأسئلة</label>
-      <input id="dInstrText" style="margin-top:6px">
+      <div><label>لغة الورقة</label><select id="dPlang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="ku">كوردى سۆرانی</option></select></div></div>
+      <div class="row"><div><label>أرقام الورقة (الدرجات والترقيم)</label><select id="dNumStyle"><option value="ar">عربية ١٢٣</option><option value="en">إنجليزية 123</option></select></div>
+      <div><label>أرقام نص الأسئلة</label><select id="dTextNums"><option value="asis">كما كتبتها</option><option value="ar">عرض ١٢٣</option><option value="en">عرض 123</option></select></div></div>
+      <div class="row"><div><label>الأسئلة الاختيارية — عدد ما يُجاب عنه (0 = الكل)</label><input id="dOptCount" type="number" min="0" max="50"></div></div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dInstr" style="width:auto"> ملاحظة أعلى الأسئلة</label>
+      <input id="dInstrText" style="margin-top:6px" placeholder="ملاحظة تظهر أعلى الأسئلة">
     </div>
     <div class="card"><h3>💾 نسخة احتياطية</h3>
       <div class="row"><button class="btn ghost" id="btnBackup">⬇️ تصدير JSON</button><button class="btn ghost" id="btnRestore">⬆️ استيراد JSON</button></div>
@@ -145,15 +154,18 @@ label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 
       <button data-cmd="underline"><u>تحته خط</u></button>
       <button data-cmd="subscript">X<sub>2</sub></button>
       <button data-cmd="superscript">X<sup>2</sup></button>
-      <button id="tbEq">∑ معادلات ▴</button>
+      <button id="tbEq">∑ رموز الرياضيات وقوالب المعادلات</button>
+      <button id="tbChem">⚗️ محرر المعادلات الكيميائية</button>
+      <button id="tbShapes">🔺 الأشكال الهندسية</button>
       <button id="tbFig">📐 رسوم</button>
       <button id="tbProof">🧹 تنقيح الكل</button>
       <button id="tbSolveAll">🤖 حلّ الكل تلقائيًا</button>
     </div>
-    <div class="panel" id="eqPanel" style="position:absolute;bottom:calc(100% + 6px);right:0;left:0;z-index:60;max-height:48vh;overflow:auto;box-shadow:0 -12px 32px rgba(19,78,74,.28);margin-top:0">
-      <div class="meta">قائمة الرموز والمعادلات — اضغط أي عنصر لإدراجه في السؤال أو الفرع الذي تكتب فيه الآن:</div>
+    <div class="modal" id="eqPanel"><div class="box" style="max-width:760px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">∑ رموز الرياضيات وقوالب المعادلات</h3><button class="btn ghost sm" id="eqClose">✕ إغلاق</button></div>
+      <div class="meta" style="margin:6px 0">اضغط أي قالب أو رمز لإدراجه مباشرة في السؤال أو الفرع الذي تكتب فيه الآن:</div>
       <div id="eqGroups"></div>
-    </div>
+    </div></div>
    </div>
     <div class="panel" id="figPanel">
       <div class="meta">رسوم جاهزة — اضغط الرسم لإدراجه:</div>
@@ -167,6 +179,11 @@ label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 
     <div class="meta" id="qCount" style="margin-top:8px;text-align:center"></div>
   </section>
   <section id="tab-prev">
+    <div class="card"><h3>👁️ خيارات المعاينة والطباعة</h3>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pvOne" style="width:auto"> جمع الأسئلة في صفحة واحدة</label>
+      <div class="row"><div><label>تقسيم الورقة</label><select id="pvSplit"><option value="full">ورقة كاملة</option><option value="half">نصفين أفقي — نموذجان مع خط قص</option></select></div>
+      <div><label>حجم الخط: <span id="pvFontVal"></span>%</label><input id="pvFont" type="range" min="60" max="140" step="5"></div></div>
+    </div>
     <div class="row" style="margin-bottom:10px"><button class="btn amber" id="btnPrint">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" id="btnPng">🖼️ تصدير PNG</button><button class="btn ghost" id="btnRefreshPrev">🔄 تحديث المعاينة</button></div>
     <div id="preview"></div>
   </section>
@@ -175,10 +192,20 @@ label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin:9px 
       <div class="row"><input id="archName" placeholder="اسم الامتحان (يُولّد تلقائيًا إن تُرك فارغًا)"><button class="btn" id="btnArchSave" style="flex:0 0 auto">حفظ الحالي</button></div>
       <div id="archList" style="margin-top:10px"></div>
     </div>
-    <div class="card"><h3>ℹ️ حول التطبيق</h3><div style="font-size:13.5px">تصميم الأسئلة — الإصدار 2.4<br>الحلّ التلقائي «الذكي» يعمل دون إنترنت بمحرك حلّ مدمج للعمليات والمعادلات والنسب — راجعه دائمًا قبل الطباعة.<br>برمجة وتصميم: صدام كامل كودي — 07830819695</div></div>
+    <div class="card"><h3>ℹ️ حول التطبيق</h3><div style="font-size:13.5px">تصميم الأسئلة — الإصدار 2.5<br>الحلّ التلقائي «الذكي» يعمل دون إنترنت بمحرك حلّ مدمج للعمليات والمعادلات والنسب — راجعه دائمًا قبل الطباعة.<br>برمجة وتصميم: صدام كامل كودي — 07830819695</div></div>
   </section>
   <div class="foot">برمجة وتصميم: صدام كامل كودي — 07830819695</div>
 </main>
+<div class="modal" id="chemModal"><div class="box" style="max-width:760px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">⚗️ محرر المعادلات الكيميائية</h3><button class="btn ghost sm" id="chemClose">✕ إغلاق</button></div>
+  <div class="meta" style="margin:6px 0">اكتب المتفاعلات والنواتج — الأرقام بعد العناصر تصبح سفلية تلقائيًا (H2O ← H₂O)، والشحنة بصيغة ^ مثل Fe^3+ و SO4^2-.</div>
+  <div id="chemSteps"></div>
+  <button class="btn ghost sm" id="chemAddStep" style="margin-top:8px">➕ خطوة تفاعل أخرى</button>
+  <div style="margin-top:10px"><div class="meta">إدراج سريع في الحقل الذي تكتب فيه:</div><div id="chemChips"></div></div>
+  <label>معاينة</label>
+  <div id="chemPrev" dir="ltr" style="border:1.5px solid var(--line);border-radius:11px;padding:12px;font-size:18px;text-align:center;background:#fbfdfc;min-height:52px"></div>
+  <button class="btn block" id="chemInsert" style="margin-top:10px">➕ إدراج المعادلة في السؤال</button>
+</div></div>
 <div class="modal" id="cfModal"><div class="box"><h3 style="margin-top:0">تأكيد</h3><p id="cfText"></p>
 <div class="row"><button class="btn red" id="btnCfOk">نعم، متابعة</button><button class="btn ghost" id="btnCfNo">تراجع</button></div></div></div>
 <div class="msg" id="msgBox"></div>
@@ -203,16 +230,30 @@ const BRANCH_LABELS=["أ","ب","ج","د","هـ","و","ز","ح"];
 const LANGS={
  ar:{rep:"جمهورية العراق<br>وزارة التربية",exam:"أسئلة الامتحان",year:"العام الدراسي:",subject:"المادة:",grade:"الصف:",total:"الدرجة الكلية:",date:"التاريخ:",time:"الزمن:",degree:"درجة",teacher:"مدرس المادة:",sign:"التوقيع:",answers:"نموذج الإجابة",question:"السؤال",round:"الدور:",dir:"المديرية:",correct:"الإجابة الصحيحة:",tf:"( صح / خطأ )",school:"المدرسة:",closing:"مع أطيب التمنيات بالتوفيق والنجاح"},
  en:{rep:"Republic of Iraq<br>Ministry of Education",exam:"Exam Questions",year:"School Year:",subject:"Subject:",grade:"Grade:",total:"Total Marks:",date:"Date:",time:"Time:",degree:"marks",teacher:"Subject Teacher:",sign:"Signature:",answers:"Answer Key",question:"Question",round:"Round:",dir:"Directorate:",correct:"Correct answer:",tf:"( True / False )",school:"School:",closing:"Best wishes for success"},
- fr:{rep:"République d'Irak<br>Ministère de l'Éducation",exam:"Questions d'examen",year:"Année scolaire :",subject:"Matière :",grade:"Classe :",total:"Note totale :",date:"Date :",time:"Durée :",degree:"points",teacher:"Enseignant :",sign:"Signature :",answers:"Corrigé",question:"Question",round:"Session :",dir:"Direction :",correct:"Bonne réponse :",tf:"( Vrai / Faux )",school:"École :",closing:"Avec nos meilleurs vœux de réussite"}};
+ fr:{rep:"République d'Irak<br>Ministère de l'Éducation",exam:"Questions d'examen",year:"Année scolaire :",subject:"Matière :",grade:"Classe :",total:"Note totale :",date:"Date :",time:"Durée :",degree:"points",teacher:"Enseignant :",sign:"Signature :",answers:"Corrigé",question:"Question",round:"Session :",dir:"Direction :",correct:"Bonne réponse :",tf:"( Vrai / Faux )",school:"École :",closing:"Avec nos meilleurs vœux de réussite"},
+ tr:{rep:"Irak Cumhuriyeti<br>Eğitim Bakanlığı",exam:"Sınav Soruları",year:"Öğretim Yılı:",subject:"Ders:",grade:"Sınıf:",total:"Toplam Puan:",date:"Tarih:",time:"Süre:",degree:"puan",teacher:"Ders Öğretmeni:",sign:"İmza:",answers:"Cevap Anahtarı",question:"Soru",round:"Dönem:",dir:"Müdürlük:",correct:"Doğru cevap:",tf:"( Doğru / Yanlış )",school:"Okul:",closing:"Başarılar dileriz"},
+ ku:{rep:"کۆماری عێراق<br>وەزارەتی پەروەردە",exam:"پرسیارەکانی تاقیکردنەوە",year:"ساڵی خوێندن:",subject:"بابەت:",grade:"پۆل:",total:"کۆی نمرە:",date:"بەروار:",time:"کات:",degree:"نمرە",teacher:"مامۆستای بابەت:",sign:"واژۆ:",answers:"وەڵامە نموونەییەکان",question:"پرسیار",round:"خول:",dir:"بەڕێوەبەرایەتی:",correct:"وەڵامی ڕاست:",tf:"( ڕاست / هەڵە )",school:"قوتابخانە:",closing:"بە هیوای سەرکەوتن"}};
+const OPT_NOTE={ar:(a,b)=>"ملاحظة: الأسئلة اختيارية — أجب عن "+a+" أسئلة فقط من أصل "+b+" سؤالًا.",
+ en:(a,b)=>"Note: Questions are optional — answer only "+a+" out of "+b+" questions.",
+ fr:(a,b)=>"Note : questions au choix — répondez à "+a+" questions sur "+b+".",
+ tr:(a,b)=>"Not: Sorular seçmelidir — "+b+" sorudan yalnızca "+a+" tanesini cevaplayın.",
+ ku:(a,b)=>"تێبینی: پرسیارەکان هەڵبژاردەن — تەنها وەڵامی "+a+" پرسیار بدەرەوە لە کۆی "+b+" پرسیار."};
+function isRTL(){ const p=db.design.plang||"ar"; return p==="ar"||p==="ku"; }
+const AR_DIG="٠١٢٣٤٥٦٧٨٩";
+function numConv(v){ const s=String(v==null?"":v); if((db.design.numStyle||"en")==="ar")return s.replace(/[0-9]/g,c=>AR_DIG[+c]);
+  return s.replace(/[٠-٩]/g,c=>String(AR_DIG.indexOf(c))); }
+function textNumsHTML(html){ const m=db.design.textNums||"asis"; if(m==="asis"||!html)return html||"";
+  return String(html).split(/(<[^>]+>)/g).map(part=>{ if(part.startsWith("<"))return part;
+    return m==="ar"? part.replace(/[0-9]/g,c=>AR_DIG[+c]) : part.replace(/[٠-٩]/g,c=>String(AR_DIG.indexOf(c))); }).join(""); }
 function L(){ return LANGS[db.design.plang||"ar"]||LANGS.ar; }
-function qTitle(qi){ const p=db.design.plang||"ar"; if(p==="ar")return "السؤال "+(ORDINALS[qi]||(qi+1))+":"; return L().question+" "+(qi+1)+":"; }
+function qTitle(qi){ const p=db.design.plang||"ar"; if(p==="ar")return "السؤال "+(ORDINALS[qi]||numConv(qi+1))+":"; return L().question+" "+numConv(qi+1)+":"; }
 const ROMAN_L=["i","ii","iii","iv","v","vi","vii","viii","ix","x"], ROMAN_U=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
-function numBase(style,i){ switch(style){ case "num": case "pnum": return String(i+1); case "abc": case "pabc": return "abcdefghijklmnopqrstuvwxyz"[i%26]; case "ABC": return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i%26]; case "roman": return ROMAN_L[i]||String(i+1); case "Roman": return ROMAN_U[i]||String(i+1); case "dot": return "●"; case "dash": return "–"; case "star": return "★"; default: return BRANCH_LABELS[i]||String(i+1); } }
+function numBase(style,i){ switch(style){ case "num": case "pnum": return numConv(i+1); case "abc": case "pabc": return "abcdefghijklmnopqrstuvwxyz"[i%26]; case "ABC": return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i%26]; case "roman": return ROMAN_L[i]||String(i+1); case "Roman": return ROMAN_U[i]||String(i+1); case "dot": return "●"; case "dash": return "–"; case "star": return "★"; default: return BRANCH_LABELS[i]||String(i+1); } }
 function bLabel(bi){ const st=db.design.bnum||"abj"; const b=numBase(st,bi); return st.startsWith("p")? "("+b+")" : b+")"; }
 function pLabel(pi){ const st=db.design.pnum||"num"; const b=numBase(st,pi); if(st.startsWith("p"))return "("+b+")"; if(st==="dot"||st==="dash"||st==="star")return b; return b+"-"; }
 let db;
 function defDb(){ return { info:{school:"",dir:"",subject:"",grade:"",year:"",date:"",time:"",total:"",teacher:"",round:"",examTitle:"",closing:"default",closingText:""},
-  design:{chead:"modern",plang:"ar",instr:true,instrText:"أجب عن خمسة أسئلة فقط",frame:"simple",frameColor:"#222222",margins:"normal",density:"normal",bnum:"abj",pnum:"num",font:"Traditional Arabic",fsize:15,lineH:1.9,bw:false,showFrames:false},
+  design:{chead:"modern",plang:"ar",instr:true,instrText:"أجب عن خمسة أسئلة فقط",frame:"simple",frameColor:"#222222",margins:"normal",density:"normal",bnum:"abj",pnum:"num",font:"Traditional Arabic",fsize:15,lineH:1.9,bw:false,showFrames:false,optCount:0,numStyle:"en",textNums:"asis",mCustom:false,mT:16,mB:16,mR:13,mL:13,divider:false,titleDeep:false,prevOne:false,prevSplit:"full",prevFontPct:100},
   questions:[newQ()], archive:[] }; }
 function newQ(){ return {id:uid(),type:"essay",text:"",mark:10,fs:0,lines:0,blayout:"auto",branches:[],points:[],options:["","","",""],correct:0,ans:""}; }
 function newB(){ return {id:uid(),text:"",mark:5,points:[]}; }
@@ -228,10 +269,14 @@ function load(){ try{ db=JSON.parse(localStorage.getItem(KEY)); }catch(e){ db=nu
 const INFO_BINDS=[["iSchool","school"],["iDir","dir"],["iSubject","subject"],["iGrade","grade"],["iYear","year"],["iRound","round"],["iDate","date"],["iTime","time"],["iTotal","total"],["iTeacher","teacher"],["iExamTitle","examTitle"],["iClosingText","closingText"]];
 function syncInfoUI(){ INFO_BINDS.forEach(([id,k])=>{ $(id).value=db.info[k]||""; });
   $("iClosing").value=db.info.closing||"default";
-  $("dChead").value=db.design.chead; $("dPlang").value=db.design.plang; $("dInstr").checked=!!db.design.instr; $("dInstrText").value=db.design.instrText||""; syncFormatUI(); }
+  $("dChead").value=db.design.chead; $("dPlang").value=db.design.plang; $("dInstr").checked=!!db.design.instr; $("dInstrText").value=db.design.instrText||"";
+  $("dNumStyle").value=db.design.numStyle||"en"; $("dTextNums").value=db.design.textNums||"asis"; $("dOptCount").value=db.design.optCount||0; syncFormatUI(); }
 function syncFormatUI(){ const d=db.design; $("fMargins").value=d.margins; $("fDensity").value=d.density; $("fFrame").value=d.frame; $("fFrameColor").value=d.frameColor||"#222222";
   $("fBnum").value=d.bnum; $("fPnum").value=d.pnum; $("fFont").value=d.font; $("fFsize").value=d.fsize; $("fFsizeVal").textContent=d.fsize+"px";
-  $("fLineH").value=d.lineH; $("fLineHVal").textContent=d.lineH; $("fShowFr").checked=!!d.showFrames; $("fBw").checked=!!d.bw; }
+  $("fLineH").value=d.lineH; $("fLineHVal").textContent=d.lineH; $("fShowFr").checked=!!d.showFrames; $("fBw").checked=!!d.bw;
+  $("fMCustom").checked=!!d.mCustom; $("fMT").value=d.mT; $("fMB").value=d.mB; $("fMR").value=d.mR; $("fML").value=d.mL;
+  $("fDivider").checked=!!d.divider; $("fTitleDeep").checked=!!d.titleDeep;
+  $("pvOne").checked=!!d.prevOne; $("pvSplit").value=d.prevSplit||"full"; $("pvFont").value=d.prevFontPct||100; $("pvFontVal").textContent=d.prevFontPct||100; }
 INFO_BINDS.forEach(([id,k])=>{ $(id).addEventListener("input",()=>{ db.info[k]=$(id).value; save(); }); });
 $("dChead").addEventListener("change",()=>{ db.design.chead=$("dChead").value; save(); });
 $("dPlang").addEventListener("change",()=>{ db.design.plang=$("dPlang").value; save(); renderQuestions(); });
@@ -243,6 +288,15 @@ $("fFsize").addEventListener("input",()=>{ db.design.fsize=+$("fFsize").value; $
 $("fLineH").addEventListener("input",()=>{ db.design.lineH=+$("fLineH").value; $("fLineHVal").textContent=db.design.lineH; save(); renderQuestions(); });
 $("fShowFr").addEventListener("change",()=>{ db.design.showFrames=$("fShowFr").checked; save(); renderQuestions(); });
 $("fBw").addEventListener("change",()=>{ db.design.bw=$("fBw").checked; save(); });
+[["dNumStyle","numStyle"],["dTextNums","textNums"]].forEach(([id,k])=>{ $(id).addEventListener("change",()=>{ db.design[k]=$(id).value; save(); renderQuestions(); }); });
+$("dOptCount").addEventListener("input",()=>{ db.design.optCount=Math.max(0,+$("dOptCount").value||0); save(); renderQuestions(); });
+$("fMCustom").addEventListener("change",()=>{ db.design.mCustom=$("fMCustom").checked; save(); renderQuestions(); });
+[["fMT","mT"],["fMB","mB"],["fMR","mR"],["fML","mL"]].forEach(([id,k])=>{ $(id).addEventListener("input",()=>{ db.design[k]=Math.min(40,Math.max(0,+$("fMT").value===0&&id==="fMT"?0:+$(id).value||0)); save(); }); $(id).addEventListener("change",()=>renderQuestions()); });
+$("fDivider").addEventListener("change",()=>{ db.design.divider=$("fDivider").checked; save(); renderQuestions(); });
+$("fTitleDeep").addEventListener("change",()=>{ db.design.titleDeep=$("fTitleDeep").checked; save(); renderQuestions(); });
+$("pvOne").addEventListener("change",()=>{ db.design.prevOne=$("pvOne").checked; save(); renderPreview(); });
+$("pvSplit").addEventListener("change",()=>{ db.design.prevSplit=$("pvSplit").value; save(); renderPreview(); });
+$("pvFont").addEventListener("input",()=>{ db.design.prevFontPct=+$("pvFont").value; $("pvFontVal").textContent=db.design.prevFontPct; save(); renderPreview(); });
 /* ---------- محرر الأسئلة ---------- */
 let activeEd=null;
 document.addEventListener("focusin",e=>{ if(e.target.classList&&e.target.classList.contains("rich"))activeEd=e.target; });
@@ -269,12 +323,21 @@ function frameStyleStr(){ const d=db.design,c=d.frameColor||"#222222"; switch(d.
   case "double": return "border:6px double "+c+";"; case "dashed": return "border:3px dashed "+c+";"; case "dotted": return "border:3px dotted "+c+";";
   case "shadow": return "border:2px solid "+c+";box-shadow:inset 0 0 0 4px #fff,inset 0 0 22px rgba(0,0,0,.22),0 12px 30px rgba(19,78,74,.18);";
   case "decor": return "border:5px double "+c+";outline:2px solid "+c+";outline-offset:5px;"; default: return ""; } }
-function marginPad(){ return {narrow:"10mm 8mm",normal:"16mm 13mm",wide:"22mm 18mm"}[db.design.margins]||"16mm 13mm"; }
-function paperStyle(){ const d=db.design; const sc={compact:.92,normal:1,wide:1.08}[d.density]||1;
-  return "font-family:'"+d.font+"','Traditional Arabic',serif;font-size:"+Math.round(d.fsize*sc)+"px;line-height:"+d.lineH+";padding:"+marginPad()+";"+frameStyleStr(); }
+function marginPad(){ const d=db.design; if(d.mCustom)return (+d.mT||0)+"mm "+(+d.mR||0)+"mm "+(+d.mB||0)+"mm "+(+d.mL||0)+"mm";
+  return {narrow:"10mm 8mm",normal:"16mm 13mm",wide:"22mm 18mm"}[d.margins]||"16mm 13mm"; }
+function paperStyle(extra){ const d=db.design; const sc=({compact:.92,normal:1,wide:1.08}[d.density]||1)*((d.prevFontPct||100)/100)*(d.prevOne? .84:1)*(extra||1);
+  const lh=d.prevOne? Math.min(d.lineH,1.5) : d.lineH;
+  return "font-family:&quot;"+d.font+"&quot;,&quot;Traditional Arabic&quot;,serif;font-size:"+Math.max(8,Math.round(d.fsize*sc))+"px;line-height:"+lh+";padding:"+marginPad()+";"+frameStyleStr(); }
+function dividerHTML(){ return db.design.divider? "<div style='border-bottom:2.5px solid #222;margin:7px 0 9px'></div>" : ""; }
+function titleStyle(){ return db.design.titleDeep? "text-align:center;font-weight:900;font-size:1.3em;margin-top:6px;text-shadow:0 1.5px 0 rgba(0,0,0,.55);letter-spacing:.2px" : "text-align:center;font-weight:bold;font-size:1.12em;margin-top:6px"; }
 function closingHTML(){ const c=db.info.closing||"default"; if(c==="none")return ""; const txt=c==="custom"? (db.info.closingText||L().closing) : L().closing;
   return "<div class='closingline'>"+esc(txt)+"</div>"; }
-function instrBoxHTML(){ return "<div style='border:1.6px solid #b45309;background:#fffbeb;border-radius:6px;padding:6px 12px;margin:10px 0;font-weight:bold;print-color-adjust:exact;-webkit-print-color-adjust:exact'>📋 "+esc(db.design.instrText||"")+"</div>"; }
+function instrBoxHTML(){ const lines=[]; const oc=+db.design.optCount||0;
+  if(oc>0)lines.push(esc((OPT_NOTE[db.design.plang||"ar"]||OPT_NOTE.ar)(numConv(oc),numConv(db.questions.length))));
+  if(db.design.instr&&db.design.instrText)lines.push(textNumsHTML(esc(db.design.instrText)));
+  if(!lines.length)return "";
+  return "<div style='border:1.6px solid #b45309;background:#fffbeb;border-radius:6px;padding:6px 12px;margin:10px 0;font-weight:bold;print-color-adjust:exact;-webkit-print-color-adjust:exact'>📋 "+lines.join("<br>")+"</div>"; }
+function showInstr(){ return !!db.design.instr||(+db.design.optCount||0)>0; }
 function pointsEdHTML(q,arr,bid){ return arr.map((pt,pi)=>"<div class='pnt'><b style='padding-top:7px'>"+pLabel(pi)+"</b><div class='rich papered' contenteditable='true' data-qid='"+q.id+"' data-kind='ptext' data-pid='"+pt.id+"'"+(bid? " data-bid='"+bid+"'":"")+" data-ph='نص النقطة…' style='flex:1'>"+(pt.text||"")+"</div><button class='btn red sm' data-act='pdel' data-pid='"+pt.id+"'"+(bid? " data-bid='"+bid+"'":"")+">✕</button></div>").join(""); }
 function edBlock(q,qi){ let h="<div class='eq-block"+(db.design.showFrames?" showfr":"")+"' data-qblock='"+q.id+"'"+(q.fs? " style='font-size:"+q.fs+"px'":"")+">"+
   "<div class='eq-tools'>"+
@@ -295,16 +358,17 @@ function edBlock(q,qi){ let h="<div class='eq-block"+(db.design.showFrames?" sho
   h+="<details style='margin-top:6px'><summary style='font-size:12.5px;font-weight:700;color:var(--dark);cursor:pointer'>📝 الحل / الإجابة النموذجية</summary><div class='rich' contenteditable='true' data-qid='"+q.id+"' data-kind='ans' data-ph='اكتب الحل هنا، أو جرّب «🤖 حل»…' style='margin-top:5px'>"+(q.ans||"")+"</div></details>";
   h+="<div style='display:flex;gap:7px;margin-top:9px'><button class='btn sm' data-act='badd' style='flex:1'>+ إضافة فرع</button><button class='btn red sm' data-act='del' style='flex:1'>🗑 حذف السؤال</button></div>";
   return h+"</div>"; }
-function renderQuestions(){ const pl=db.design.plang||"ar"; const dirA=pl==="ar"?"rtl":"ltr";
+function renderQuestions(){ const dirA=isRTL()?"rtl":"ltr";
   let h="<div class='paper editpaper' dir='"+dirA+"' style='"+paperStyle()+"'>"+clicheHTML();
-  if(db.info.examTitle)h+="<div style='text-align:center;font-weight:bold;font-size:1.12em;margin-top:6px'>"+esc(db.info.examTitle)+"</div>";
-  if(db.design.instr)h+=instrBoxHTML();
+  if(db.info.examTitle)h+="<div style='"+titleStyle()+"'>"+textNumsHTML(esc(db.info.examTitle))+"</div>";
+  h+=dividerHTML();
+  if(showInstr())h+=instrBoxHTML();
   h+="<button class='addq' data-addq='-1'>＋ إضافة سؤال جديد — انقر هنا لإدراج السؤال في هذا المكان</button>";
   db.questions.forEach((q,qi)=>{ h+=edBlock(q,qi); h+="<button class='addq' data-addq='"+qi+"'>＋ إضافة سؤال جديد — انقر هنا لإدراج السؤال في هذا المكان</button>"; });
   h+="<div style='display:flex;justify-content:space-between;margin-top:12mm;font-size:.93em'><span>"+L().teacher+" "+esc(db.info.teacher)+"</span><span>"+L().sign+" ....................</span></div>"+closingHTML()+"</div>";
   $("qList").innerHTML=h; updateCount(); }
 let voiceTarget=null;
-function startVoiceFor(ed){ voiceTarget=ed; const lang={ar:"ar-IQ",en:"en-US",fr:"fr-FR"}[db.design.plang||"ar"]||"ar-SA";
+function startVoiceFor(ed){ voiceTarget=ed; const lang={ar:"ar-IQ",en:"en-US",fr:"fr-FR",tr:"tr-TR",ku:"ckb-IQ"}[db.design.plang||"ar"]||"ar-SA";
   if(window.Android&&Android.startVoice){ Android.startVoice(lang); msg("🎤 تحدث الآن…",true); return; }
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){ const r=new SR(); r.lang=lang; r.onresult=e=>{ const t=e.results[0][0].transcript; if(voiceTarget){ activeEd=voiceTarget; insertHTML(esc(t)); } }; r.onerror=()=>msg("تعذر الإملاء الصوتي",false); r.start(); msg("🎤 تحدث الآن…",true); }
@@ -356,12 +420,25 @@ document.querySelectorAll("[data-quick]").forEach(b=>b.addEventListener("click",
 $("btnAddQ").addEventListener("click",()=>{ syncFromEditors(); db.questions.push(newQ()); save(); renderQuestions();
   const cards=document.querySelectorAll(".eq-block"); const last=cards[cards.length-1]; if(last)last.scrollIntoView({behavior:"smooth",block:"center"}); });
 document.querySelectorAll("#toolbar [data-cmd]").forEach(b=>b.addEventListener("mousedown",e=>{ e.preventDefault(); try{ document.execCommand(b.dataset.cmd,false,null); }catch(err){} syncFromEditors(); }));
-$("tbEq").addEventListener("click",()=>{ $("eqPanel").classList.toggle("on"); $("figPanel").classList.remove("on"); $("tbEq").classList.toggle("on"); });
-$("tbFig").addEventListener("click",()=>{ $("figPanel").classList.toggle("on"); $("eqPanel").classList.remove("on"); $("tbFig").classList.toggle("on"); });
+$("tbEq").addEventListener("click",()=>{ $("eqPanel").style.display="block"; $("figPanel").classList.remove("on"); });
+$("eqClose").addEventListener("click",()=>{ $("eqPanel").style.display="none"; });
+$("eqPanel").addEventListener("click",e=>{ if(e.target===$("eqPanel"))$("eqPanel").style.display="none"; });
+$("tbFig").addEventListener("click",()=>{ $("figPanel").classList.toggle("on"); });
+$("tbShapes").addEventListener("click",()=>{ $("figPanel").classList.add("on"); $("figPanel").scrollIntoView({behavior:"smooth",block:"nearest"}); });
+$("tbChem").addEventListener("click",()=>{ openChem(); });
 $("tbSolveAll").addEventListener("click",()=>{ syncFromEditors(); let n=0; db.questions.forEach(q=>{ if(autoSolveQuestion(q))n++; }); save(); renderQuestions(); msg(n? "تم حل "+n+" سؤال تلقائيًا 🤖 — راجع الحلول قبل الطباعة" : "لا أسئلة حسابية قابلة للحل التلقائي", !!n); });
 $("tbProof").addEventListener("click",()=>{ syncFromEditors(); let n=0; db.questions.forEach(q=>{ n+=proofQuestion(q); }); save(); renderQuestions(); msg(n? "تم تنقيح "+n+" موضع في كل الأسئلة 🧹" : "لا أخطاء شائعة ظاهرة", !!n); });
 /* ---------- لوحات المعادلات ---------- */
 const EQ_GROUPS={
+ "⭐ قوالب جاهزة تُدرج مباشرة":[["كسر أ/ب", "<span class='eq'>أ / ب</span>"], ["جذر √س", "<span class='eq'>√(س)</span>"], ["أس سⁿ", "س<sup>ن</sup>"], ["معادلة تربيعية", "<span class='eq'>أ س<sup>2</sup> + ب س + ج = 0</span>"], ["القانون العام", "<span class='eq'>س = [ −ب ± √(ب<sup>2</sup> − 4 أ ج) ] / 2أ</span>"], ["مساحة المثلث", "<span class='eq'>م = ½ × القاعدة × الارتفاع</span>"], ["مساحة الدائرة", "<span class='eq'>م = π نق<sup>2</sup></span>"], ["فيثاغورس", "<span class='eq'>أ<sup>2</sup> + ب<sup>2</sup> = ج<sup>2</sup></span>"], ["النسبة المئوية", "<span class='eq'>النسبة = (الجزء / الكل) × 100%</span>"], ["المتوسط الحسابي", "<span class='eq'>المتوسط = مجموع القيم / عددها</span>"], ["قانون أوم", "<span class='eq'>V = I × R</span>"], ["معادلة كيميائية", "<span class='eq'>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</span>"]],
+ "➕ العمليات والمقارنات":[["+", "+"], ["−", "−"], ["×", "×"], ["÷", "÷"], ["=", "="], ["≠", "≠"], ["<", "<"], [">", ">"], ["≤", "≤"], ["≥", "≥"], ["±", "±"], ["∓", "∓"], ["≈", "≈"], ["≡", "≡"], ["∝", "∝"], ["%", "%"], ["‰", "‰"], ["√", "√"], ["∛", "∛"], ["∞", "∞"], ["!", "!"], ["|س|", "|س|"], ["∴", "∴"], ["∵", "∵"], ["⇒", "⇒"], ["⇔", "⇔"]],
+ "🔤 الجبر والجذور والأسس":[["س²", "س<sup>2</sup>"], ["س³", "س<sup>3</sup>"], ["سⁿ", "س<sup>ن</sup>"], ["س⁻¹", "س<sup>−1</sup>"], ["√س", "√(س)"], ["∛س", "∛(س)"], ["الجذر النوني", "<span class='eq'><sup>ن</sup>√س</span>"], ["(أ+ب)²", "<span class='eq'>(أ + ب)<sup>2</sup> = أ<sup>2</sup> + 2أب + ب<sup>2</sup></span>"], ["(أ−ب)²", "<span class='eq'>(أ − ب)<sup>2</sup> = أ<sup>2</sup> − 2أب + ب<sup>2</sup></span>"], ["أ²−ب²", "<span class='eq'>أ<sup>2</sup> − ب<sup>2</sup> = (أ − ب)(أ + ب)</span>"], ["لو س", "لو س"], ["ln x", "ln x"], ["eˣ", "e<sup>س</sup>"], ["10ˣ", "10<sup>س</sup>"], ["د(س)", "د(س)"], ["|س|", "|س|"]],
+ "∫ التفاضل والتكامل والنهايات":[["∫", "∫"], ["∫ₐᵇ", "<span class='eq'>∫<sub>أ</sub><sup>ب</sup> د(س) دس</span>"], ["∫ س دس", "<span class='eq'>∫ س دس = س<sup>2</sup>/2 + ج</span>"], ["∑", "∑"], ["∏", "∏"], ["نهاية", "<span class='eq'>نها<sub>س←أ</sub> د(س)</span>"], ["lim", "<span class='eq'>lim<sub>x→∞</sub> f(x)</span>"], ["المشتقة", "<span class='eq'>دص/دس</span>"], ["d/dx", "<span class='eq'>d/dx</span>"], ["∂", "∂"], ["Δ", "Δ"], ["δ", "δ"], ["د′ (س)", "د′(س)"], ["د″ (س)", "د″(س)"], ["∞", "∞"], ["→", "→"]],
+ "⊂ المجموعات والمنطق":[["∈", "∈"], ["∉", "∉"], ["⊂", "⊂"], ["⊆", "⊆"], ["⊃", "⊃"], ["⊇", "⊇"], ["∪", "∪"], ["∩", "∩"], ["∅", "∅"], ["∀", "∀"], ["∃", "∃"], ["¬", "¬"], ["∧", "∧"], ["∨", "∨"], ["⇒", "⇒"], ["⇔", "⇔"], ["ℕ", "ℕ"], ["ℤ", "ℤ"], ["ℚ", "ℚ"], ["ℝ", "ℝ"], ["ℂ", "ℂ"], ["{ }", "{ }"], ["أ ∩ ب", "أ ∩ ب"], ["أ ∪ ب", "أ ∪ ب"]],
+ "∠ الهندسة والزوايا":[["∠", "∠"], ["°", "°"], ["⊥", "⊥"], ["∥", "∥"], ["≅", "≅"], ["∼", "∼"], ["△", "△"], ["□", "□"], ["○", "○"], ["⌀", "⌀"], ["π", "π"], ["90°", "90°"], ["180°", "180°"], ["360°", "360°"], ["قوس ⌒", "قوس ⌒"], ["∠أ ب ج", "∠أ ب ج"], ["△ أ ب ج", "△ أ ب ج"], ["سم²", "سم²"], ["م³", "م³"]],
+ "∿ الدوال والمثلثات":[["جا س", "جا س"], ["جتا س", "جتا س"], ["ظا س", "ظا س"], ["قتا س", "قتا س"], ["قا س", "قا س"], ["ظتا س", "ظتا س"], ["sin x", "sin x"], ["cos x", "cos x"], ["tan x", "tan x"], ["csc x", "csc x"], ["sec x", "sec x"], ["cot x", "cot x"], ["جا⁻¹ س", "جا<sup>−1</sup> س"], ["arcsin x", "arcsin x"], ["جا²+جتا²=1", "<span class='eq'>جا<sup>2</sup>س + جتا<sup>2</sup>س = 1</span>"], ["log x", "log x"], ["ln x", "ln x"], ["eˣ", "e<sup>x</sup>"]],
+ "🧮 الأقواس والمصفوفات":[["( )", "( )"], ["[ ]", "[ ]"], ["{ }", "{ }"], ["⟨ ⟩", "⟨ ⟩"], ["| |", "| |"], ["‖ ‖", "‖ ‖"], ["مصفوفة ٢×٢", "<span class='eq'>[ أ &nbsp; ب ]<br>[ ج &nbsp; د ]</span>"], ["محددة ٢×٢", "<span class='eq'>| أ &nbsp; ب |<br>| ج &nbsp; د |</span>"], ["مصفوفة ٣×٣", "<span class='eq'>[ أ &nbsp; ب &nbsp; ج ]<br>[ د &nbsp; هـ &nbsp; و ]<br>[ ز &nbsp; ح &nbsp; ط ]</span>"]],
+ "α الحروف اليونانية":[["α", "α"], ["β", "β"], ["γ", "γ"], ["δ", "δ"], ["ε", "ε"], ["ζ", "ζ"], ["η", "η"], ["θ", "θ"], ["λ", "λ"], ["μ", "μ"], ["ν", "ν"], ["ξ", "ξ"], ["π", "π"], ["ρ", "ρ"], ["σ", "σ"], ["τ", "τ"], ["φ", "φ"], ["χ", "χ"], ["ψ", "ψ"], ["ω", "ω"], ["Γ", "Γ"], ["Δ", "Δ"], ["Θ", "Θ"], ["Λ", "Λ"], ["Σ", "Σ"], ["Φ", "Φ"], ["Ω", "Ω"]],
  "➗ رياضيات":[
   ["س²","س<sup>2</sup>"],["س³","س<sup>3</sup>"],["√ س","√(س)"],["كسر أ/ب","<span class='eq'>أ / ب</span>"],
   ["القانون العام","<span class='eq'>س = [ −ب ± √(ب<sup>2</sup> − 4 أ ج) ] / 2أ</span>"],
@@ -422,8 +499,25 @@ const FIGURES={
  "🔭 فيزياء":[
   ["دائرة كهربائية",svgW("<path d='M30 30 H170 V120 H30 Z'/><path d='M92 30 v-8 M108 30 v-8 M96 18 h8 M100 30' stroke-width='0'/><circle cx='170' cy='75' r='13'/><path d='M160 65 L180 85 M180 65 L160 85'/><path d='M88 120 h24 M94 112 h12' />")],
   ["مغناطيس",svgW("<path d='M55 20 v55 a45 45 0 0 0 90 0 V20'/><path d='M40 20 h30 M130 20 h30 M55 45 h-15 M145 45 h15' stroke-width='0'/><path d='M40 20 h30 v22 H40 Z M130 20 h30 v22 h-30 Z' fill='"+FS+"' fill-opacity='.18'/>")],
-  ["عدسة محدبة",svgW("<path d='M100 15 C125 55 125 95 100 135 C75 95 75 55 100 15 Z'/><path d='M10 75 H190'/><path d='M10 45 H95 L150 75 L10 105' stroke-width='1.6'/><path d='M100 128 v10 M55 70 v10 M145 70 v10' stroke-width='1.6'/>")]]};
-$("figGroups").innerHTML=Object.entries(FIGURES).map(([g,items])=>"<div style='margin-bottom:6px'><div class='meta' style='margin-bottom:3px'>"+g+"</div>"+items.map(([n],ix)=>"<span class='fbtn' data-figg='"+esc(g)+"' data-figix='"+ix+"' title='"+esc(n)+"'>"+FIGURES[g][ix][1].replace("<svg ","<svg width='74' height='56' ")+"</span>").join("")+"</div>").join("");
+  ["عدسة محدبة",svgW("<path d='M100 15 C125 55 125 95 100 135 C75 95 75 55 100 15 Z'/><path d='M10 75 H190'/><path d='M10 45 H95 L150 75 L10 105' stroke-width='1.6'/><path d='M100 128 v10 M55 70 v10 M145 70 v10' stroke-width='1.6'/>")]],
+ "🔺 مثلثات ورباعيات ومضلعات منتظمة":[
+  ["مثلث متساوي الساقين",svgW("<path d='M100 18 L172 128 L28 128 Z'/><path d='M100 18 V128' stroke-dasharray='5 4'/>")],
+  ["مثلث متساوي الأضلاع",svgW("<path d='M100 16 L178 132 L22 132 Z'/>")],
+  ["مثلث مختلف الأضلاع",svgW("<path d='M38 128 L182 108 L72 24 Z'/>")],
+  ["مثلث قائم الزاوية",svgW("<path d='M28 128 L176 128 L28 24 Z'/><path d='M28 110 h18 v18'/>")],
+  ["مربع",svgW("<path d='M48 22 h104 v104 h-104 Z'/><path d='M48 22 L152 126 M152 22 L48 126' stroke-dasharray='5 4'/>")],
+  ["مستطيل",svgW("<path d='M22 38 h156 v78 h-156 Z'/><path d='M22 38 L178 116' stroke-dasharray='5 4'/>")],
+  ["معيّن",svgW("<path d='M100 12 L180 75 L100 138 L20 75 Z'/><path d='M20 75 H180 M100 12 V138' stroke-dasharray='5 4'/>")],
+  ["متوازي أضلاع",svgW("<path d='M45 120 L165 120 L185 35 L65 35 Z'/>")],
+  ["شبه منحرف",svgW("<path d='M30 120 L170 120 L135 35 L65 35 Z'/><path d='M65 35 L65 120' stroke-dasharray='5 4'/>")],
+  ["طائرة ورقية",svgW("<path d='M100 10 L162 72 L100 140 L38 72 Z'/><path d='M38 72 H162 M100 10 V140' stroke-dasharray='5 4'/>")],
+  ["مضلع منتظم خماسي",svgW("<path d='M100 17 L155 57 L134 122 L66 122 L45 57 Z'/>")],
+  ["مضلع منتظم سداسي",svgW("<path d='M100 17 L150 46 L150 104 L100 133 L50 104 L50 46 Z'/>")],
+  ["مضلع منتظم سباعي",svgW("<path d='M100 17 L145 39 L157 88 L125 127 L75 127 L43 88 L55 39 Z'/>")],
+  ["مضلع منتظم ثماني",svgW("<path d='M100 17 L141 34 L158 75 L141 116 L100 133 L59 116 L42 75 L59 34 Z'/>")],
+  ["مضلع منتظم تساعي",svgW("<path d='M100 17 L137 31 L157 65 L150 104 L120 130 L80 130 L50 104 L43 65 L63 31 Z'/>")],
+  ["مضلع منتظم عشاري",svgW("<path d='M100 17 L134 28 L155 57 L155 93 L134 122 L100 133 L66 122 L45 93 L45 57 L66 28 Z'/>")]]};
+$("figGroups").innerHTML=Object.entries(FIGURES).map(([g,items])=>"<div style='margin-bottom:6px'><div class='meta' style='margin-bottom:3px'>"+g+"</div>"+items.map(([n],ix)=>"<span class='fbtn' data-figg='"+esc(g)+"' data-figix='"+ix+"' title='"+esc(n)+"' style='text-align:center;vertical-align:top;width:84px'>"+FIGURES[g][ix][1].replace("<svg ","<svg width='74' height='56' ")+"<div style='font-size:10.5px;font-weight:700;color:var(--dark);line-height:1.25;padding:1px'>"+esc(n)+"</div></span>").join("")+"</div>").join("");
 $("figGroups").querySelectorAll("[data-figg]").forEach(b=>b.addEventListener("mousedown",e=>{ e.preventDefault(); insertHTML(FIGURES[b.dataset.figg][+b.dataset.figix][1].replace("<svg ","<svg width='180' style='max-width:65%' ")); }));
 function angleSVG(deg){ const r=deg*Math.PI/180,cx=28,cy=122,len=150; const x2=(cx+len*Math.cos(r)).toFixed(1),y2=(cy-len*Math.sin(r)).toFixed(1); const R=46; const ax=(cx+R*Math.cos(r)).toFixed(1),ay=(cy-R*Math.sin(r)).toFixed(1); const tx=Math.round(cx+64*Math.cos(r/2)),ty=Math.round(cy-64*Math.sin(r/2))+5;
   return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150' width='180' style='max-width:65%' fill='none' stroke='"+FS+"' stroke-width='2.4' stroke-linecap='round'><path d='M"+cx+" "+cy+"H192M"+cx+" "+cy+"L"+x2+" "+y2+"'/><path d='M"+(cx+R)+" "+cy+" A"+R+" "+R+" 0 0 0 "+ax+" "+ay+"'/><text x='"+tx+"' y='"+ty+"' font-size='14' fill='"+FS+"' stroke='none' font-family='Tahoma'>"+deg+"°</text></svg>"; }
@@ -499,45 +593,100 @@ function proofQuestion(q){ let n=0; const a=proofHTML(q.text); q.text=a.html; n+
   const c=proofHTML(q.ans); q.ans=c.html; n+=c.count; return n; }
 /* ---------- بناء الورقة ---------- */
 function clicheHTML(){ const i=db.info, t=L(), d=db.design.chead, ar=(db.design.plang||"ar")==="ar";
-  const infoLine="<b>"+t.subject+"</b> "+esc(i.subject)+" &nbsp;•&nbsp; <b>"+t.grade+"</b> "+esc(i.grade)+" &nbsp;•&nbsp; <b>"+t.date+"</b> "+esc(i.date)+" &nbsp;•&nbsp; <b>"+t.time+"</b> "+esc(i.time)+" &nbsp;•&nbsp; <b>"+t.total+"</b> "+esc(i.total);
+  const infoLine="<b>"+t.subject+"</b> "+esc(i.subject)+" &nbsp;•&nbsp; <b>"+t.grade+"</b> "+esc(i.grade)+" &nbsp;•&nbsp; <b>"+t.date+"</b> "+numConv(esc(i.date))+" &nbsp;•&nbsp; <b>"+t.time+"</b> "+numConv(esc(i.time))+" &nbsp;•&nbsp; <b>"+t.total+"</b> "+numConv(esc(i.total));
   if(d==="classic")return "<div style='border:3.5px double #222;padding:10px 12px'><table style='width:100%;border-collapse:collapse'><tr>"+
    "<td style='width:30%;text-align:center;font-size:13.5px;line-height:1.9'>"+t.rep+"<br>"+t.dir+" "+esc(i.dir)+"</td>"+
-   "<td style='width:40%;text-align:center'><div style='font-size:21px;font-weight:bold'>"+esc(i.school)+"</div><div style='font-size:17px;font-weight:bold;margin-top:2px'>"+t.exam+(i.round? " — "+esc(i.round):"")+"</div><div style='font-size:13.5px'>"+t.year+" "+esc(i.year)+"</div></td>"+
-   "<td style='width:30%;font-size:13.5px;line-height:1.9'>"+t.subject+" "+esc(i.subject)+"<br>"+t.grade+" "+esc(i.grade)+"<br>"+t.date+" "+esc(i.date)+"<br>"+t.time+" "+esc(i.time)+"<br>"+t.total+" "+esc(i.total)+"</td></tr></table></div>";
+   "<td style='width:40%;text-align:center'><div style='font-size:21px;font-weight:bold'>"+esc(i.school)+"</div><div style='font-size:17px;font-weight:bold;margin-top:2px'>"+t.exam+(i.round? " — "+esc(i.round):"")+"</div><div style='font-size:13.5px'>"+t.year+" "+numConv(esc(i.year))+"</div></td>"+
+   "<td style='width:30%;font-size:13.5px;line-height:1.9'>"+t.subject+" "+esc(i.subject)+"<br>"+t.grade+" "+esc(i.grade)+"<br>"+t.date+" "+numConv(esc(i.date))+"<br>"+t.time+" "+numConv(esc(i.time))+"<br>"+t.total+" "+numConv(esc(i.total))+"</td></tr></table></div>";
   if(d==="minimal")return "<div style='text-align:center;border-bottom:2px solid #222;padding-bottom:8px'><div style='font-size:20px;font-weight:bold'>"+esc(i.school)+"</div>"+
-   "<div style='font-size:15.5px;font-weight:bold'>"+t.exam+(i.round? " — "+esc(i.round):"")+" &nbsp;•&nbsp; "+t.year+" "+esc(i.year)+"</div><div style='font-size:13px;margin-top:3px'>"+infoLine+"</div></div>";
+   "<div style='font-size:15.5px;font-weight:bold'>"+t.exam+(i.round? " — "+esc(i.round):"")+" &nbsp;•&nbsp; "+t.year+" "+numConv(esc(i.year))+"</div><div style='font-size:13px;margin-top:3px'>"+infoLine+"</div></div>";
   return "<div style='background:linear-gradient(90deg,#134e4a,#0f766e);color:#fff;padding:12px 16px;border-radius:6px;print-color-adjust:exact;-webkit-print-color-adjust:exact'>"+
    "<div style='display:flex;justify-content:space-between;align-items:center'><div style='font-size:13px;line-height:1.8'>"+t.rep+"<br>"+t.dir+" "+esc(i.dir)+"</div>"+
-   "<div style='text-align:center'><div style='font-size:21px;font-weight:bold'>"+esc(i.school)+"</div><div style='font-size:15.5px'>"+t.exam+(i.round? " — "+esc(i.round):"")+" • "+t.year+" "+esc(i.year)+"</div></div>"+
-   "<div style='font-size:13px'>"+t.total+" "+esc(i.total)+"</div></div></div>"+
+   "<div style='text-align:center'><div style='font-size:21px;font-weight:bold'>"+esc(i.school)+"</div><div style='font-size:15.5px'>"+t.exam+(i.round? " — "+esc(i.round):"")+" • "+t.year+" "+numConv(esc(i.year))+"</div></div>"+
+   "<div style='font-size:13px'>"+t.total+" "+numConv(esc(i.total))+"</div></div></div>"+
    "<div style='font-size:13.5px;margin-top:7px;border-bottom:1.5px solid #0f766e;padding-bottom:5px'>"+infoLine+"</div>"; }
-function pointsRO(arr,sfx){ return arr&&arr.length? arr.map((pt,pi)=>"<div style='margin:1mm 14mm 0 0'><b>"+pLabel(pi)+"</b> "+(pt.text||"")+(sfx||"")+"</div>").join("") : ""; }
+function pointsRO(arr,sfx){ return arr&&arr.length? arr.map((pt,pi)=>"<div style='margin:1mm 14mm 0 0'><b>"+pLabel(pi)+"</b> "+textNumsHTML(pt.text||"")+(sfx||"")+"</div>").join("") : ""; }
 function questionsHTML(){ const t=L();
-  return db.questions.map((q,qi)=>{ let h="<div class='pq'"+(q.fs? " style='font-size:"+q.fs+"px'":"")+"><span class='qh'>"+qTitle(qi)+"</span> <span style='font-weight:bold'>("+(q.branches.length? q.branches.reduce((a,b)=>a+(+b.mark||0),0) : (+q.mark||0))+" "+t.degree+")</span> "+(q.text||"");
+  return db.questions.map((q,qi)=>{ let h="<div class='pq'"+(q.fs? " style='font-size:"+q.fs+"px'":"")+"><span class='qh'>"+qTitle(qi)+"</span> <span style='font-weight:bold'>("+numConv(q.branches.length? q.branches.reduce((a,b)=>a+(+b.mark||0),0) : (+q.mark||0))+" "+t.degree+")</span> "+textNumsHTML(q.text||"");
     if(q.type==="tf")h+=" <b>"+t.tf+"</b>";
-    if(q.type==="mcq")h+="<div class='popts'>"+q.options.map((o,oi)=>"<span style='margin-inline-end:18px'><b>"+"ABCD"[oi]+")</b> "+esc(o)+"</span>").join("")+"</div>";
+    if(q.type==="mcq")h+="<div class='popts'>"+q.options.map((o,oi)=>"<span style='margin-inline-end:18px'><b>"+"ABCD"[oi]+")</b> "+textNumsHTML(esc(o))+"</span>").join("")+"</div>";
     h+=pointsRO(q.points, q.type==="tf"? " <b>( &nbsp;&nbsp;)</b>" : "");
-    if(q.branches.length)h+=q.branches.map((b,bi)=>"<div class='"+(q.blayout==="h"? "brwrap horiz":"brwrap")+"' style='margin-top:1.5mm'><b>"+bLabel(bi)+"</b> "+(b.text||"")+" <b>("+(+b.mark||0)+" "+t.degree+")</b>"+pointsRO(b.points)+"</div>").join("");
+    if(q.branches.length)h+=q.branches.map((b,bi)=>"<div class='"+(q.blayout==="h"? "brwrap horiz":"brwrap")+"' style='margin-top:1.5mm'><b>"+bLabel(bi)+"</b> "+textNumsHTML(b.text||"")+" <b>("+numConv(+b.mark||0)+" "+t.degree+")</b>"+pointsRO(b.points)+"</div>").join("");
     if(q.lines>0)h+=Array.from({length:q.lines},()=>"<div class='aline'></div>").join("");
     return h+"</div>"; }).join(""); }
-function paperHTML(){ const pl=db.design.plang||"ar"; const dirA=pl==="ar"?"rtl":"ltr";
-  let h="<div class='paper"+(db.design.bw?" bw":"")+"' dir='"+dirA+"' style='"+paperStyle()+"'>"+clicheHTML();
-  if(db.info.examTitle)h+="<div style='text-align:center;font-weight:bold;font-size:1.12em;margin-top:6px'>"+esc(db.info.examTitle)+"</div>";
-  if(db.design.instr)h+=instrBoxHTML();
+function paperInnerHTML(){ let h=clicheHTML();
+  if(db.info.examTitle)h+="<div style='"+titleStyle()+"'>"+textNumsHTML(esc(db.info.examTitle))+"</div>";
+  h+=dividerHTML();
+  if(showInstr())h+=instrBoxHTML();
   h+=questionsHTML();
-  h+="<div style='display:flex;justify-content:space-between;margin-top:14mm;font-size:.93em'><span>"+L().teacher+" "+esc(db.info.teacher)+"</span><span>"+L().sign+" ....................</span></div>"+closingHTML()+"</div>";
+  h+="<div style='display:flex;justify-content:space-between;margin-top:14mm;font-size:.93em'><span>"+L().teacher+" "+esc(db.info.teacher)+"</span><span>"+L().sign+" ....................</span></div>"+closingHTML();
   return h; }
-function answersHTML(){ const pl=db.design.plang||"ar"; const dirA=pl==="ar"?"rtl":"ltr"; const t=L();
+function paperHTML(){ const dirA=isRTL()?"rtl":"ltr";
+  if(db.design.prevSplit==="half"){ const sc=db.questions.length>6? .62 : .78;
+    const half="<div style='height:141mm;overflow:hidden;padding:4mm 6mm;font-size:"+Math.max(8,Math.round(db.design.fsize*sc*((db.design.prevFontPct||100)/100)))+"px'>"+paperInnerHTML()+"</div>";
+    return "<div class='paper"+(db.design.bw?" bw":"")+"' dir='"+dirA+"' style='"+paperStyle()+"padding:3mm 5mm'>"+half+
+      "<div style='border-top:2px dashed #666;text-align:center;font-size:12px;color:#555;margin:1mm 0'>✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>"+half+"</div>"; }
+  return "<div class='paper"+(db.design.bw?" bw":"")+"' dir='"+dirA+"' style='"+paperStyle()+"'>"+paperInnerHTML()+"</div>"; }
+function answersHTML(){ const dirA=isRTL()?"rtl":"ltr"; const t=L();
   let h="<div class='paper"+(db.design.bw?" bw":"")+"' dir='"+dirA+"' style='"+paperStyle()+"'><div style='text-align:center;border-bottom:2px solid #222;padding-bottom:7px'><div style='font-size:1.2em;font-weight:bold'>"+esc(db.info.school)+"</div><div style='font-size:1.03em;font-weight:bold'>"+t.answers+" — "+t.subject+" "+esc(db.info.subject)+" • "+t.grade+" "+esc(db.info.grade)+"</div></div>";
   h+=db.questions.map((q,qi)=>{ let a="";
     if(q.type==="mcq")a="<b>"+t.correct+"</b> "+"ABCD"[q.correct||0]+(q.options[q.correct]? " — "+esc(q.options[q.correct]):"");
-    if(q.ans)a+=(a? "<br>":"")+(q.ans||"");
+    if(q.ans)a+=(a? "<br>":"")+textNumsHTML(q.ans||"");
     return "<div class='pq'><span class='qh'>"+qTitle(qi)+"</span> "+(a||"<span style='color:#888'>—</span>")+"</div>"; }).join("");
   return h+"</div>"; }
-function renderPreview(){ const h=paperHTML()+answersHTML(); $("preview").innerHTML=h; $("printArea").innerHTML=h; }
+function renderPreview(){ $("preview").innerHTML=paperHTML()+answersHTML();
+  if(db.design.prevOne&&db.design.prevSplit!=="half"){ const paper=$("preview").querySelector(".paper");
+    if(paper&&paper.offsetWidth){ const target=paper.offsetWidth*297/210; let guard=0;
+      while(paper.scrollHeight>target&&guard++<6){ const cur=parseFloat(paper.style.fontSize)||db.design.fsize;
+        if(cur<=8)break; paper.style.fontSize=Math.max(8,cur*target/paper.scrollHeight*.98)+"px"; paper.style.lineHeight="1.4"; } } }
+  $("printArea").innerHTML=$("preview").innerHTML; }
 $("btnRefreshPrev").addEventListener("click",()=>{ syncFromEditors(); renderPreview(); msg("تم تحديث المعاينة 👁️",true); });
 $("btnPrint").addEventListener("click",()=>{ syncFromEditors(); renderPreview();
   if(window.Android&&Android.printPage){ Android.printPage(); } else { window.print(); } });
+
+/* ---------- محرر المعادلات الكيميائية ---------- */
+let chemFocus=null;
+function chemStepRow(n){ return "<div class='chem-step' style='border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px'>"+
+  "<div class='row'><div style='flex:0 0 92px'><label>خطوة تفاعل</label><input class='chemIn' data-chem='step' placeholder='١' value='"+(n||"")+"'></div>"+
+  "<div><label>المتفاعلات</label><input class='chemIn' data-chem='react' dir='ltr' placeholder='2H2 + O2'></div></div>"+
+  "<div class='row'><div><label>فوق السهم</label><input class='chemIn' data-chem='above' dir='ltr' placeholder='hv / Δ / catalyst'></div>"+
+  "<div><label>تحت السهم</label><input class='chemIn' data-chem='below' dir='ltr' placeholder='heat / pressure'></div></div>"+
+  "<label>النواتج</label><input class='chemIn' data-chem='prod' dir='ltr' placeholder='2H2O (l)'>"+
+  "<div class='meta' style='margin-top:4px'>السهم: أمامي ⟶ — أضف الحالات (aq) (g) (l) (s) والرواسب ↓ والغازات ↑ من أزرار الإدراج السريع.</div></div>"; }
+function formatChem(s){ let t=esc(String(s||"").trim());
+  t=t.replace(/\^\{?([0-9]*[+-]|[+-])\}?/g,"<sup>$1</sup>");
+  t=t.replace(/([A-Za-z\)\]])(\d+)/g,"$1<sub>$2</sub>");
+  t=t.replace(/-&gt;|→/g,"⟶");
+  return t; }
+function chemHTML(){ const rows=[...document.querySelectorAll(".chem-step")]; const parts=[];
+  rows.forEach(r=>{ const g=k=>r.querySelector("[data-chem='"+k+"']").value.trim();
+    if(!g("react")&&!g("prod"))return;
+    const arrow="<span style='display:inline-block;text-align:center;vertical-align:middle;line-height:1.05;margin:0 6px'>"+
+      (g("above")? "<span style='display:block;font-size:.62em'>"+formatChem(g("above"))+"</span>":"")+
+      "<span style='font-size:1.25em'>⟶</span>"+
+      (g("below")? "<span style='display:block;font-size:.62em'>"+formatChem(g("below"))+"</span>":"")+"</span>";
+    parts.push((g("step")? "<b>("+esc(g("step"))+")</b> ":"")+formatChem(g("react"))+arrow+formatChem(g("prod"))); });
+  return parts.join("<br>"); }
+function chemPreview(){ const h=chemHTML(); $("chemPrev").innerHTML=h||"<span class='meta'>اكتب المتفاعلات والنواتج لتظهر المعاينة هنا</span>"; }
+function openChem(){ if(!document.querySelector(".chem-step"))$("chemSteps").innerHTML=chemStepRow("");
+  chemPreview(); $("chemModal").style.display="block"; }
+$("chemClose").addEventListener("click",()=>{ $("chemModal").style.display="none"; });
+$("chemModal").addEventListener("click",e=>{ if(e.target===$("chemModal"))$("chemModal").style.display="none"; });
+$("chemAddStep").addEventListener("click",()=>{ const n=document.querySelectorAll(".chem-step").length+1;
+  $("chemSteps").insertAdjacentHTML("beforeend",chemStepRow(String(n))); chemPreview(); });
+$("chemSteps").addEventListener("input",chemPreview);
+document.addEventListener("focusin",e=>{ if(e.target.classList&&e.target.classList.contains("chemIn"))chemFocus=e.target; });
+const CHEM_CHIPS=["(aq)","(g)","(l)","(s)","↓","↑","hv","Δ","+","^+" ,"^-","^2+","^2-","^3+","^3-","⟶","⇌","H2O","CO2","O2","H2","NaCl","HCl","NaOH","CaCO3","H2SO4"];
+$("chemChips").innerHTML=CHEM_CHIPS.map((c,i)=>"<span class='chip' data-chemchip='"+i+"'>"+esc(c)+"</span>").join("");
+$("chemChips").querySelectorAll("[data-chemchip]").forEach(ch=>ch.addEventListener("mousedown",e=>{ e.preventDefault();
+  const inp=chemFocus&&document.contains(chemFocus)? chemFocus : document.querySelector("[data-chem='react']");
+  if(!inp)return; inp.focus(); const v=CHEM_CHIPS[+ch.dataset.chemchip];
+  const s=inp.selectionStart==null? inp.value.length : inp.selectionStart, en=inp.selectionEnd==null? s : inp.selectionEnd;
+  inp.value=inp.value.slice(0,s)+(s&&inp.value[s-1]!==" "&&v[0]!=="^"?" ":"")+v+inp.value.slice(en); chemPreview(); }));
+$("chemInsert").addEventListener("click",()=>{ const h=chemHTML();
+  if(!h){ msg("اكتب المتفاعلات والنواتج أولًا",false); return; }
+  insertHTML("<span class='eq' dir='ltr' style='unicode-bidi:isolate'>"+h+"</span>");
+  $("chemModal").style.display="none"; msg("أُدرجت المعادلة الكيميائية ⚗️",true); });
 /* ---------- الأرشيف والنسخ الاحتياطي ---------- */
 function renderArch(){ const w=$("archList");
   w.innerHTML= db.archive.length? db.archive.map(a=>"<div class='row' style='border:1px solid var(--line);border-radius:11px;padding:8px;margin-bottom:7px;align-items:center'><div style='flex:2'><b>"+esc(a.name)+"</b><div class='meta'>"+esc(a.when)+" — "+a.data.questions.length+" سؤال</div></div><button class='btn sm' data-arch-open='"+a.id+"'>فتح</button><button class='btn red sm' data-arch-del='"+a.id+"'>حذف</button></div>").join("") : "<div class='meta'>لا امتحانات محفوظة بعد.</div>";
@@ -579,5 +728,93 @@ $("btnPng").addEventListener("click",async()=>{ syncFromEditors(); renderPreview
 /* ---------- بدء ---------- */
 load(); syncInfoUI(); renderQuestions(); renderPreview();
 </script>
+<script>window.__KODY_CFG={"apk": "ExamDesigner.apk", "ver": "2.6", "dua": false, "wa": false, "upd": true, "dl": "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/ExamDesigner.apk"};</script>
+
+<!-- kody-enhance-2027 -->
+<style id="kody-enhance-css">
+:root{--kody-ease-in:cubic-bezier(.22,1,.36,1);--kody-ease-out:cubic-bezier(.55,0,1,.45);--kody-ease-press:cubic-bezier(.34,1.56,.64,1);--kody-gold:#f5c542}
+html{scroll-behavior:smooth}
+::selection{background:rgba(245,197,66,.45)}
+button,.btn,[role="button"]{transition:transform .18s var(--kody-ease-press),box-shadow .25s var(--kody-ease-in),filter .2s}
+button:active,.btn:active,[role="button"]:active{transform:scale(.97)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(245,197,66,.65);outline-offset:1px}
+#kody-bar{position:sticky;top:0;z-index:99990;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+ padding:6px 10px;background:linear-gradient(90deg,rgba(20,16,4,.94),rgba(58,44,8,.94),rgba(20,16,4,.94));
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,197,66,.55);
+ box-shadow:0 2px 14px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#kody-bar .kody-dua{color:var(--kody-gold);font-size:12.5px;font-weight:700;text-align:center;text-shadow:0 1px 2px #000;line-height:1.5}
+#kody-bar button{background:rgba(245,197,66,.14);color:#ffe97a;border:1px solid rgba(245,197,66,.6);border-radius:999px;
+ padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+#kody-bar button:hover{background:rgba(245,197,66,.3)}
+#kody-upd-banner{position:fixed;inset-inline:10px;bottom:14px;z-index:99999;display:none;align-items:center;gap:10px;justify-content:space-between;
+ background:linear-gradient(135deg,#3a2c08,#141004);color:#fff3b0;border:1.5px solid var(--kody-gold);border-radius:16px;
+ padding:12px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5);font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:14px;font-weight:700;
+ animation:kody-rise .32s var(--kody-ease-in)}
+@keyframes kody-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#kody-upd-banner button{background:linear-gradient(180deg,#ffe97a,#f5c542);color:#241a02;border:0;border-radius:999px;
+ padding:8px 18px;font-weight:800;cursor:pointer;min-height:40px;box-shadow:0 4px 16px rgba(245,197,66,.45)}
+#kody-wa{position:fixed;bottom:78px;inset-inline-end:12px;z-index:99991;background:linear-gradient(180deg,#2ee06f,#128c4a);color:#fff;
+ border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);
+ font-family:'Segoe UI',Tahoma,Arial,sans-serif;transition:transform .18s var(--kody-ease-press)}
+#kody-wa:active{transform:scale(.95)}
+.kody-num{font-variant-numeric:tabular-nums}
+@media print{#kody-bar,#kody-wa,#kody-upd-banner{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.btn{transition:none}#kody-upd-banner{animation:none}}
+</style>
+<script id="kody-enhance-js">
+(function(){
+var CFG=window.__KODY_CFG||{};
+function openExt(u){try{if(window.Android&&Android.openExternal){Android.openExternal(u);return}}catch(e){}window.open(u,'_blank')}
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+function build(){
+ if(document.getElementById('kody-bar')||document.getElementById('kody-wa'))return;
+ var parts=[];
+ if(CFG.dua)parts.push('<span class="kody-dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</span>');
+ if(CFG.upd)parts.push('<button type="button" id="kody-check">🔔 فحص التحديث</button>');
+ if(parts.length&&document.body){var bar=el('<div id="kody-bar" dir="rtl">'+parts.join('')+'</div>');document.body.insertBefore(bar,document.body.firstChild)}
+ if(CFG.wa&&document.body){var wa=el('<a id="kody-wa" href="https://wa.me/9647830819695" dir="rtl">💬 تواصل واستفسار — واتساب</a>');
+  wa.addEventListener('click',function(e){e.preventDefault();openExt('https://wa.me/9647830819695')});document.body.appendChild(wa)}
+ var bn=el('<div id="kody-upd-banner" dir="rtl"><span id="kody-upd-txt"></span><button type="button" id="kody-upd-go">تحديث الآن</button></div>');
+ if(document.body)document.body.appendChild(bn);
+ var go=document.getElementById('kody-upd-go');
+ if(go)go.addEventListener('click',function(){openExt(CFG.dl)});
+ var chk=document.getElementById('kody-check');
+ if(chk)chk.addEventListener('click',function(){check(true)});
+ if(CFG.upd){check(false);document.addEventListener('visibilitychange',function(){if(!document.hidden)check(false)})}
+ animateNums();
+}
+function newer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
+ for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+var lastCheck=0;
+function check(manual){
+ var now=Date.now();if(!manual&&now-lastCheck<60000)return;lastCheck=now;
+ fetch('https://saddamkamel69-stack.github.io/my-apps/apps.json?t='+now,{cache:'no-store'})
+ .then(function(r){return r.json()}).then(function(list){
+  var me=null;for(var i=0;i<list.length;i++)if(list[i].apk===CFG.apk)me=list[i];
+  if(me&&newer(me.ver,CFG.ver)){var bn=document.getElementById('kody-upd-banner');
+   document.getElementById('kody-upd-txt').textContent='🔔 تحديث جديد v'+me.ver+' متوفر';
+   if(bn)bn.style.display='flex';}
+  else if(manual){var c=document.getElementById('kody-check');if(c){var o=c.textContent;c.textContent='✅ أنت على أحدث إصدار';setTimeout(function(){c.textContent=o},2600)}}
+ }).catch(function(){if(manual){var c=document.getElementById('kody-check');if(c){var o=c.textContent;c.textContent='لا يوجد إنترنت للفحص';setTimeout(function(){c.textContent=o},2600)}}});
+}
+function animateNums(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var els=document.querySelectorAll('[class*="stat"] b,[class*="stat"] span,[class*="count"],[data-kody-count]');
+ var done=0;
+ els.forEach(function(e){
+  if(done>=8)return;var t=(e.textContent||'').trim();
+  if(!/^\d{1,7}$/.test(t))return;var target=parseInt(t,10);if(target<2)return;done++;
+  e.classList.add('kody-num');var t0=null;
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/750);var ease=1-Math.pow(1-p,3);
+   if(p<1&&e.textContent.trim()!==String(Math.round(target*ease))&&e.textContent.trim()!==t&&t0&&ts-t0>60){/* external change: abort */if(e.dataset.kodyAbort)return}
+   e.textContent=String(Math.round(target*ease));
+   if(p<1)requestAnimationFrame(step);else e.textContent=t}
+  requestAnimationFrame(step);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /kody-enhance-2027 -->
 </body>
 </html>

@@ -888,5 +888,93 @@ $("subjectsList").innerHTML=SUBJECTS.map(s=>'<option value="'+esc(s)+'">').join(
 fillProfileForm(); applySettings(); renderCenterLine();
 renderStudents(); renderHalls(); renderExams(); renderDistAll();
 </script>
+<script>window.__KODY_CFG={"apk": "ExamHalls.apk", "ver": "1.6", "dua": true, "wa": true, "upd": true, "dl": "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/ExamHalls.apk"};</script>
+
+<!-- kody-enhance-2027 -->
+<style id="kody-enhance-css">
+:root{--kody-ease-in:cubic-bezier(.22,1,.36,1);--kody-ease-out:cubic-bezier(.55,0,1,.45);--kody-ease-press:cubic-bezier(.34,1.56,.64,1);--kody-gold:#f5c542}
+html{scroll-behavior:smooth}
+::selection{background:rgba(245,197,66,.45)}
+button,.btn,[role="button"]{transition:transform .18s var(--kody-ease-press),box-shadow .25s var(--kody-ease-in),filter .2s}
+button:active,.btn:active,[role="button"]:active{transform:scale(.97)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(245,197,66,.65);outline-offset:1px}
+#kody-bar{position:sticky;top:0;z-index:99990;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+ padding:6px 10px;background:linear-gradient(90deg,rgba(20,16,4,.94),rgba(58,44,8,.94),rgba(20,16,4,.94));
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,197,66,.55);
+ box-shadow:0 2px 14px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#kody-bar .kody-dua{color:var(--kody-gold);font-size:12.5px;font-weight:700;text-align:center;text-shadow:0 1px 2px #000;line-height:1.5}
+#kody-bar button{background:rgba(245,197,66,.14);color:#ffe97a;border:1px solid rgba(245,197,66,.6);border-radius:999px;
+ padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+#kody-bar button:hover{background:rgba(245,197,66,.3)}
+#kody-upd-banner{position:fixed;inset-inline:10px;bottom:14px;z-index:99999;display:none;align-items:center;gap:10px;justify-content:space-between;
+ background:linear-gradient(135deg,#3a2c08,#141004);color:#fff3b0;border:1.5px solid var(--kody-gold);border-radius:16px;
+ padding:12px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5);font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:14px;font-weight:700;
+ animation:kody-rise .32s var(--kody-ease-in)}
+@keyframes kody-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#kody-upd-banner button{background:linear-gradient(180deg,#ffe97a,#f5c542);color:#241a02;border:0;border-radius:999px;
+ padding:8px 18px;font-weight:800;cursor:pointer;min-height:40px;box-shadow:0 4px 16px rgba(245,197,66,.45)}
+#kody-wa{position:fixed;bottom:78px;inset-inline-end:12px;z-index:99991;background:linear-gradient(180deg,#2ee06f,#128c4a);color:#fff;
+ border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);
+ font-family:'Segoe UI',Tahoma,Arial,sans-serif;transition:transform .18s var(--kody-ease-press)}
+#kody-wa:active{transform:scale(.95)}
+.kody-num{font-variant-numeric:tabular-nums}
+@media print{#kody-bar,#kody-wa,#kody-upd-banner{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.btn{transition:none}#kody-upd-banner{animation:none}}
+</style>
+<script id="kody-enhance-js">
+(function(){
+var CFG=window.__KODY_CFG||{};
+function openExt(u){try{if(window.Android&&Android.openExternal){Android.openExternal(u);return}}catch(e){}window.open(u,'_blank')}
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+function build(){
+ if(document.getElementById('kody-bar')||document.getElementById('kody-wa'))return;
+ var parts=[];
+ if(CFG.dua)parts.push('<span class="kody-dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</span>');
+ if(CFG.upd)parts.push('<button type="button" id="kody-check">🔔 فحص التحديث</button>');
+ if(parts.length&&document.body){var bar=el('<div id="kody-bar" dir="rtl">'+parts.join('')+'</div>');document.body.insertBefore(bar,document.body.firstChild)}
+ if(CFG.wa&&document.body){var wa=el('<a id="kody-wa" href="https://wa.me/9647830819695" dir="rtl">💬 تواصل واستفسار — واتساب</a>');
+  wa.addEventListener('click',function(e){e.preventDefault();openExt('https://wa.me/9647830819695')});document.body.appendChild(wa)}
+ var bn=el('<div id="kody-upd-banner" dir="rtl"><span id="kody-upd-txt"></span><button type="button" id="kody-upd-go">تحديث الآن</button></div>');
+ if(document.body)document.body.appendChild(bn);
+ var go=document.getElementById('kody-upd-go');
+ if(go)go.addEventListener('click',function(){openExt(CFG.dl)});
+ var chk=document.getElementById('kody-check');
+ if(chk)chk.addEventListener('click',function(){check(true)});
+ if(CFG.upd){check(false);document.addEventListener('visibilitychange',function(){if(!document.hidden)check(false)})}
+ animateNums();
+}
+function newer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
+ for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+var lastCheck=0;
+function check(manual){
+ var now=Date.now();if(!manual&&now-lastCheck<60000)return;lastCheck=now;
+ fetch('https://saddamkamel69-stack.github.io/my-apps/apps.json?t='+now,{cache:'no-store'})
+ .then(function(r){return r.json()}).then(function(list){
+  var me=null;for(var i=0;i<list.length;i++)if(list[i].apk===CFG.apk)me=list[i];
+  if(me&&newer(me.ver,CFG.ver)){var bn=document.getElementById('kody-upd-banner');
+   document.getElementById('kody-upd-txt').textContent='🔔 تحديث جديد v'+me.ver+' متوفر';
+   if(bn)bn.style.display='flex';}
+  else if(manual){var c=document.getElementById('kody-check');if(c){var o=c.textContent;c.textContent='✅ أنت على أحدث إصدار';setTimeout(function(){c.textContent=o},2600)}}
+ }).catch(function(){if(manual){var c=document.getElementById('kody-check');if(c){var o=c.textContent;c.textContent='لا يوجد إنترنت للفحص';setTimeout(function(){c.textContent=o},2600)}}});
+}
+function animateNums(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var els=document.querySelectorAll('[class*="stat"] b,[class*="stat"] span,[class*="count"],[data-kody-count]');
+ var done=0;
+ els.forEach(function(e){
+  if(done>=8)return;var t=(e.textContent||'').trim();
+  if(!/^\d{1,7}$/.test(t))return;var target=parseInt(t,10);if(target<2)return;done++;
+  e.classList.add('kody-num');var t0=null;
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/750);var ease=1-Math.pow(1-p,3);
+   if(p<1&&e.textContent.trim()!==String(Math.round(target*ease))&&e.textContent.trim()!==t&&t0&&ts-t0>60){/* external change: abort */if(e.dataset.kodyAbort)return}
+   e.textContent=String(Math.round(target*ease));
+   if(p<1)requestAnimationFrame(step);else e.textContent=t}
+  requestAnimationFrame(step);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /kody-enhance-2027 -->
 </body>
 </html>
