@@ -122,8 +122,11 @@ table.marks input{width:76px;padding:6px;text-align:center}
 .arcrow{display:flex;gap:7px;align-items:center;background:#fff;border:1.5px solid #c3d2e8;border-radius:12px;padding:9px 11px;margin:7px 0}
 .arcrow b{flex:1;font-size:14.5px}
 .arcrow .iconbtn{flex:none}
-.dua{text-align:center;font-weight:900;font-size:17px;margin:18px 0 4px;
- background:linear-gradient(180deg,#fff,#c0c0c0 45%,#f4f4f4 55%,#8e8e8e);-webkit-background-clip:text;background-clip:text;color:transparent;
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px}.chk input{width:22px;height:22px;flex:none}
+.mathgrid{display:flex;flex-wrap:wrap;gap:6px}.mathgrid .chip{font-family:'Times New Roman',serif;font-size:16px}
+.chemEqRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.chemPrev{background:#fff;border:1.5px dashed #8fb0dd;border-radius:12px;padding:12px;text-align:center;font-family:'Times New Roman',serif;font-size:21px;min-height:54px;direction:ltr}
+.dua{text-align:center;font-weight:900;font-size:15px;margin:18px 0 4px;
+ background:linear-gradient(180deg,#fff6c9,#f5d67b 45%,#d4a017 60%,#9a7414);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 2px 1px rgba(0,0,0,.65))}
 .credit{text-align:center;color:var(--gold2);font-weight:900;font-size:15px;text-shadow:0 2px 0 #7a5c00,0 4px 8px rgba(0,0,0,.5);margin-top:6px;line-height:1.9}
 .wa{display:block;text-align:center;background:linear-gradient(180deg,#2bd46b,#128c4b 65%,#0d7039);color:#fff;font-weight:900;
@@ -192,6 +195,7 @@ table.marks input{width:76px;padding:6px;text-align:center}
   <div class="rowbtns">
    <button class="btn purple sm" data-panel="panelLaws">🧪 قوانين ومعادلات</button>
    <button class="btn green sm" data-panel="panelChem">⚗️ كيمياء</button>
+   <button class="btn gold sm" id="btnMathOpen">🧮 رموز الرياضيات وقوالب المعادلات</button>
   </div>
   <div class="rowbtns">
    <button class="btn sm" data-panel="panelFigs">🔷 مكتبة الأشكال</button>
@@ -211,6 +215,17 @@ table.marks input{width:76px;padding:6px;text-align:center}
    </div>
    <p class="catT">صيغ جاهزة</p>
    <div class="chips" id="chemReady"></div>
+   <p class="catT">⚗️ محرر المعادلات الكيميائية</p>
+   <div id="chemSteps"></div>
+   <div class="rowbtns">
+    <button class="btn sm dark" id="chemAddStep">➕ خطوة تفاعل</button>
+    <button class="btn sm red" id="chemEqClear">مسح المعادلة</button>
+   </div>
+   <p class="note">مفاتيح سريعة (تُدرج في الحقل المحدد) — الأرقام بعد العنصر تصبح سفلية تلقائيًا:</p>
+   <div class="chips" id="chemKeys"></div>
+   <label>معاينة حية</label>
+   <div class="chemPrev" id="chemEqPrev"></div>
+   <button class="btn sm green" id="chemEqInsert">⬇️ إدراج المعادلة في السؤال</button>
   </div>
   <div id="panelFigs" style="display:none"></div>
  </div>
@@ -232,10 +247,31 @@ table.marks input{width:76px;padding:6px;text-align:center}
    <option value="16">١٦</option><option value="17">١٧</option><option value="18">١٨</option>
    <option value="19">١٩</option><option value="20">٢٠</option><option value="22">٢٢</option>
   </select>
-  <label>عدد النسخ المصغرة في الصفحة الواحدة</label>
-  <select id="d-copies"><option value="1">نسخة واحدة كاملة</option><option value="2">نسختان ✂</option><option value="3">٣ نسخ ✂</option></select>
+  <p class="catT">❓ الأسئلة الاختيارية</p>
+  <div class="grid2">
+   <div><label>يجيب الطالب عن (عدد الأسئلة)</label><input id="d-optAnswer" type="number" min="0" placeholder="٠ = الكل"></div>
+   <div><label>من أصل</label><input id="d-optTotal" type="number" min="0" readonly></div>
+  </div>
+  <label>ملاحظة أعلى الأسئلة (تُطبع)</label>
+  <input id="d-optNote" placeholder="مثال: أجب عن خمسة أسئلة فقط، ولكل سؤال عشر درجات">
+  <p class="catT">🌐 لغة الورقة والأرقام</p>
   <label>لغة الورقة</label>
-  <select id="d-lang"><option value="ar">العربية</option><option value="en">English (LTR)</option><option value="fr">Français (LTR)</option></select>
+  <select id="d-lang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="ku">كوردى (سۆرانی)</option></select>
+  <label>أسلوب الأرقام (الدرجات والترقيم)</label>
+  <select id="d-numeral"><option value="ar">عربية ١٢٣</option><option value="en">إنجليزية 1 2 3</option></select>
+  <label>الأرقام داخل نص الأسئلة</label>
+  <select id="d-textDigits"><option value="asis">كما كتبتها</option><option value="ar">عرض ١٢٣</option><option value="en">عرض 123</option></select>
+  <p class="catT">📐 هوامش الورقة (A4) — بالمليمتر</p>
+  <div class="grid2">
+   <div><label>أعلى (مم)</label><input id="d-mT" type="number" min="0" max="60"></div>
+   <div><label>أسفل (مم)</label><input id="d-mB" type="number" min="0" max="60"></div>
+   <div><label>يمين (مم)</label><input id="d-mR" type="number" min="0" max="60"></div>
+   <div><label>يسار (مم)</label><input id="d-mL" type="number" min="0" max="60"></div>
+  </div>
+  <p class="catT">🖼️ تنسيق الورقة</p>
+  <label class="chk"><input type="checkbox" id="d-frame"> إطار الورقة</label>
+  <label class="chk"><input type="checkbox" id="d-divider"> خط فاصل بين الأسئلة</label>
+  <label class="chk"><input type="checkbox" id="d-boldTitle"> تعميق عنوان السؤال</label>
   <label>ورقة الإجابة النموذجية</label>
   <select id="d-ansmode">
    <option value="separate">ورقة منفصلة بعد الأسئلة</option>
@@ -243,7 +279,6 @@ table.marks input{width:76px;padding:6px;text-align:center}
    <option value="none">بدون ورقة إجابة</option>
   </select>
   <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="d-teacher" style="width:22px;height:22px" checked> إظهار اسم مدرس المادة في ذيل الورقة</label>
-  <p class="note">كل الأرقام على الورقة المطبوعة تظهر بأرقام إنكليزية (123) دائمًا.</p>
  </div>
 </div>
 
@@ -255,6 +290,11 @@ table.marks input{width:76px;padding:6px;text-align:center}
    <button class="btn sm" id="btnWord">📄 حفظ Word</button>
    <button class="btn gold sm" id="btnExcel">📊 حفظ Excel</button>
   </div>
+  <label class="chk"><input type="checkbox" id="d-onePage"> جمع كل الأسئلة في صفحة واحدة</label>
+  <label>تقسيم الورقة</label>
+  <select id="d-split"><option value="1">ورقة كاملة</option><option value="2">نصفين أفقي (نموذجان) ✂ خط قص</option></select>
+  <label>حجم خط الورقة (<span id="fontPctVal">100</span>٪)</label>
+  <input id="d-fontPct" type="range" min="60" max="140" step="5" value="100">
   <p class="note">المعاينة الحية أدناه هي الورقة كما ستُطبع تمامًا.</p>
  </div>
  <div class="paper" id="preview"></div>
@@ -310,14 +350,14 @@ table.marks input{width:76px;padding:6px;text-align:center}
   </div>
  </div>
  <div class="card"><h3>ℹ️ حول التطبيق</h3>
-  <p class="note" style="font-size:14px">«صانع الاختبارات» — تطبيق مجاني بالكامل لصناعة أوراق الأسئلة الامتحانية الرسمية: كليشة، محرر أسئلة بأنواعها (مقالي، اختيار من متعدد، صواب/خطأ) وفروعها، قوانين وكيمياء وأشكال جاهزة، استوديو رسم، خرائط مفاهيم، قرآن كريم كامل للبحث والإدراج، وتصدير طباعة وWord وExcel. كل بياناتك محفوظة على جهازك فقط.</p>
+  <p class="note" style="font-size:14px">«صانع الاختبارات» — تطبيق مجاني بالكامل لصناعة أوراق الأسئلة الامتحانية الرسمية: كليشة، محرر أسئلة بأنواعها (مقالي، اختيار من متعدد، صواب/خطأ) وفروعها، قوانين وكيمياء وأشكال جاهزة، استوديو رسم، خرائط مفاهيم، قرآن كريم كامل للبحث والإدراج، وتصدير طباعة وWord وExcel. كل بياناتك محفوظة على جهازك فقط. — الإصدار 1.1</p>
   <a class="wa" href="https://wa.me/9647830819695" id="waBtn">💬 تواصل واستفسار — واتساب</a>
   <button class="btn dark" id="btnPlatform">🌐 منصّة تطبيقات صدام كامل كودي</button>
   <button class="btn red" id="btnClearData">🗑️ مسح كل البيانات</button>
  </div>
 </div>
 
-<div class="dua">نسألكم الدعاء لي ولوالديّ</div>
+<div class="dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</div>
 <div class="credit">برمجة وتصميم: صدام كامل كودي<br>07830819695</div>
 
 <nav id="tabbar">
@@ -372,6 +412,12 @@ table.marks input{width:76px;padding:6px;text-align:center}
  </div>
 </div></div>
 
+<div class="modal" id="mathModal"><div class="box">
+ <h3>🧮 رموز الرياضيات وقوالب المعادلات</h3>
+ <p class="note">اضغط أي رمز أو قالب ليُدرج مباشرة في السؤال المحدد.</p>
+ <div id="mathCats"></div>
+ <button class="btn sm" id="mathClose">إغلاق</button>
+</div></div>
 <input type="file" id="imgFile" accept="image/*" style="display:none">
 <div class="toast" id="toast"></div>
 <div id="printRoot"></div>
@@ -406,8 +452,23 @@ const FIGS=[
  {c:'أحياء',n:'خلية نباتية',s:_svg('<rect x="30" y="35" width="140" height="85" rx="26"/><ellipse cx="100" cy="78" rx="24" ry="16"/><circle cx="66" cy="58" r="9"/><circle cx="140" cy="98" r="11"/><circle cx="140" cy="55" r="6"/><circle cx="62" cy="100" r="6"/>')},
  {c:'أحياء',n:'ورقة نبات',s:_svg('<path d="M100 135 C55 105 40 55 52 18 C95 22 140 55 142 105 C130 128 115 135 100 135 Z"/><path d="M100 135 C92 95 78 60 58 30"/><path d="M88 100 L120 92 M80 72 L112 62"/>')},
  {c:'أحياء',n:'قلب',s:_svg('<path d="M100 128 C60 102 38 78 38 52 A24 24 0 0 1 86 38 A24 24 0 0 1 100 52 A24 24 0 0 1 114 38 A24 24 0 0 1 162 52 C162 78 140 102 100 128 Z"/><path d="M92 30 C92 20 108 20 108 30"/>')},
- {c:'أحياء',n:'عين',s:_svg('<path d="M18 75 C45 35 155 35 182 75 C155 115 45 115 18 75 Z"/><circle cx="100" cy="75" r="26"/><circle cx="100" cy="75" r="11" fill="#12233f"/><circle cx="108" cy="66" r="4" fill="#fff" stroke="none"/>')}
+ {c:'أحياء',n:'عين',s:_svg('<path d="M18 75 C45 35 155 35 182 75 C155 115 45 115 18 75 Z"/><circle cx="100" cy="75" r="26"/><circle cx="100" cy="75" r="11" fill="#12233f"/><circle cx="108" cy="66" r="4" fill="#fff" stroke="none"/>')},
+ {c:'مثلثات',n:'مثلث متساوي الأضلاع',s:_svg('<path d="M100 22 L38 128 L162 128 Z"/><path d="M94 75 L106 75 M66 128 L72 117 M134 128 L128 117"/>')},
+ {c:'مثلثات',n:'مثلث مختلف الأضلاع',s:_svg('<path d="M62 28 L28 125 L172 125 Z"/>')},
+ {c:'مثلثات',n:'مثلث متساوي الساقين',s:_svg('<path d="M100 22 L35 125 L165 125 Z"/>')},
+ {c:'مثلثات',n:'مثلث قائم الزاوية',s:_svg('<path d="M40 120 L40 35 L165 120 Z"/><path d="M40 104 L56 104 L56 120"/>')},
+ {c:'رباعيات',n:'مربع',s:_svg('<rect x="52" y="27" width="96" height="96"/>')},
+ {c:'رباعيات',n:'مستطيل',s:_svg('<rect x="30" y="42" width="140" height="72"/>')},
+ {c:'رباعيات',n:'معيّن',s:_svg('<path d="M100 18 L168 75 L100 132 L32 75 Z"/><path d="M100 18 L100 132 M32 75 L168 75" stroke-dasharray="5 4"/>')},
+ {c:'رباعيات',n:'متوازي أضلاع',s:_svg('<path d="M55 112 L170 112 L145 38 L30 38 Z"/>')},
+ {c:'رباعيات',n:'شبه منحرف',s:_svg('<path d="M62 38 L138 38 L172 115 L28 115 Z"/>')},
+ {c:'رباعيات',n:'طائرة ورقية',s:_svg('<path d="M100 14 L152 62 L100 136 L48 62 Z"/><path d="M100 14 L100 136 M48 62 L152 62" stroke-dasharray="5 4"/>')},
+ {c:'مضلعات منتظمة',n:'خماسي منتظم',s:_poly(5)},
+ {c:'مضلعات منتظمة',n:'سداسي منتظم',s:_poly(6)},
+ {c:'مضلعات منتظمة',n:'سباعي منتظم',s:_poly(7)},
+ {c:'مضلعات منتظمة',n:'ثماني منتظم',s:_poly(8)}
 ];
+function _poly(n){ let pts=''; for(let i=0;i<n;i++){ const a=-Math.PI/2+i*2*Math.PI/n; pts+=(100+56*Math.cos(a)).toFixed(1)+','+(75+56*Math.sin(a)).toFixed(1)+' '; } return _svg('<polygon points="'+pts.trim()+'"/>'); }
 /* ═══ قوانين ومعادلات جاهزة ═══ */
 const LAWS=[
  {g:'⚛️ فيزياء',items:[
@@ -480,6 +541,11 @@ const BRANCH_LABELS=['أ','ب','ج','د','هـ','و','ز','ح'];
 const ORDINALS=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
 function ordWord(i){return ORDINALS[i]||('رقم '+(i+1))}
 function enD(s){return String(s==null?'':s).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6F0))}
+function arD(s){return String(s==null?'':s).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[+c]).replace(/[۰-۹]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c.charCodeAt(0)-0x6F0])}
+function fmtNum(v){ return S.design.numeral==='ar'?arD(enD(v)):enD(v); }
+function fmtTextDigits(html){ const m=S.design.textDigits; if(!m||m==='asis')return String(html==null?'':html);
+ return String(html).split(/(<[^>]*>)/g).map(seg=>seg.startsWith('<')?seg:(m==='ar'?arD(seg):enD(seg))).join(''); }
+function isRTL(L){return L==='ar'||L==='ku'}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display='none',2600)}
 const msg=toast;
@@ -491,13 +557,16 @@ function defaultState(){
    subject:'',grade:'',section:'',time:'ساعتان',total:40,date:'',round:'الدور الأول',teacher:''},
   logo:null,
   questions:[newQ()],
-  design:{cliche:'1',font:18,copies:1,lang:'ar',ansmode:'separate',teacher:true},
+  design:{cliche:'1',font:18,copies:1,lang:'ar',ansmode:'separate',teacher:true,optAnswer:0,optNote:'',numeral:'en',textDigits:'asis',margins:{t:15,b:15,r:15,l:15},frame:false,divider:false,boldTitle:true,onePage:false,fontPct:100},
   theme:0, archive:[]
  };
 }
 let S;
 try{ S=JSON.parse(localStorage.getItem(LSKEY))||defaultState(); }catch(e){ S=defaultState(); }
 if(!S.info)S=defaultState();
+S.design=Object.assign(defaultState().design,S.design||{});
+if(!S.design.margins)S.design.margins={t:15,b:15,r:15,l:15};
+if(S.design.copies>2)S.design.copies=1;
 function save(){ try{localStorage.setItem(LSKEY,JSON.stringify(S))}catch(e){} }
 let curQ=0, focusEd=null;
 /* ═══ التنقل ═══ */
@@ -551,6 +620,7 @@ function insertHTMLAt(ed,html){
 }
 function exec(cmd){ try{ document.execCommand(cmd,false,null); }catch(e){} }
 function renderQuestions(){
+ const _ot=$('d-optTotal'); if(_ot)_ot.value=S.questions.length;
  const list=$('qList'); list.innerHTML='';
  S.questions.forEach((q,qi)=>{
   const card=document.createElement('div');
@@ -784,26 +854,34 @@ const SURAHS=["الفاتحة", "البقرة", "آل عمران", "النساء
 const LBL={
  ar:{exam:'أسئلة الامتحان',subject:'المادة',grade:'الصف',section:'الشعبة',time:'الوقت',total:'الدرجة الكلية',date:'التاريخ',round:'الدور',year:'العام الدراسي',q:'السؤال',deg:'درجة',key:'نموذج الإجابة',sol:'الحل',teacher:'مدرس المادة',correct:'الإجابة الصحيحة',tfT:'صواب',tfF:'خطأ',school:'المدرسة'},
  en:{exam:'Examination Questions',subject:'Subject',grade:'Class',section:'Section',time:'Time',total:'Total',date:'Date',round:'Round',year:'Year',q:'Question',deg:'marks',key:'Answer Key',sol:'Solution',teacher:'Subject Teacher',correct:'Correct answer',tfT:'True',tfF:'False',school:'School'},
- fr:{exam:"Questions d'examen",subject:'Matière',grade:'Classe',section:'Section',time:'Durée',total:'Total',date:'Date',round:'Session',year:'Année',q:'Question',deg:'points',key:'Corrigé',sol:'Solution',teacher:'Enseignant',correct:'Bonne réponse',tfT:'Vrai',tfF:'Faux',school:'École'}};
-function qTextHTML(q){ return q.t||''; }
+ fr:{exam:"Questions d'examen",subject:'Matière',grade:'Classe',section:'Section',time:'Durée',total:'Total',date:'Date',round:'Session',year:'Année',q:'Question',deg:'points',key:'Corrigé',sol:'Solution',teacher:'Enseignant',correct:'Bonne réponse',tfT:'Vrai',tfF:'Faux',school:'École'},
+ tr:{exam:'Sınav Soruları',subject:'Ders',grade:'Sınıf',section:'Şube',time:'Süre',total:'Toplam Puan',date:'Tarih',round:'Dönem',year:'Öğretim Yılı',q:'Soru',deg:'puan',key:'Cevap Anahtarı',sol:'Çözüm',teacher:'Ders Öğretmeni',correct:'Doğru cevap',tfT:'Doğru',tfF:'Yanlış',school:'Okul'},
+ ku:{exam:'پرسیارەکانی تاقیکردنەوە',subject:'بابەت',grade:'پۆل',section:'هۆبە',time:'کات',total:'کۆی نمرە',date:'بەروار',round:'خول',year:'ساڵی خوێندن',q:'پرسیار',deg:'نمرە',key:'وەڵامی نموونەیی',sol:'چارەسەر',teacher:'مامۆستای بابەت',correct:'وەڵامی دروست',tfT:'ڕاست',tfF:'هەڵە',school:'قوتابخانە'}};
+function optNoteText(L){ const d=S.design,n=+d.optAnswer||0,total=S.questions.length; let lines=[];
+ if(n>0&&n<total){ const N=fmtNum(n),T=fmtNum(total);
+  lines.push(L==='en'?('Note: Answer only '+N+' questions out of '+T+'.'):L==='fr'?('Remarque : Répondez à '+N+' questions seulement sur '+T+'.'):L==='tr'?('Not: '+T+' sorudan yalnızca '+N+' tanesini cevaplayınız.'):L==='ku'?('تێبینی: تەنها وەڵامی '+N+' پرسیار بدەرەوە لە کۆی '+T+' پرسیار.'):('ملاحظة: أجب عن '+N+' أسئلة فقط من أصل '+T+' أسئلة.')); }
+ if(d.optNote&&d.optNote.trim())lines.push(fmtTextDigits(esc(d.optNote.trim())));
+ return lines; }
+function qTextHTML(q){ return fmtTextDigits(q.t||''); }
 function questionPaperHTML(q,qi,L,withSol){
- let h='<div style="margin:12px 0"><p style="margin:4px 0"><span class="qnum">'+LBL[L].q+' '+enD(L==='ar'?ordWord(qi):(qi+1))+':</span> <b>('+enD(q.mark)+' '+LBL[L].deg+')</b></p>';
+ const bt=S.design.boldTitle;
+ let h='<div style="margin:12px 0'+(S.design.divider?';border-bottom:1.5px solid #888;padding-bottom:8px':'')+'"><p style="margin:4px 0;font-weight:'+(bt?'900':'normal')+'"><span class="qnum" style="font-weight:'+(bt?'900':'normal')+'">'+LBL[L].q+' '+(L==='ar'?ordWord(qi):fmtNum(qi+1))+':</span> <span style="font-weight:'+(bt?'900':'normal')+'">('+fmtNum(q.mark)+' '+LBL[L].deg+')</span></p>';
  h+='<div>'+qTextHTML(q)+'</div>';
  if(q.type==='mcq'){
   h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:4px 0">';
-  q.opts.forEach((o,oi)=>{ if(o&&o.trim())h+='<div><span dir="ltr"><b>'+'ABCD'[oi]+')</b></span> '+esc(o)+'</div>'; });
+  q.opts.forEach((o,oi)=>{ if(o&&o.trim())h+='<div><span dir="ltr"><b>'+'ABCD'[oi]+')</b></span> '+fmtTextDigits(esc(o))+'</div>'; });
   h+='</div>';
  }
  if(q.type==='tf'){ h+='<p style="margin:3px 0">( &nbsp; ) '+LBL[L].tfT+' &nbsp;&nbsp; ( &nbsp; ) '+LBL[L].tfF+'</p>'; }
- q.branches.forEach((b,bi)=>{ h+='<p style="margin:4px 0 4px 14px"><span class="bl2">'+BRANCH_LABELS[bi]+')</span> '+b.t+' <b>('+enD(b.mark)+' '+LBL[L].deg+')</b></p>'; });
+ q.branches.forEach((b,bi)=>{ h+='<p style="margin:4px 0 4px 14px"><span class="bl2">'+(isRTL(L)?BRANCH_LABELS[bi]:'ABCDEFGH'[bi])+')</span> '+fmtTextDigits(b.t)+' <b>('+fmtNum(b.mark)+' '+LBL[L].deg+')</b></p>'; });
  if(withSol){ h+=solHTML(q,L); }
  return h+'</div>';
 }
 function solHTML(q,L){
  let h='<div style="background:#f4fbf4;border:1.5px solid #a9d8b4;border-radius:8px;padding:6px 10px;margin:5px 0"><b style="color:#15803d">'+LBL[L].sol+':</b> ';
- if(q.type==='mcq')h+='<div>'+LBL[L].correct+': <span dir="ltr"><b>'+'ABCD'[q.correct]+')</b></span> '+esc(q.opts[q.correct]||'')+'</div>';
+ if(q.type==='mcq')h+='<div>'+LBL[L].correct+': <span dir="ltr"><b>'+'ABCD'[q.correct]+')</b></span> '+fmtTextDigits(esc(q.opts[q.correct]||''))+'</div>';
  if(q.type==='tf')h+='<div>'+LBL[L].correct+': '+(q.tf?LBL[L].tfT:LBL[L].tfF)+'</div>';
- h+='<div>'+(q.ans||'…………')+'</div></div>';
+ h+='<div>'+fmtTextDigits(q.ans||'…………')+'</div></div>';
  return h;
 }
 function clicheHTML(L){
@@ -811,55 +889,61 @@ function clicheHTML(L){
  const logo=i&&S.logo?'<img src="'+S.logo+'" style="max-height:74px">':'';
  if(d.cliche==='2'){
   return '<div class="cl"><div style="font-weight:bold;font-size:1.25em">'+esc(i.school||LBL[L].school)+'</div>'
-   +'<div>'+esc(i.republic)+' — '+esc(i.directorate)+' &nbsp;|&nbsp; '+LBL[L].year+': '+esc(enD(i.year))+'</div>'
+   +'<div>'+esc(i.republic)+' — '+esc(i.directorate)+' &nbsp;|&nbsp; '+LBL[L].year+': '+esc(fmtNum(i.year))+'</div>'
    +'<div style="font-weight:bold;margin-top:4px">'+LBL[L].exam+' — '+esc(i.subject)+' — '+LBL[L].round+': '+esc(i.round)+'</div></div>';
  }
  if(d.cliche==='3'){
-  const row=(k,v)=>'<tr><td style="border:1.5px solid #000;padding:5px 9px;font-weight:bold;background:#eee">'+k+'</td><td style="border:1.5px solid #000;padding:5px 9px">'+esc(enD(v))+'</td></tr>';
+  const row=(k,v)=>'<tr><td style="border:1.5px solid #000;padding:5px 9px;font-weight:bold;background:#eee">'+k+'</td><td style="border:1.5px solid #000;padding:5px 9px">'+esc(fmtNum(v))+'</td></tr>';
   return '<table style="width:100%;border-collapse:collapse"><tr><td style="border:none;width:70%">'
    +'<table style="width:100%;border-collapse:collapse">'
    +row(LBL[L].school,i.school)+row(LBL[L].subject,i.subject)+row(LBL[L].grade,i.grade)+row(LBL[L].section,i.section)
    +'</table></td><td style="border:none;text-align:center">'+logo+'<div style="font-size:.85em">'+esc(i.republic)+'<br>'+esc(i.directorate)+'</div></td></tr></table>'
    +'<table style="width:100%;border-collapse:collapse;margin-top:6px"><tr>'
-   +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].time+': '+esc(enD(i.time))+'</td>'
-   +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].total+': '+esc(enD(i.total))+'</td>'
-   +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].date+': '+esc(enD(i.date))+'</td>'
+   +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].time+': '+esc(fmtNum(i.time))+'</td>'
+   +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].total+': '+esc(fmtNum(i.total))+'</td>'
+   +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].date+': '+esc(fmtNum(i.date))+'</td>'
    +'<td style="border:1.5px solid #000;padding:5px 9px">'+LBL[L].round+': '+esc(i.round)+'</td></tr></table>';
  }
  return '<div style="border:3px double #000;padding:10px 12px">'
   +'<table style="width:100%"><tr>'
   +'<td style="width:34%;font-size:.92em;line-height:1.7">'+esc(i.republic)+'<br>'+esc(i.directorate)+'</td>'
   +'<td style="text-align:center"><div style="font-weight:bold;font-size:1.3em">'+esc(i.school||LBL[L].school)+'</div>'
-  +'<div>'+LBL[L].year+': '+esc(enD(i.year))+'</div></td>'
+  +'<div>'+LBL[L].year+': '+esc(fmtNum(i.year))+'</div></td>'
   +'<td style="width:34%;text-align:left">'+logo+'</td></tr></table>'
   +'<div class="cl" style="border-top:2px solid #000;border-bottom:2px solid #000;margin-top:7px;padding:5px 0;font-weight:bold;font-size:1.12em">'
   +LBL[L].exam+' — '+LBL[L].subject+': '+esc(i.subject)+' &nbsp;—&nbsp; '+LBL[L].grade+': '+esc(i.grade)+' &nbsp;—&nbsp; '+LBL[L].round+': '+esc(i.round)+'</div>'
   +'<table style="width:100%;margin-top:6px;font-size:.95em"><tr>'
-  +'<td>'+LBL[L].section+': '+esc(i.section)+'</td><td>'+LBL[L].time+': '+esc(enD(i.time))+'</td>'
-  +'<td>'+LBL[L].total+': '+esc(enD(i.total))+'</td><td>'+LBL[L].date+': '+esc(enD(i.date))+'</td></tr></table></div>';
+  +'<td>'+LBL[L].section+': '+esc(i.section)+'</td><td>'+LBL[L].time+': '+esc(fmtNum(i.time))+'</td>'
+  +'<td>'+LBL[L].total+': '+esc(fmtNum(i.total))+'</td><td>'+LBL[L].date+': '+esc(fmtNum(i.date))+'</td></tr></table></div>';
 }
 function paperHTML(){
  const d=S.design,L=d.lang;
- const fs=Math.round(d.font*(d.copies===2?0.74:d.copies===3?0.62:1));
- let h='<div dir="'+(L==='ar'?'rtl':'ltr')+'" style="font-size:'+fs+'px;line-height:1.9">';
+ let fs=d.font*((+d.fontPct||100)/100)*(d.copies===2?0.74:1);
+ if(d.onePage)fs*=Math.min(1,7/Math.max(7,S.questions.length))*0.92;
+ fs=Math.max(9,Math.round(fs));
+ let h='<div dir="'+(isRTL(L)?'rtl':'ltr')+'" data-onepage="'+(d.onePage?'1':'0')+'" style="font-size:'+fs+'px;line-height:'+(d.onePage?'1.55':'1.9')+(d.frame?';border:2.5px solid #000;outline:1px solid #000;outline-offset:3px;padding:12px':'')+(d.onePage?';page-break-inside:avoid':'')+'">';
  h+=clicheHTML(L);
+ optNoteText(L).forEach(t=>{ h+='<p style="font-weight:bold;border:1.5px solid #000;padding:5px 10px;margin:10px 0">'+t+'</p>'; });
  S.questions.forEach((q,qi)=>{ h+=questionPaperHTML(q,qi,L,d.ansmode==='same'); });
  if(d.teacher&&S.info.teacher)h+='<p style="margin-top:16px">'+LBL[L].teacher+': '+esc(S.info.teacher)+'</p>';
  if(d.ansmode==='separate'){
   h+='<div style="page-break-before:always;border-top:3px double #000;margin-top:20px;padding-top:10px">'
    +'<div class="cl" style="font-weight:bold;font-size:1.2em">'+LBL[L].key+' — '+esc(S.info.subject)+'</div>';
-  S.questions.forEach((q,qi)=>{ h+='<div style="margin:9px 0"><p style="margin:3px 0"><span class="qnum">'+LBL[L].q+' '+enD(L==='ar'?ordWord(qi):(qi+1))+':</span></p>'+solHTML(q,L)+'</div>'; });
+  S.questions.forEach((q,qi)=>{ h+='<div style="margin:9px 0"><p style="margin:3px 0"><span class="qnum">'+LBL[L].q+' '+(L==='ar'?ordWord(qi):fmtNum(qi+1))+':</span></p>'+solHTML(q,L)+'</div>'; });
   h+='</div>';
  }
  return h+'</div>';
 }
+function marginPad(){ const m=S.design.margins||{t:15,b:15,r:15,l:15};
+ return (+m.t||0)+'mm '+(+m.r||0)+'mm '+(+m.b||0)+'mm '+(+m.l||0)+'mm'; }
 function renderPreview(){
- const n=S.design.copies; let h='';
- for(let k=0;k<n;k++){ if(k>0)h+='<div class="cutline">✂ - - - - - - - - - - - - - - - - - - - - ✂</div>'; h+=paperHTML(); }
- $('preview').innerHTML=h;
+ const n=S.design.copies===2?2:1; let h='';
+ for(let k=0;k<n;k++){ if(k>0)h+='<div class="cutline">✂ خط القص - - - - - - - - - - - - - - - - - - ✂</div>'; h+=paperHTML(); }
+ const pv=$('preview'); pv.innerHTML=h; pv.style.padding=marginPad();
+ const ot=$('d-optTotal'); if(ot)ot.value=S.questions.length;
 }
 function bindOutput(){
- $('btnPrint').onclick=()=>{ renderPreview(); $('printRoot').innerHTML='<div class="paper">'+$('preview').innerHTML+'</div>';
+ $('btnPrint').onclick=()=>{ renderPreview(); $('printRoot').innerHTML='<div class="paper" style="padding:'+marginPad()+'">'+$('preview').innerHTML+'</div>';
   try{ window.print(); }catch(e){} };
  $('btnWord').onclick=exportWord;
  $('btnExcel').onclick=exportExcel;
@@ -927,30 +1011,31 @@ function exportWord(){
  P.push(wPara([{t:i.republic+' — '+i.directorate}],{center:true,sz:26}));
  P.push(wPara([{t:i.school||LBL[L].school,b:1}],{center:true,sz:38}));
  P.push(wPara([{t:LBL[L].exam+' — '+LBL[L].subject+': '+i.subject+' — '+LBL[L].grade+': '+i.grade+' — '+LBL[L].round+': '+i.round,b:1}],{center:true,sz:30}));
- P.push(wPara([{t:LBL[L].section+': '+i.section+'   |   '+LBL[L].time+': '+enD(i.time)+'   |   '+LBL[L].total+': '+enD(i.total)+'   |   '+LBL[L].date+': '+enD(i.date)}],{sz:26}));
+ P.push(wPara([{t:LBL[L].section+': '+i.section+'   |   '+LBL[L].time+': '+fmtNum(i.time)+'   |   '+LBL[L].total+': '+fmtNum(i.total)+'   |   '+LBL[L].date+': '+fmtNum(i.date)}],{sz:26}));
+ optNoteText(L).forEach(t=>P.push(wPara([{t:htmlToText(t),b:1}],{sz:28,before:160})));
  S.questions.forEach((q,qi)=>{
-  P.push(wPara([{t:LBL[L].q+' '+enD(L==='ar'?ordWord(qi):(qi+1))+': ('+enD(q.mark)+' '+LBL[L].deg+')',b:1}],{sz:30,before:200}));
-  htmlRuns(q.t).forEach(p=>P.push(wPara(p)));
+  P.push(wPara([{t:LBL[L].q+' '+(L==='ar'?ordWord(qi):fmtNum(qi+1))+': ('+fmtNum(q.mark)+' '+LBL[L].deg+')',b:1}],{sz:30,before:200}));
+  htmlRuns(fmtTextDigits(q.t)).forEach(p=>P.push(wPara(p)));
   if(q.type==='mcq'){ const os=q.opts.map((o,oi)=>o&&o.trim()?'ABCD'[oi]+') '+o.trim():'').filter(Boolean).join('      '); if(os)P.push(wPara([{t:os}])); }
   if(q.type==='tf')P.push(wPara([{t:'( ) '+LBL[L].tfT+'    ( ) '+LBL[L].tfF}]));
-  q.branches.forEach((b,bi)=>{ const bp=htmlRuns(b.t); const runs=[{t:BRANCH_LABELS[bi]+') ',b:1}];
-   if(bp.length)bp[0].forEach(r=>runs.push(r)); runs.push({t:' ('+enD(b.mark)+' '+LBL[L].deg+')',b:1});
+  q.branches.forEach((b,bi)=>{ const bp=htmlRuns(fmtTextDigits(b.t)); const runs=[{t:BRANCH_LABELS[bi]+') ',b:1}];
+   if(bp.length)bp[0].forEach(r=>runs.push(r)); runs.push({t:' ('+fmtNum(b.mark)+' '+LBL[L].deg+')',b:1});
    P.push(wPara(runs)); for(let k=1;k<bp.length;k++)P.push(wPara(bp[k])); });
-  if(d.ansmode==='same'){ P.push(wPara([{t:LBL[L].sol+': ',b:1}])); htmlRuns(q.ans).forEach(p=>P.push(wPara(p))); }
+  if(d.ansmode==='same'){ P.push(wPara([{t:LBL[L].sol+': ',b:1}])); htmlRuns(fmtTextDigits(q.ans)).forEach(p=>P.push(wPara(p))); }
  });
  if(d.teacher&&i.teacher)P.push(wPara([{t:LBL[L].teacher+': '+i.teacher}],{before:240}));
  if(d.ansmode==='separate'){
   P.push("<w:p><w:r><w:br w:type='page'/></w:r></w:p>");
   P.push(wPara([{t:LBL[L].key,b:1}],{center:true,sz:36}));
   S.questions.forEach((q,qi)=>{
-   P.push(wPara([{t:LBL[L].q+' '+enD(L==='ar'?ordWord(qi):(qi+1))+':',b:1}],{sz:30,before:180}));
+   P.push(wPara([{t:LBL[L].q+' '+(L==='ar'?ordWord(qi):fmtNum(qi+1))+':',b:1}],{sz:30,before:180}));
    if(q.type==='mcq')P.push(wPara([{t:LBL[L].correct+': '+'ABCD'[q.correct]+') '+(q.opts[q.correct]||''),b:1}]));
    if(q.type==='tf')P.push(wPara([{t:LBL[L].correct+': '+(q.tf?LBL[L].tfT:LBL[L].tfF),b:1}]));
-   const ap=htmlRuns(q.ans); if(ap.length)ap.forEach(p=>P.push(wPara(p))); else P.push(wPara([{t:'…………'}]));
+   const ap=htmlRuns(fmtTextDigits(q.ans)); if(ap.length)ap.forEach(p=>P.push(wPara(p))); else P.push(wPara([{t:'…………'}]));
   });
  }
  const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
-  +P.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:bottom="1134" w:left="1134" w:right="1134"/></w:sectPr></w:body></w:document>';
+  +P.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'+(d.frame?'<w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="12" w:space="24" w:color="000000"/><w:left w:val="single" w:sz="12" w:space="24" w:color="000000"/><w:bottom w:val="single" w:sz="12" w:space="24" w:color="000000"/><w:right w:val="single" w:sz="12" w:space="24" w:color="000000"/></w:pgBorders>':'')+'<w:pgMar w:top="'+Math.round((+d.margins.t||0)*56.7)+'" w:bottom="'+Math.round((+d.margins.b||0)*56.7)+'" w:left="'+Math.round((+d.margins.l||0)*56.7)+'" w:right="'+Math.round((+d.margins.r||0)*56.7)+'"/></w:sectPr></w:body></w:document>';
  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Traditional Arabic"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style></w:styles>';
  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
@@ -1098,20 +1183,128 @@ function bindArchive(){
  });
  renderArchive();
 }
+
+/* ═══ رموز الرياضيات وقوالب المعادلات ═══ */
+const FRAC=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const MATH_CATS=[
+ {g:'قوالب رياضية جاهزة تُدرج في السؤال مباشرة',items:[
+  ['كسر أ/ب',FRAC('أ','ب')],['جذر √س','√(س)'],['س²','س<sup>2</sup>'],['سⁿ','س<sup>ن</sup>'],
+  ['قانون تربيعي','س = '+FRAC('−ب ± √(ب<sup>2</sup> − 4أج)','2أ')],
+  ['فيثاغورس','أ<sup>2</sup> + ب<sup>2</sup> = ج<sup>2</sup>'],
+  ['مساحة دائرة','م = π نق<sup>2</sup>'],['محيط دائرة','مح = 2 π نق'],
+  ['ميل مستقيم','م = '+FRAC('ص<sub>2</sub> − ص<sub>1</sub>','س<sub>2</sub> − س<sub>1</sub>')],
+  ['مشتقة قوة','د/دس (س<sup>ن</sup>) = ن س<sup>ن−1</sup>'],
+  ['تكامل قوة','∫ س<sup>ن</sup> دس = '+FRAC('س<sup>ن+1</sup>','ن+1')+' + ث'],
+  ['جا²+جتا²','جا<sup>2</sup>θ + جتا<sup>2</sup>θ = 1'],
+  ['متتالية حسابية','ح<sub>ن</sub> = أ + (ن−1)د'],
+  ['مجموع متتالية','ج<sub>ن</sub> = '+FRAC('ن','2')+'(أ + ل)'],
+  ['لوغاريتم','لو<sub>أ</sub> س'],['قيمة مطلقة','|س|'],['نسبة مئوية','٪']]},
+ {g:'العمليات والمقارنات',items:['+','−','×','÷','=','≠','≈','≡','<','>','≤','≥','±','∓','·','٪','‰','∝','∞'].map(x=>[x,x])},
+ {g:'الجبر والجذور والأسس',items:[['س²','س<sup>2</sup>'],['س³','س<sup>3</sup>'],['سⁿ','س<sup>ن</sup>'],['س₁','س<sub>1</sub>'],['√','√'],['∛','∛'],['∜','∜'],['كسر',FRAC('أ','ب')],['|س|','|س|'],['! مضروب','ن!'],['∑','∑'],['∏','∏'],['eˣ','هـ<sup>س</sup>'],['ln','ln'],['log','log']]},
+ {g:'التفاضل والتكامل والنهايات',items:[['∫','∫'],['∮','∮'],['∂','∂'],['d/dx','d/dx'],['Δ','Δ'],['∇','∇'],['lim','lim'],['→ ∞','← ∞'],['نهاية','نها<sub>س←أ</sub> د(س)'],['مشتقة د′(س)','د′(س)'],['تكامل محدد','∫<sub>أ</sub><sup>ب</sup> د(س) دس']]},
+ {g:'المجموعات والمنطق',items:['∈','∉','⊂','⊆','⊃','⊇','∪','∩','∅','∀','∃','∄','⇒','⇔','∧','∨','¬','∴','∵','ℕ','ℤ','ℚ','ℝ','ℂ'].map(x=>[x,x])},
+ {g:'الهندسة والزوايا',items:['∠','∟','°','△','□','○','⊥','∥','∦','≅','∼','≃','⌒','π','θ','φ'].map(x=>[x,x])},
+ {g:'الدوال والمثلثات',items:[['جا','جا'],['جتا','جتا'],['ظا','ظا'],['ظتا','ظتا'],['قا','قا'],['قتا','قتا'],['sin','sin'],['cos','cos'],['tan','tan'],['د(س)','د(س)'],['f(x)','f(x)'],['جا⁻¹','جا<sup>−1</sup>']]},
+ {g:'الأقواس والمصفوفات',items:[['( )','( )'],['[ ]','[ ]'],['{ }','{ }'],['⟨ ⟩','⟨ ⟩'],['| |','| |'],['مصفوفة ٢×٢','<span style="display:inline-block;vertical-align:middle;border-left:2px solid #000;border-right:2px solid #000;padding:0 6px;line-height:1.4">أ&nbsp;&nbsp;ب<br>ج&nbsp;&nbsp;د</span>'],['محدد','<span style="display:inline-block;vertical-align:middle;border-left:2px solid #000;border-right:2px solid #000;padding:0 6px;line-height:1.4">أ&nbsp;&nbsp;ب<br>ج&nbsp;&nbsp;د</span>']]},
+ {g:'الحروف اليونانية',items:['α','β','γ','δ','ε','ζ','η','θ','ι','κ','λ','μ','ν','ξ','π','ρ','σ','τ','υ','φ','χ','ψ','ω','Γ','Δ','Θ','Λ','Ξ','Π','Σ','Φ','Ψ','Ω'].map(x=>[x,x])}
+];
+function mathInit(){
+ $('mathCats').innerHTML=MATH_CATS.map((c,ci)=>'<p class="catT">'+c.g+'</p><div class="mathgrid">'
+  +c.items.map((it,ii)=>'<button class="chip blue" data-math="'+ci+'-'+ii+'">'+it[1]+'</button>').join('')+'</div>').join('');
+ $('mathCats').querySelectorAll('[data-math]').forEach(ch=>ch.onclick=()=>{
+  const [ci,ii]=ch.dataset.math.split('-').map(Number);
+  insertHTMLAt(targetEd(),MATH_CATS[ci].items[ii][1]+'&nbsp;');
+  toast('أُدرج في السؤال'); });
+ $('btnMathOpen').onclick=()=>$('mathModal').classList.add('on');
+ $('mathClose').onclick=()=>$('mathModal').classList.remove('on');
+}
+/* ═══ محرر المعادلات الكيميائية ═══ */
+let chemSteps=[{r:'',p:'',above:'',below:''}], chemFocus=null;
+const CHEM_KEYS=['(aq)','(g)','(l)','(s)','↓','↑','hv','Δ','^+','^-','^2+','^3+','H2','O2','H2O','CO2','+','→'];
+function chemFmt(t){
+ let h=esc(String(t||''));
+ h=h.replace(/\^([0-9]*[+\-])/g,'<sup>$1</sup>');
+ h=h.replace(/([A-Za-z\)\]])([0-9]+)/g,'$1<sub>$2</sub>');
+ return h;
+}
+function chemArrowHTML(above,below){
+ return '<span style="display:inline-block;text-align:center;vertical-align:middle;line-height:1.05;margin:0 6px">'
+  +'<span style="display:block;font-size:.68em;min-height:.8em">'+chemFmt(above)+'</span>'
+  +'<span style="display:block">⟶</span>'
+  +'<span style="display:block;font-size:.68em;min-height:.8em">'+chemFmt(below)+'</span></span>';
+}
+function chemEqHTML(){
+ return chemSteps.map(st=>chemFmt(st.r)+chemArrowHTML(st.above,st.below)+chemFmt(st.p)).join(' ');
+}
+function chemEqRender(){
+ const box=$('chemSteps'); box.innerHTML='';
+ chemSteps.forEach((st,i)=>{
+  const row=document.createElement('div'); row.className='chemEqRow';
+  row.innerHTML='<div><label>متفاعلات'+(chemSteps.length>1?' (خطوة '+(i+1)+')':'')+'</label><input data-ce="r" dir="ltr" placeholder="2H2 + O2" value="'+esc(st.r)+'"></div>'
+   +'<div><label>نواتج</label><input data-ce="p" dir="ltr" placeholder="2H2O" value="'+esc(st.p)+'"></div>'
+   +'<div><label>فوق السهم → (Δ / P …)</label><input data-ce="above" dir="ltr" placeholder="Δ" value="'+esc(st.above)+'"></div>'
+   +'<div><label>تحت السهم</label><input data-ce="below" dir="ltr" placeholder="" value="'+esc(st.below)+'"></div>'
+   +(chemSteps.length>1?'<button class="btn sm red" data-ce-del="'+i+'">حذف الخطوة</button>':'');
+  row.querySelectorAll('[data-ce]').forEach(inp=>{
+   inp.addEventListener('input',()=>{ st[inp.dataset.ce]=inp.value; $('chemEqPrev').innerHTML=chemEqHTML(); });
+   inp.addEventListener('focus',()=>{ chemFocus=inp; });
+  });
+  const del=row.querySelector('[data-ce-del]');
+  if(del)del.onclick=()=>{ chemSteps.splice(i,1); chemEqRender(); };
+  box.appendChild(row);
+ });
+ $('chemEqPrev').innerHTML=chemEqHTML();
+}
+function chemEqInit(){
+ $('chemKeys').innerHTML=CHEM_KEYS.map(k=>'<button class="chip green" data-ckey="'+esc(k)+'">'+esc(k)+'</button>').join('');
+ $('chemKeys').querySelectorAll('[data-ckey]').forEach(ch=>ch.onclick=()=>{
+  const inp=chemFocus&&document.contains(chemFocus)?chemFocus:document.querySelector('#chemSteps [data-ce="r"]');
+  if(!inp)return; inp.focus();
+  const a=inp.selectionStart==null?inp.value.length:inp.selectionStart, b=inp.selectionEnd==null?a:inp.selectionEnd;
+  inp.value=inp.value.slice(0,a)+ch.dataset.ckey+inp.value.slice(b);
+  inp.dispatchEvent(new Event('input',{bubbles:true})); chemFocus=inp;
+ });
+ $('chemAddStep').onclick=()=>{ const last=chemSteps[chemSteps.length-1];
+  chemSteps.push({r:last.p||'',p:'',above:'',below:''}); chemEqRender(); };
+ $('chemEqClear').onclick=()=>{ chemSteps=[{r:'',p:'',above:'',below:''}]; chemEqRender(); };
+ $('chemEqInsert').onclick=()=>{
+  if(!chemSteps.some(st=>st.r.trim()||st.p.trim())){ toast('اكتب المتفاعلات والنواتج أولًا'); return; }
+  insertHTMLAt(targetEd(),'<span class="ltrb" dir="ltr">'+chemEqHTML()+'</span>&nbsp;');
+  toast('أُدرجت المعادلة الكيميائية'); };
+ chemEqRender();
+}
 /* ═══ التنسيق والإعدادات ═══ */
 function applyDesignInputs(){
- $('d-cliche').value=S.design.cliche; $('d-font').value=String(S.design.font);
- $('d-copies').value=String(S.design.copies); $('d-lang').value=S.design.lang;
- $('d-ansmode').value=S.design.ansmode; $('d-teacher').checked=!!S.design.teacher;
+ const d=S.design;
+ $('d-cliche').value=d.cliche; $('d-font').value=String(d.font);
+ $('d-lang').value=d.lang; $('d-ansmode').value=d.ansmode; $('d-teacher').checked=!!d.teacher;
+ $('d-optAnswer').value=d.optAnswer||0; $('d-optTotal').value=S.questions.length; $('d-optNote').value=d.optNote||'';
+ $('d-numeral').value=d.numeral||'en'; $('d-textDigits').value=d.textDigits||'asis';
+ $('d-mT').value=d.margins.t; $('d-mB').value=d.margins.b; $('d-mR').value=d.margins.r; $('d-mL').value=d.margins.l;
+ $('d-frame').checked=!!d.frame; $('d-divider').checked=!!d.divider; $('d-boldTitle').checked=!!d.boldTitle;
+ $('d-onePage').checked=!!d.onePage; $('d-split').value=String(d.copies===2?2:1);
+ $('d-fontPct').value=d.fontPct||100; $('fontPctVal').textContent=d.fontPct||100;
 }
 function bindDesign(){
  applyDesignInputs();
- $('d-cliche').onchange=e=>{ S.design.cliche=e.target.value; save(); };
- $('d-font').onchange=e=>{ S.design.font=+e.target.value; save(); };
- $('d-copies').onchange=e=>{ S.design.copies=+e.target.value; save(); };
- $('d-lang').onchange=e=>{ S.design.lang=e.target.value; save(); };
- $('d-ansmode').onchange=e=>{ S.design.ansmode=e.target.value; save(); };
- $('d-teacher').onchange=e=>{ S.design.teacher=e.target.checked; save(); };
+ const upd=()=>{ save(); renderPreview(); };
+ $('d-cliche').onchange=e=>{ S.design.cliche=e.target.value; upd(); };
+ $('d-font').onchange=e=>{ S.design.font=+e.target.value; upd(); };
+ $('d-lang').onchange=e=>{ S.design.lang=e.target.value; upd(); };
+ $('d-ansmode').onchange=e=>{ S.design.ansmode=e.target.value; upd(); };
+ $('d-teacher').onchange=e=>{ S.design.teacher=e.target.checked; upd(); };
+ $('d-optAnswer').addEventListener('input',e=>{ S.design.optAnswer=Math.max(0,+e.target.value||0); upd(); });
+ $('d-optNote').addEventListener('input',e=>{ S.design.optNote=e.target.value; upd(); });
+ $('d-numeral').onchange=e=>{ S.design.numeral=e.target.value; upd(); };
+ $('d-textDigits').onchange=e=>{ S.design.textDigits=e.target.value; upd(); };
+ [['d-mT','t'],['d-mB','b'],['d-mR','r'],['d-mL','l']].forEach(([id,k])=>{
+  $(id).addEventListener('input',e=>{ S.design.margins[k]=Math.min(60,Math.max(0,+e.target.value||0)); upd(); }); });
+ $('d-frame').onchange=e=>{ S.design.frame=e.target.checked; upd(); };
+ $('d-divider').onchange=e=>{ S.design.divider=e.target.checked; upd(); };
+ $('d-boldTitle').onchange=e=>{ S.design.boldTitle=e.target.checked; upd(); };
+ $('d-onePage').onchange=e=>{ S.design.onePage=e.target.checked; upd(); };
+ $('d-split').onchange=e=>{ S.design.copies=+e.target.value; upd(); };
+ $('d-fontPct').addEventListener('input',e=>{ S.design.fontPct=+e.target.value; $('fontPctVal').textContent=e.target.value; upd(); });
 }
 function openExt(url){
  if(window.Android&&typeof Android.openExternal==='function'){ Android.openExternal(url); return; }
@@ -1138,7 +1331,7 @@ function init(){
  bindInfo(); renderTemplates(); renderQuestions(); bindPanels(); bindImgFile();
  $('btnAddQ').onclick=addQuestion;
  bindDesign(); bindOutput(); bindMarks(); bindExtras(); bindArchive(); bindSettings();
- drawInit(); cmapInit(); chemRender(); renderPreview();
+ drawInit(); cmapInit(); chemRender(); mathInit(); chemEqInit(); renderPreview();
 }
 init();
 window.__TM={ get state(){return S}, go, applyTemplate, insertFig, addQuestion,
@@ -1146,7 +1339,95 @@ window.__TM={ get state(){return S}, go, applyTemplate, insertFig, addQuestion,
  searchQuran, drawInsert, cmapInsert, setCmap:(c,kids)=>{ $('cmCenter').value=c; cmKids=kids.slice(); renderCmInputs(); renderCmap(); },
  drawAddRect:()=>{ const el=mkEl('rect',{x:50,y:50,width:120,height:80,fill:'none',stroke:'#12233f','stroke-width':4}); $('drawSvg').appendChild(el); },
  openDraw:()=>$('drawModal').classList.add('on'), openCmap:()=>{ $('cmapModal').classList.add('on'); renderCmap(); },
- qTotal, FIGS, TEMPLATES };
+ qTotal, FIGS, TEMPLATES, MATH_CATS, chemFmt, chemEqHTML, setChemSteps:v=>{chemSteps=v;chemEqRender();}, optNoteText, fmtNum, fmtTextDigits };
 </script>
+<script>window.__KODY_CFG={"apk": "TestMaker.apk", "ver": "1.2", "dua": false, "wa": false, "upd": true, "dl": "https://raw.githubusercontent.com/saddamkamel69-stack/my-apps/main/TestMaker.apk"};</script>
+
+<!-- kody-enhance-2027 -->
+<style id="kody-enhance-css">
+:root{--kody-ease-in:cubic-bezier(.22,1,.36,1);--kody-ease-out:cubic-bezier(.55,0,1,.45);--kody-ease-press:cubic-bezier(.34,1.56,.64,1);--kody-gold:#f5c542}
+html{scroll-behavior:smooth}
+::selection{background:rgba(245,197,66,.45)}
+button,.btn,[role="button"]{transition:transform .18s var(--kody-ease-press),box-shadow .25s var(--kody-ease-in),filter .2s}
+button:active,.btn:active,[role="button"]:active{transform:scale(.97)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(245,197,66,.65);outline-offset:1px}
+#kody-bar{position:sticky;top:0;z-index:99990;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+ padding:6px 10px;background:linear-gradient(90deg,rgba(20,16,4,.94),rgba(58,44,8,.94),rgba(20,16,4,.94));
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,197,66,.55);
+ box-shadow:0 2px 14px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#kody-bar .kody-dua{color:var(--kody-gold);font-size:12.5px;font-weight:700;text-align:center;text-shadow:0 1px 2px #000;line-height:1.5}
+#kody-bar button{background:rgba(245,197,66,.14);color:#ffe97a;border:1px solid rgba(245,197,66,.6);border-radius:999px;
+ padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+#kody-bar button:hover{background:rgba(245,197,66,.3)}
+#kody-upd-banner{position:fixed;inset-inline:10px;bottom:14px;z-index:99999;display:none;align-items:center;gap:10px;justify-content:space-between;
+ background:linear-gradient(135deg,#3a2c08,#141004);color:#fff3b0;border:1.5px solid var(--kody-gold);border-radius:16px;
+ padding:12px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5);font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:14px;font-weight:700;
+ animation:kody-rise .32s var(--kody-ease-in)}
+@keyframes kody-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#kody-upd-banner button{background:linear-gradient(180deg,#ffe97a,#f5c542);color:#241a02;border:0;border-radius:999px;
+ padding:8px 18px;font-weight:800;cursor:pointer;min-height:40px;box-shadow:0 4px 16px rgba(245,197,66,.45)}
+#kody-wa{position:fixed;bottom:78px;inset-inline-end:12px;z-index:99991;background:linear-gradient(180deg,#2ee06f,#128c4a);color:#fff;
+ border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);
+ font-family:'Segoe UI',Tahoma,Arial,sans-serif;transition:transform .18s var(--kody-ease-press)}
+#kody-wa:active{transform:scale(.95)}
+.kody-num{font-variant-numeric:tabular-nums}
+@media print{#kody-bar,#kody-wa,#kody-upd-banner{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.btn{transition:none}#kody-upd-banner{animation:none}}
+</style>
+<script id="kody-enhance-js">
+(function(){
+var CFG=window.__KODY_CFG||{};
+function openExt(u){try{if(window.Android&&Android.openExternal){Android.openExternal(u);return}}catch(e){}window.open(u,'_blank')}
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+function build(){
+ if(document.getElementById('kody-bar')||document.getElementById('kody-wa'))return;
+ var parts=[];
+ if(CFG.dua)parts.push('<span class="kody-dua">🤲 اللهم اجعل هذا العمل صدقة جارية لي ولوالديّ، واغفر لنا وارحمنا وارزقنا حسن الخاتمة 🤲</span>');
+ if(CFG.upd)parts.push('<button type="button" id="kody-check">🔔 فحص التحديث</button>');
+ if(parts.length&&document.body){var bar=el('<div id="kody-bar" dir="rtl">'+parts.join('')+'</div>');document.body.insertBefore(bar,document.body.firstChild)}
+ if(CFG.wa&&document.body){var wa=el('<a id="kody-wa" href="https://wa.me/9647830819695" dir="rtl">💬 تواصل واستفسار — واتساب</a>');
+  wa.addEventListener('click',function(e){e.preventDefault();openExt('https://wa.me/9647830819695')});document.body.appendChild(wa)}
+ var bn=el('<div id="kody-upd-banner" dir="rtl"><span id="kody-upd-txt"></span><button type="button" id="kody-upd-go">تحديث الآن</button></div>');
+ if(document.body)document.body.appendChild(bn);
+ var go=document.getElementById('kody-upd-go');
+ if(go)go.addEventListener('click',function(){openExt(CFG.dl)});
+ var chk=document.getElementById('kody-check');
+ if(chk)chk.addEventListener('click',function(){check(true)});
+ if(CFG.upd){check(false);document.addEventListener('visibilitychange',function(){if(!document.hidden)check(false)})}
+ animateNums();
+}
+function newer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
+ for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+var lastCheck=0;
+function check(manual){
+ var now=Date.now();if(!manual&&now-lastCheck<60000)return;lastCheck=now;
+ fetch('https://saddamkamel69-stack.github.io/my-apps/apps.json?t='+now,{cache:'no-store'})
+ .then(function(r){return r.json()}).then(function(list){
+  var me=null;for(var i=0;i<list.length;i++)if(list[i].apk===CFG.apk)me=list[i];
+  if(me&&newer(me.ver,CFG.ver)){var bn=document.getElementById('kody-upd-banner');
+   document.getElementById('kody-upd-txt').textContent='🔔 تحديث جديد v'+me.ver+' متوفر';
+   if(bn)bn.style.display='flex';}
+  else if(manual){var c=document.getElementById('kody-check');if(c){var o=c.textContent;c.textContent='✅ أنت على أحدث إصدار';setTimeout(function(){c.textContent=o},2600)}}
+ }).catch(function(){if(manual){var c=document.getElementById('kody-check');if(c){var o=c.textContent;c.textContent='لا يوجد إنترنت للفحص';setTimeout(function(){c.textContent=o},2600)}}});
+}
+function animateNums(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var els=document.querySelectorAll('[class*="stat"] b,[class*="stat"] span,[class*="count"],[data-kody-count]');
+ var done=0;
+ els.forEach(function(e){
+  if(done>=8)return;var t=(e.textContent||'').trim();
+  if(!/^\d{1,7}$/.test(t))return;var target=parseInt(t,10);if(target<2)return;done++;
+  e.classList.add('kody-num');var t0=null;
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/750);var ease=1-Math.pow(1-p,3);
+   if(p<1&&e.textContent.trim()!==String(Math.round(target*ease))&&e.textContent.trim()!==t&&t0&&ts-t0>60){/* external change: abort */if(e.dataset.kodyAbort)return}
+   e.textContent=String(Math.round(target*ease));
+   if(p<1)requestAnimationFrame(step);else e.textContent=t}
+  requestAnimationFrame(step);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /kody-enhance-2027 -->
 </body>
 </html>
