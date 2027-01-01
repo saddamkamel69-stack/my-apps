@@ -14,7 +14,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "546345261407",
   appId: "1:546345261407:web:7220b2a484a3e96f23feea"
 };
-const APP_VERSION = "1.3";
+const APP_VERSION = "1.4";
 const APP_FILE = "KodyMessenger.apk";
 </script>
 <style>
@@ -796,14 +796,16 @@ function initFirebase(){
   if(!user){me=null;$("tabs").style.display="none";show("scr-auth");return}
   me=user;
   const ref=db.collection("users").doc(user.uid);
-  const snap=await ref.get();
+  let snap;try{snap=await ref.get()}catch(e){snap={exists:false}}
+  try{
   if(!snap.exists){
    const name=user.displayName||(user.email?user.email.split("@")[0]:"مستخدم "+(user.phoneNumber||"").slice(-4));
    await ref.set({name,username:name.toLowerCase().replace(/\s+/g,""),
     usernameLower:name.toLowerCase().replace(/\s+/g,""),email:(user.email||"").toLowerCase(),
     phone:user.phoneNumber||"",photo:"",online:true,lastSeen:FV().serverTimestamp(),createdAt:FV().serverTimestamp()});
   }
-  unsubs.push(ref.onSnapshot(s=>{myProfile=s.data();renderMe()}));
+  }catch(e){/* الملف يُستكمل لاحقًا، لا نوقف الدخول */}
+  unsubs.push(ref.onSnapshot(s=>{myProfile=s.data();renderMe()},()=>{}));
   presence();
   $("tabs").style.display="flex";show("scr-chats");curTab="chats";
   listenChats();listenCalls();checkUpdate(false);
@@ -848,7 +850,12 @@ function authErr(e){
  return {"auth/email-already-in-use":"البريد مستخدم من قبل — سجّل الدخول",
   "auth/wrong-password":"كلمة السر غير صحيحة","auth/user-not-found":"لا حساب بهذا البريد",
   "auth/invalid-credential":"البريد أو كلمة السر غير صحيحة",
-  "auth/network-request-failed":"لا اتصال بالإنترنت",
+  "auth/network-request-failed":"لا اتصال بالإنترنت — تحقق من الشبكة وحاول مجددًا",
+  "permission-denied":"تعذّر الوصول لقاعدة البيانات — حاول مجددًا، وإن تكرر أخبر المطوّر",
+  "auth/weak-password":"كلمة السر ضعيفة — 6 أحرف فأكثر",
+  "auth/invalid-email":"صيغة البريد غير صحيحة",
+  "auth/user-disabled":"هذا الحساب موقوف",
+  "auth/requires-recent-login":"سجّل الدخول مجددًا لإتمام العملية",
   "auth/invalid-phone-number":"رقم الموبايل غير صحيح — اكتبه بصيغة 0780…",
   "auth/too-many-requests":"محاولات كثيرة — انتظر قليلًا ثم حاول",
   "auth/quota-exceeded":"حصة رسائل SMS في مشروع Firebase انتهت أو غير مفعّلة للعراق — فعّل Phone/Blaze في المشروع أو ادخل بالبريد",
@@ -873,11 +880,12 @@ $("authGo").onclick=async()=>{
    if(!name){toast("أدخل اسمك الكامل");$("authGo").disabled=false;return}
    if(!/^\+\d{10,15}$/.test(phone)){toast("أدخل رقم موبايلك صحيحًا، مثال: 07801234567");$("authGo").disabled=false;return}
    if(!user)user="u"+phone.replace(/\D/g,"").slice(-9);
-   let dup=await db.collection("users").where("usernameLower","==",user).limit(1).get();
-   if(!dup.empty&&$("auUser").value.trim()){toast("⚠️ اسم المستخدم مستخدم — اختر غيره أو اتركه فارغًا");$("authGo").disabled=false;return}
-   while(!dup.empty){user=user+Math.floor(Math.random()*90+10);
-    dup=await db.collection("users").where("usernameLower","==",user).limit(1).get()}
+   /* إنشاء الحساب أولًا: قواعد Firestore تمنع القراءة قبل تسجيل الدخول،
+      ففحص اسم المستخدم قبل إنشاء الحساب كان يفشل دائمًا ويوقف التسجيل */
    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+   try{let dup=await db.collection("users").where("usernameLower","==",user).limit(1).get();
+    while(!dup.empty&&dup.docs[0].id!==cred.user.uid){user=user+Math.floor(Math.random()*90+10);
+     dup=await db.collection("users").where("usernameLower","==",user).limit(1).get()}}catch(_){}
    await cred.user.updateProfile({displayName:name});
    await db.collection("users").doc(cred.user.uid).set({name,username:user,usernameLower:user,
     email:email.toLowerCase(),phone,photo:"",online:true,
