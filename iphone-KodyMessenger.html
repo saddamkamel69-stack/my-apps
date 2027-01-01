@@ -14,7 +14,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "546345261407",
   appId: "1:546345261407:web:7220b2a484a3e96f23feea"
 };
-const APP_VERSION = "1.2";
+const APP_VERSION = "1.3";
 const APP_FILE = "KodyMessenger.apk";
 </script>
 <style>
@@ -292,12 +292,12 @@ service cloud.firestore {
     <div class="mut">مراسلة الكودي — حسابك محفوظ دائمًا، تدخل مرة واحدة وتبقى مسجّلًا</div>
    </div>
    <div class="seg glass">
-    <button id="modeEmail" class="on">📧 البريد</button>
+    <button id="modeEmail" class="on">✅ تسجيل مجاني بالبريد</button>
     <button id="modePhone">📱 رقم الموبايل + كود</button>
    </div>
    <div id="regFields" style="display:none">
     <input id="auName" placeholder="الاسم الكامل" autocomplete="name">
-    <input id="auUser" placeholder="اسم المستخدم (إنجليزي، بدون مسافات)" autocomplete="username">
+    <input id="auUser" placeholder="اسم المستخدم (اختياري — يُولَّد تلقائيًا إن تركته)" autocomplete="username">
     <input id="auPhone" class="phonein" type="tel" placeholder="رقم الموبايل (مثال: 07801234567)" autocomplete="tel">
    </div>
    <div id="emailFields">
@@ -311,16 +311,16 @@ service cloud.firestore {
     <button class="btn ghost" id="forgotBtn">نسيت كلمة السر؟ أرسل رابط الاستعادة</button>
    </div>
    <div id="phoneFields" style="display:none">
-    <input id="otpPhone" class="phonein" type="tel" placeholder="رقم الموبايل العراقي: 07801234567" autocomplete="tel">
     <button class="btn" id="otpSend">📩 إرسال كود التسجيل SMS</button>
     <div id="otpStep2" style="display:none">
      <input id="otpCode" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code">
      <button class="btn green" id="otpVerify">✔️ تأكيد الكود والدخول</button>
      <button class="btn ghost" id="otpResend">إعادة إرسال الكود</button>
     </div>
-    <p class="mut">بصراحة: إرسال SMS يعتمد على إعدادات مشروع Firebase (تفعيل Phone في Authentication وحصة الرسائل والمنطقة). إن طلب Firebase ترقية Blaze لإرسال SMS إلى العراق فلن يصل الكود حتى تُفعَّل — عندها استخدم الدخول بالبريد، ولن نخترع لك كودًا وهميًا أبدًا.</p>
+    <p class="mut">بصراحة: كود SMS قد لا يعمل داخل التطبيق (تحقق reCAPTCHA لا يقبل أصل WebView، وFirebase قد يطلب خطة Blaze المدفوعة للرسائل). التسجيل المجاني المضمون: تبويب «تسجيل مجاني بالبريد» — الاسم ورقم الموبايل والبريد وكلمة السر في نموذج واحد، ويكتمل فورًا دون كود. لن نخترع لك كودًا وهميًا أبدًا.</p>
     <div id="recaptchaBox"></div>
    </div>
+   <p class="mut" id="otpMsg" style="display:none;color:#ffd54a;font-weight:700"></p>
    <button class="btn ghost" id="authSwitch">ليس عندي حساب — إنشاء حساب جديد</button>
    <p class="mut">حسابك ورسائلك تُحفظ على سيرفر Firebase الخاص بالمشروع، وتعمل على أي جهاز تسجّل منه بنفس الحساب، ويبقى تسجيلك محفوظًا عند فتح التطبيق.</p>
   </div>
@@ -834,11 +834,12 @@ $("modeEmail").onclick=()=>setAuthMode("email");
 $("modePhone").onclick=()=>setAuthMode("phone");
 $("passEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";
  $("passEye").textContent=p.type==="password"?"👁️":"🙈"};
-$("authSwitch").onclick=()=>{regMode=!regMode;
- $("authTitle").textContent=regMode?"🆕 إنشاء حساب جديد":"🔐 تسجيل الدخول";
- $("authGo").textContent=regMode?"إنشاء الحساب":"دخول";
+function setRegMode(v){regMode=v;
+ $("authTitle").textContent=regMode?"🆕 إنشاء حساب جديد مجانًا":"🔐 تسجيل الدخول";
+ $("authGo").textContent=regMode?"✅ إنشاء الحساب مجانًا — دون كود SMS":"دخول";
  $("authSwitch").textContent=regMode?"عندي حساب — تسجيل الدخول":"ليس عندي حساب — إنشاء حساب جديد";
- setAuthMode(authMode)};
+ setAuthMode(authMode)}
+$("authSwitch").onclick=()=>setRegMode(!regMode);
 async function setPersistence(){
  try{await auth.setPersistence($("rememberMe").checked
   ?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)}catch(e){}
@@ -854,7 +855,11 @@ function authErr(e){
   "auth/operation-not-allowed":"الدخول برقم الموبايل غير مفعّل في مشروع Firebase (Authentication ← Phone) — فعّله أو ادخل بالبريد",
   "auth/invalid-verification-code":"الكود غير صحيح — تأكد من SMS",
   "auth/code-expired":"انتهت صلاحية الكود — اطلب كودًا جديدًا",
-  "auth/captcha-check-failed":"تعذّر تحقق reCAPTCHA في هذا الجهاز — جرّب الدخول بالبريد"}[e.code]||e.message;
+  "auth/captcha-check-failed":"تعذّر تحقق reCAPTCHA داخل التطبيق — أكمل التسجيل المجاني بالبريد",
+  "auth/internal-error":"كود SMS لا يعمل داخل التطبيق حاليًا (تحقق reCAPTCHA/Firebase) — أكمل التسجيل المجاني بالبريد، اسمك ورقمك محفوظان في النموذج",
+  "auth/unauthorized-domain":"كود SMS غير مصرّح لهذا الأصل داخل التطبيق — أكمل التسجيل المجاني بالبريد",
+  "auth/app-not-authorized":"كود SMS غير مصرّح لهذا التطبيق — أكمل التسجيل المجاني بالبريد",
+  "auth/billing-not-enabled":"إرسال SMS يحتاج خطة Firebase المدفوعة — أكمل التسجيل المجاني بالبريد دون دفع"}[e.code]||e.message;
 }
 $("authGo").onclick=async()=>{
  const email=$("auEmail").value.trim(),pass=$("auPass").value;
@@ -862,17 +867,23 @@ $("authGo").onclick=async()=>{
  $("authGo").disabled=true;await setPersistence();
  try{
   if(regMode){
-   const name=$("auName").value.trim(),user=$("auUser").value.trim().toLowerCase().replace(/\s+/g,"");
+   const name=$("auName").value.trim();
+   let user=$("auUser").value.trim().toLowerCase().replace(/[^a-z0-9_.]/g,"");
    const phone=normalizePhone($("auPhone").value);
-   if(!name||!user){toast("أدخل الاسم واسم المستخدم");$("authGo").disabled=false;return}
-   const dup=await db.collection("users").where("usernameLower","==",user).limit(1).get();
-   if(!dup.empty){toast("⚠️ اسم المستخدم مستخدم — اختر غيره");$("authGo").disabled=false;return}
+   if(!name){toast("أدخل اسمك الكامل");$("authGo").disabled=false;return}
+   if(!/^\+\d{10,15}$/.test(phone)){toast("أدخل رقم موبايلك صحيحًا، مثال: 07801234567");$("authGo").disabled=false;return}
+   if(!user)user="u"+phone.replace(/\D/g,"").slice(-9);
+   let dup=await db.collection("users").where("usernameLower","==",user).limit(1).get();
+   if(!dup.empty&&$("auUser").value.trim()){toast("⚠️ اسم المستخدم مستخدم — اختر غيره أو اتركه فارغًا");$("authGo").disabled=false;return}
+   while(!dup.empty){user=user+Math.floor(Math.random()*90+10);
+    dup=await db.collection("users").where("usernameLower","==",user).limit(1).get()}
    const cred=await auth.createUserWithEmailAndPassword(email,pass);
    await cred.user.updateProfile({displayName:name});
    await db.collection("users").doc(cred.user.uid).set({name,username:user,usernameLower:user,
     email:email.toLowerCase(),phone,photo:"",online:true,
     lastSeen:FV().serverTimestamp(),createdAt:FV().serverTimestamp()});
-   toast("🎉 تم إنشاء حسابك — أهلًا بك");
+   try{await cred.user.sendEmailVerification()}catch(_){}
+   toast("🎉 تم إنشاء حسابك مجانًا — أهلًا بك (رابط تأكيد البريد اختياري، حسابك يعمل الآن)");
   }else{
    await auth.signInWithEmailAndPassword(email,pass);
    toast("👋 أهلًا بعودتك");
@@ -889,7 +900,7 @@ $("forgotBtn").onclick=async()=>{
 };
 /* phone + SMS code (Firebase Phone Auth) */
 async function sendOtp(){
- const phone=normalizePhone($("otpPhone").value||$("auPhone").value);
+ const phone=normalizePhone($("auPhone").value);
  if(!/^\+\d{10,15}$/.test(phone)){toast("أدخل رقم موبايل صحيحًا، مثال: 07801234567");return}
  $("otpSend").disabled=true;await setPersistence();
  try{
@@ -898,8 +909,16 @@ async function sendOtp(){
   $("otpStep2").style.display="block";$("otpCode").focus();
   toast("📩 أُرسل كود التسجيل إلى "+phone);
  }catch(e){
-  toast("⚠️ "+authErr(e));
   if(recaptcha){try{recaptcha.clear()}catch(_){}recaptcha=null}
+  const msg=authErr(e);
+  const smsBlocked=["auth/internal-error","auth/unauthorized-domain","auth/app-not-authorized",
+   "auth/captcha-check-failed","auth/operation-not-allowed","auth/quota-exceeded","auth/billing-not-enabled"].includes(e.code);
+  if(smsBlocked){ /* لا يضيع ما كتبه: الاسم والرقم يبقيان، ننقله لنموذج التسجيل المجاني */
+   setRegMode(true);setAuthMode("email");
+   const m=$("otpMsg");if(m){m.style.display="block";m.textContent="⚠️ "+msg}
+   toast("⚠️ "+msg);
+   setTimeout(()=>{const em=$("auEmail");if(em&&!em.value)em.focus()},350);
+  }else toast("⚠️ "+msg);
  }
  $("otpSend").disabled=false;
 }
@@ -912,7 +931,7 @@ $("otpVerify").onclick=async()=>{
  $("otpVerify").disabled=true;
  try{
   const cred=await otpConfirm.confirm(code);
-  const phone=normalizePhone($("otpPhone").value||$("auPhone").value);
+  const phone=normalizePhone($("auPhone").value);
   const ref=db.collection("users").doc(cred.user.uid);
   const snap=await ref.get();
   if(!snap.exists){
