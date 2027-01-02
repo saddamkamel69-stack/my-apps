@@ -14,7 +14,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "546345261407",
   appId: "1:546345261407:web:7220b2a484a3e96f23feea"
 };
-const APP_VERSION = "1.4";
+const APP_VERSION = "1.5";
 const APP_FILE = "KodyMessenger.apk";
 </script>
 <style>
@@ -292,35 +292,29 @@ service cloud.firestore {
     <div class="mut">مراسلة الكودي — حسابك محفوظ دائمًا، تدخل مرة واحدة وتبقى مسجّلًا</div>
    </div>
    <div class="seg glass">
-    <button id="modeEmail" class="on">✅ تسجيل مجاني بالبريد</button>
-    <button id="modePhone">📱 رقم الموبايل + كود</button>
+    <button id="modePhone" class="on">📱 برقم الموبايل</button>
+    <button id="modeEmail">📧 بالبريد (حساب قديم)</button>
    </div>
    <div id="regFields" style="display:none">
     <input id="auName" placeholder="الاسم الكامل" autocomplete="name">
-    <input id="auUser" placeholder="اسم المستخدم (اختياري — يُولَّد تلقائيًا إن تركته)" autocomplete="username">
+   </div>
+   <div id="phoneFields">
     <input id="auPhone" class="phonein" type="tel" placeholder="رقم الموبايل (مثال: 07801234567)" autocomplete="tel">
    </div>
-   <div id="emailFields">
-    <input id="auEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
-    <div class="passwrap">
-     <input id="auPass" type="password" placeholder="كلمة السر (6 أحرف فأكثر)" autocomplete="current-password">
-     <button type="button" id="passEye" title="إظهار/إخفاء كلمة السر">👁️</button>
-    </div>
-    <label class="chkline"><input type="checkbox" id="rememberMe" checked> تذكّرني — حفظ تسجيل الدخول دائمًا على هذا الجهاز</label>
-    <button class="btn" id="authGo">دخول</button>
-    <button class="btn ghost" id="forgotBtn">نسيت كلمة السر؟ أرسل رابط الاستعادة</button>
+   <div id="emailFields" style="display:none">
+    <input id="auEmail" type="email" placeholder="البريد الإلكتروني (للحسابات القديمة)" autocomplete="email">
    </div>
-   <div id="phoneFields" style="display:none">
-    <button class="btn" id="otpSend">📩 إرسال كود التسجيل SMS</button>
-    <div id="otpStep2" style="display:none">
-     <input id="otpCode" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code">
-     <button class="btn green" id="otpVerify">✔️ تأكيد الكود والدخول</button>
-     <button class="btn ghost" id="otpResend">إعادة إرسال الكود</button>
-    </div>
-    <p class="mut">بصراحة: كود SMS قد لا يعمل داخل التطبيق (تحقق reCAPTCHA لا يقبل أصل WebView، وFirebase قد يطلب خطة Blaze المدفوعة للرسائل). التسجيل المجاني المضمون: تبويب «تسجيل مجاني بالبريد» — الاسم ورقم الموبايل والبريد وكلمة السر في نموذج واحد، ويكتمل فورًا دون كود. لن نخترع لك كودًا وهميًا أبدًا.</p>
-    <div id="recaptchaBox"></div>
+   <div class="passwrap">
+    <input id="auPass" type="password" placeholder="كلمة السر (6 أحرف فأكثر)" autocomplete="current-password">
+    <button type="button" id="passEye" title="إظهار/إخفاء كلمة السر">👁️</button>
    </div>
-   <p class="mut" id="otpMsg" style="display:none;color:#ffd54a;font-weight:700"></p>
+   <label class="chkline"><input type="checkbox" id="rememberMe" checked> تذكّرني — حفظ تسجيل الدخول دائمًا على هذا الجهاز</label>
+   <button class="btn" id="authGo">دخول برقم الموبايل</button>
+   <button class="btn ghost" id="forgotBtn" style="display:none">نسيت كلمة السر؟ أرسل رابط الاستعادة إلى بريدي</button>
+   <p class="mut" id="authMsg" style="display:none;color:#ffd54a;font-weight:700"></p>
+   <p class="mut">التسجيل صار سهلًا: الاسم ورقم الموبايل وكلمة السر فقط — دون بريد ودون كود، ويبقى تسجيلك محفوظًا دائمًا.
+   بصراحة: إرسال كود تحقق إلى واتسابك يحتاج خدمة WhatsApp Business API المدفوعة من Meta مع توثيق نشاط تجاري، فلا يمكن إرساله مجانًا ولن نخترع كودًا وهميًا. إن أردت تفعيل كود واتساب بالطريق المدفوع أخبر المطوّر وسنرتّبه.</p>
+   <button class="btn green" id="waHelp">💬 أحتاج مساعدة في التسجيل — واتساب</button>
    <button class="btn ghost" id="authSwitch">ليس عندي حساب — إنشاء حساب جديد</button>
    <p class="mut">حسابك ورسائلك تُحفظ على سيرفر Firebase الخاص بالمشروع، وتعمل على أي جهاز تسجّل منه بنفس الحساب، ويبقى تسجيلك محفوظًا عند فتح التطبيق.</p>
   </div>
@@ -799,10 +793,13 @@ function initFirebase(){
   let snap;try{snap=await ref.get()}catch(e){snap={exists:false}}
   try{
   if(!snap.exists){
-   const name=user.displayName||(user.email?user.email.split("@")[0]:"مستخدم "+(user.phoneNumber||"").slice(-4));
-   await ref.set({name,username:name.toLowerCase().replace(/\s+/g,""),
-    usernameLower:name.toLowerCase().replace(/\s+/g,""),email:(user.email||"").toLowerCase(),
-    phone:user.phoneNumber||"",photo:"",online:true,lastSeen:FV().serverTimestamp(),createdAt:FV().serverTimestamp()});
+   const derived=(user.email||"").endsWith("@phone.kodymessenger.app");
+   const dphone=derived?("+"+user.email.split("@")[0]):(user.phoneNumber||"");
+   const name=user.displayName||(derived?("مستخدم "+dphone.slice(-4)):(user.email?user.email.split("@")[0]:"مستخدم "+dphone.slice(-4)));
+   const uname=derived?("u"+dphone.replace(/\D/g,"").slice(-9)):name.toLowerCase().replace(/\s+/g,"");
+   await ref.set({name,username:uname,usernameLower:uname,
+    email:derived?"":(user.email||"").toLowerCase(),
+    phone:dphone,photo:"",online:true,lastSeen:FV().serverTimestamp(),createdAt:FV().serverTimestamp()});
   }
   }catch(e){/* الملف يُستكمل لاحقًا، لا نوقف الدخول */}
   unsubs.push(ref.onSnapshot(s=>{myProfile=s.data();renderMe()},()=>{}));
@@ -822,82 +819,84 @@ function presence(){
  document.addEventListener("visibilitychange",()=>{if(!me)return;document.hidden?setOff():setOn()});
  window.addEventListener("beforeunload",()=>{if(me)setOff()});
 }
-/* auth ui */
-let regMode=false,authMode="email",otpConfirm=null,recaptcha=null;
+/* auth ui — v1.5: phone + password only (derived internal email), email login kept for old accounts */
+let regMode=false,authMode="phone";
+function phoneEmail(phone){return phone.replace(/\D/g,"")+"@phone.kodymessenger.app"}
 function setAuthMode(m){
  authMode=m;
- $("modeEmail").classList.toggle("on",m==="email");
  $("modePhone").classList.toggle("on",m==="phone");
- $("emailFields").style.display=m==="email"?"block":"none";
+ $("modeEmail").classList.toggle("on",m==="email");
  $("phoneFields").style.display=m==="phone"?"block":"none";
- $("regFields").style.display=(regMode||m==="phone")?"block":"none";
+ $("emailFields").style.display=m==="email"?"block":"none";
+ $("forgotBtn").style.display=m==="email"?"block":"none";
+ $("regFields").style.display=regMode?"block":"none";
+ $("authGo").textContent=regMode?"✅ إنشاء الحساب — الاسم والرقم وكلمة السر فقط":
+   (m==="phone"?"دخول برقم الموبايل":"دخول بالبريد");
 }
-$("modeEmail").onclick=()=>setAuthMode("email");
 $("modePhone").onclick=()=>setAuthMode("phone");
+$("modeEmail").onclick=()=>{if(regMode)setRegMode(false);setAuthMode("email")};
 $("passEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";
  $("passEye").textContent=p.type==="password"?"👁️":"🙈"};
 function setRegMode(v){regMode=v;
  $("authTitle").textContent=regMode?"🆕 إنشاء حساب جديد مجانًا":"🔐 تسجيل الدخول";
- $("authGo").textContent=regMode?"✅ إنشاء الحساب مجانًا — دون كود SMS":"دخول";
  $("authSwitch").textContent=regMode?"عندي حساب — تسجيل الدخول":"ليس عندي حساب — إنشاء حساب جديد";
- setAuthMode(authMode)}
+ setAuthMode(regMode?"phone":authMode)}
 $("authSwitch").onclick=()=>setRegMode(!regMode);
+$("waHelp").onclick=()=>openExt("https://wa.me/9647830819695?text="+
+ encodeURIComponent("أحتاج مساعدة في التسجيل في مراسلة الكودي"));
 async function setPersistence(){
  try{await auth.setPersistence($("rememberMe").checked
   ?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)}catch(e){}
 }
 function authErr(e){
- return {"auth/email-already-in-use":"البريد مستخدم من قبل — سجّل الدخول",
-  "auth/wrong-password":"كلمة السر غير صحيحة","auth/user-not-found":"لا حساب بهذا البريد",
-  "auth/invalid-credential":"البريد أو كلمة السر غير صحيحة",
+ const phone=authMode==="phone"||regMode;
+ return {"auth/email-already-in-use":phone?"هذا الرقم مسجّل من قبل — سجّل الدخول برقمك وكلمة السر":"البريد مستخدم من قبل — سجّل الدخول",
+  "auth/wrong-password":"كلمة السر غير صحيحة",
+  "auth/user-not-found":phone?"لا حساب بهذا الرقم — اضغط «إنشاء حساب جديد» بالأسفل":"لا حساب بهذا البريد",
+  "auth/invalid-credential":phone?"رقم الموبايل أو كلمة السر غير صحيحة — تأكد منهما":"البريد أو كلمة السر غير صحيحة",
   "auth/network-request-failed":"لا اتصال بالإنترنت — تحقق من الشبكة وحاول مجددًا",
   "permission-denied":"تعذّر الوصول لقاعدة البيانات — حاول مجددًا، وإن تكرر أخبر المطوّر",
   "auth/weak-password":"كلمة السر ضعيفة — 6 أحرف فأكثر",
-  "auth/invalid-email":"صيغة البريد غير صحيحة",
+  "auth/invalid-email":phone?"رقم الموبايل غير صحيح — اكتبه بصيغة 0780…":"صيغة البريد غير صحيحة",
   "auth/user-disabled":"هذا الحساب موقوف",
   "auth/requires-recent-login":"سجّل الدخول مجددًا لإتمام العملية",
   "auth/invalid-phone-number":"رقم الموبايل غير صحيح — اكتبه بصيغة 0780…",
-  "auth/too-many-requests":"محاولات كثيرة — انتظر قليلًا ثم حاول",
-  "auth/quota-exceeded":"حصة رسائل SMS في مشروع Firebase انتهت أو غير مفعّلة للعراق — فعّل Phone/Blaze في المشروع أو ادخل بالبريد",
-  "auth/operation-not-allowed":"الدخول برقم الموبايل غير مفعّل في مشروع Firebase (Authentication ← Phone) — فعّله أو ادخل بالبريد",
-  "auth/invalid-verification-code":"الكود غير صحيح — تأكد من SMS",
-  "auth/code-expired":"انتهت صلاحية الكود — اطلب كودًا جديدًا",
-  "auth/captcha-check-failed":"تعذّر تحقق reCAPTCHA داخل التطبيق — أكمل التسجيل المجاني بالبريد",
-  "auth/internal-error":"كود SMS لا يعمل داخل التطبيق حاليًا (تحقق reCAPTCHA/Firebase) — أكمل التسجيل المجاني بالبريد، اسمك ورقمك محفوظان في النموذج",
-  "auth/unauthorized-domain":"كود SMS غير مصرّح لهذا الأصل داخل التطبيق — أكمل التسجيل المجاني بالبريد",
-  "auth/app-not-authorized":"كود SMS غير مصرّح لهذا التطبيق — أكمل التسجيل المجاني بالبريد",
-  "auth/billing-not-enabled":"إرسال SMS يحتاج خطة Firebase المدفوعة — أكمل التسجيل المجاني بالبريد دون دفع"}[e.code]||e.message;
+  "auth/too-many-requests":"محاولات كثيرة — انتظر قليلًا ثم حاول"}[e.code]||e.message;
 }
 $("authGo").onclick=async()=>{
- const email=$("auEmail").value.trim(),pass=$("auPass").value;
- if(!email||pass.length<6){toast("أدخل البريد وكلمة سر 6 أحرف فأكثر");return}
+ const pass=$("auPass").value;
+ if(pass.length<6){toast("أدخل كلمة سر 6 أحرف فأكثر");return}
  $("authGo").disabled=true;await setPersistence();
  try{
   if(regMode){
    const name=$("auName").value.trim();
-   let user=$("auUser").value.trim().toLowerCase().replace(/[^a-z0-9_.]/g,"");
    const phone=normalizePhone($("auPhone").value);
    if(!name){toast("أدخل اسمك الكامل");$("authGo").disabled=false;return}
    if(!/^\+\d{10,15}$/.test(phone)){toast("أدخل رقم موبايلك صحيحًا، مثال: 07801234567");$("authGo").disabled=false;return}
-   if(!user)user="u"+phone.replace(/\D/g,"").slice(-9);
-   /* إنشاء الحساب أولًا: قواعد Firestore تمنع القراءة قبل تسجيل الدخول،
-      ففحص اسم المستخدم قبل إنشاء الحساب كان يفشل دائمًا ويوقف التسجيل */
-   const cred=await auth.createUserWithEmailAndPassword(email,pass);
+   let user="u"+phone.replace(/\D/g,"").slice(-9);
+   /* الحساب يُنشأ برقم الهاتف فقط: بريد داخلي مشتق من الرقم، بلا حقل بريد وبلا كود */
+   const cred=await auth.createUserWithEmailAndPassword(phoneEmail(phone),pass);
    try{let dup=await db.collection("users").where("usernameLower","==",user).limit(1).get();
     while(!dup.empty&&dup.docs[0].id!==cred.user.uid){user=user+Math.floor(Math.random()*90+10);
      dup=await db.collection("users").where("usernameLower","==",user).limit(1).get()}}catch(_){}
    await cred.user.updateProfile({displayName:name});
    await db.collection("users").doc(cred.user.uid).set({name,username:user,usernameLower:user,
-    email:email.toLowerCase(),phone,photo:"",online:true,
+    email:"",phone,photo:"",online:true,
     lastSeen:FV().serverTimestamp(),createdAt:FV().serverTimestamp()});
-   try{await cred.user.sendEmailVerification()}catch(_){}
-   toast("🎉 تم إنشاء حسابك مجانًا — أهلًا بك (رابط تأكيد البريد اختياري، حسابك يعمل الآن)");
+   toast("🎉 تم إنشاء حسابك برقم موبايلك — أهلًا بك، تسجيلك محفوظ دائمًا");
+  }else if(authMode==="phone"){
+   const phone=normalizePhone($("auPhone").value);
+   if(!/^\+\d{10,15}$/.test(phone)){toast("أدخل رقم موبايلك صحيحًا، مثال: 07801234567");$("authGo").disabled=false;return}
+   await auth.signInWithEmailAndPassword(phoneEmail(phone),pass);
+   toast("👋 أهلًا بعودتك — تسجيلك محفوظ دائمًا");
   }else{
+   const email=$("auEmail").value.trim();
+   if(!email){toast("أدخل بريدك الإلكتروني");$("authGo").disabled=false;return}
    await auth.signInWithEmailAndPassword(email,pass);
    toast("👋 أهلًا بعودتك");
   }
   beep(990,.15);
- }catch(e){toast("⚠️ "+authErr(e))}
+ }catch(e){const m=$("authMsg");if(m){m.style.display="block";m.textContent="⚠️ "+authErr(e)}toast("⚠️ "+authErr(e))}
  $("authGo").disabled=false;
 };
 $("forgotBtn").onclick=async()=>{
@@ -905,57 +904,6 @@ $("forgotBtn").onclick=async()=>{
  if(!email){toast("اكتب بريدك أولًا ثم اضغط الاستعادة");return}
  try{await auth.sendPasswordResetEmail(email);toast("📩 أُرسل رابط استعادة كلمة السر إلى بريدك")}
  catch(e){toast("⚠️ "+authErr(e))}
-};
-/* phone + SMS code (Firebase Phone Auth) */
-async function sendOtp(){
- const phone=normalizePhone($("auPhone").value);
- if(!/^\+\d{10,15}$/.test(phone)){toast("أدخل رقم موبايل صحيحًا، مثال: 07801234567");return}
- $("otpSend").disabled=true;await setPersistence();
- try{
-  if(!recaptcha)recaptcha=new firebase.auth.RecaptchaVerifier("recaptchaBox",{size:"invisible"});
-  otpConfirm=await auth.signInWithPhoneNumber(phone,recaptcha);
-  $("otpStep2").style.display="block";$("otpCode").focus();
-  toast("📩 أُرسل كود التسجيل إلى "+phone);
- }catch(e){
-  if(recaptcha){try{recaptcha.clear()}catch(_){}recaptcha=null}
-  const msg=authErr(e);
-  const smsBlocked=["auth/internal-error","auth/unauthorized-domain","auth/app-not-authorized",
-   "auth/captcha-check-failed","auth/operation-not-allowed","auth/quota-exceeded","auth/billing-not-enabled"].includes(e.code);
-  if(smsBlocked){ /* لا يضيع ما كتبه: الاسم والرقم يبقيان، ننقله لنموذج التسجيل المجاني */
-   setRegMode(true);setAuthMode("email");
-   const m=$("otpMsg");if(m){m.style.display="block";m.textContent="⚠️ "+msg}
-   toast("⚠️ "+msg);
-   setTimeout(()=>{const em=$("auEmail");if(em&&!em.value)em.focus()},350);
-  }else toast("⚠️ "+msg);
- }
- $("otpSend").disabled=false;
-}
-$("otpSend").onclick=sendOtp;
-$("otpResend").onclick=sendOtp;
-$("otpVerify").onclick=async()=>{
- const code=$("otpCode").value.trim();
- if(!otpConfirm){toast("اطلب الكود أولًا");return}
- if(code.length<6){toast("أدخل الكود المكوّن من 6 أرقام");return}
- $("otpVerify").disabled=true;
- try{
-  const cred=await otpConfirm.confirm(code);
-  const phone=normalizePhone($("auPhone").value);
-  const ref=db.collection("users").doc(cred.user.uid);
-  const snap=await ref.get();
-  if(!snap.exists){
-   const name=$("auName").value.trim()||("مستخدم "+phone.slice(-4));
-   let user=$("auUser").value.trim().toLowerCase().replace(/\s+/g,"")
-     ||("u"+phone.replace(/\D/g,"").slice(-9));
-   await ref.set({name,username:user,usernameLower:user,email:"",phone,photo:"",online:true,
-    lastSeen:FV().serverTimestamp(),createdAt:FV().serverTimestamp()});
-   toast("🎉 تم إنشاء حسابك برقم الموبايل — تسجيلك محفوظ دائمًا");
-  }else{
-   await ref.update({phone,online:true,lastSeen:FV().serverTimestamp()}).catch(()=>{});
-   toast("👋 أهلًا بعودتك — تسجيلك محفوظ دائمًا");
-  }
-  beep(990,.15);
- }catch(e){toast("⚠️ "+authErr(e))}
- $("otpVerify").disabled=false;
 };
 $("signOut").onclick=async()=>{
  if(me)await db.collection("users").doc(me.uid).update({online:false,lastSeen:FV().serverTimestamp()}).catch(()=>{});
